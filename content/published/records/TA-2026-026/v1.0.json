@@ -1,0 +1,121 @@
+{
+  "public_id": "TA-2026-026",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-11-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Approximation Conjugate Gradient Method for Low-Rank Matrix Recovery",
+  "headline": "Open finding: the gradient stopping rule does not certify a global optimum.",
+  "work": {
+    "authors": [
+      "Zhilong Chen",
+      "Peng Wang",
+      "Detong Zhu"
+    ],
+    "title": "Approximation Conjugate Gradient Method for Low-Rank Matrix Recovery",
+    "venue": "Symmetry",
+    "year": 2024,
+    "volume": "16",
+    "pages": "547",
+    "doi": "10.3390/sym16050547"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Algorithm 1: optimality stopping certificate",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "Equation (1) p. 1; Algorithm 1 Steps 2 and 5 and Remark 2 p. 4",
+      "gist": "Algorithm 1 labels an iterate optimal for problem (1) when the gradient norm is at most a positive tolerance.",
+      "statement": "Algorithm 1 labels an iterate optimal for problem (1) when the gradient norm is at most a positive tolerance.",
+      "conditions": [
+        "Unrestricted factorized approximation objective in (1).",
+        "Initial factors of the stated dimensions; the example also follows the displayed full-rank identity-column initialization.",
+        "Positive tolerance and line-search parameter in (0,1)."
+      ],
+      "quantifiers": "The stated stopping certificate applies to permitted inputs satisfying the gradient test.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "summary": "The recommended identity-column start can be exactly stationary but have objective 2 rather than an attainable 1/2.",
+        "witness": "M=diag(1,2), r=1, U=V=e1. The residual is diag(0,−2) and both gradient blocks are zero. Choose U=(0,2)^T, V=(0,1)^T for a strictly lower objective.",
+        "argument": "Step 2 stops immediately with objective 2. The alternative has objective 1/2. Even if exact rank matching is intended, the nonzero scalar start u=v=1/100 for M=1 and tolerance 1/50 passes the gradient test but has strictly positive objective while F(1,1)=0.",
+        "not_claimed": [
+          "No claim that generic random initialization converges to a saddle.",
+          "No refutation of convergence theorems under additional assumptions.",
+          "No claim against the line search or reported experiments."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Describe the stopping certificate as approximate stationarity; a global-optimality certificate needs further assumptions."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "Equation (1) p. 1; Algorithm 1 Steps 2 and 5 and Remark 2 p. 4",
+        "detail": "Published PDF retained; decisive pages visually checked, some supporting passages checked through extraction."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-11-30",
+          "session": "informed",
+          "detail": "A separate informed AI session reconstructed the mathematical witness against the retained published source. No human verification is claimed."
+        }
+      ],
+      "novelty": "No separate correction of the precise issue surfaced in bounded title, correction/erratum and issue searches on 30 November 2026. Private or unindexed discussion is not excluded."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-11-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "f524caee105bf5a787a06f30d72af8dfd15731efe236075f29b43e297434b6b6",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/acga-optimality-certificate/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-30",
+      "type": "audit",
+      "label": "A separate informed AI session reconstructed the scoped issue."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "source",
+      "label": "The published PDF was checked at the cited locations."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "release",
+      "label": "Initial Open finding; no author or human confirmation claimed."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-11-30",
+      "change": "Initial Open finding with the scoped technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI systems contributed to discovery and a separate informed mathematical reconstruction. No human or author verification is claimed."
+  }
+}

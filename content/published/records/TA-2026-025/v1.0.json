@@ -1,0 +1,123 @@
+{
+  "public_id": "TA-2026-025",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-11-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Online Conformal Prediction via Online Optimization",
+  "headline": "Open clarification: the adversarial coverage bound needs the intended tie-selection rule.",
+  "work": {
+    "authors": [
+      "Felipe Areces",
+      "Christopher Mohri",
+      "Tatsunori Hashimoto",
+      "John Duchi"
+    ],
+    "title": "Online Conformal Prediction via Online Optimization",
+    "venue": "Proceedings of the 42nd International Conference on Machine Learning (PMLR)",
+    "year": 2025,
+    "volume": "267",
+    "pages": "1604–1649",
+    "doi": null,
+    "source_url": "https://proceedings.mlr.press/v267/areces25a.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Algorithm 1 / Theorem 4.1: tie selection",
+      "kind": "theorem",
+      "role": "main",
+      "page": "Error definition p. 2; Algorithm 1 and Example 3.1 p. 3; Theorem 4.1 p. 4; Appendix C.1 pp. 18–19",
+      "gist": "Under the natural set-valued subgradient reading of Algorithm 1, the unqualified bound in Theorem 4.1 permits executions violating the bound. The proof and implementation use a more specific rule.",
+      "statement": "Under the natural set-valued subgradient reading of Algorithm 1, the unqualified bound in Theorem 4.1 permits executions violating the bound. The proof and implementation use a more specific rule.",
+      "conditions": [
+        "Bounded scores and bounded non-bias predictor component.",
+        "Nonincreasing positive learning rates and permitted bias initialization.",
+        "Algorithm 1 permits a subgradient; no tie endpoint is specified in the box."
+      ],
+      "quantifiers": "The printed bound is asserted for Algorithm 1; the witness targets the reading allowing arbitrary members of the subdifferential at equality.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "summary": "Zero tie subgradients keep every threshold at zero and give deviation 1/2 rather than the bound 4/9 at T=9.",
+        "witness": "Take scalar q=c, Θ=R, c1=0, all scores zero, α=1/2, m=1, η=1, Ks=0, Kq=1; choose the subgradient 0 at every tie.",
+        "argument": "All iterates remain zero, so the strict error indicator is always zero. The left side is 1/2 and the right side is 4/9. The proof instead telescopes the strict-error recurrence, requiring the upper-endpoint subgradient α at a tie. Section 7 and public code already implement that recurrence.",
+        "not_claimed": [
+          "This is a clarification of the printed pseudocode, not a claim that the authors' implementation fails.",
+          "The proof's intended scalar recurrence is not refuted.",
+          "No other stochastic result or empirical conclusion is challenged."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Specify the strict-error-compatible tie endpoint explicitly in the pseudocode."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "Error definition p. 2; Algorithm 1 and Example 3.1 p. 3; Theorem 4.1 p. 4; Appendix C.1 pp. 18–19",
+        "detail": "Published PDF retained; decisive pages visually checked, some supporting passages checked through extraction."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-11-30",
+          "session": "informed",
+          "detail": "A separate informed AI session reconstructed the mathematical witness against the retained published source. No human verification is claimed."
+        }
+      ],
+      "novelty": "No separate correction of the precise issue surfaced in bounded title, correction/erratum and issue searches on 30 November 2026. Private or unindexed discussion is not excluded. The proof and public implementation already disclose the intended tie choice; this note clarifies the printed pseudocode."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-11-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "1873abe03369515abc004ec376d569989c19c803a626f815e7f5d8ee71480427",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/online-conformal-tie-selection/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-30",
+      "type": "audit",
+      "label": "A separate informed AI session reconstructed the scoped issue."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "source",
+      "label": "The published PDF was checked at the cited locations."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "release",
+      "label": "Initial Open finding; no author or human confirmation claimed."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-11-30",
+      "change": "Initial Open finding with the scoped technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI systems contributed to discovery and a separate informed mathematical reconstruction. No human or author verification is claimed."
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "public_id": "TA-2026-028",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-11-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "game_theory",
+  "title": "Toward Convergence in Multi-Agent Reinforcement Learning: Best-Response Space Shrinking as a Sufficient Condition",
+  "headline": "Open findings: pathwise best-response stability does not imply an equilibrium product; sequential spaces can expand.",
+  "work": {
+    "authors": [
+      "Natchanon Manatphaiboon",
+      "Akito Monden",
+      "Zeynep Yücel"
+    ],
+    "title": "Toward Convergence in Multi-Agent Reinforcement Learning: Best-Response Space Shrinking as a Sufficient Condition",
+    "venue": "Mathematics",
+    "year": 2026,
+    "volume": "14",
+    "pages": "2134",
+    "doi": "10.3390/math14122134"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 3 and Theorem 2: equilibrium of every limiting product policy",
+      "kind": "theorem",
+      "role": "main",
+      "page": "Definitions 4, 8–11, 13–16; Lemma 3 and Theorems 2–3, pp. 4–10",
+      "gist": "Under stable or monotonically shrinking marginal best-response sets, every joint policy in their limiting product is claimed to be an MPE.",
+      "statement": "Under stable or monotonically shrinking marginal best-response sets, every joint policy in their limiting product is claimed to be an MPE.",
+      "conditions": [
+        "Finite one-state discounted repeated game.",
+        "Arbitrary best-response selections under Definitions 9–11.",
+        "Pathwise stability (16) and monotone inclusion (21)."
+      ],
+      "quantifiers": "Every policy in the product of the limiting marginal sets is asserted to be an MPE.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "An infinite constant best-response trajectory has full marginal simplexes but their product contains a profile with two strict improving deviations.",
+        "witness": "Two actions per player, stage payoffs (A,X)=(0,0), (A,Y)=(1,0), (B,X)=(0,1), (B,Y)=(0,0), discount 1/2. Keep selecting (A,X).",
+        "argument": "Both players are indifferent at the visited opponent action, so both marginal sets are full simplexes and never change. (B,Y) belongs to the product but both players can improve. The existential reading of (17) also holds, not the universal inclusion used in the proof.",
+        "not_claimed": [
+          "The nested-set intersection/limit assertion is not challenged.",
+          "The realized constant path is itself an equilibrium.",
+          "No universal failure of best-response dynamics is claimed."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Require mutual best-response consistency for every opponent policy in the limiting product."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "Definitions 4, 8–11, 13–16; Lemma 3 and Theorems 2–3, pp. 4–10",
+        "detail": "Published PDF retained; decisive pages visually checked, some supporting passages checked through extraction."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-11-30",
+          "session": "informed",
+          "detail": "A separate informed AI session reconstructed the mathematical witness against the retained published source. No human verification is claimed."
+        }
+      ],
+      "novelty": "No separate correction of the precise issue surfaced in bounded title, correction/erratum and issue searches on 30 November 2026. Private or unindexed discussion is not excluded."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 3: sequential MAPI-LP shrinking and finite stability",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "Definitions 4, 8–11, 13–16; Lemma 3 and Theorems 2–3, pp. 4–10",
+      "gist": "From uniform policies in every pure coordination game, sequential MAPI-LP is claimed to satisfy MBRSS and reach stable best-response spaces at iteration n.",
+      "statement": "From uniform policies in every pure coordination game, sequential MAPI-LP is claimed to satisfy MBRSS and reach stable best-response spaces at iteration n.",
+      "conditions": [
+        "Two agents with common payoff 1 on the alignment set and 0 otherwise.",
+        "Uniform initial policies.",
+        "Cyclic one-agent updates selecting arbitrary best-response vertices."
+      ],
+      "quantifiers": "For every pure coordination game and permitted sequential MAPI-LP trajectory, spaces are asserted to shrink and stabilize by n.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "A legal two-player trajectory expands one player's best-response space at the first update and changes it again after n=2.",
+        "witness": "Common payoffs: (a,y)=1, (a,z)=1, (b,y)=0, (b,z)=1, discount 1/2. Start uniformly and select a, z, b in the first three updates.",
+        "argument": "Player 2 initially has only z as a best response. After a is selected, both y and z become best responses. After selecting z and then b, player 2's set returns to {z}, so inclusion (21) fails and the spaces were not stable at n=2.",
+        "not_claimed": [
+          "The realized profiles after the initial sweep remain aligned in this example.",
+          "No refutation of the narrower realized-profile equilibrium conclusion.",
+          "No assessment of general stochastic-game convergence."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Separate realized coordination from shrinking/stability of full best-response sets; any stronger set result needs additional restrictions."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "Definitions 4, 8–11, 13–16; Lemma 3 and Theorems 2–3, pp. 4–10",
+        "detail": "Published PDF retained; decisive pages visually checked, some supporting passages checked through extraction."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-11-30",
+          "session": "informed",
+          "detail": "A separate informed AI session reconstructed the mathematical witness against the retained published source. No human verification is claimed."
+        }
+      ],
+      "novelty": "No separate correction of the precise issue surfaced in bounded title, correction/erratum and issue searches on 30 November 2026. Private or unindexed discussion is not excluded."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-11-30",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "940b9bd74f1c83490f22b69c292f0bd73a4ba7a2045120aeda623aab1efc061c",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/pathwise-best-response-spaces/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-30",
+      "type": "audit",
+      "label": "A separate informed AI session reconstructed the scoped issue."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "source",
+      "label": "The published PDF was checked at the cited locations."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "release",
+      "label": "Initial Open finding; no author or human confirmation claimed."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-11-30",
+      "change": "Initial Open finding with the scoped technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI systems contributed to discovery and a separate informed mathematical reconstruction. No human or author verification is claimed."
+  }
+}

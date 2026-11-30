@@ -921,7 +921,7 @@ class LayoutTests(unittest.TestCase):
 
 class ProductionLayoutTests(LayoutTests):
     """Layout of the production build (published channel, optional pages off)."""
-    PAGES = ["", "cases/", "cases/TA-2026-001/", "cases/TA-2026-002/", "cases/TA-2026-003/", "cases/TA-2026-004/", "cases/TA-2026-005/", "cases/TA-2026-006/", "cases/TA-2026-007/", "cases/TA-2026-008/", "cases/TA-2026-010/", "cases/TA-2026-012/", "cases/TA-2026-013/", "cases/TA-2026-014/", "cases/TA-2026-015/", "cases/TA-2026-016/", "cases/TA-2026-017/", "cases/TA-2026-018/", "cases/TA-2026-019/", "cases/TA-2026-020/", "cases/TA-2026-021/", "cases/TA-2026-022/", "cases/TA-2026-023/", "methodology/", "definitions/", "about/", "404.html"]
+    PAGES = ["", "cases/", "cases/TA-2026-001/", "cases/TA-2026-002/", "cases/TA-2026-003/", "cases/TA-2026-004/", "cases/TA-2026-005/", "cases/TA-2026-006/", "cases/TA-2026-007/", "cases/TA-2026-008/", "cases/TA-2026-010/", "cases/TA-2026-012/", "cases/TA-2026-013/", "cases/TA-2026-014/", "cases/TA-2026-015/", "cases/TA-2026-016/", "cases/TA-2026-017/", "cases/TA-2026-018/", "cases/TA-2026-019/", "cases/TA-2026-020/", "cases/TA-2026-021/", "cases/TA-2026-022/", "cases/TA-2026-023/", "cases/TA-2026-024/", "cases/TA-2026-025/", "cases/TA-2026-026/", "cases/TA-2026-027/", "cases/TA-2026-028/", "methodology/", "definitions/", "about/", "404.html"]
 
     @classmethod
     def project_root(cls):
@@ -932,15 +932,15 @@ class ProductionLayoutTests(LayoutTests):
         f = next(x for x in self.results if "filter" in x)
         self.assertTrue(f["formVisible"])
         self.assertEqual(f["filter"], "construction")
-        self.assertEqual(f["shown"], 5)
+        self.assertEqual(f["shown"], 7)
 
     def test_new_track_filters_return_their_claim_counts(self):
         self.assertIsNotNone(self.results, self.raw)
         by_track = {x["trackFilter"]: x for x in self.results if "trackFilter" in x}
-        self.assertEqual(by_track["operations_research"]["shown"], 2)
-        self.assertEqual(by_track["operations_research"]["count"], "2 of 27 claims, in 2 papers")
+        self.assertEqual(by_track["operations_research"]["shown"], 4)
+        self.assertEqual(by_track["operations_research"]["count"], "4 of 33 claims, in 4 papers")
         self.assertEqual(by_track["theoretical_computer_science"]["shown"], 3)
-        self.assertEqual(by_track["theoretical_computer_science"]["count"], "3 of 27 claims, in 2 papers")
+        self.assertEqual(by_track["theoretical_computer_science"]["count"], "3 of 33 claims, in 2 papers")
 
 
 class ProductionTests(unittest.TestCase):
@@ -961,7 +961,7 @@ class ProductionTests(unittest.TestCase):
 
     def test_builds_from_the_published_channel_only(self):
         self.assertEqual(self.content.channel, "published")
-        self.assertEqual(set(self.content.records), {"TA-2026-001", "TA-2026-002", "TA-2026-003", "TA-2026-004", "TA-2026-005", "TA-2026-006", "TA-2026-007", "TA-2026-008", "TA-2026-009", "TA-2026-010", "TA-2026-011", "TA-2026-012", "TA-2026-013", "TA-2026-014", "TA-2026-015", "TA-2026-016", "TA-2026-017", "TA-2026-018", "TA-2026-019", "TA-2026-020", "TA-2026-021", "TA-2026-022", "TA-2026-023"})
+        self.assertEqual(set(self.content.records), {"TA-2026-001", "TA-2026-002", "TA-2026-003", "TA-2026-004", "TA-2026-005", "TA-2026-006", "TA-2026-007", "TA-2026-008", "TA-2026-009", "TA-2026-010", "TA-2026-011", "TA-2026-012", "TA-2026-013", "TA-2026-014", "TA-2026-015", "TA-2026-016", "TA-2026-017", "TA-2026-018", "TA-2026-019", "TA-2026-020", "TA-2026-021", "TA-2026-022", "TA-2026-023", "TA-2026-024", "TA-2026-025", "TA-2026-026", "TA-2026-027", "TA-2026-028"})
         for rid in self.content.records:
             self.assertTrue((self.out / f"data/records/{rid}/v1.0.json").exists())
 

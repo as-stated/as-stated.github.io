@@ -1,0 +1,121 @@
+{
+  "public_id": "TA-2026-027",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-11-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Rapid Gradient Descent Method for Low-Rank Matrix Recovery",
+  "headline": "Open finding: Algorithm 1 permits a constant nonstationary execution.",
+  "work": {
+    "authors": [
+      "Yujing Zhang",
+      "Peng Wang",
+      "Detong Zhu"
+    ],
+    "title": "Rapid Gradient Descent Method for Low-Rank Matrix Recovery",
+    "venue": "Mathematics",
+    "year": 2026,
+    "volume": "14",
+    "pages": "343",
+    "doi": "10.3390/math14020343"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Equation (4) and Algorithm 1: zero rapid gradient",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "Equations (2)–(5) and Algorithm 1, pp. 3–4; Remark 1 p. 4",
+      "gist": "The printed rapid-gradient algorithm permits a nonzero accepted step size even when the approximate gradient vanishes and the true gradient does not.",
+      "statement": "The printed rapid-gradient algorithm permits a nonzero accepted step size even when the approximate gradient vanishes and the true gradient does not.",
+      "conditions": [
+        "Scalar factor problem with M=2 and nonzero initial factors.",
+        "Positive tolerance and initial step in (ε,1).",
+        "Equation (5) accepts a weak objective inequality."
+      ],
+      "quantifiers": "A permitted execution may choose any accepted nonzero step satisfying (5); no mandatory null-update fallback is specified.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "At u=v=4, the rapid gradient equals zero but the true gradient is (56,56); a constant step 1/2 indefinitely avoids the fallback.",
+        "witness": "M=2, u0=v0=4, ε=1/4, α0=1/2. Both fourth roots in (4) are 2, hence G=(0,0).",
+        "argument": "Equation (5) accepts equality and α=1/2 exceeds ε. Each update leaves the point unchanged, with objective 98 and true gradient norm 56√2. The exact calculation and 20 identical updates are reproduced; induction yields the infinite execution.",
+        "not_claimed": [
+          "No claim about a particular implementation or every step selection.",
+          "Theorem 1 with its additional global Lipschitz premise is not asserted refuted.",
+          "No repaired convergence theorem is established."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Detect zero or insufficient progress directly and check the true gradient before a null update; specify a suitable descent/stopping rule."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Equations (2)–(5) and Algorithm 1, pp. 3–4; Remark 1 p. 4",
+        "detail": "Published PDF retained; decisive equations and algorithm visually checked on pages 3–4."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-11-30",
+          "session": "informed",
+          "detail": "A separate informed AI session reconstructed the mathematical witness against the retained published source. No human verification is claimed."
+        }
+      ],
+      "novelty": "No separate correction of the precise issue surfaced in bounded title, correction/erratum and issue searches on 30 November 2026. Private or unindexed discussion is not excluded."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-11-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "b9f81369c79a025d458c31cb887d52f12d3218776e4ed944b88d8f896ca55a75",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/rapid-gradient-null-update/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-30",
+      "type": "audit",
+      "label": "A separate informed AI session reconstructed the scoped issue."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "source",
+      "label": "The published PDF was checked at the cited locations."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "release",
+      "label": "Initial Open finding; no author or human confirmation claimed."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-11-30",
+      "change": "Initial Open finding with the scoped technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI systems contributed to discovery and a separate informed mathematical reconstruction. No human or author verification is claimed."
+  }
+}
