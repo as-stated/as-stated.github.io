@@ -679,6 +679,29 @@ class ReleaseControlTests(unittest.TestCase):
         with self.assertRaisesRegex(release_safety.GuardError, "fresh hostile technical check"):
             release_safety.validate_claim_readiness(claim, {"readiness": readiness}, current, [hostile])
 
+    def test_same_batch_hostile_review_needs_exact_lock_evidence_and_distinct_report(self):
+        claim = self.record["claims"][0]
+        readiness = self.data["claim_reviews"]["c1"]["readiness"]
+        lock = event("e-source", "W-0001.C1", "source_lock", {})
+        hostile = event("e-hostile", "W-0001.C1", "check",
+                        {"checker": "ai", "session": "fresh_informed", "method": "hand_proof_check",
+                         "result": "confirms", "report": "sha256:" + "b" * 64})
+        lock["changeset"] = hostile["changeset"] = "CS-2026-11-30-test"
+        hostile["recorded_at"] = lock["recorded_at"]
+        hostile["evidence"] = [*lock["evidence"], hostile["value"]["report"]]
+        current = {"novelty": event("e-novelty", "W-0001.C1", "novelty",
+                                     {"status": "no_prior_report_found"}),
+                   "source_correction_events": [], "source_lock": lock,
+                   "finding": event("e-finding", "W-0001.C1", "finding", {"outcome": "defect_found"})}
+        release_safety.validate_claim_readiness(claim, {"readiness": readiness}, current, [hostile])
+        good = json.loads(json.dumps(hostile))
+        for change in ({"evidence": [hostile["value"]["report"]]},
+                       {"changeset": "CS-other"},
+                       {"recorded_at": "2026-11-22T09:00:00+11:00"}):
+            bad = {**good, **change}
+            with self.assertRaisesRegex(release_safety.GuardError, "fresh hostile technical check"):
+                release_safety.validate_claim_readiness(claim, {"readiness": readiness}, current, [bad])
+
     def test_initial_open_allows_finding_event_after_fresh_hostile_check(self):
         claim = self.record["claims"][0]
         readiness = json.loads(json.dumps(self.data["claim_reviews"]["c1"]["readiness"]))
@@ -1514,6 +1537,31 @@ class ReleaseControlTests(unittest.TestCase):
         digest = release_safety.sha256(path.read_bytes())
         self.data["publish_instruction"] = {"date": "2026-11-23", "source_path": rel, "source_sha256": digest}
         self.inventory_note(path)
+
+    def test_legacy_review_scope_only_covers_exact_unmarked_old_notes_for_new_works(self):
+        self.hold_root()
+        path = self.control / "04_Publication" / "Reviews" / "review.md"
+        path.write_text("Historical hold discussion, unrelated to new works.\n", encoding="utf-8")
+        item = self.inventory_note(path)
+        dump(self.control / "04_Publication" / "legacy_review_scope.json",
+             {"schema": 1, "existing_works_through": "W-0000", "notes": {item["path"]: item["sha256"]}})
+        release_safety.validate_holds(self.control, self.data, self.record)
+        self.assertFalse(release_safety.legacy_note_outside_new_work_scope(
+            self.control, item, ["W-0000"]))
+        path.write_text("New hold instruction.\n", encoding="utf-8")
+        self.inventory_note(path)
+        with self.assertRaisesRegex(release_safety.GuardError, "ambiguous legacy note"):
+            release_safety.validate_holds(self.control, self.data, self.record)
+        # Even a matching scope index cannot override an explicit active hold.
+        hold = {"actor": "owner", "action": "hold", "date": "2026-11-22",
+                "work_ids": ["W-0001"], "category": "legal",
+                "reason": "Synthetic hold", "review_date": "2026-11-30"}
+        path.write_text(marker_note(release_safety.OWNER_HOLD_MARKER, hold), encoding="utf-8")
+        item = self.inventory_note(path)
+        dump(self.control / "04_Publication" / "legacy_review_scope.json",
+             {"schema": 1, "existing_works_through": "W-0000", "notes": {item["path"]: item["sha256"]}})
+        with self.assertRaisesRegex(release_safety.GuardError, "owner note marker"):
+            release_safety.validate_holds(self.control, self.data, self.record)
 
     def test_negated_text_cannot_be_used_as_owner_publish_authorization(self):
         self.data["claim_authorizations"]["c1"] = "case_publish"

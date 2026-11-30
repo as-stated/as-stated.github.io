@@ -525,8 +525,25 @@ def validate_claim_readiness(claim: dict, review: dict, current: dict, checks: l
         hostile = next((event for event in checks if event.get("event") == hostile_id), None)
         source_lock = current.get("source_lock")
         prior_nonpositive_status = current.get("prior_nonpositive_status")
+        # recorded_at is registry commit time, not the time research occurred.
+        # In a new initial finding, one transaction may register both the lock
+        # and a genuinely separate review explicitly citing the entire lock bundle.
+        # A distinct report is required; restored positives retain strict chronology.
+        locked_evidence = set((source_lock or {}).get("evidence", []))
+        hostile_evidence = set((hostile or {}).get("evidence", []))
+        report = (hostile or {}).get("value", {}).get("report")
+        same_batch_bound = bool(
+            not restored_positive and hostile and source_lock
+            and hostile.get("changeset")
+            and hostile.get("changeset") == source_lock.get("changeset")
+            and hostile.get("recorded_at") == source_lock.get("recorded_at")
+            and hostile.get("subject") == source_lock.get("subject")
+            and locked_evidence and locked_evidence <= hostile_evidence
+            and report and report in hostile_evidence and report not in locked_evidence
+        )
         fresh_after_basis = (is_fresh_hostile_confirmation(hostile) and source_lock and
-                             hostile.get("recorded_at", "") > source_lock.get("recorded_at", ""))
+                             (hostile.get("recorded_at", "") > source_lock.get("recorded_at", "")
+                              or same_batch_bound))
         if restored_positive:
             fresh_after_basis = bool(fresh_after_basis and prior_nonpositive_status and
                                      prior_nonpositive_status.get("value", {}).get("status") in {"unresolved", "rejected"} and
@@ -1173,6 +1190,30 @@ def validate_owner_publish_instruction(control_root: Path, data: dict, record: d
     return marker
 
 
+def legacy_note_outside_new_work_scope(control_root: Path, item: dict, work_ids: list[str]) -> bool:
+    """Reuse a one-time exact-byte review of unrelated historical administrative notes.
+
+    Never overrides an explicit owner marker. Existing works keep their original
+    hold review. A changed or unlisted note must be reviewed normally.
+    """
+    path = control_root / "04_Publication" / "legacy_review_scope.json"
+    if not path.is_file():
+        return False
+    try:
+        scope = json.loads(path.read_text(encoding="utf-8"))
+        cutoff = scope["existing_works_through"]
+        notes = scope["notes"]
+        if (scope.get("schema") != 1 or not CASE_RE.fullmatch(cutoff)
+                or not isinstance(notes, dict)):
+            return False
+        return bool(work_ids and all(CASE_RE.fullmatch(w) and int(w[2:]) > int(cutoff[2:])
+                                     for w in work_ids)
+                    and item["path"].startswith("04_Publication/Reviews/")
+                    and notes.get(item["path"]) == item["sha256"])
+    except (OSError, UnicodeError, ValueError, KeyError, TypeError, AttributeError):
+        return False
+
+
 def validate_holds(control_root: Path, data: dict, record: dict,
                    new_public_claim_ids: set[str] | None = None) -> bool:
     work_ids = data["case_ids"]
@@ -1284,7 +1325,9 @@ def validate_holds(control_root: Path, data: dict, record: dict,
                               marker.get("target_sha256") == item["sha256"] and
                               marker.get("target_path") == item["path"] and
                               marker.get("date") and set(work_ids) <= set(marker.get("work_ids", []))]
-            _require(classification,
+            reviewed_outside_scope = (owner_note is None and
+                                      legacy_note_outside_new_work_scope(control_root, item, work_ids))
+            _require(classification or reviewed_outside_scope,
                      "an ambiguous legacy note cannot be classified no_hold without an owner note citing its hash")
     _require(set(listed) == set(actual), "owner hold/review notes were added, removed or left unclassified")
     _require(all(listed[path]["sha256"] == digest for path, digest in actual.items()),
