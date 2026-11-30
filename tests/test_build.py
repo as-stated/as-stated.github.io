@@ -1040,6 +1040,32 @@ class ProductionTests(unittest.TestCase):
         self.assertTrue(any(title not in home for title in older_titles))
         self.assertNotIn("No case records have been released yet.", cases)
 
+    def test_scholarly_report_pilot_matches_immutable_pdf(self):
+        report = "technical-notes/tecp-candidate-pooling/"
+        page = (self.out / report / "index.html").read_text(encoding="utf-8")
+        tags = dict(re.findall(r'<meta name="(citation_[^"]+)" content="([^"]+)">', page))
+        self.assertEqual(tags, {
+            "citation_title": "Question-level coverage and candidate pooling in TECP",
+            "citation_author": "As Stated",
+            "citation_publication_date": "2026/11/30",
+            "citation_technical_report_institution": "As Stated",
+            "citation_technical_report_number": "TA-2026-024",
+            "citation_pdf_url": "https://as-stated.github.io/" + report + "v1.0.pdf",
+        })
+        self.assertIn("<h2>Abstract</h2>", page)
+        self.assertIn("21/32", page)
+        self.assertIn("10.3390/math13203351", page)
+        self.assertIn("https://as-stated.github.io/" + report, page)
+        self.assertIn("https://as-stated.github.io/" + report, (self.out / "sitemap.xml").read_text(encoding="utf-8"))
+        case = (self.out / "cases/TA-2026-024/index.html").read_text(encoding="utf-8")
+        self.assertIn("Cite technical report", case)
+        self.assertNotIn('name="citation_title"', case)
+        self.assertEqual(case.count("Read technical note (PDF)"), 1)
+        self.assertIn("Question-level coverage and candidate pooling in TECP",
+                      (self.out / "technical-reports/index.html").read_text(encoding="utf-8"))
+        self.assertEqual(build.sha256_bytes((self.out / report / "v1.0.pdf").read_bytes()),
+                         "fd5a720c7fa01b1c20470ca40c0d7633db2d5b5252b7c37688d132138ca6fbc6")
+
     def test_public_technical_notes_have_one_simple_action_and_verified_assets(self):
         expected = {
             "TA-2026-002": ("v1.3", "technical-notes/safe-implementation/v2.1.pdf"),

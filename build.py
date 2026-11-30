@@ -1183,6 +1183,7 @@ class Site:
         self.cfg = config
         self.pretty = pretty
         self.pages = {}
+        self.reports = {}
 
     def href(self, page, target):
         """Relative link from a page path (e.g. 'cases/X/index.html') to a site path."""
@@ -1420,7 +1421,7 @@ def legend_html():
                    f'<span class="lg-d">{E(d)}</span></li>' for k, lbl, d in FAMILIES)
 
 
-def layout(site, page, title, body, active="", description="", indexable=False, cls=""):
+def layout(site, page, title, body, active="", description="", indexable=False, cls="", head_html=""):
     cfg = site.cfg
     h = lambda t: site.href(page, t)
     cur = ' aria-current="page"'
@@ -1441,7 +1442,7 @@ def layout(site, page, title, body, active="", description="", indexable=False, 
 <link rel="stylesheet" href="{h('static/style.css')}">
 <link rel="icon" href="{h('static/favicon.svg')}" type="image/svg+xml">
 {feed_link}
-</head>
+{head_html}</head>
 <body class="{cls}">
 <a class="skip" href="#main">Skip to content</a>
 
@@ -1783,9 +1784,12 @@ def render_record(site, rec, frozen=False):
             note_meta += f" · {note['pages']} pages"
         if len(note_entries) > 1:
             note_meta += f" · Version {E(note['version'])}"
+        report = site.reports.get(note["path"])
+        report_link = (f' ? <a href="{E(site.href(page, report["directory"]))}">Cite technical report</a>'
+                       if report and not frozen else "")
         technical_notes.append(f'''<article class="technical-note">
   <p class="technical-note-meta">{E(note_meta)}</p>
-  <p><a class="pdf-link" href="{E(pdf_url)}">Read technical note (PDF)</a></p>
+  <p><a class="pdf-link" href="{E(pdf_url)}">Read technical note (PDF)</a>{report_link}</p>
 </article>''')
     technical_note_section = (f'<section class="after technical-notes" id="technical-notes"><h2>As Stated technical note</h2>'
                               f'{"".join(technical_notes)}</section>' if technical_notes else "")
@@ -1868,6 +1872,99 @@ def render_record(site, rec, frozen=False):
 </div>
 """
     site.add(page, layout(site, page, f"{w['title']} ({rid})", body, "cases/", rec["headline"], cls="record"))
+
+
+
+def collect_scholarly_reports(site):
+    """Project explicitly reviewed bibliographic descriptions of immutable public PDFs."""
+    directories = set()
+    for spec in site.cfg.get("scholarly_reports", []):
+        rid, version, path = spec["case"], spec["record_version"], spec["note_path"]
+        versions = site.c.records.get(rid, [])
+        matches = [v for v in versions if v["version"] == version]
+        _require(len(matches) == 1, f"scholarly report {rid}: unknown source version")
+        rec = matches[0]
+        notes = [n for n in rec.get("technical_notes", []) if n["path"] == path]
+        _require(len(notes) == 1 and notes[0]["sha256"] == spec["note_sha256"],
+                 f"scholarly report {rid}: metadata not bound to exact public note")
+        _require(TECH_NOTE_PATH_RE.fullmatch(path) is not None,
+                 f"scholarly report {rid}: invalid note path")
+        directory = path.rsplit("/", 1)[0] + "/"
+        _require(directory not in directories and path not in site.reports,
+                 f"scholarly report {rid}: duplicate report directory")
+        _require(all(isinstance(spec.get(k), str) and spec[k].strip() for k in ("title", "abstract")),
+                 f"scholarly report {rid}: missing title or abstract")
+        directories.add(directory)
+        site.reports[path] = dict(spec, directory=directory, record=rec, note=notes[0])
+
+
+def render_scholarly_reports(site):
+    """A single HTML abstract per report; the existing PDF sits beside its abstract."""
+    if not site.reports:
+        return
+    rows = []
+    for report in site.reports.values():
+        rec, note = report["record"], report["note"]
+        rid, title, abstract = report["case"], report["title"], report["abstract"]
+        page = report["directory"] + "index.html"
+        absolute = site.cfg["base_url"] + report["directory"]
+        pdf_absolute = site.cfg["base_url"] + note["path"]
+        citation = f'{note["creator"]} ({note["date"][:4]}). {title}. Technical report {rid}, version {note["version"]}. {absolute}'
+        tags = {
+            "citation_title": title,
+            "citation_author": note["creator"],
+            "citation_publication_date": note["date"].replace("-", "/"),
+            "citation_technical_report_institution": site.cfg["name"],
+            "citation_technical_report_number": rid,
+            "citation_pdf_url": pdf_absolute,
+        }
+        head = "\n".join(f'<meta name="{E(k)}" content="{E(v)}">' for k, v in tags.items())
+        head += f'\n<link rel="canonical" href="{E(absolute)}">\n'
+        h = lambda t: E(site.href(page, t))
+        w = rec["work"]
+        current = site.c.records[rid][-1]
+        status_note = ("This report describes the finding at publication. A later case version is available."
+                       if current["version"] != rec["version"] else
+                       "This report describes the finding at publication.")
+        body = f"""
+<div class="wrap case">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{h('technical-reports/')}">Technical reports</a><span aria-hidden="true">/</span><span>{E(rid)}</span></nav>
+<article class="case-main">
+<header class="case-head">
+<p class="eyebrow">Independent technical report ? {E(rid)}</p>
+<h1>{E(title)}</h1>
+<p class="byline">{E(note["creator"])}</p>
+<p class="technical-note-meta">{E(fmt_date(note["date"]))} ? Version {E(note["version"])} ? {note["pages"]} page{"s" if note["pages"] != 1 else ""}</p>
+<h2>Abstract</h2>
+<p class="lede">{E(abstract)}</p>
+<p><a class="pdf-link" href="{h(note["path"])}">Read full-text PDF</a> ? <a href="{h(f'cases/{rid}/')}">Current case record</a></p>
+</header>
+<section class="after"><h2>References</h2>
+<ol><li>{E(citation_line(w))} {source_html(site, w)}</li></ol>
+</section>
+<section class="after"><h2>Cite this technical report</h2>
+<p class="cite" id="cite-report">{E(citation)}</p>
+<button class="btn" type="button" data-copy="cite-report">Copy citation</button>
+</section>
+<section class="after"><h2>Scope and disclosure</h2>
+<p>{E(status_note)} For the current assessment and any corrections, see the <a href="{h(f'cases/{rid}/')}">case record</a>. This is independent, AI-assisted research, not a journal article. {E(rec["statements"]["ai_use"])}</p>
+<p class="muted">{E(note["rights"])}</p>
+</section>
+</article></div>"""
+        site.add(page, layout(site, page, title, body, description=abstract, indexable=True,
+                              cls="record", head_html=head))
+        rows.append((title, note, report["directory"]))
+    page = "technical-reports/index.html"
+    items = "".join(
+        f'<li><a href="{E(site.href(page, directory))}">{E(title)}</a><br>'
+        f'<span class="muted">{E(note["creator"])} ? {E(fmt_date(note["date"]))}</span> ? '
+        f'<a href="{E(site.href(page, note["path"]))}">PDF</a></li>'
+        for title, note, directory in rows)
+    body = f"""<div class="wrap page-head"><h1>Technical reports</h1>
+<p class="lede">Bibliographic pages for As Stated technical notes, linked to the original public PDFs.</p></div>
+<div class="wrap"><article class="case-main"><ul>{items}</ul>
+<p class="muted">The collection begins with a bibliographic pilot. For all findings, see <a href="{E(site.href(page, 'cases/'))}">case records</a>.</p></article></div>"""
+    site.add(page, layout(site, page, "Technical reports", body, indexable=True))
 
 
 METRIC_ROWS = [
@@ -2195,6 +2292,8 @@ def render_about(site):
     page = "about/index.html"
     cfg = site.cfg
     status = "No case records have been released yet." if not site.c.records else ""
+    report_link = (f'<p><a href="{E(site.href(page, "technical-reports/"))}">Technical reports</a></p>'
+                   if site.reports else "")
     body = f"""
 <div class="wrap page-head"><h1>About</h1><p class="lede">{E(cfg['name'])}: {E(cfg['descriptor'].rstrip('.').lower())}.
 <em>{E(cfg['tagline'])}</em></p></div>
@@ -2218,7 +2317,7 @@ Records are current assessments, not final authority.</p></section>
 <section id="licence"><h2>Licence, citation and source</h2><p>Text and data: CC BY 4.0. Code: MIT. Each record shows how
 to cite it. Cite the project as: {E(cfg['owner'])}. <em>{E(cfg['name'])}: {E(cfg['descriptor'].rstrip('.').lower())}</em>.
 {E(cfg['base_url'])}. Source code and release history:
-<a href="{E(cfg['repository_url'])}">{E(cfg['repository_url'].replace('https://', ''))}</a>.</p></section>
+<a href="{E(cfg['repository_url'])}">{E(cfg['repository_url'].replace('https://', ''))}</a>.</p>{report_link}</section>
 </div></div>
 """
     site.add(page, layout(site, page, "About", body, "about/", indexable=True, cls="about"))
@@ -2530,6 +2629,7 @@ def build(channel=None, out=None, pretty=False, denylist_file=None, root=ROOT, c
         wrong = [rid for rid in content.records if not rid.startswith(prefix + "-")]
         _require(not wrong, f"records {wrong} do not use this site's identifier prefix {prefix}")
     site = Site(content, cfg, pretty)
+    collect_scholarly_reports(site)
     render_home(site)
     render_explorer(site)
     for rid, versions in content.records.items():
@@ -2543,6 +2643,7 @@ def build(channel=None, out=None, pretty=False, denylist_file=None, root=ROOT, c
     if page_on(site, "updates"):
         render_updates(site)
     render_about(site)
+    render_scholarly_reports(site)
     render_404(site)
     out = Path(out) if out else root / cfg.get("out_dir", "dist")
     if out.exists() and any(out.iterdir()):
