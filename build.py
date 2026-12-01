@@ -1927,44 +1927,53 @@ def render_scholarly_reports(site):
                        if current["version"] != rec["version"] else
                        "This report describes the finding at publication.")
         body = f"""
-<div class="wrap case">
+<div class="wrap scholarly-wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="{h('technical-reports/')}">Technical reports</a><span aria-hidden="true">/</span><span>{E(rid)}</span></nav>
-<article class="case-main">
-<header class="case-head">
-<p class="eyebrow">Independent technical report ? {E(rid)}</p>
+<header class="scholarly-head">
+<p class="eyebrow">Independent technical report <span class="report-separator" aria-hidden="true">&middot;</span> {E(rid)}</p>
 <h1>{E(title)}</h1>
-<p class="byline">{E(note["creator"])}</p>
-<p class="technical-note-meta">{E(fmt_date(note["date"]))} ? Version {E(note["version"])} ? {note["pages"]} page{"s" if note["pages"] != 1 else ""}</p>
-<h2>Abstract</h2>
-<p class="lede">{E(abstract)}</p>
-<p><a class="pdf-link" href="{h(note["path"])}">Read full-text PDF</a> ? <a href="{h(f'cases/{rid}/')}">Current case record</a></p>
+<p class="report-author">{E(note["creator"])}</p>
+<p class="report-meta"><time datetime="{E(note["date"])}">{E(fmt_date(note["date"]))}</time><span>Version {E(note["version"])}</span><span>{note["pages"]} page{"s" if note["pages"] != 1 else ""}</span></p>
 </header>
-<section class="after"><h2>References</h2>
-<ol><li>{E(citation_line(w))} {source_html(site, w)}</li></ol>
+<div class="scholarly-grid">
+<article class="scholarly-main">
+<section class="report-section"><h2>Abstract</h2>
+<p class="report-abstract">{E(abstract)}</p></section>
+<section class="report-section"><h2>References</h2>
+<ol class="report-references"><li>{E(citation_line(w))} {source_html(site, w)}</li></ol>
 </section>
-<section class="after"><h2>Cite this technical report</h2>
-<p class="cite" id="cite-report">{E(citation)}</p>
-<button class="btn" type="button" data-copy="cite-report">Copy citation</button>
-</section>
-<section class="after"><h2>Scope and disclosure</h2>
+<section class="report-section report-disclosure"><h2>Scope and disclosure</h2>
 <p>{E(status_note)} For the current assessment and any corrections, see the <a href="{h(f'cases/{rid}/')}">case record</a>. This is independent, AI-assisted research, not a journal article. {E(rec["statements"]["ai_use"])}</p>
 <p class="muted">{E(note["rights"])}</p>
 </section>
-</article></div>"""
+</article>
+<aside class="report-sidebar" aria-label="Report access and citation">
+<div class="report-access">
+<a class="report-pdf" href="{h(note["path"])}"><span>Read full-text PDF</span><span aria-hidden="true">&rarr;</span></a>
+<a class="report-case" href="{h(f'cases/{rid}/')}">View current case record <span aria-hidden="true">&rarr;</span></a>
+</div>
+<section class="report-citation"><h2>Cite this technical report</h2>
+<p id="cite-report">{E(citation)}</p>
+<button class="btn report-copy" type="button" data-copy="cite-report">Copy citation</button>
+</section>
+</aside>
+</div></div>"""
         site.add(page, layout(site, page, title, body, description=abstract, indexable=True,
-                              cls="record", head_html=head))
+                              cls="scholarly-report", head_html=head))
         rows.append((title, note, report["directory"]))
     page = "technical-reports/index.html"
     items = "".join(
-        f'<li><a href="{E(site.href(page, directory))}">{E(title)}</a><br>'
-        f'<span class="muted">{E(note["creator"])} ? {E(fmt_date(note["date"]))}</span> ? '
-        f'<a href="{E(site.href(page, note["path"]))}">PDF</a></li>'
+        f'<li class="report-index-item"><div><a class="report-index-title" href="{E(site.href(page, directory))}">{E(title)}</a>'
+        f'<p class="report-meta"><span>{E(note["creator"])}</span><span>{E(fmt_date(note["date"]))}</span></p></div>'
+        f'<a class="report-index-pdf" href="{E(site.href(page, note["path"]))}">PDF &rarr;</a></li>'
         for title, note, directory in rows)
-    body = f"""<div class="wrap page-head"><h1>Technical reports</h1>
-<p class="lede">Bibliographic pages for As Stated technical notes, linked to the original public PDFs.</p></div>
-<div class="wrap"><article class="case-main"><ul>{items}</ul>
-<p class="muted">The collection begins with a bibliographic pilot. For all findings, see <a href="{E(site.href(page, 'cases/'))}">case records</a>.</p></article></div>"""
-    site.add(page, layout(site, page, "Technical reports", body, indexable=True))
+    body = f"""<div class="wrap scholarly-wrap"><header class="scholarly-head">
+<p class="eyebrow">As Stated publications</p><h1>Technical reports</h1>
+<p class="lede">Independent research notes and their scholarly citations.</p></header>
+<ul class="report-index">{items}</ul>
+<p class="note">For the complete collection of findings, see <a href="{E(site.href(page, 'cases/'))}">case records</a>.</p></div>"""
+    site.add(page, layout(site, page, "Technical reports", body, indexable=True, cls="scholarly-index"))
+
 
 
 METRIC_ROWS = [

@@ -1,0 +1,149 @@
+{
+  "public_id": "TA-2026-024",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-02",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "TECP: Token-Entropy Conformal Prediction for LLMs",
+  "headline": "Confirmed finding: correct-candidate pooling can under-cover exchangeable questions; the all-candidate variant gives 31/32 coverage in this example.",
+  "work": {
+    "authors": [
+      "Beining Xu",
+      "Yongming Lu"
+    ],
+    "title": "TECP: Token-Entropy Conformal Prediction for LLMs",
+    "venue": "Mathematics",
+    "year": 2025,
+    "volume": "13",
+    "pages": "3351",
+    "doi": "10.3390/math13203351"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 3.3: question-level coverage",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "Sections 3.1–3.3, equations (2)–(7), pp. 4–6",
+      "gist": "The correct-candidate pooled calibration rule is claimed to provide at least nominal coverage for the ground-truth answer under exchangeability.",
+      "statement": "The correct-candidate pooled calibration rule is claimed to provide at least nominal coverage for the ground-truth answer under exchangeability.",
+      "conditions": [
+        "Questions are exchangeable.",
+        "A fixed number of generated candidates per question; only semantically correct calibration candidates are pooled.",
+        "Quantile rank and prediction set follow equations (5)–(7)."
+      ],
+      "quantifiers": "Under question-level exchangeability, the printed construction is asserted to achieve coverage at least 1−α.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "confirmed",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "Four IID calibration questions and one IID test question give 21/32 coverage under the printed correct-candidate rule, below 4/5. Under all-candidate pooling the same construction gives 31/32, under both quantile conventions.",
+        "witness": "Each question has ten generated candidates. Type A (probability 1/2) has ten correct scores a; type B has one correct score b and nine incorrect scores c, with a<b<c. A width-ten beam over ten equally likely first tokens, with deterministic type-A suffixes and type-B binary suffix distributions (0.9,0.1) or (0.6,0.4), realizes these entropy levels. The exact reference is among the correct outputs.",
+        "argument": "With K type-A calibration questions, the pool has n=4+9K scores. Both the printed rank and conventional higher interpolation select b iff K≤1; thus only type-B test questions with K≥2 miss. Exact coverage is 1−(1/2)(11/16)=21/32. The 32 equally likely outcomes have been enumerated. Under all-candidate pooling, all 40 scores are included: K type-A questions contribute 10K scores a, and the others contribute one b and nine c each. Both quantile conventions select a only when K=4; otherwise the threshold is at least b. The only miss is a type-B test question with four type-A calibration questions, giving 1-1/32=31/32.",
+        "not_claimed": [
+          "No empirical failure of a named model is asserted.",
+          "The reported released implementation pools all generated candidates from retained calibration questions. This calculation checks the alternative rule on the same example, not the released code or its general coverage guarantee.",
+          "The argument does not assert failure under a stronger candidate-level exchangeability condition."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Calibrate one minimum correct-candidate score per question for the at-least-one-correct event, with an appropriate infinity convention."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "Sections 3.1–3.3, equations (2)–(7), pp. 4–6",
+        "detail": "Published PDF retained; decisive pages visually checked, some supporting passages checked through extraction."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-11-30",
+          "session": "informed",
+          "detail": "A separate informed AI session reconstructed the mathematical witness against the retained published source. No human verification is claimed."
+        },
+        {
+          "type": "private_human_confirmation",
+          "date": "2026-12-02",
+          "detail": "The confirmation was recorded privately; correspondence and identifying details are not published."
+        }
+      ],
+      "novelty": "No separate correction of the precise issue surfaced in bounded title, correction/erratum and issue searches on 30 November 2026. Private or unindexed discussion is not excluded.",
+      "author_response": {
+        "position": "agrees"
+      },
+      "publication_revision": {
+        "from_version": "1.0",
+        "from_status": "open",
+        "to_status": "confirmed",
+        "prior_sha256": "e1eb2dd4de59e3291a3bebc94ba9f3c96d8571e74732da19f5f87326e897f717",
+        "reason": "Written author agreement confirms the scoped printed-rule finding. The all-candidate variant reportedly used by the released implementation gives 31/32 on the same example, independently reproduced; no general implementation guarantee or failure is established."
+      }
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-11-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "fd5a720c7fa01b1c20470ca40c0d7633db2d5b5252b7c37688d132138ca6fbc6",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/tecp-candidate-pooling/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-30",
+      "type": "audit",
+      "label": "A separate informed AI session reconstructed the scoped issue."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "source",
+      "label": "The published PDF was checked at the cited locations."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "release",
+      "label": "Initial Open finding; no author or human confirmation claimed."
+    },
+    {
+      "date": "2026-12-02",
+      "type": "author_response",
+      "label": "Written author agreement and a scope clarification were received. The all-candidate calculation was independently reproduced."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-11-30",
+      "change": "Initial Open finding with the scoped technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-02",
+      "change": "Promoted the correct-candidate finding to Confirmed. Clarified the reported implementation difference and the all-candidate coverage of 31/32 for this construction. Original PDF unchanged.",
+      "revision_type": "superseding_evidence"
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI systems contributed to discovery, separate-session reconstruction and the exact all-candidate calculation. Written author confirmation supports the scoped finding; private correspondence is retained privately. Released software was not independently inspected."
+  },
+  "outreach": {
+    "status": "substantive_response_received"
+  }
+}

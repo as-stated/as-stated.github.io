@@ -921,7 +921,7 @@ class LayoutTests(unittest.TestCase):
 
 class ProductionLayoutTests(LayoutTests):
     """Layout of the production build (published channel, optional pages off)."""
-    PAGES = ["", "cases/", "cases/TA-2026-001/", "cases/TA-2026-002/", "cases/TA-2026-003/", "cases/TA-2026-004/", "cases/TA-2026-005/", "cases/TA-2026-006/", "cases/TA-2026-007/", "cases/TA-2026-008/", "cases/TA-2026-010/", "cases/TA-2026-012/", "cases/TA-2026-013/", "cases/TA-2026-014/", "cases/TA-2026-015/", "cases/TA-2026-016/", "cases/TA-2026-017/", "cases/TA-2026-018/", "cases/TA-2026-019/", "cases/TA-2026-020/", "cases/TA-2026-021/", "cases/TA-2026-022/", "cases/TA-2026-023/", "cases/TA-2026-024/", "cases/TA-2026-025/", "cases/TA-2026-026/", "cases/TA-2026-027/", "cases/TA-2026-028/", "methodology/", "definitions/", "about/", "404.html"]
+    PAGES = ["", "cases/", "cases/TA-2026-001/", "cases/TA-2026-002/", "cases/TA-2026-003/", "cases/TA-2026-004/", "cases/TA-2026-005/", "cases/TA-2026-006/", "cases/TA-2026-007/", "cases/TA-2026-008/", "cases/TA-2026-010/", "cases/TA-2026-012/", "cases/TA-2026-013/", "cases/TA-2026-014/", "cases/TA-2026-015/", "cases/TA-2026-016/", "cases/TA-2026-017/", "cases/TA-2026-018/", "cases/TA-2026-019/", "cases/TA-2026-020/", "cases/TA-2026-021/", "cases/TA-2026-022/", "cases/TA-2026-023/", "cases/TA-2026-024/", "cases/TA-2026-025/", "cases/TA-2026-026/", "cases/TA-2026-027/", "cases/TA-2026-028/", "methodology/", "definitions/", "about/", "technical-reports/", "technical-notes/tecp-candidate-pooling/", "404.html"]
 
     @classmethod
     def project_root(cls):
@@ -1053,6 +1053,11 @@ class ProductionTests(unittest.TestCase):
             "citation_pdf_url": "https://as-stated.github.io/" + report + "v1.0.pdf",
         })
         self.assertIn("<h2>Abstract</h2>", page)
+        self.assertNotIn(" ? ", page)
+        self.assertNotIn(" ? ", (self.out / "technical-reports/index.html").read_text(encoding="utf-8"))
+        self.assertIn('class="scholarly-grid"', page)
+        self.assertIn('class="report-sidebar"', page)
+        self.assertIn('data-copy="cite-report"', page)
         self.assertIn("21/32", page)
         self.assertIn("10.3390/math13203351", page)
         self.assertIn("https://as-stated.github.io/" + report, page)
