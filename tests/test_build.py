@@ -5,7 +5,6 @@ Tests generate their data at run time with tests/fixtures.py, so a fresh clone n
 The layout tests need Microsoft Edge or Google Chrome; they are skipped when neither is installed."""
 import functools
 import base64
-from collections import Counter
 import html as html_module
 import http.server
 import importlib.util
@@ -1514,17 +1513,51 @@ class ProductionTests(unittest.TestCase):
             self.assertTrue(all(alt.strip() and not re.search(r"\d\s*-{2,}|\b√\s*--", alt) for alt in alts), report_id)
             for encoded in re.findall(r"src=\"data:image/png;base64,([^\"]+)\"", fragment):
                 total += 1
-                from PIL import Image
-                image = Image.open(io.BytesIO(base64.b64decode(encoded))).convert("RGBA")
-                visible = Counter((r, g, b) for r, g, b, a in image.getdata() if a >= 128)
+                png = base64.b64decode(encoded, validate=True)
+                self.assertTrue(png.startswith(b"\x89PNG\r\n\x1a\n"), report_id)
+                position = 8
+                color_type = None
+                palette = None
+                transparency = b""
+                saw_idat = False
+                saw_iend = False
+                while position + 12 <= len(png):
+                    length = int.from_bytes(png[position:position + 4], "big")
+                    kind = png[position + 4:position + 8]
+                    start = position + 8
+                    end = start + length
+                    self.assertLessEqual(end + 4, len(png), report_id)
+                    data = png[start:end]
+                    if kind == b"IHDR":
+                        self.assertEqual(length, 13, report_id)
+                        color_type = data[9]
+                    elif kind == b"PLTE":
+                        palette = data
+                    elif kind == b"tRNS":
+                        transparency = data
+                    elif kind == b"IDAT":
+                        saw_idat = True
+                    elif kind == b"IEND":
+                        saw_iend = True
+                        break
+                    position = end + 4
+                self.assertEqual(color_type, 3, report_id)
+                self.assertTrue(saw_idat and saw_iend, report_id)
+                self.assertIsNotNone(palette, report_id)
+                self.assertEqual(len(palette) % 3, 0, report_id)
+                entries = [palette[i:i + 3] for i in range(0, len(palette), 3)]
+                self.assertLessEqual(len(transparency), len(entries), report_id)
+                visible = [tuple(entry) for i, entry in enumerate(entries)
+                           if (transparency[i] if i < len(transparency) else 255) >= 128]
                 self.assertTrue(visible, report_id)
-                r, g, b = visible.most_common(1)[0][0]
                 def luminance(channel):
                     value = channel / 255
                     return value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4
-                glyph = 0.2126 * luminance(r) + 0.7152 * luminance(g) + 0.0722 * luminance(b)
                 plate = 0.2126 * luminance(251) + 0.7152 * luminance(250) + 0.0722 * luminance(247)
-                self.assertGreaterEqual((plate + 0.05) / (glyph + 0.05), 4.5, (report_id, r, g, b))
+                for r, g, b in visible:
+                    glyph = 0.2126 * luminance(r) + 0.7152 * luminance(g) + 0.0722 * luminance(b)
+                    self.assertGreaterEqual((plate + 0.05) / (glyph + 0.05), 4.5,
+                                            (report_id, r, g, b))
         self.assertEqual(total, 39)
         ancova_report = json.loads((ROOT / "content/published/scholarly_reports/ancova-randomization-interval/v1.1.json").read_text(encoding="utf-8"))
         ancova_alts = re.findall(r"<img\s+alt='([^']*)'", ancova_report["full_text_html"], re.S)
