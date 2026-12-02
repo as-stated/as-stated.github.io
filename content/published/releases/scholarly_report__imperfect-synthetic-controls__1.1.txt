@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: imperfect-synthetic-controls
+version: 1.1
+sha256: e9d10e24a152d5470fef0f97a9c49f8ba795c9c5af3c25f141920925ae339030

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: online-conformal-tie-selection
+version: 1.0
+sha256: 3b4303db865af4af105ce1619da756fc317a8654267f2ce9f2036ed04f56cb76

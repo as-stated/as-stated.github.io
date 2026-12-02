@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: fairness-accuracy-adversarial-robustness
+version: 1.1
+sha256: 406f53e2d056bf2d8dfa2e13355cd295359f9d9f85afb00c10f9d5cbaaefc004

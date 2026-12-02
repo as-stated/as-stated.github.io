@@ -27,6 +27,8 @@ import json
 import re
 import shutil
 import sys
+import base64
+from html.parser import HTMLParser
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -136,6 +138,19 @@ RECORD_KEYS = {"public_id", "version", "released", "status", "sample", "kind", "
                "statements"}
 SNAPSHOT_KEYS = {"snapshot", "as_of", "released", "metrics_version", "sample", "programme", "totals",
                  "unresolved_reasons", "examined_by_track", "activity"}
+SCHOLARLY_REPORT_KEYS = {"schema", "report_number", "case_id", "case_version",
+                         "note_path", "title", "abstract", "reference_issue", "supersedes_note_version",
+                         "supersedes_report_edition", "disposition", "authors", "author_basis",
+                         "edition_date", "public_release_date", "abstract_basis", "supersedes_report_id",
+                         "pdf_sha256", "full_text_html", "full_text_sha256", "presentation_alias_of"}
+SCHOLARLY_REPORT_KEYS |= {"access", "printed_edition", "issued_on", "author_basis"}
+SCHOLARLY_REPORT_OPTIONAL_KEYS = {"report_number", "reference_issue", "supersedes_note_version",
+                                  "supersedes_report_edition", "disposition", "authors", "author_basis",
+                                  "edition_date", "public_release_date", "abstract_basis", "supersedes_report_id",
+                                  "abstract", "pdf_sha256", "full_text_html", "full_text_sha256", "presentation_alias_of",
+                                  "access", "printed_edition", "issued_on"}
+SCHOLARLY_REPORT_ID_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+SCHOLARLY_REPORT_NUMBER_RE = re.compile(r"[A-Z]{2,4}-\d{4}-\d{3}(?:-[A-Z0-9]+)*\Z")
 # Generic patterns only. Project-specific private terms go in a denylist file kept outside this repository.
 LEAK_PATTERNS = [r"Dropbox|OneDrive|Google Drive|iCloud Drive", r"[A-Za-z]:\\\\?Users", r"/Users/", r"/home/\w",
                  r"\.env\b", r"BEGIN [A-Z ]*PRIVATE KEY", r"\bgh[pousr]_[A-Za-z0-9]{20,}", r"github_pat_\w{20,}",
@@ -190,6 +205,8 @@ class Content:
         self.root = root
         self.croot = root / "content" / channel
         self.records = {}   # id -> list of record dicts sorted by version
+        self.scholarly_reports = {}  # report id -> immutable report editions
+        self.scholarly_report_renditions = {}
         self.snapshots = []
         self.updates = {"items": []}
         self.verified = []  # (kind, id, version, sha256)
@@ -208,8 +225,13 @@ class Content:
         return json.loads(data.decode("utf-8"))
 
     def content_files(self):
-        return [f for sub in ("records", "snapshots", "releases") if (self.croot / sub).exists()
-                for f in (self.croot / sub).rglob("*") if f.is_file()] +                [f for f in [self.croot / "updates.json"] if f.exists()]
+        files = [f for sub in ("records", "snapshots", "scholarly_reports", "scholarly_report_renditions", "releases")
+                 if (self.croot / sub).exists()
+                 for f in (self.croot / sub).rglob("*") if f.is_file()]
+        updates = self.croot / "updates.json"
+        if updates.exists():
+            files.append(updates)
+        return files
 
     def load(self):
         # The channel may be empty when nothing has been released. Any content needs its exact manifest.
@@ -225,6 +247,59 @@ class Content:
         for rid in self.records:
             self.records[rid].sort(key=lambda r: vkey(r["version"]))
             validate_record_history(self.records[rid], self.verified, self.croot)
+        report_dir = self.croot / "scholarly_reports"
+        for f in sorted(report_dir.glob("*/v*.json")) if report_dir.exists() else []:
+            report_id, edition = f.parent.name, f.stem[1:]
+            report = self.released("scholarly_report", report_id, edition, f)
+            validate_scholarly_report(report, report_id, edition, self.records)
+            report["report_id"] = report_id
+            report["edition"] = edition
+            report["report_number"] = report.get("report_number", report["case_id"])
+            self.scholarly_reports.setdefault(report_id, []).append(report)
+        validate_scholarly_report_history(self.scholarly_reports, self.records)
+        for manifest in sorted((self.croot / "releases").glob("scholarly_report__*.txt")):
+            match = re.fullmatch(r"scholarly_report__([a-z0-9-]+)__([0-9]+(?:\.[0-9]+)*)\.txt", manifest.name)
+            _require(match is not None and (report_dir / match.group(1) / f"v{match.group(2)}.json").is_file(),
+                     f"orphan scholarly-report release statement: {manifest.name}")
+        rendition_dir = self.croot / "scholarly_report_renditions"
+        seen_renditions = set()
+        for f in sorted(rendition_dir.glob("*/v*.json")) if rendition_dir.exists() else []:
+            report_id, edition = f.parent.name, f.stem[1:]
+            data = self.released("scholarly_report_rendition", report_id, edition, f)
+            key = (report_id, edition)
+            _require(key not in seen_renditions and any(item["edition"] == edition
+                     for item in self.scholarly_reports.get(report_id, [])),
+                     f"orphan or duplicate full-text rendition {report_id} v{edition}")
+            seen_renditions.add(key)
+            expected = {"schema", "companion_sha256", "pdf_sha256", "full_text_html", "full_text_sha256"}
+            _require(isinstance(data, dict) and set(data) == expected and data.get("schema") == 1 and
+                     re.fullmatch(r"[0-9a-f]{64}", data.get("companion_sha256", "")) is not None and
+                     re.fullmatch(r"[0-9a-f]{64}", data.get("pdf_sha256", "")) is not None and
+                     isinstance(data.get("full_text_html"), str) and data["full_text_html"].strip() and
+                     data.get("full_text_sha256") == sha256_bytes(data["full_text_html"].encode("utf-8")),
+                     f"scholarly-report rendition {report_id} v{edition}: invalid body or hash binding")
+            companion_path = report_dir / report_id / f"v{edition}.json"
+            companion_bytes = companion_path.read_bytes()
+            report = next(item for item in self.scholarly_reports[report_id] if item["edition"] == edition)
+            _require(not report.get("full_text_html"),
+                     f"scholarly-report rendition {report_id} v{edition} conflicts with inline full text")
+            case_version = next(item for item in self.records[report["case_id"]]
+                                if item["version"] == report["case_version"])
+            note = next(item for item in case_version["technical_notes"] if item["path"] == report["note_path"])
+            pdf_path = self.croot / "files" / Path(*report["note_path"].split("/"))
+            _require(data["companion_sha256"] == sha256_bytes(companion_bytes) and
+                     data["pdf_sha256"] == sha256_bytes(pdf_path.read_bytes()) == note["sha256"],
+                     f"scholarly-report rendition {report_id} v{edition}: companion or PDF hash mismatch")
+            validate_fulltext_fragment(data["full_text_html"], f"scholarly report rendition {report_id} v{edition}")
+            report["full_text_html"] = data["full_text_html"]
+            report["full_text_sha256"] = data["full_text_sha256"]
+            report["_full_text_from_additive_rendition"] = True
+            report["rendition_sha256"] = sha256_bytes(f.read_bytes())
+            self.scholarly_report_renditions[key] = data
+        for manifest in sorted((self.croot / "releases").glob("scholarly_report_rendition__*.txt")):
+            match = re.fullmatch(r"scholarly_report_rendition__([a-z0-9-]+)__([0-9]+(?:\.[0-9]+)*)\.txt", manifest.name)
+            _require(match is not None and (rendition_dir / match.group(1) / f"v{match.group(2)}.json").is_file(),
+                     f"orphan scholarly-report rendition release statement: {manifest.name}")
         sdir = self.croot / "snapshots"
         for f in sorted(sdir.glob("*.json")) if sdir.exists() else []:
             snap = self.released("snapshot", f.stem, "1", f)
@@ -1033,6 +1108,292 @@ def validate_snapshot_shape(snap, stem):
                  f"snapshot {stem}: track breakdowns that include unreleased work are allowed only for M01-M04")
 
 
+def validate_fulltext_fragment(fragment, where):
+    tags = {"div", "p", "span", "br", "a", "img", "sub", "sup", "ul", "ol", "li", "table",
+            "tbody", "thead", "tr", "td", "th", "hr", "em", "strong", "blockquote", "pre",
+            "center", "h1", "h2", "h3", "h4", "h5", "h6", "style"}
+    attrs = {"class", "id", "href", "src", "alt", "colspan", "rowspan", "scope"}
+    css_props = {"align-items", "border", "border-bottom", "border-collapse", "border-left", "border-right",
+                 "border-spacing", "border-top", "clear", "display", "float", "font", "font-family", "font-size",
+                 "font-style", "font-weight", "grid-template-columns", "height", "hyphens", "line-height",
+                 "list-style-type", "margin", "margin-bottom", "margin-left", "margin-right", "margin-top",
+                 "max-width", "overflow-wrap", "padding", "padding-left", "padding-right", "position", "row-gap",
+                 "text-align", "text-decoration", "text-indent", "vertical-align", "white-space", "width",
+                 "word-break", "word-wrap"}
+
+    class Checker(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.stack = []
+            self.styles = []
+
+        def handle_starttag(self, tag, values):
+            _require(tag in tags, f"{where}: disallowed full-text HTML element <{tag}>")
+            pairs = dict(values)
+            _require(len(pairs) == len(values) and set(pairs) <= attrs,
+                     f"{where}: disallowed or duplicate full-text HTML attributes")
+            if tag == "style":
+                _require(not pairs and not self.styles, f"{where}: full-text CSS has invalid attributes or duplicates")
+            if tag == "a" and "href" in pairs:
+                href = pairs["href"]
+                _require((href.startswith("https://") and urlsplit(href).netloc and
+                          not urlsplit(href).username and not urlsplit(href).password) or
+                          re.fullmatch(r"#[A-Za-z0-9_.:-]+", href) is not None,
+                         f"{where}: unsafe full-text hyperlink")
+            if tag == "img":
+                src, alt = pairs.get("src", ""), pairs.get("alt", "")
+                match = re.fullmatch(r"data:image/png;base64,([A-Za-z0-9+/]+={0,2})", src)
+                _require(bool(alt.strip()) and match is not None,
+                         f"{where}: math images must be self-contained PNGs with alternative text")
+                try:
+                    raw = base64.b64decode(match.group(1), validate=True)
+                except (ValueError, TypeError):
+                    raw = b""
+                _require(raw.startswith(b"\x89PNG\r\n\x1a\n") and len(raw) <= 250_000,
+                         f"{where}: invalid or oversized embedded math image")
+            for key in ("class", "id"):
+                if key in pairs:
+                    _require(re.fullmatch(r"[A-Za-z0-9 _.-]+", pairs[key]) is not None,
+                             f"{where}: unsafe HTML {key}")
+            if tag not in {"br", "img", "hr"}:
+                self.stack.append(tag)
+
+        def handle_startendtag(self, tag, values):
+            self.handle_starttag(tag, values)
+            if tag not in {"br", "img", "hr"}:
+                self.handle_endtag(tag)
+
+        def handle_endtag(self, tag):
+            if tag in {"br", "img", "hr"}:
+                return
+            _require(bool(self.stack) and self.stack[-1] == tag,
+                     f"{where}: malformed full-text HTML structure")
+            self.stack.pop()
+
+        def handle_data(self, data):
+            if self.stack and self.stack[-1] == "style":
+                self.styles.append(data)
+
+        def unknown_decl(self, data):
+            raise BuildError(f"{where}: declarations are not allowed in full-text HTML")
+
+    _require(not re.search(r"W-\d{4}|[A-Za-z]:\\|[A-Za-z]:/(?:Users|Windows|Program Files)|/Users/|/home/\w|\.tex\b|name\s*=\s*['\"]src", fragment, re.I),
+             f"{where}: full-text HTML leaks a private path, internal ID, or TeX source marker")
+    _require(not re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufffd]|&#(?:0*(?:18|19)|x0*(?:12|13));?", fragment, re.I),
+             f"{where}: full-text HTML contains an unmapped control or replacement character")
+    checker = Checker()
+    try:
+        checker.feed(fragment)
+        checker.close()
+    except BuildError:
+        raise
+    except Exception as exc:
+        raise BuildError(f"{where}: malformed full-text HTML: {exc}") from None
+    _require(not checker.stack and len(checker.styles) == 1,
+             f"{where}: full-text HTML is incomplete or missing its scoped style")
+    css = checker.styles[0]
+    _require(not re.search(r"@|url\s*\(|expression\s*\(|javascript:|\\|</style|[<>]", css, re.I),
+             f"{where}: unsafe full-text CSS")
+    rules = re.findall(r"([^{}]+)\{([^{}]*)\}", css)
+    _require(rules and len("".join(a + b for a, b in rules).strip()) >= len(css.strip()) * .90,
+             f"{where}: malformed full-text CSS")
+    for selector, declarations in rules:
+        _require(all(item.strip().startswith(".report-fulltext-rendered") for item in selector.split(",")) and
+                 re.fullmatch(r"[A-Za-z0-9_.:# >+~,*\[\]-]+", selector.strip()) is not None,
+                 f"{where}: full-text CSS selectors are not scoped")
+        for declaration in declarations.split(";"):
+            if not declaration.strip():
+                continue
+            prop, sep, value = declaration.partition(":")
+            _require(bool(sep) and prop.strip().lower() in css_props and
+                     re.fullmatch(r"[A-Za-z0-9 .%#()_'\"/,+-]+", value.strip()) is not None,
+                     f"{where}: full-text CSS contains a disallowed declaration")
+
+
+def render_fulltext_fragment(fragment):
+    """Wrap indivisible TeX4ht display images in a keyboard-accessible scroller."""
+    pre = re.compile(r"(<pre\s+class=['\"]report-full-text-body['\"]\s*>)(.*?)(</pre>)", re.I | re.S)
+
+    def normalize_pre(match):
+        text = match.group(2).replace("\r\n", "\n").replace("\r", "\n")
+        text = re.sub(r"[ \t]{2,}", " ", text)
+        lines = [line.strip() for line in text.split("\n")]
+        normalized = []
+        blank = False
+        for line in lines:
+            if not line:
+                if normalized and not blank:
+                    normalized.append("")
+                blank = True
+            else:
+                normalized.append(line)
+                blank = False
+        return match.group(1) + "\n".join(normalized).strip() + match.group(3)
+
+    fragment = pre.sub(normalize_pre, fragment)
+    pattern = re.compile(r"(<div\s+class=['\"](?:[^'\"]*\s)?math-display(?:\s[^'\"]*)?['\"]\s*>.*?</div>)", re.I | re.S)
+
+    def wrap(match):
+        block = match.group(1)
+        if not re.search(r"<img\b", block, re.I):
+            return block
+        return ('<div class="report-equation-scroll" tabindex="0" role="region" '
+                'aria-label="Scrollable equation"><span class="report-equation-scroll-hint">'
+                'Scroll horizontally if needed</span><div class="report-equation-scroll-inner">' +
+                block + '</div></div>')
+
+    return pattern.sub(wrap, fragment)
+
+
+def validate_scholarly_report(report, report_id, edition, records):
+    where = f"scholarly report {report_id} v{edition}"
+    _require(isinstance(report, dict) and set(report) <= SCHOLARLY_REPORT_KEYS and
+             SCHOLARLY_REPORT_KEYS - SCHOLARLY_REPORT_OPTIONAL_KEYS <= set(report),
+             f"{where}: unexpected or missing fields")
+    _require(report.get("schema") in {1, 2}, f"{where}: unsupported schema")
+    _require(SCHOLARLY_REPORT_ID_RE.fullmatch(report_id) is not None and
+             re.fullmatch(r"\d+(?:\.\d+)*", edition) is not None,
+             f"{where}: malformed report identity or edition")
+    _require(SCHOLARLY_REPORT_NUMBER_RE.fullmatch(report.get("report_number", report.get("case_id", ""))) is not None,
+             f"{where}: malformed technical-report number")
+    for key in ("case_id", "case_version", "note_path", "title"):
+        _require(isinstance(report.get(key), str) and report[key].strip(), f"{where}: {key} is required")
+    if report["schema"] == 1:
+        _require(isinstance(report.get("abstract"), str) and report["abstract"].strip(),
+                 f"{where}: abstract is required for schema 1")
+    case_versions = records.get(report["case_id"], [])
+    case_record = next((item for item in case_versions if item["version"] == report["case_version"]), None)
+    _require(case_record is not None, f"{where}: source case version does not exist")
+    note = next((item for item in case_record.get("technical_notes", [])
+                 if item["path"] == report["note_path"]), None)
+    _require(note is not None, f"{where}: source case version does not bind this technical note")
+    _require(note["version"] == edition and
+             TECH_NOTE_PATH_RE.fullmatch(report["note_path"]) is not None,
+             f"{where}: report edition does not match a stable, versioned PDF path")
+    if report["schema"] == 2:
+        exact_note_dates = [version["released"] for version in case_versions
+                            if any(item.get("path") == report["note_path"]
+                                   for item in version.get("technical_notes", []))]
+        _require(exact_note_dates and report.get("public_release_date") == min(exact_note_dates),
+                 f"{where}: public release date must be the earliest exact release of this PDF")
+        _require(report.get("disposition") in {"report", "correction", "presentation_alias", "superseded"},
+                 f"{where}: invalid report disposition")
+        _require(isinstance(report.get("authors"), list) and report["authors"] and
+                 all(isinstance(author, str) and author.strip() for author in report["authors"]),
+                 f"{where}: authors must be a nonempty list of verified names")
+        _require(report.get("author_basis") in {"printed_byline", "pdf_metadata", "release_author_attribution"},
+                 f"{where}: authors require an explicit source")
+        _require(isinstance(report.get("printed_edition"), str) and
+                 re.fullmatch(r"\d+(?:\.\d+)*", report["printed_edition"]) is not None and
+                 isinstance(report.get("issued_on"), str) and
+                 re.fullmatch(r"\d{4}-\d{2}-\d{2}", report["issued_on"]) is not None and
+                 isinstance(report.get("public_release_date"), str) and
+                 re.fullmatch(r"\d{4}-\d{2}-\d{2}", report["public_release_date"]) is not None,
+                 f"{where}: printed and file editions plus issue/public-release dates must be explicit")
+        _require(report.get("access") in {"author_abstract", "full_text_pdf", "full_text_html"},
+                 f"{where}: document access route is required")
+        if report["access"] == "author_abstract":
+            _require(report.get("abstract_basis") in {"verbatim_pdf", "author_approved"},
+                     f"{where}: an author abstract must identify its provenance")
+            _require(isinstance(report.get("abstract"), str) and report["abstract"].strip(),
+                     f"{where}: author-abstract access requires the sourced abstract")
+        else:
+            _require("abstract_basis" not in report and not report.get("abstract"),
+                     f"{where}: a non-abstract access route cannot assert abstract provenance")
+        if report["access"] == "full_text_pdf":
+            _require("abstract" not in report or not report["abstract"].strip(),
+                     f"{where}: a direct-PDF report cannot carry a fabricated abstract")
+        if report["access"] == "full_text_html":
+            _require(isinstance(report.get("full_text_html"), str) and report["full_text_html"].strip() and
+                     re.fullmatch(r"[0-9a-f]{64}", report.get("full_text_sha256", "")) is not None and
+                     sha256_bytes(report["full_text_html"].encode("utf-8")) == report["full_text_sha256"],
+                     f"{where}: full-text HTML needs complete text and its bound SHA-256")
+            fragment = report["full_text_html"]
+            validate_fulltext_fragment(fragment, where)
+        if report.get("access") == "author_abstract" and report.get("abstract_basis") in {"verbatim_pdf", "author_approved"}:
+            _require(isinstance(report.get("abstract"), str) and report["abstract"].strip(),
+                     f"{where}: sourced abstract is required")
+        if report["disposition"] == "presentation_alias":
+            _require(isinstance(report.get("presentation_alias_of"), str) and report["presentation_alias_of"].strip(),
+                     f"{where}: presentation aliases require an exact target")
+        if report["disposition"] == "superseded":
+            _require(isinstance(report.get("supersedes_report_id"), str) and report["supersedes_report_id"].strip(),
+                     f"{where}: superseded reports require a target report ID")
+        if report["disposition"] == "correction":
+            _require(bool(report.get("supersedes_note_version") or report.get("supersedes_report_edition")),
+                     f"{where}: corrections must identify the report or note edition they correct")
+        if report.get("pdf_sha256") is not None:
+            _require(re.fullmatch(r"[0-9a-f]{64}", report["pdf_sha256"]) is not None and
+                     report["pdf_sha256"] == note.get("sha256"),
+                     f"{where}: PDF hash differs from the released case binding")
+    if report.get("reference_issue") is not None:
+        _require(isinstance(report["reference_issue"], str) and
+                 re.fullmatch(r"[A-Za-z0-9-]+", report["reference_issue"]) is not None,
+                 f"{where}: invalid source-paper issue")
+    for key in ("supersedes_note_version", "supersedes_report_edition"):
+        if report.get(key) is not None:
+            _require(isinstance(report[key], str) and re.fullmatch(r"\d+(?:\.\d+)*", report[key]) is not None and
+                     vkey(report[key]) < vkey(edition), f"{where}: invalid {key}")
+    if report.get("supersedes_note_version"):
+        old_path = report["note_path"].rsplit("/", 1)[0] + f"/v{report['supersedes_note_version']}.pdf"
+        _require(any(old_path == note["path"] for version in case_versions
+                     for note in version.get("technical_notes", [])),
+                 f"{where}: superseded technical-note edition is not in public case history")
+    mathml.check(report["title"], f"{where}: title", math=False)
+    if report.get("abstract"):
+        mathml.check(report["abstract"], f"{where}: abstract", math=False)
+        _require(len(report["abstract"].split()) >= 15, f"{where}: abstract is too short to describe the report")
+
+
+def validate_scholarly_report_history(reports, records):
+    report_numbers = {}
+    note_paths = set()
+    landing_paths = {}
+    content_hashes = {}
+    for report_id, editions in reports.items():
+        editions.sort(key=lambda item: vkey(item["edition"]))
+        editions = [item for item in editions if item.get("disposition", "report") in {"report", "correction"}]
+        if not editions:
+            continue
+        _require(len({item["edition"] for item in editions}) == len(editions),
+                 f"scholarly report {report_id}: duplicate edition")
+        _require(len({item.get("report_number", item["case_id"]) for item in editions}) == 1,
+                 f"scholarly report {report_id}: report number changed across editions")
+        report_number = editions[0].get("report_number", editions[0]["case_id"])
+        _require(report_number not in report_numbers,
+                 f"technical-report number {report_number} is shared by distinct reports")
+        report_numbers[report_number] = report_id
+        for index, report in enumerate(editions):
+            _require(report["note_path"] not in note_paths,
+                     f"technical note {report['note_path']} is assigned to multiple scholarly reports")
+            note_paths.add(report["note_path"])
+            source_case = next(item for item in records[report["case_id"]]
+                               if item["version"] == report["case_version"])
+            bound_note = next(item for item in source_case["technical_notes"]
+                              if item["path"] == report["note_path"])
+            digest = report.get("pdf_sha256", bound_note.get("sha256"))
+            if digest:
+                _require(digest not in content_hashes,
+                         f"scholarly report PDF content hash is indexed more than once: {digest}")
+                content_hashes[digest] = (report_id, report["edition"])
+            directory = report["note_path"].rsplit("/", 1)[0] + "/"
+            _require(directory not in landing_paths or landing_paths[directory] == report_id,
+                     f"scholarly report landing-page path is shared: {directory}")
+            landing_paths[directory] = report_id
+            if index:
+                previous = editions[index - 1]
+                _require(vkey(report["edition"]) > vkey(previous["edition"]),
+                         f"scholarly report {report_id}: editions are not strictly increasing")
+                _require(report.get("supersedes_report_edition") == previous["edition"],
+                         f"scholarly report {report_id} v{report['edition']}: edition must identify the version it supersedes")
+                _require(report["case_id"] == previous["case_id"] and
+                         report.get("report_number", report["case_id"]) == previous.get("report_number", previous["case_id"]),
+                         f"scholarly report {report_id}: report identity changed across editions")
+            else:
+                _require(not report.get("supersedes_report_edition"),
+                         f"scholarly report {report_id}: first edition cannot supersede a later report edition")
+
+
 def released_stats(content, as_of, include_legacy_no_reply=False):
     """Counts computable from the records released on or before as_of, read through claim_view."""
     recs = content.latest_all(as_of)
@@ -1183,6 +1544,8 @@ class Site:
         self.cfg = config
         self.pretty = pretty
         self.pages = {}
+        self.indexable_pages = set()
+        self.sitemap_paths = set()
         self.reports = {}
 
     def href(self, page, target):
@@ -1193,11 +1556,13 @@ class Site:
         out = prefix + target
         return out or "./"
 
-    def add(self, path, html_text):
+    def add(self, path, html_text, indexable=True):
         self.pages[path] = html_text
+        if indexable:
+            self.indexable_pages.add(path)
 
 
-NAV = [("cases/", "Cases"), ("statistics/", "Statistics"), ("methodology/", "Methodology"),
+NAV = [("cases/", "Cases"), ("technical-reports/", "Technical reports"), ("statistics/", "Statistics"), ("methodology/", "Methodology"),
        ("definitions/", "Definitions"), ("updates/", "Updates"), ("about/", "About")]
 OPTIONAL_PAGES = {"statistics/": "statistics", "updates/": "updates"}
 
@@ -1307,10 +1672,12 @@ def venue_line(w):
     return f"<i>{E(w['venue'])}</i>{E(vol)} ({w['year']}){pages}"
 
 
-def citation_line(w):
+def citation_line(w, issue=None):
     vol = f" {w['volume']}" if w.get("volume") else ""
+    issue_value = issue if issue is not None else w.get("issue")
+    issue_text = f"({issue_value})" if issue_value else ""
     pages = f", {w['pages']}" if w.get("pages") else ""
-    return f"{author_list(w['authors'])} ({w['year']}). {w['title']}. {w['venue']}{vol}{pages}."
+    return f"{author_list(w['authors'])} ({w['year']}). {w['title']}. {w['venue']}{vol}{issue_text}{pages}."
 
 
 def doi_html(site, doi):
@@ -1421,7 +1788,7 @@ def legend_html():
                    f'<span class="lg-d">{E(d)}</span></li>' for k, lbl, d in FAMILIES)
 
 
-def layout(site, page, title, body, active="", description="", indexable=False, cls="", head_html=""):
+def layout(site, page, title, body, active="", description="", indexable=True, cls="", head_html=""):
     cfg = site.cfg
     h = lambda t: site.href(page, t)
     cur = ' aria-current="page"'
@@ -1430,6 +1797,7 @@ def layout(site, page, title, body, active="", description="", indexable=False, 
                  if page_on(site, "updates") else "")
     feed_foot = f' · <a href="{h("feed.xml")}">Atom feed</a>' if page_on(site, "updates") else ""
     full_title = cfg["name"] if title == cfg["name"] else f"{title} · {cfg['name']}"
+    robots = "" if indexable else '<meta name="robots" content="noindex,follow">'
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -1437,6 +1805,7 @@ def layout(site, page, title, body, active="", description="", indexable=False, 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(full_title)}</title>
 <meta name="description" content="{E(description or cfg['descriptor'])}">
+{robots}
 
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="{h('static/style.css')}">
@@ -1556,12 +1925,19 @@ def render_explorer(site):
 </div>
 <div class="wrap">
 <form class="filters" id="filters" hidden>
-  <label class="f-search"><span class="sr">Search</span><input type="search" id="f-text" placeholder="Search papers, authors, claims"></label>
-  <label><span class="f-l">Finding</span><select id="f-fam"><option value="">All</option>{o_f}</select></label>
-  <label><span class="f-l">Status</span><select id="f-status"><option value="">All</option><option value="open">Open</option><option value="confirmed">Confirmed</option><option value="unresolved">Unresolved</option><option value="rejected">Rejected</option></select></label>
-  <label><span class="f-l">Claim type</span><select id="f-kind"><option value="">All</option>{o_k}</select></label>
-  <label><span class="f-l">Field</span><select id="f-track"><option value="">All</option>{o_t}</select></label>
-  <span class="count" id="f-count" aria-live="polite"></span>
+  <div class="filter-primary">
+    <label class="f-search"><span class="sr">Search</span><input type="search" id="f-text" placeholder="Search papers, authors, claims"></label>
+    <span class="count" id="f-count" aria-live="polite"></span>
+  </div>
+  <details class="filter-more" id="filter-more" open>
+    <summary>More filters</summary>
+    <div class="filter-controls">
+      <label><span class="f-l">Finding</span><select id="f-fam"><option value="">All</option>{o_f}</select></label>
+      <label><span class="f-l">Status</span><select id="f-status"><option value="">All</option><option value="open">Open</option><option value="confirmed">Confirmed</option><option value="unresolved">Unresolved</option><option value="rejected">Rejected</option></select></label>
+      <label><span class="f-l">Claim type</span><select id="f-kind"><option value="">All</option>{o_k}</select></label>
+      <label><span class="f-l">Field</span><select id="f-track"><option value="">All</option>{o_t}</select></label>
+    </div>
+  </details>
 </form>
 {claim_index(site, page, recs)}
 <p class="note">Finding labels are defined in <a href="{site.href(page, 'definitions/')}#findings">Definitions</a>.
@@ -1758,9 +2134,9 @@ def render_record(site, rec, frozen=False):
                       "It does not mention this audit; we do not claim it resulted from our work.")
             ctext = (f"{E(corr['type'].capitalize())} published {E(fmt_date(corr['date']))}, after the authors were contacted"
                      f"{link}. {E(attrib)} {E(corr['note'])}")
-        resp.append(f"<dt>Correction</dt><dd>{ctext}</dd>")
+        resp.append(f"<dt>Source-paper correction</dt><dd>{ctext}</dd>")
     else:
-        resp.append("<dt>Correction</dt><dd>None recorded.</dd>")
+        resp.append("<dt>Source-paper correction</dt><dd>None recorded.</dd>")
     for item in rec.get("related", []):
         link = doi_html(site, item["doi"]) if item.get("doi") else ""
         note = f" {E(item['note'])}" if item.get("note") else ""
@@ -1784,8 +2160,8 @@ def render_record(site, rec, frozen=False):
             note_meta += f" · {note['pages']} pages"
         if len(note_entries) > 1:
             note_meta += f" · Version {E(note['version'])}"
-        report = site.reports.get(note["path"])
-        report_link = (f' ? <a href="{E(site.href(page, report["directory"]))}">Cite technical report</a>'
+        report = site.reports_by_note_path.get(note["path"])
+        report_link = (f' &middot; <a href="{E(site.href(page, report.get("catalogue_target") or report["landing_target"]))}">Cite technical report</a>'
                        if report and not frozen else "")
         technical_notes.append(f'''<article class="technical-note">
   <p class="technical-note-meta">{E(note_meta)}</p>
@@ -1876,81 +2252,239 @@ def render_record(site, rec, frozen=False):
 
 
 def collect_scholarly_reports(site):
-    """Project explicitly reviewed bibliographic descriptions of immutable public PDFs."""
-    directories = set()
-    for spec in site.cfg.get("scholarly_reports", []):
-        rid, version, path = spec["case"], spec["record_version"], spec["note_path"]
-        versions = site.c.records.get(rid, [])
-        matches = [v for v in versions if v["version"] == version]
-        _require(len(matches) == 1, f"scholarly report {rid}: unknown source version")
-        rec = matches[0]
-        notes = [n for n in rec.get("technical_notes", []) if n["path"] == path]
-        _require(len(notes) == 1 and notes[0]["sha256"] == spec["note_sha256"],
-                 f"scholarly report {rid}: metadata not bound to exact public note")
-        _require(TECH_NOTE_PATH_RE.fullmatch(path) is not None,
-                 f"scholarly report {rid}: invalid note path")
-        directory = path.rsplit("/", 1)[0] + "/"
-        _require(directory not in directories and path not in site.reports,
-                 f"scholarly report {rid}: duplicate report directory")
-        _require(all(isinstance(spec.get(k), str) and spec[k].strip() for k in ("title", "abstract")),
-                 f"scholarly report {rid}: missing title or abstract")
-        directories.add(directory)
-        site.reports[path] = dict(spec, directory=directory, record=rec, note=notes[0])
+    """Join immutable report descriptions to their exact case version and PDF."""
+    site.reports = {}
+    site.reports_by_note_path = {}
+    landing_paths = {}
+    for report_id, editions in site.c.scholarly_reports.items():
+        editions.sort(key=lambda item: vkey(item["edition"]))
+        editions = [item for item in editions if item.get("disposition", "report") in {"report", "correction"}]
+        if not editions:
+            continue
+        rendered = []
+        for spec in editions:
+            rec = next(item for item in site.c.records[spec["case_id"]]
+                       if item["version"] == spec["case_version"])
+            note = next(item for item in rec["technical_notes"] if item["path"] == spec["note_path"])
+            directory = note["path"].rsplit("/", 1)[0] + "/"
+            _require(directory not in landing_paths or landing_paths[directory] == report_id,
+                     f"scholarly report landing-page path is shared: {directory}")
+            landing_paths[directory] = report_id
+            # TECP already has one deployed scholarly identity at its family URL.
+            # Keep that URL canonical for the original v1.0 report and make the
+            # formerly generated version URL a noindex compatibility alias.
+            preserve_landing = report_id == "tecp-candidate-pooling" and spec["edition"] == "1.0"
+            page = directory + ("index.html" if preserve_landing else f"v{spec['edition']}.html")
+            has_verified_rendition = ((report_id, spec["edition"]) in site.c.scholarly_report_renditions)
+            scop_catalog_only = (report_id == "scop-lower-fcr-bound" and spec["edition"] == "2.0" and
+                                 spec.get("schema") == 1 and not has_verified_rendition)
+            _require(not has_verified_rendition or not spec.get("full_text_html") or
+                     spec.get("_full_text_from_additive_rendition"),
+                     f"scholarly report {report_id} v{spec['edition']} has competing inline and additive full text")
+            pathwise_pdf_pilot = report_id == "pathwise-best-response-spaces" and spec["edition"] == "1.0"
+            direct_pdf = (preserve_landing or pathwise_pdf_pilot or
+                          spec.get("access") == "full_text_pdf")
+            report_route = "catalog_only" if scop_catalog_only else "direct_pdf" if direct_pdf else "html"
+            report = dict(spec, directory=directory, page=page,
+                          preserve_landing=preserve_landing,
+                          report_route=report_route,
+                          family_page=directory + "index.html",
+                          landing_target=note["path"] if direct_pdf or scop_catalog_only else page,
+                          catalogue_target=directory if preserve_landing else None,
+                          record=rec, note=note)
+            rendered.append(report)
+            site.reports_by_note_path[note["path"]] = report
+        site.reports[report_id] = rendered
+
+
+def current_case_status(record):
+    if record.get("status") == "withdrawn":
+        return "Withdrawn"
+    labels = []
+    for claim in record["claims"]:
+        view = claim_view(record, claim)
+        if view["status"] == "confirmed":
+            label = "Confirmed"
+        elif view["status"] == "open":
+            label = "Open"
+        elif view["outcome"] == "no_defect_found":
+            label = "No defect found"
+        elif view["outcome"] == "unresolved":
+            label = "Unresolved"
+        elif view["outcome"] == "rejected":
+            label = "Rejected"
+        else:
+            label = "Current status recorded"
+        if label not in labels:
+            labels.append(label)
+    if len(labels) == 1 and len(record["claims"]) == 1:
+        return labels[0]
+    if len(labels) == 1:
+        return f"{labels[0]} across {len(record['claims'])} claims"
+    return f"Mixed across {len(record['claims'])} claims: {', '.join(labels)}"
 
 
 def render_scholarly_reports(site):
-    """A single HTML abstract per report; the existing PDF sits beside its abstract."""
-    if not site.reports:
-        return
+    """Render stable edition pages and non-indexed report-family gateways."""
     rows = []
-    for report in site.reports.values():
-        rec, note = report["record"], report["note"]
-        rid, title, abstract = report["case"], report["title"], report["abstract"]
-        page = report["directory"] + "index.html"
-        absolute = site.cfg["base_url"] + report["directory"]
-        pdf_absolute = site.cfg["base_url"] + note["path"]
-        citation = f'{note["creator"]} ({note["date"][:4]}). {title}. Technical report {rid}, version {note["version"]}. {absolute}'
-        tags = {
-            "citation_title": title,
-            "citation_author": note["creator"],
-            "citation_publication_date": note["date"].replace("-", "/"),
-            "citation_technical_report_institution": site.cfg["name"],
-            "citation_technical_report_number": rid,
-            "citation_pdf_url": pdf_absolute,
-        }
-        head = "\n".join(f'<meta name="{E(k)}" content="{E(v)}">' for k, v in tags.items())
-        head += f'\n<link rel="canonical" href="{E(absolute)}">\n'
-        h = lambda t: E(site.href(page, t))
-        w = rec["work"]
-        current = site.c.records[rid][-1]
-        status_note = ("This report describes the finding at publication. A later case version is available."
-                       if current["version"] != rec["version"] else
-                       "This report describes the finding at publication.")
-        body = f"""
+    for report_id, editions in site.reports.items():
+        latest = editions[-1]
+        for report in editions:
+            rec, note = report["record"], report["note"]
+            report_case = report["case_id"]
+            title, abstract = report["title"], report.get("abstract", "")
+            author_list = report.get("authors", [note["creator"]])
+            display_author = ", ".join(author_list)
+            public_date = report.get("public_release_date", note["date"])
+            issued_on = report.get("issued_on", note["date"])
+            printed_edition = report.get("printed_edition", report["edition"])
+            page = report["page"]
+            if report.get("report_route") == "direct_pdf":
+                site.sitemap_paths.add(note["path"])
+                current = site.c.records[report_case][-1]
+                current_case_route = f'cases/{report_case}/v{current["version"]}/'
+                current_case_href = E(site.href(page, current_case_route))
+                current_notice = (f'As Stated case update ({E(fmt_date(current["released"]))}, '
+                                  f'case version {E(current["version"])}): {E(current_case_status(current))}. '
+                                  f'<a href="{current_case_href}">Open the exact current case record (version {E(current["version"])})</a>.')
+                if report.get("preserve_landing"):
+                    current_scope = " ".join(claim.get("result", {}).get("summary", "")
+                                              for claim in current.get("claims", [])
+                                              if claim.get("result", {}).get("summary", "")).strip()
+                    stable_citation = (f'{note["creator"]} ({note["date"][:4]}). {title}. '
+                                       f'Technical report {report["report_number"]}, version {report["edition"]}. '
+                                       f'{site.cfg["base_url"]}{report["directory"]}')
+                    direct_body = (f'<main class="wrap scholarly-wrap scholarly-catalog">'
+                                   f'<header class="scholarly-head"><p class="eyebrow">Technical report record</p>'
+                                   f'<h1>{E(title)}</h1><p class="report-author">{E(display_author)}</p>'
+                                   f'<p class="report-meta"><time datetime="{E(public_date)}">Public release {E(fmt_date(public_date))}</time>'
+                                   f'<span>Version {E(report["edition"])}</span></p></header>'
+                                   f'<section class="report-section"><h2>Stable citation</h2><p class="report-citation">{E(stable_citation)}</p></section>'
+                                   f'<section class="report-section"><h2>As Stated scope summary</h2><p>{E(report.get("abstract", ""))}</p></section>'
+                                   f'<section class="report-section current-case-note"><h2>Current case status and scope</h2>'
+                                   f'<p>As Stated case update ({E(fmt_date(current["released"]))}, case version {E(current["version"])}): '
+                                   f'{E(current_case_status(current))}. {E(current_scope)}</p>'
+                                   f'<p><a href="{current_case_href}">Open the exact current case record (version {E(current["version"])})</a></p></section>'
+                                   f'<p><a class="report-pdf" href="{E(site.href(page, note["path"]))}">Read the searchable report PDF</a></p></main>')
+                else:
+                    direct_body = (f'<div class="wrap scholarly-wrap"><header class="scholarly-head">'
+                                   f'<p class="eyebrow">Technical report PDF</p><h1>{E(title)}</h1>'
+                                   f'<p class="report-author">{E(display_author)}</p>'
+                                   f'<p class="report-meta"><time datetime="{E(public_date)}">Public release {E(fmt_date(public_date))}</time>'
+                                   f'<span>Version {E(report["edition"])}</span></p>'
+                                   f'<p class="current-case-note">{current_notice}</p></header>'
+                                   f'<p><a class="report-pdf" href="{E(site.href(page, note["path"]))}">Read the searchable report PDF</a></p>'
+                                   f'<p><a href="{current_case_href}">Open the current case record</a></p></div>')
+                direct_page = layout(site, page, title, direct_body, "technical-reports/",
+                                     "Technical report PDF and current case record.",
+                                     indexable=False, cls="scholarly-pdf-route")
+                site.add(page, direct_page, indexable=False)
+                if report.get("preserve_landing"):
+                    alias_page = report["directory"] + f"v{report['edition']}.html"
+                    alias_body = (f'<main class="wrap scholarly-wrap"><h1>{E(title)}</h1>'
+                                  f'<p>This compatibility address points to the searchable report PDF.</p>'
+                                  f'<p><a href="{E(site.href(alias_page, note["path"]))}">Read the report PDF</a>.</p></main>')
+                    alias_html = layout(site, alias_page, title, alias_body, "technical-reports/",
+                                        "Compatibility link to the technical report PDF.",
+                                        indexable=False, cls="scholarly-alias")
+                    site.add(alias_page, alias_html, indexable=False)
+                continue
+            if report.get("report_route") == "catalog_only":
+                summary = report.get("abstract", "")
+                catalog_body = (f'<div class="wrap scholarly-wrap"><header class="scholarly-head">'
+                                f'<p class="eyebrow">Technical report record</p><h1>{E(title)}</h1>'
+                                f'<p class="report-author">{E(display_author)}</p></header>'
+                                f'<section class="report-section"><h2>As Stated scope summary</h2><p>{E(summary)}</p></section>'
+                                f'<p><a href="{E(site.href(page, note["path"]))}">Read the full-text PDF</a></p>'
+                                f'<p><a href="{E(site.href(page, f"cases/{report_case}/"))}">Open the current case record</a></p></div>')
+                catalog_page = layout(site, page, title, catalog_body, "technical-reports/",
+                                      "Technical report record and searchable PDF.", indexable=False,
+                                      cls="scholarly-catalog-only")
+                site.add(page, catalog_page, indexable=False)
+                continue
+            absolute = site.cfg["base_url"] + (report["directory"] if report.get("preserve_landing") else page)
+            pdf_absolute = site.cfg["base_url"] + note["path"]
+            citation = (f'{note["creator"]} ({note["date"][:4]}). {title}. Technical report '
+                        f'{report["report_number"]}, version {report["edition"]}. {absolute}')
+            tags = {
+                "citation_title": title,
+                "citation_author": display_author,
+                "citation_publication_date": public_date.replace("-", "/"),
+                "citation_technical_report_institution": site.cfg["name"],
+                "citation_technical_report_number": report["report_number"],
+                "citation_pdf_url": pdf_absolute,
+            }
+            head = "\n".join(f'<meta name="{E(k)}" content="{E(v)}">' for k, v in tags.items())
+            head += f'\n<link rel="canonical" href="{E(absolute)}">\n'
+            h = lambda target: E(site.href(page, target))
+            current = site.c.records[report_case][-1]
+            latest_version = current["version"]
+            status = current_case_status(current)
+            current_notice = (f'As Stated case update ({E(fmt_date(current["released"]))}, '
+                              f'case version {E(latest_version)}): {E(status)}. '
+                              f'<a href="{h(f"cases/{report_case}/")}">Open the current case record</a>.')
+            source_correction = current.get("correction")
+            if source_correction:
+                correction_status = (f'{source_correction.get("type", "Correction")} — '
+                                     f'{source_correction.get("state", "recorded").replace("_", " ")}')
+                current_notice += f' Audited-paper correction: {E(correction_status)}.'
+            else:
+                current_notice += ' Audited-paper correction: none recorded in this case version.'
+            correction_links = []
+            if report.get("supersedes_note_version"):
+                old_path = note["path"].rsplit("/", 1)[0] + f"/v{report['supersedes_note_version']}.pdf"
+                correction_links.append(
+                    f'<p class="report-correction">This report corrects and supersedes technical-note '
+                    f'version {E(report["supersedes_note_version"])}. '
+                    f'<a href="{h(old_path)}">Read the superseded note</a>.</p>')
+            if report.get("supersedes_report_edition"):
+                prior = next(item for item in editions if item["edition"] == report["supersedes_report_edition"])
+                correction_links.append(
+                    f'<p class="report-correction">This edition supersedes report version '
+                    f'{E(report["supersedes_report_edition"])}. '
+                    f'<a href="{E(site.href(page, prior["page"]))}">Read the earlier report edition</a>.</p>')
+            if report["edition"] != latest["edition"]:
+                correction_links.append(
+                    f'<p class="report-correction">This edition has been superseded by report version '
+                    f'{E(latest["edition"])}. '
+                    f'<a href="{E(site.href(page, latest["page"]))}">Read the current report edition</a>.</p>')
+            correction_link = "".join(correction_links)
+            other_editions = "".join(
+                f'<li><a href="{E(site.href(page, other["page"]))}">Version {E(other["edition"])}</a>'
+                f'<span class="report-history-title">{E(other["title"])}'
+                f'{" · current edition" if other["edition"] == latest["edition"] else ""}</span></li>'
+                for other in editions if other["edition"] != report["edition"])
+            edition_history = (f'<section class="report-section report-history"><h2>Other report editions</h2>'
+                               f'<ol>{other_editions}</ol></section>' if other_editions else "")
+            work = rec["work"]
+            reference = citation_line(work, report.get("reference_issue"))
+            reference_section = (f'<section class="report-section"><h2>References</h2>'
+                                 f'<ol class="report-references"><li>{E(reference)} {source_html(site, work)}</li></ol></section>')
+            body = f"""
 <div class="wrap scholarly-wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="{h('technical-reports/')}">Technical reports</a><span aria-hidden="true">/</span><span>{E(rid)}</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{h('technical-reports/')}">Technical reports</a><span aria-hidden="true">/</span><span>{E(report['report_number'])}</span></nav>
 <header class="scholarly-head">
-<p class="eyebrow">Independent technical report <span class="report-separator" aria-hidden="true">&middot;</span> {E(rid)}</p>
+<p class="eyebrow">Independent technical report <span class="report-separator" aria-hidden="true">&middot;</span> {E(report['report_number'])}</p>
 <h1>{E(title)}</h1>
-<p class="report-author">{E(note["creator"])}</p>
-<p class="report-meta"><time datetime="{E(note["date"])}">{E(fmt_date(note["date"]))}</time><span>Version {E(note["version"])}</span><span>{note["pages"]} page{"s" if note["pages"] != 1 else ""}</span></p>
+<p class="report-author">{E(display_author)}</p>
+<p class="report-meta">{(f'<time datetime="{E(issued_on)}">PDF printed {E(fmt_date(issued_on))}</time><span>Printed version {E(printed_edition)}</span><span>Public release {E(fmt_date(public_date))}</span><span>File edition {E(report["edition"])}</span>' if report.get("schema") == 2 else f'<time datetime="{E(note["date"])}">{E(fmt_date(note["date"]))}</time><span>Version {E(report["edition"])}</span>')}{f'<span>{note["pages"]} page{"s" if note["pages"] != 1 else ""}</span>' if note.get("pages") else ""}</p>
+<p class="current-case-note">{current_notice}</p>
 </header>
 <div class="scholarly-grid">
 <article class="scholarly-main">
-<section class="report-section"><h2>Abstract</h2>
-<p class="report-abstract">{E(abstract)}</p></section>
-<section class="report-section"><h2>References</h2>
-<ol class="report-references"><li>{E(citation_line(w))} {source_html(site, w)}</li></ol>
-</section>
+{f'<section class="report-section"><h2>{"As Stated scope summary" if report.get("schema") == 1 else "Abstract"}</h2><p class="report-abstract">{E(abstract)}</p></section>' if abstract else ''}
+<p class="report-fulltext"><a href="{h(note["path"])}">Read the full-text PDF <span aria-hidden="true">&rarr;</span></a></p>
+{'<!-- REPORT_REFERENCES -->' if report.get('full_text_html') else reference_section}
 <section class="report-section report-disclosure"><h2>Scope and disclosure</h2>
-<p>{E(status_note)} For the current assessment and any corrections, see the <a href="{h(f'cases/{rid}/')}">case record</a>. This is independent, AI-assisted research, not a journal article. {E(rec["statements"]["ai_use"])}</p>
+<p>This report records the finding in public case version {E(report["case_version"])}. The latest case version is {E(latest_version)}. This is independent, AI-assisted research, not a journal article. {E(rec["statements"]["ai_use"])}</p>
 <p class="muted">{E(note["rights"])}</p>
 </section>
+{correction_link}
+{edition_history}
 </article>
 <aside class="report-sidebar" aria-label="Report access and citation">
 <div class="report-access">
-<a class="report-pdf" href="{h(note["path"])}"><span>Read full-text PDF</span><span aria-hidden="true">&rarr;</span></a>
-<a class="report-case" href="{h(f'cases/{rid}/')}">View current case record <span aria-hidden="true">&rarr;</span></a>
+<a class="report-case" href="{h(f'cases/{report_case}/')}">View current case record <span aria-hidden="true">&rarr;</span></a>
 </div>
 <section class="report-citation"><h2>Cite this technical report</h2>
 <p id="cite-report">{E(citation)}</p>
@@ -1958,21 +2492,75 @@ def render_scholarly_reports(site):
 </section>
 </aside>
 </div></div>"""
-        site.add(page, layout(site, page, title, body, description=abstract, indexable=True,
-                              cls="scholarly-report", head_html=head))
-        rows.append((title, note, report["directory"]))
+            if report.get("full_text_html"):
+                full_text_html = (f'<section class="report-section report-full-text"><h2>Full text</h2>'
+                                  f'{render_fulltext_fragment(report["full_text_html"])}</section>')
+                body = body.replace("<!-- REPORT_REFERENCES -->", "")
+                body = body.replace("</article>", full_text_html + reference_section + "</article>")
+            site.add(page, layout(site, page, title, body, "technical-reports/", abstract or "Full-text report PDF",
+                                  indexable=True, cls="scholarly-report", head_html=head))
+            if report.get("preserve_landing"):
+                alias_page = report["directory"] + f"v{report['edition']}.html"
+                alias_body = (f'<main class="wrap scholarly-wrap"><h1>{E(title)}</h1>'
+                              f'<p>This compatibility address now points to the canonical report page.</p>'
+                              f'<p><a href="{E(site.href(alias_page, report["directory"]))}">Read the report at its canonical address</a>.</p></main>')
+                alias_html = layout(site, alias_page, title, alias_body, "technical-reports/",
+                                    "Compatibility link to the canonical report page.",
+                                    indexable=False, cls="scholarly-alias")
+                site.add(alias_page, alias_html, indexable=False)
+        if any(report.get("preserve_landing") for report in editions):
+            rows.append((latest["title"], latest["note"],
+                         latest.get("catalogue_target") or latest["landing_target"],
+                         latest["report_number"], len(editions)))
+            continue
+        family_page = latest["family_page"]
+        family_href = lambda target: E(site.href(family_page, target))
+        edition_items = "".join(
+            f'<li class="report-index-item"><div>'
+            f'<a class="report-index-title" href="{family_href(report["page"])}">{E(report["title"])}</a>'
+            f'<p class="report-meta"><span>Version {E(report["edition"])}'
+            f'{" · current" if report["edition"] == latest["edition"] else ""}</span>'
+            f'<span>{E(fmt_date(report["note"]["date"]))}</span>'
+            f'<span>{report["note"].get("pages", "—")} page'
+            f'{"s" if report["note"].get("pages") != 1 else ""}</span></p></div>'
+            f'<a class="report-index-pdf" href="{family_href(report["note"]["path"])}">PDF &rarr;</a></li>'
+            for report in reversed(editions))
+        current = site.c.records[latest["case_id"]][-1]
+        family_notice = (f'Current case ({E(fmt_date(current["released"]))}): '
+                         f'{E(current_case_status(current))}. '
+                         f'<a href="{family_href(f"cases/{latest["case_id"]}/")}">Open case record</a>.')
+        family_body = f"""
+<div class="wrap scholarly-wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{family_href('technical-reports/')}">Technical reports</a>
+<span aria-hidden="true">/</span><span>{E(latest['report_number'])}</span></nav>
+<header class="scholarly-head">
+<p class="eyebrow">Technical report family</p><h1>Report {E(latest['report_number'])}</h1>
+<p class="lede">Stable family address for this report's immutable editions.</p>
+<p class="current-case-note">{family_notice}</p></header>
+<section class="report-section"><h2>Report editions</h2><ul class="report-index">{edition_items}</ul></section>
+</div>"""
+        family_html = layout(site, family_page, f'Technical report family {latest["report_number"]}',
+                             family_body, "technical-reports/",
+                             "Edition history for an As Stated technical report.",
+                             indexable=False, cls="scholarly-family")
+        site.add(family_page, family_html, indexable=False)
+        rows.append((latest["title"], latest["note"], latest["landing_target"], latest["report_number"],
+                     len(editions)))
     page = "technical-reports/index.html"
     items = "".join(
-        f'<li class="report-index-item"><div><a class="report-index-title" href="{E(site.href(page, directory))}">{E(title)}</a>'
-        f'<p class="report-meta"><span>{E(note["creator"])}</span><span>{E(fmt_date(note["date"]))}</span></p></div>'
+        f'<li class="report-index-item"><div><a class="report-index-title" href="{E(site.href(page, report_page))}">{E(title)}</a>'
+        f'<p class="report-meta"><span>{E(note["creator"])}</span><span>{E(fmt_date(note["date"]))}</span>'
+        f'<span>{E(report_number)}</span>{f"<span>{edition_count} editions</span>" if edition_count > 1 else ""}</p></div>'
         f'<a class="report-index-pdf" href="{E(site.href(page, note["path"]))}">PDF &rarr;</a></li>'
-        for title, note, directory in rows)
+        for title, note, report_page, report_number, edition_count in rows)
+    empty_note = '<p class="note">No technical reports have been released yet.</p>' if not items else ""
     body = f"""<div class="wrap scholarly-wrap"><header class="scholarly-head">
 <p class="eyebrow">As Stated publications</p><h1>Technical reports</h1>
 <p class="lede">Independent research notes and their scholarly citations.</p></header>
-<ul class="report-index">{items}</ul>
+{empty_note}<ul class="report-index">{items}</ul>
 <p class="note">For the complete collection of findings, see <a href="{E(site.href(page, 'cases/'))}">case records</a>.</p></div>"""
-    site.add(page, layout(site, page, "Technical reports", body, indexable=True, cls="scholarly-index"))
+    site.add(page, layout(site, page, "Technical reports", body, "technical-reports/", indexable=True,
+                          cls="scholarly-index"))
 
 
 
@@ -2698,10 +3286,31 @@ def build(channel=None, out=None, pretty=False, denylist_file=None, root=ROOT, c
         dst = out / "data" / "snapshots" / f"{s['snapshot']}.json"
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(content.croot / "snapshots" / f"{s['snapshot']}.json", dst)
-    listed = sorted(p for p in site.pages if p.endswith(".html") and p != "404.html")
-    robots = f"User-agent: *\nAllow: /\nSitemap: {cfg['base_url']}sitemap.xml\n"
+    listed = sorted(p for p in site.indexable_pages if p.endswith(".html") and p != "404.html")
+    # Technical-note PDFs outside the reviewed report catalogue remain public
+    # archives but are not crawler submissions. An explicit allow-list keeps
+    # old restyles, withdrawn editions and metadata-review candidates out of
+    # Scholar discovery until their provenance is cleared.
+    allowed_report_routes = set()
+    for editions in site.reports.values():
+        for report in editions:
+            allowed_report_routes.add("/" + report["note_path"])
+            if report.get("report_route") != "direct_pdf":
+                allowed_report_routes.add("/" + report["page"])
+    # The TECP human landing page and legacy compatibility alias remain
+    # noindex and outside the sitemap, but Google must be able to crawl them
+    # to observe those directives and follow their PDF links.
+    tecp_noindex_routes = {
+        "/technical-notes/tecp-candidate-pooling/$",
+        "/technical-notes/tecp-candidate-pooling/v1.0.html$",
+    }
+    robots = ("User-agent: *\nDisallow: /technical-notes/\n" +
+              "".join(f"Allow: {path}\n" for path in sorted(allowed_report_routes)) +
+              "".join(f"Allow: {path}\n" for path in sorted(tecp_noindex_routes)) +
+              f"Allow: /technical-reports/\nAllow: /sitemap.xml\nSitemap: {cfg['base_url']}sitemap.xml\n")
     (out / "robots.txt").write_text(robots, encoding="utf-8", newline="\n")
     urls = "".join(f"<url><loc>{E(cfg['base_url'] + p.replace('index.html', ''))}</loc></url>" for p in listed)
+    urls += "".join(f"<url><loc>{E(cfg['base_url'] + p)}</loc></url>" for p in sorted(site.sitemap_paths))
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/'
                                      f'schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")

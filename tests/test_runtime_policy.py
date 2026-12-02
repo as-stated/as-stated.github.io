@@ -1,6 +1,8 @@
 """Synthetic fixtures for current publication, outreach, correction and safety-gate behavior."""
 import json
+import importlib.util
 import hashlib
+import html
 import os
 import shutil
 import stat
@@ -1974,6 +1976,579 @@ class GitSafetyTests(unittest.TestCase):
         with self.assertRaisesRegex(release_safety.GuardError, "latest public version in the verified live deployment"):
             release_safety.validate_correction_bases(self.repo, base, {"source_commit": deployed}, current)
 
+
+class ScholarlyReportReleaseTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="as_scholarly_guard_"))
+        self.repo = self.tmp / "repo"
+        self.repo.mkdir()
+        self.report_id = "synthetic-report"
+        self.edition = "1.0"
+        self.case_id = "TA-2026-999"
+        self.case_version = "1.0"
+        self.note_path = "technical-notes/synthetic-note/v1.0.pdf"
+        self.pdf = b"%PDF-1.4\nSynthetic note bytes for a release-guard test.\n"
+        self.pdf_path = self.repo / "content/published/files" / self.note_path
+        self.pdf_path.parent.mkdir(parents=True, exist_ok=True)
+        self.pdf_path.write_bytes(self.pdf)
+        record = {"public_id": self.case_id, "version": self.case_version, "status": "published",
+                  "technical_notes": [{"version": self.edition, "path": self.note_path,
+                                       "sha256": release_safety.sha256(self.pdf), "creator": "As Stated"}]}
+        dump(self.repo / "content/published/records" / self.case_id / "v1.0.json", record)
+        self.report = {"schema": 1, "case_id": self.case_id, "case_version": self.case_version,
+                       "note_path": self.note_path, "title": "Synthetic scholarly report",
+                       "abstract": "This synthetic report abstract contains enough words to describe its scope and support a focused release guard check."}
+        self.report_rel = f"content/published/scholarly_reports/{self.report_id}/v{self.edition}.json"
+        self.manifest_rel = f"content/published/releases/scholarly_report__{self.report_id}__{self.edition}.txt"
+        self.write_report()
+        self.control = self.tmp / "control"
+        self.review_rel = (f"04_Publication/Release_Records/2026-12-02__SCHOLARLY_REPORT__"
+                           f"{self.report_id}__v{self.edition}__REVIEW.md")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def write_report(self):
+        report_path = self.repo / self.report_rel
+        dump(report_path, self.report)
+        manifest = build.release_statement("scholarly_report", self.report_id, self.edition,
+                                           release_safety.sha256(report_path.read_bytes()))
+        (self.repo / self.manifest_rel).parent.mkdir(parents=True, exist_ok=True)
+        (self.repo / self.manifest_rel).write_bytes(manifest)
+
+    def changes(self):
+        return [("A", self.report_rel), ("A", self.manifest_rel)]
+
+    def write_private_review(self):
+        report_bytes = (self.repo / self.report_rel).read_bytes()
+        manifest_bytes = (self.repo / self.manifest_rel).read_bytes()
+        case_rel = f"content/published/records/{self.case_id}/v{self.case_version}.json"
+        case_bytes = (self.repo / case_rel).read_bytes()
+        review = {
+            "control_schema": 1,
+            "report_id": self.report_id,
+            "edition": self.edition,
+            "metadata_sha256": release_safety.sha256(report_bytes),
+            "manifest_sha256": release_safety.sha256(manifest_bytes),
+            "case_id": self.case_id,
+            "case_version": self.case_version,
+            "case_sha256": release_safety.sha256(case_bytes),
+            "note_path": self.note_path,
+            "note_sha256": release_safety.sha256(self.pdf),
+            "review_status": "pass",
+            "reviewed_at": "2026-12-02",
+            "reviewer": "synthetic reviewer",
+            "review_effort": "medium",
+        }
+        path = self.control / self.review_rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(marker_note(release_safety.SCHOLARLY_REPORT_REVIEW_MARKER, review), encoding="utf-8")
+        return review
+
+    def test_report_can_publish_against_an_existing_case_and_note(self):
+        accepted = release_safety.check_public_change_set(self.repo, self.changes())
+        self.assertEqual(set(accepted), {self.report_rel, self.manifest_rel})
+
+
+    def _as_v2(self, access):
+        report = {"schema": 2, "case_id": self.case_id, "case_version": self.case_version,
+                  "note_path": self.note_path, "title": "Synthetic scholarly report",
+                  "disposition": "report", "authors": ["As Stated"],
+                  "author_basis": "release_author_attribution", "access": access,
+                  "printed_edition": "1.0", "issued_on": "2026-12-02",
+                  "public_release_date": "2026-12-02", "pdf_sha256": release_safety.sha256(self.pdf)}
+        if access == "author_abstract":
+            report.update({"abstract_basis": "verbatim_pdf",
+                           "abstract": "This synthetic author abstract contains enough words to validate the schema and the report access route."})
+        elif access == "full_text_html":
+            fragment = "<article><p>Complete synthetic report text.</p></article>"
+            report.update({"full_text_html": fragment,
+                           "full_text_sha256": release_safety.sha256(fragment.encode("utf-8"))})
+        self.report = report
+        self.write_report()
+
+    def test_schema_v2_accepts_each_supported_access_route(self):
+        for access in ("author_abstract", "full_text_pdf", "full_text_html"):
+            with self.subTest(access=access):
+                self._as_v2(access)
+                accepted = release_safety.check_public_change_set(self.repo, self.changes())
+                self.assertEqual(set(accepted), {self.report_rel, self.manifest_rel})
+
+    def test_schema_v2_rejects_stale_hash_missing_access_and_forbidden_abstract(self):
+        self._as_v2("full_text_html")
+        self.report["full_text_sha256"] = "0" * 64
+        self.write_report()
+        with self.assertRaisesRegex(release_safety.GuardError, "full-text HTML is missing, stale or active"):
+            release_safety.check_public_change_set(self.repo, self.changes())
+        self._as_v2("full_text_pdf")
+        self.report.pop("access")
+        self.write_report()
+        with self.assertRaisesRegex(release_safety.GuardError, "unknown or missing fields"):
+            release_safety.check_public_change_set(self.repo, self.changes())
+        self._as_v2("full_text_pdf")
+        self.report["abstract"] = "This abstract must not be present on a direct PDF route."
+        self.write_report()
+        with self.assertRaisesRegex(release_safety.GuardError, "non-abstract route cannot claim an abstract"):
+            release_safety.check_public_change_set(self.repo, self.changes())
+
+    def test_report_pdf_hash_must_match_the_bound_case_version(self):
+        self.pdf_path.write_bytes(self.pdf + b"changed")
+        with self.assertRaisesRegex(release_safety.GuardError, "does not match the exact note hash"):
+            release_safety.check_public_change_set(self.repo, self.changes())
+
+    def test_report_manifest_must_bind_exact_metadata_bytes(self):
+        (self.repo / self.manifest_rel).write_text("incorrect manifest\n", encoding="utf-8")
+        with self.assertRaisesRegex(release_safety.GuardError, "does not match its immutable metadata bytes"):
+            release_safety.check_public_change_set(self.repo, self.changes())
+
+    def test_unrecognized_metadata_fields_are_rejected(self):
+        self.report["private_path"] = "not-public"
+        self.write_report()
+        with self.assertRaisesRegex(release_safety.GuardError, "unknown, missing or oversized fields"):
+            release_safety.check_public_change_set(self.repo, self.changes())
+
+    def test_new_report_requires_a_private_hash_bound_review(self):
+        with self.assertRaisesRegex(release_safety.GuardError, "expected one private scholarly-report review"):
+            release_safety.validate_new_scholarly_report(self.repo, self.control, self.report_id, self.edition)
+        self.write_private_review()
+        found = release_safety.validate_new_scholarly_report(
+            self.repo, self.control, self.report_id, self.edition)
+        self.assertEqual(found, self.review_rel)
+
+    def test_additive_rendition_requires_exact_manifest_companion_pdf_and_review_hashes(self):
+        html = '<div class="report-fulltext-rendered"><p>Complete report text and references.</p></div>'
+        rendition_rel = f"content/published/scholarly_report_renditions/{self.report_id}/v{self.edition}.json"
+        manifest_rel = f"content/published/releases/scholarly_report_rendition__{self.report_id}__{self.edition}.txt"
+        companion_path = self.repo / self.report_rel
+        companion_bytes = companion_path.read_bytes()
+        rendition = {"schema": 1, "companion_sha256": release_safety.sha256(companion_bytes),
+                     "pdf_sha256": release_safety.sha256(self.pdf), "full_text_html": html,
+                     "full_text_sha256": release_safety.sha256(html.encode("utf-8"))}
+        rendition_path = self.repo / rendition_rel
+        dump(rendition_path, rendition)
+        manifest_path = self.repo / manifest_rel
+        manifest_path.parent.mkdir(parents=True, exist_ok=True)
+        manifest_path.write_bytes(build.release_statement("scholarly_report_rendition", self.report_id,
+                                                           self.edition, release_safety.sha256(rendition_path.read_bytes())))
+        with self.assertRaisesRegex(release_safety.GuardError, "release manifests must be added together"):
+            release_safety.check_public_change_set(self.repo, [("A", rendition_rel)])
+        accepted = release_safety.check_public_change_set(self.repo, [("A", rendition_rel), ("A", manifest_rel)])
+        self.assertEqual(set(accepted), {rendition_rel, manifest_rel})
+        with self.assertRaisesRegex(release_safety.GuardError, "expected one private hash-bound scholarly-report rendition review"):
+            release_safety.validate_new_scholarly_report_rendition(self.repo, self.control,
+                                                                   self.report_id, self.edition)
+        rendition_bytes = rendition_path.read_bytes()
+        review = {"control_schema": 1, "report_id": self.report_id, "edition": self.edition,
+                  "rendition_sha256": release_safety.sha256(rendition_bytes),
+                  "manifest_sha256": release_safety.sha256(manifest_path.read_bytes()),
+                  "companion_sha256": release_safety.sha256(companion_bytes),
+                  "pdf_sha256": release_safety.sha256(self.pdf),
+                  "full_text_sha256": rendition["full_text_sha256"], "review_status": "pass",
+                  "reviewed_at": "2026-12-02", "reviewer": "synthetic reviewer", "review_effort": "medium"}
+        review_rel = (f"04_Publication/Release_Records/2026-12-02__SCHOLARLY_REPORT_RENDITION__"
+                      f"{self.report_id}__v{self.edition}__REVIEW.md")
+        unrelated = self.control / "04_Publication/Release_Records/Historical/old-note.md"
+        unrelated.parent.mkdir(parents=True, exist_ok=True)
+        unrelated.write_text("Unrelated archival note.\n", encoding="utf-8")
+        review_path = self.control / review_rel
+        review_path.parent.mkdir(parents=True, exist_ok=True)
+        review_path.write_text(marker_note(release_safety.SCHOLARLY_REPORT_RENDITION_REVIEW_MARKER, review),
+                               encoding="utf-8")
+        self.assertEqual(release_safety.validate_new_scholarly_report_rendition(
+            self.repo, self.control, self.report_id, self.edition), review_rel)
+        review["full_text_sha256"] = "0" * 64
+        review_path.write_text(marker_note(release_safety.SCHOLARLY_REPORT_RENDITION_REVIEW_MARKER, review),
+                               encoding="utf-8")
+        with self.assertRaisesRegex(release_safety.GuardError, "does not bind exact artifact hashes"):
+            release_safety.validate_new_scholarly_report_rendition(self.repo, self.control,
+                                                                   self.report_id, self.edition)
+
+    def test_additive_rendition_rejects_companion_with_inline_full_text_before_review_lookup(self):
+        self._as_v2("full_text_html")
+        rendition_rel = f"content/published/scholarly_report_renditions/{self.report_id}/v{self.edition}.json"
+        manifest_rel = f"content/published/releases/scholarly_report_rendition__{self.report_id}__{self.edition}.txt"
+        companion_bytes = (self.repo / self.report_rel).read_bytes()
+        html = '<div class="report-fulltext-rendered"><p>Competing body.</p></div>'
+        rendition = {"schema": 1, "companion_sha256": release_safety.sha256(companion_bytes),
+                     "pdf_sha256": release_safety.sha256(self.pdf), "full_text_html": html,
+                     "full_text_sha256": release_safety.sha256(html.encode("utf-8"))}
+        rendition_path = self.repo / rendition_rel
+        dump(rendition_path, rendition)
+        manifest_path = self.repo / manifest_rel
+        manifest_path.parent.mkdir(parents=True, exist_ok=True)
+        manifest_path.write_bytes(build.release_statement("scholarly_report_rendition", self.report_id,
+                                                           self.edition, release_safety.sha256(rendition_path.read_bytes())))
+        with self.assertRaisesRegex(release_safety.GuardError, "already contains inline full text"):
+            release_safety.check_public_change_set(self.repo, [("A", rendition_rel), ("A", manifest_rel)])
+        with self.assertRaisesRegex(release_safety.GuardError, "already contains inline full text"):
+            release_safety.validate_new_scholarly_report_rendition(self.repo, self.control,
+                                                                   self.report_id, self.edition)
+
+    def test_private_review_is_bound_to_exact_report_source_bytes(self):
+        review = self.write_private_review()
+        review["metadata_sha256"] = "0" * 64
+        path = self.control / self.review_rel
+        path.write_text(marker_note(release_safety.SCHOLARLY_REPORT_REVIEW_MARKER, review), encoding="utf-8")
+        with self.assertRaisesRegex(release_safety.GuardError, "does not bind the exact metadata"):
+            release_safety.validate_new_scholarly_report(self.repo, self.control, self.report_id, self.edition)
+
+    def test_private_review_addendum_uses_existing_release_record_freshness_inventory(self):
+        self.write_private_review()
+        release_safety.validate_release_control_freshness(
+            self.control, {"release_records_inventory": []}, [], None, [self.review_rel])
+        with self.assertRaisesRegex(release_safety.GuardError, "changes do not match"):
+            release_safety.validate_release_control_freshness(
+                self.control, {"release_records_inventory": []}, [])
+
+    def test_later_edition_requires_the_prior_immutable_report_edition(self):
+        new_edition = "1.1"
+        new_note_path = "technical-notes/synthetic-note/v1.1.pdf"
+        new_pdf = b"%PDF-1.4\nSynthetic revised note bytes.\n"
+        pdf_path = self.repo / "content/published/files" / new_note_path
+        pdf_path.parent.mkdir(parents=True, exist_ok=True)
+        pdf_path.write_bytes(new_pdf)
+        record = {"public_id": self.case_id, "version": "1.1", "status": "published",
+                  "technical_notes": [{"version": new_edition, "path": new_note_path,
+                                       "sha256": release_safety.sha256(new_pdf)}]}
+        dump(self.repo / "content/published/records" / self.case_id / "v1.1.json", record)
+        self.report.update({"case_version": "1.1", "note_path": new_note_path,
+                            "supersedes_report_edition": "1.0", "title": "Synthetic scholarly report, revised"})
+        self.edition = new_edition
+        self.report_rel = f"content/published/scholarly_reports/{self.report_id}/v{new_edition}.json"
+        self.manifest_rel = f"content/published/releases/scholarly_report__{self.report_id}__{new_edition}.txt"
+        self.write_report()
+        accepted = release_safety.check_public_change_set(self.repo, self.changes())
+        self.assertEqual(set(accepted), {self.report_rel, self.manifest_rel})
+
+
+LIVE_AUDIT_SCRIPT = Path(r"C:\Users\serge\Dropbox\research (selective sync conflict)\As Stated\05_Website\Deployment\live_site_audit.py")
+
+
+@unittest.skipUnless(LIVE_AUDIT_SCRIPT.is_file(), "private live-site audit is not installed on this machine")
+class LiveScholarlyAuditTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp(prefix="scholar_audit_"))
+        cls.audit_spec = importlib.util.spec_from_file_location("live_site_audit", LIVE_AUDIT_SCRIPT)
+        cls.audit = importlib.util.module_from_spec(cls.audit_spec)
+        cls.audit_spec.loader.exec_module(cls.audit)
+        _site, _content, cls.output = build.build(None, cls.tmp / "site", pretty=True, root=ROOT)
+
+    @classmethod
+    def tearDownClass(cls):
+        def clear_readonly(func, path, exc):
+            os.chmod(path, stat.S_IWRITE | stat.S_IREAD)
+            func(path)
+        shutil.rmtree(cls.tmp, onexc=clear_readonly)
+
+    class MutatedSource:
+        def __init__(self, base, path, old, new, replace_last=False):
+            self.base, self.path, self.old, self.new, self.replace_last = base, path, old, new, replace_last
+
+        def get(self, path):
+            status, body = self.base.get(path)
+            if path == self.path and status == 200:
+                at = body.rfind(self.old) if self.replace_last else body.find(self.old)
+                if at >= 0:
+                    body = body[:at] + self.new + body[at + len(self.old):]
+            return status, body
+
+    def test_removed_author_abstract_is_detected_in_visible_body(self):
+        report = json.loads((ROOT / "content/published/scholarly_reports/alpha-core-nonemptiness/v1.1.json").read_text(encoding="utf-8"))
+        phrase = b"Basile and Scalzo (2020) state"
+        path = "technical-notes/alpha-core-nonemptiness/v1.1.html"
+        source = self.MutatedSource(self.audit.Local(self.output), path, phrase, b"Abstract removed", True)
+        findings = self.audit.audit_scholarly_reports(source, ROOT)
+        self.assertTrue(any("author abstract is absent from visible page text" in item for item in findings), findings)
+
+    def test_changed_generated_reference_doi_is_detected(self):
+        path = "technical-notes/agentmixer/v1.1.html"
+        old, new = b"doi:10.1609/aaai.v39i17.34048", b"doi:10.1609/aaai.v39i17.99999"
+        source = self.MutatedSource(self.audit.Local(self.output), path, old, new, True)
+        findings = self.audit.audit_scholarly_reports(source, ROOT)
+        self.assertTrue(any("generated References citation differs" in item for item in findings), findings)
+
+    def test_baseline_uses_committed_pdf_bytes_and_rejects_a_mismatch(self):
+        state, _inventory = self.audit._validated_baseline_inventory(ROOT)
+        path = "technical-notes/tecp-candidate-pooling/v1.0.pdf"
+        base = self.audit.Local(self.output)
+        status, pdf = base.get(path)
+        self.assertEqual(status, 200)
+        source = self.MutatedSource(base, path, pdf, pdf + b"tampered")
+        findings = self.audit.audit_scholarly_reports(source, ROOT, baseline=True, baseline_state=state)
+        self.assertTrue(any("live PDF bytes differ from exact bound source PDF" in item for item in findings), findings)
+
+    def test_baseline_rejects_tampered_report_title_metadata(self):
+        state, _inventory = self.audit._validated_baseline_inventory(ROOT)
+        path = "technical-notes/tecp-candidate-pooling/"
+        base = self.audit.Local(self.output)
+        status, body = base.get(path)
+        self.assertEqual(status, 200)
+        injected = (b'<meta name="citation_title" content="Tampered baseline title">'
+                    b'<meta name="citation_author" content="As Stated">'
+                    b'<meta name="citation_publication_date" content="2026/11/30">'
+                    b'<meta name="citation_pdf_url" content="https://as-stated.github.io/technical-notes/tecp-candidate-pooling/v1.0.pdf">'
+                    b'<link rel="canonical" href="https://as-stated.github.io/technical-notes/tecp-candidate-pooling/">')
+        body = body.replace(b"</head>", injected + b"</head>", 1)
+        class InjectedPage:
+            def get(_self, requested):
+                return (200, body) if requested == path else base.get(requested)
+        findings = self.audit.audit_scholarly_reports(InjectedPage(), ROOT, baseline=True, baseline_state=state)
+        self.assertTrue(any("citation title differs from report metadata" in item for item in findings), findings)
+
+    def _tecp_baseline_fixture(self, *, companion=False, alias_status=404, alias_in_sitemap=False,
+                               tamper_pdf=False, tamper_title=False, missing_robot_rule=None):
+        repo = Path(tempfile.mkdtemp(prefix="tecp_baseline_", dir=self.tmp))
+        subprocess.run(["git", "init", "-b", "main"], cwd=repo, check=True, capture_output=True)
+        (repo / ".gitattributes").write_text("*.pdf binary\n", encoding="utf-8")
+        subprocess.run(["git", "config", "user.email", "audit-test@example.invalid"], cwd=repo, check=True, capture_output=True)
+        subprocess.run(["git", "config", "user.name", "Audit Test"], cwd=repo, check=True, capture_output=True)
+        report_id, case_id, case_version = "tecp-candidate-pooling", "TA-2026-024", "1.0"
+        note_path = "technical-notes/tecp-candidate-pooling/v1.0.pdf"
+        title = "Question-level coverage and candidate pooling in TECP"
+        summary = "The released report records a scoped result about candidate pooling and question-level coverage."
+        pdf = b"%PDF-1.4\nSynthetic historical TECP PDF fixture.\n%%EOF\n"
+        case = {"public_id": case_id, "version": case_version, "status": "published",
+                "technical_notes": [{"version": "1.0", "path": note_path,
+                                     "creator": "As Stated", "date": "2026-11-30",
+                                     "sha256": release_safety.sha256(pdf)}]}
+        case_path = repo / "content/published/records" / case_id / f"v{case_version}.json"
+        dump(case_path, case)
+        note_file = repo / "content/published/files" / note_path
+        note_file.parent.mkdir(parents=True, exist_ok=True)
+        note_file.write_bytes(pdf)
+        if companion:
+            report = {"schema": 2, "disposition": "report", "case_id": case_id,
+                      "case_version": case_version, "note_path": note_path, "title": title,
+                      "authors": ["As Stated"], "access": "full_text_pdf",
+                      "public_release_date": "2026-11-30", "pdf_sha256": release_safety.sha256(pdf)}
+            dump(repo / "content/published/scholarly_reports" / report_id / "v1.0.json", report)
+        else:
+            dump(repo / "site.json", {"scholarly_reports": [{"case": case_id,
+                 "record_version": case_version, "note_path": note_path,
+                 "note_sha256": release_safety.sha256(pdf), "title": title, "abstract": summary}]})
+        subprocess.run(["git", "add", "."], cwd=repo, check=True, capture_output=True)
+        subprocess.run(["git", "commit", "-m", "synthetic TECP audit baseline"], cwd=repo,
+                       check=True, capture_output=True)
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, check=True,
+                                capture_output=True, text=True).stdout.strip()
+        root_route = "technical-notes/tecp-candidate-pooling/"
+        alias_route = "technical-notes/tecp-candidate-pooling/v1.0.html"
+        pdf_url = "https://as-stated.github.io/" + note_path
+        route_url = "https://as-stated.github.io/" + root_route
+        if companion:
+            page = ('<head><meta name="robots" content="noindex,follow"></head><body>'
+                    f'<h1>{title}</h1><a href="/{note_path}">PDF</a></body>').encode()
+        else:
+            page_title = "Tampered title" if tamper_title else title
+            page = (f'<head><meta name="citation_title" content="{page_title}">'
+                    '<meta name="citation_author" content="As Stated">'
+                    '<meta name="citation_publication_date" content="2026/11/30">'
+                    f'<meta name="citation_pdf_url" content="{pdf_url}">'
+                    f'<link rel="canonical" href="{route_url}"></head>'
+                    f'<body><h1>{title}</h1><p>{summary}</p></body>').encode()
+        sitemap_urls = [pdf_url] if companion else [route_url, pdf_url]
+        if alias_in_sitemap:
+            sitemap_urls.append("https://as-stated.github.io/" + alias_route)
+        sitemap = ("<urlset>" + "".join(f"<loc>{url}</loc>" for url in sitemap_urls) + "</urlset>").encode()
+        robot_rules = (["User-agent: *", "Disallow: /technical-notes/",
+                        "Allow: /technical-notes/tecp-candidate-pooling/$",
+                        "Allow: /technical-notes/tecp-candidate-pooling/v1.0.html$",
+                        f"Allow: /{note_path}"] if companion else
+                       ["User-agent: *", "Disallow: /technical-notes/"])
+        if missing_robot_rule:
+            robot_rules = [line for line in robot_rules if line != missing_robot_rule]
+        robots = ("\n".join(robot_rules) + "\n").encode()
+        class Source:
+            def get(_self, path):
+                if path == "sitemap.xml":
+                    return 200, sitemap
+                if path == "robots.txt":
+                    return 200, robots
+                if path == root_route:
+                    return 200, page
+                if path == note_path:
+                    return 200, pdf + (b"tampered" if tamper_pdf else b"")
+                if path == alias_route and alias_status == 200:
+                    return 200, b'<meta name="robots" content="noindex,follow"><a href="v1.0.pdf">PDF</a>'
+                return 404, b""
+        return repo, Source(), {"source_commit": commit}
+
+    def test_legacy_site_json_baseline_passes_when_compatibility_alias_is_404(self):
+        repo, source, state = self._tecp_baseline_fixture()
+        self.assertEqual(self.audit.audit_scholarly_reports(source, repo, baseline=True, baseline_state=state), [])
+
+    def test_legacy_site_json_baseline_still_rejects_corrupt_root_or_pdf(self):
+        for kwargs, expected in [({"tamper_title": True}, "citation title differs"),
+                                 ({"tamper_pdf": True}, "live PDF bytes differ")]:
+            with self.subTest(expected=expected):
+                repo, source, state = self._tecp_baseline_fixture(**kwargs)
+                findings = self.audit.audit_scholarly_reports(source, repo, baseline=True, baseline_state=state)
+                self.assertTrue(any(expected in item for item in findings), findings)
+
+    def test_companion_baseline_requires_noindex_compatibility_alias_outside_sitemap(self):
+        repo, missing_alias, state = self._tecp_baseline_fixture(companion=True)
+        findings = self.audit.audit_scholarly_reports(missing_alias, repo, baseline=True, baseline_state=state)
+        self.assertTrue(any("compatibility alias must be noindex" in item for item in findings), findings)
+        repo, good_alias, state = self._tecp_baseline_fixture(companion=True, alias_status=200)
+        self.assertEqual(self.audit.audit_scholarly_reports(good_alias, repo, baseline=True, baseline_state=state), [])
+        repo, missing_rule, state = self._tecp_baseline_fixture(
+            companion=True, alias_status=200,
+            missing_robot_rule="Allow: /technical-notes/tecp-candidate-pooling/$")
+        findings = self.audit.audit_scholarly_reports(missing_rule, repo, baseline=True, baseline_state=state)
+        self.assertTrue(any("missing Google crawl exception" in item for item in findings), findings)
+        repo, indexed_alias, state = self._tecp_baseline_fixture(companion=True, alias_status=200,
+                                                                 alias_in_sitemap=True)
+        findings = self.audit.audit_scholarly_reports(indexed_alias, repo, baseline=True, baseline_state=state)
+        self.assertTrue(any("compatibility alias must not appear in sitemap" in item for item in findings), findings)
+
+    def test_baseline_uses_committed_renderer_while_candidate_uses_current_renderer(self):
+        repo = Path(tempfile.mkdtemp(prefix="renderer_baseline_", dir=self.tmp))
+        subprocess.run(["git", "init", "-b", "main"], cwd=repo, check=True, capture_output=True)
+        (repo / ".gitattributes").write_text("*.pdf binary\n", encoding="utf-8")
+        subprocess.run(["git", "config", "user.email", "audit-test@example.invalid"], cwd=repo, check=True, capture_output=True)
+        subprocess.run(["git", "config", "user.name", "Audit Test"], cwd=repo, check=True, capture_output=True)
+        old_renderer = '''
+def render_fulltext_fragment(fragment): return fragment + '<!-- old renderer wrapper -->'
+def citation_line(work, issue=None):
+    issue = issue if issue is not None else work.get('issue')
+    issue_text = '(' + str(issue) + ')' if issue else ''
+    pages = ', ' + work['pages'] if work.get('pages') else ''
+    return f"{', '.join(work['authors'])} ({work['year']}). {work['title']}. {work['venue']} {work.get('volume','')}{issue_text}{pages}."
+def source_html(site, work): return f'<a class="mono" href="https://doi.org/{work["doi"]}">doi:{work["doi"]}</a>'
+'''
+        (repo / "build.py").write_text(old_renderer, encoding="utf-8")
+        report_id, edition, case_id, case_version = "synthetic-renderer-report", "1.0", "TA-2026-990", "1.0"
+        note_path = "technical-notes/synthetic-renderer-report/v1.0.pdf"
+        route = "technical-notes/synthetic-renderer-report/v1.0.html"
+        fragment = '<div class="report-fulltext-rendered"><p>Complete text with equation x = 2.</p></div>'
+        case_work = {"authors": ["A. Author"], "title": "Source paper", "venue": "Journal",
+                     "year": 2026, "volume": "12", "issue": "3", "pages": "20–30",
+                     "doi": "10.1234/example"}
+        pdf = b"%PDF-1.4\nSynthetic renderer baseline PDF.\n%%EOF\n"
+        case = {"public_id": case_id, "version": case_version, "work": case_work,
+                "technical_notes": [{"path": note_path, "version": edition, "creator": "As Stated",
+                                     "date": "2026-12-02", "sha256": release_safety.sha256(pdf)}]}
+        report = {"schema": 2, "disposition": "report", "case_id": case_id,
+                  "case_version": case_version, "note_path": note_path, "title": "Synthetic renderer report",
+                  "authors": ["As Stated"], "access": "full_text_html", "public_release_date": "2026-12-02",
+                  "reference_issue": "3", "full_text_html": fragment,
+                  "full_text_sha256": release_safety.sha256(fragment.encode("utf-8")),
+                  "pdf_sha256": release_safety.sha256(pdf)}
+        dump(repo / "content/published/records" / case_id / f"v{case_version}.json", case)
+        report_path = repo / "content/published/scholarly_reports" / report_id / f"v{edition}.json"
+        dump(report_path, report)
+        pdf_path = repo / "content/published/files" / note_path
+        pdf_path.parent.mkdir(parents=True, exist_ok=True)
+        pdf_path.write_bytes(pdf)
+        subprocess.run(["git", "add", "."], cwd=repo, check=True, capture_output=True)
+        subprocess.run(["git", "commit", "-m", "synthetic renderer baseline"], cwd=repo, check=True, capture_output=True)
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, check=True,
+                                capture_output=True, text=True).stdout.strip()
+
+        def report_page(rendered_fragment, citation_builder, source_builder):
+            citation = citation_builder(case_work, "3")
+            expected_reference = html.escape(citation) + " " + source_builder(None, case_work)
+            return (f'<head><meta name="citation_title" content="Synthetic renderer report">'
+                    '<meta name="citation_author" content="As Stated">'
+                    '<meta name="citation_publication_date" content="2026/12/02">'
+                    f'<meta name="citation_pdf_url" content="https://as-stated.github.io/{note_path}">'
+                    f'<link rel="canonical" href="https://as-stated.github.io/{route}"></head>'
+                    f'<body><section class="report-full-text"><h2>Full text</h2>{rendered_fragment}'
+                    f'</section><section class="report-section"><h2>References</h2>'
+                    f'<ol><li>{expected_reference}</li></ol></section></body>').encode()
+
+        class Source:
+            def __init__(self, page, pdf_bytes=pdf):
+                self.page, self.pdf_bytes = page, pdf_bytes
+            def get(self, path):
+                if path == route:
+                    return 200, self.page
+                if path == note_path:
+                    return 200, self.pdf_bytes
+                if path == "sitemap.xml":
+                    return 200, (f'<urlset><loc>https://as-stated.github.io/{route}</loc>'
+                                 f'<loc>https://as-stated.github.io/{note_path}</loc></urlset>').encode()
+                if path == "robots.txt":
+                    return 200, f"User-agent: *\nAllow: /{route}\nAllow: /{note_path}\n".encode()
+                return 404, b""
+
+        old_build = repo / "build.py"
+        old_module = importlib.util.spec_from_file_location("old_snapshot_build", old_build)
+        old = importlib.util.module_from_spec(old_module)
+        old_module.loader.exec_module(old)
+        old_page = report_page(old.render_fulltext_fragment(fragment), old.citation_line, old.source_html)
+        old_source = Source(old_page)
+        self.assertEqual(self.audit.audit_scholarly_reports(
+            old_source, repo, baseline=True, baseline_state={"source_commit": commit}), [])
+
+        current_page = report_page(build.render_fulltext_fragment(fragment), build.citation_line, build.source_html)
+        current_source = Source(current_page)
+        self.assertEqual(self.audit.audit_scholarly_reports(current_source, repo, baseline=False), [])
+        mismatch = self.audit.audit_scholarly_reports(old_source, repo, baseline=False)
+        self.assertTrue(any("full-text HTML is absent or differs" in item for item in mismatch), mismatch)
+        semantic_tamper = Source(old_page.replace(b"Complete text with equation", b"Changed text with equation"))
+        mismatch = self.audit.audit_scholarly_reports(
+            semantic_tamper, repo, baseline=True, baseline_state={"source_commit": commit})
+        self.assertTrue(any("full-text HTML is absent or differs" in item for item in mismatch), mismatch)
+        pdf_tamper = Source(old_page, pdf + b"tampered")
+        mismatch = self.audit.audit_scholarly_reports(
+            pdf_tamper, repo, baseline=True, baseline_state={"source_commit": commit})
+        self.assertTrue(any("live PDF bytes differ" in item for item in mismatch), mismatch)
+
+    def test_candidate_audit_routes_scop_v3_inline_correction_to_versioned_html(self):
+        repo = Path(tempfile.mkdtemp(prefix="scop_v3_audit_", dir=self.tmp))
+        report_id, edition = "scop-lower-fcr-bound", "3.0"
+        case_id, case_version = "TA-2026-016", "1.4"
+        note_path = f"technical-notes/{report_id}/v{edition}.pdf"
+        route = f"technical-notes/{report_id}/v{edition}.html"
+        fragment = '<div class="report-fulltext-rendered"><p>Third edition body, with complete scope.</p></div>'
+        pdf = b"%PDF-1.4\nSynthetic SCOP v3 PDF.\n%%EOF\n"
+        work = {"authors": ["A. Author"], "title": "SCOP source paper", "venue": "Biometrika",
+                "year": 2024, "volume": "111", "pages": "727–742", "doi": "10.1093/biomet/asae010"}
+        case = {"public_id": case_id, "version": case_version, "work": work,
+                "technical_notes": [{"path": note_path, "version": edition, "creator": "As Stated",
+                                     "date": "2026-12-03", "sha256": release_safety.sha256(pdf)}]}
+        dump(repo / "content/published/records" / case_id / f"v{case_version}.json", case)
+        report = {"schema": 2, "disposition": "correction", "case_id": case_id,
+                  "case_version": case_version, "note_path": note_path, "title": "SCOP v3 correction",
+                  "authors": ["As Stated"], "access": "full_text_html", "public_release_date": "2026-12-03",
+                  "pdf_sha256": release_safety.sha256(pdf), "full_text_html": fragment,
+                  "full_text_sha256": release_safety.sha256(fragment.encode("utf-8")),
+                  "supersedes_report_edition": "2.0"}
+        dump(repo / "content/published/scholarly_reports" / report_id / f"v{edition}.json", report)
+        pdf_file = repo / "content/published/files" / note_path
+        pdf_file.parent.mkdir(parents=True, exist_ok=True)
+        pdf_file.write_bytes(pdf)
+        rendered = build.render_fulltext_fragment(fragment)
+        expected_citation = html.escape(build.citation_line(work)) + " " + build.source_html(None, work)
+        page = (f'<head><meta name="citation_title" content="{report["title"]}">'
+                '<meta name="citation_author" content="As Stated">'
+                '<meta name="citation_publication_date" content="2026/12/03">'
+                f'<meta name="citation_pdf_url" content="https://as-stated.github.io/{note_path}">'
+                f'<link rel="canonical" href="https://as-stated.github.io/{route}"></head>'
+                f'<body><section class="report-full-text"><h2>Full text</h2>{rendered}</section>'
+                f'<section class="report-section"><h2>References</h2><ol><li>{expected_citation}</li></ol></section></body>').encode()
+        class Source:
+            def __init__(self):
+                self.requested = []
+            def get(_self, path):
+                _self.requested.append(path)
+                if path == route:
+                    return 200, page
+                if path == note_path:
+                    return 200, pdf
+                if path == "sitemap.xml":
+                    return 200, (f'<urlset><loc>https://as-stated.github.io/{route}</loc>'
+                                 f'<loc>https://as-stated.github.io/{note_path}</loc></urlset>').encode()
+                if path == "robots.txt":
+                    return 200, f"User-agent: *\nAllow: /{route}\nAllow: /{note_path}\n".encode()
+                return 404, b""
+        source = Source()
+        self.assertEqual(self.audit.audit_scholarly_reports(source, repo, baseline=False), [])
+        self.assertIn(route, source.requested)
+        self.assertNotIn(f"technical-notes/{report_id}/", source.requested)
+        self.assertFalse((repo / "content/published/scholarly_report_renditions" / report_id / "v3.0.json").exists())
 
 if __name__ == "__main__":
     unittest.main()

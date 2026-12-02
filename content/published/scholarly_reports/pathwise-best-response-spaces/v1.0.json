@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "case_id": "TA-2026-028",
+  "case_version": "1.0",
+  "note_path": "technical-notes/pathwise-best-response-spaces/v1.0.pdf",
+  "title": "Pathwise best responses and equilibrium products",
+  "abstract": "Two separate finite repeated games refute distinct claims about best-response spaces. A permitted constant best-response path leaves both limiting marginal sets equal to their full simplexes; their product contains a non-equilibrium profile, while preserving the intersection/limit assertion. In a pure coordination game, sequential updates expand and later change one player’s best-response set, refuting monotone shrinking and finite stability. The report does not challenge realized profiles after the initial coordination sweep or generalize to stochastic-game convergence.",
+  "reference_issue": "12"
+}

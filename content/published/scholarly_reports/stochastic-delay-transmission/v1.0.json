@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-021",
+  "case_id": "TA-2026-021",
+  "case_version": "1.1",
+  "note_path": "technical-notes/stochastic-delay-transmission/v1.0.pdf",
+  "title": "Gaussian Denominators Do Not Preserve Positivity",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "release_author_attribution",
+  "printed_edition": "1",
+  "issued_on": "2026-11-27",
+  "public_release_date": "2026-11-27",
+  "access": "full_text_html",
+  "full_text_html": "<div class=\"report-fulltext-rendered\"><style>.report-fulltext-rendered { font-family: serif; line-height: 1.55; }\n.report-fulltext-rendered h1 { font-size: 1.65em; line-height: 1.2; }\n.report-fulltext-rendered h2 { font-size: 1.25em; margin-top: 1.5em; }\n.report-fulltext-rendered .math-display { text-align: center; margin: 1em 0; font-family: serif; }\n.report-fulltext-rendered .source-citation { font-style: italic; }\n.report-fulltext-rendered img { max-width:100%; height:auto; }</style><p><strong>AS STATED TECHNICAL NOTE</strong></p><h1>Gaussian Denominators Do Not Preserve Positivity</h1><p class=\"source-citation\">Raza et al., Stochastic Delay Modelling of Streptococcal Transmission: Stability Analysis and Dynamically Consistent Numerical Schemes, IET Systems Biology 20(1) (2026), e70086. doi:10.1049/syb2.70086.</p>\n<p><strong>Finding.</strong> Under the paper’s stated Gaussian increment law, equation (15) does not preserve nonnegativity or the region Γ almost surely. Theorem 10 and Theorem 11 are false as stated.</p>\n<h2>Negative state with nonzero probability</h2>\n<p>Use the constant nonnegative history</p>\n<p class=\"math-display\">(S<sub>k</sub>, I<sub>k</sub>, C<sub>k</sub>, A<sub>k</sub>) = (0, 0, 0, 1)</p>\n<p>over all required delay indices. With the paper’s Λ = μ = 0.5, γ₂ = 0.08, and σ₁ = 0.05, the first susceptible update is</p>\n<p class=\"math-display\">S₁ = 0.58h / (1 + 0.5h − 0.05ΔB₁,₀), &nbsp; ΔB₁,₀ ∼ N(0, h).</p>\n<p>For every h &gt; 0, the event</p>\n<p class=\"math-display\">ΔB₁,₀ &gt; (1 + 0.5h) / 0.05</p>\n<p>has probability</p>\n<p class=\"math-display\">1 − Φ((1 + 0.5h) / (0.05√h)) &gt; 0</p>\n<p>and makes S₁ &lt; 0. At h = 0.01, the threshold is 201 standard deviations: extremely rare, but not impossible under the untruncated Gaussian law. Therefore equation (15) cannot guarantee nonnegativity pathwise or almost surely.</p>\n<h2>The population bound also fails</h2>\n<p>Here Γ = {(S, I, C, A) ∈ ℝ₊⁴ : S + I + C + A ≤ Λ/μ}, with Λ/μ = 1. Start from the constant boundary history (1, 0, 0, 0) ∈ Γ. Then</p>\n<p class=\"math-display\">S₁ = (1 + 0.5h) / (1 + 0.5h − 0.05ΔB₁,₀), &nbsp; I₁ = C₁ = A₁ = 0.</p>\n<p>For 0 &lt; ΔB₁,₀ &lt; (1 + 0.5h)/0.05, the denominator is positive but smaller than the numerator, so S₁ &gt; 1. For increments above that threshold, S₁ &lt; 0. Thus, except at the probability-zero denominator pole, every event ΔB₁,₀ &gt; 0 exits Γ. Its probability is exactly 1/2.</p>\n<h2>The deterministic update also exceeds the bound</h2>\n<p>Set the stochastic increments to zero and use the constant history (0, 0, 0, 1). At h = 0.01, equation (15) gives</p>\n<p class=\"math-display\">S₁ = 0.58h/(1 + 0.5h), &nbsp; A₁ = 1/(1 + 0.58h), &nbsp; I₁ = C₁ = 0.</p>\n<p>Therefore</p>\n<p class=\"math-display\">S₁ + A₁ − 1 = 0.0464h²/((1 + 0.5h)(1 + 0.58h)) = 4.5902917308 × 10⁻⁶ &gt; 0.</p>\n<p>This deterministic check shows that the claimed population invariance is not recovered merely by removing the Gaussian noise. A sufficiently small open neighborhood of zero increments still exits Γ, so the failure also occurs with positive probability at the stated step size.</p>\n<h2>Scope</h2>\n<p>The findings concern the discrete scheme (15) and Theorems 10–11. They do not show that every simulated trajectory is invalid, or address a modified scheme with bounded or truncated noise. Theorem 10’s failure comes from unbounded Gaussian denominators; Theorem 11’s population bound fails even for the zero-noise rational update.</p>\n</div>",
+  "full_text_sha256": "f6ff4e7f65f2f6e350c49e7330e33f94558163047785646d9eaa99352a8d6609",
+  "pdf_sha256": "7a13e8f5ee12643210c4fbc060175ae95322ebbd20106eaf2125877efd8c724b",
+  "reference_issue": "1"
+}

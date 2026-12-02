@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: rapid-gradient-null-update
+version: 1.0
+sha256: 94e36d072e3133848983924e105df37382e11808c0812633450f60f63d61ede7

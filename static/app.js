@@ -11,6 +11,14 @@
     var groups = Array.prototype.slice.call(index.querySelectorAll("tbody.ix-group"));
     var get = function (id) { return document.getElementById(id); };
     var q = get("f-text"), fam = get("f-fam"), status = get("f-status"), kind = get("f-kind"), track = get("f-track"), count = get("f-count");
+    var more = get("filter-more");
+    if (more && window.matchMedia) {
+      var compact = window.matchMedia("(max-width: 760px)");
+      var syncFilterDisclosure = function () { more.open = !compact.matches; };
+      syncFilterDisclosure();
+      if (compact.addEventListener) { compact.addEventListener("change", syncFilterDisclosure); }
+      else if (compact.addListener) { compact.addListener(syncFilterDisclosure); }
+    }
     var total = index.querySelectorAll("tr.ix-row").length;
     var apply = function () {
       var s = q.value.trim().toLowerCase();

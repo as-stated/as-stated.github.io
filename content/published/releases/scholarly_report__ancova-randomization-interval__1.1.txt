@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: ancova-randomization-interval
+version: 1.1
+sha256: 572f546b4e78157342ea0994f53ac523a36dae2517c393526a5b1edbc3178080

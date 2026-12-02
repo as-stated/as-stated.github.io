@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: paths-to-equilibrium
+version: 1.1
+sha256: e76087d854129f51c6ff9a7eb727f29876fbca51719c7a663a1f6c930ea7e7bd

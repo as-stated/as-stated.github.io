@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: pathwise-best-response-spaces
+version: 1.0
+sha256: ad077d1e765370f32d1086f415f1f909d3c0251f766ba3f64266608bc4e3f09f

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report_rendition
+id: scop-lower-fcr-bound
+version: 2.0
+sha256: fa3fb582340759d1b7ad0d2e6f080f542f9c48664700ab10c95bec580d3392a5

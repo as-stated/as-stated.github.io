@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: stochastic-delay-transmission
+version: 1.0
+sha256: 36a77abcfb5ea79caea6cbfe72a16a47a0864becaea70be4f72a2c09db75605d

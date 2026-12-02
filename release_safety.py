@@ -19,10 +19,18 @@ PUBLIC_HISTORY_BASELINE = "fe0c2c822a4d64fa9aa5661b30ae0732ce3b3790"
 HISTORICAL_MARKER = "ASSTATED_HISTORICAL_PUBLIC_STATE_V1"
 HISTORICAL_MARKER_FILE = "2026-11-25__HISTORICAL_PUBLIC_STATE_V1.json"
 CONTROL_MARKER = "ASSTATED_RELEASE_CONTROL_V1"
+SCHOLARLY_REPORT_REVIEW_MARKER = "ASSTATED_SCHOLARLY_REPORT_REVIEW_V1"
+SCHOLARLY_REPORT_RENDITION_REVIEW_MARKER = "ASSTATED_SCHOLARLY_REPORT_RENDITION_REVIEW_V1"
 DEPLOYMENT_MARKER = "ASSTATED_DEPLOYMENT_V1"
 OWNER_PUBLISH_MARKER = "ASSTATED_OWNER_PUBLISH_V1"
 OWNER_HOLD_MARKER = "ASSTATED_OWNER_HOLD_V1"
 CONTROL_RE = re.compile(r"<!--\s*" + CONTROL_MARKER + r"\s*\n(.*?)\n" + CONTROL_MARKER + r"\s*-->", re.S)
+SCHOLARLY_REPORT_REVIEW_RE = re.compile(
+    r"<!--\s*" + SCHOLARLY_REPORT_REVIEW_MARKER + r"\s*\n(.*?)\n" +
+    SCHOLARLY_REPORT_REVIEW_MARKER + r"\s*-->", re.S)
+SCHOLARLY_REPORT_RENDITION_REVIEW_RE = re.compile(
+    r"<!--\s*" + SCHOLARLY_REPORT_RENDITION_REVIEW_MARKER + r"\s*\n(.*?)\n" +
+    SCHOLARLY_REPORT_RENDITION_REVIEW_MARKER + r"\s*-->", re.S)
 DEPLOYMENT_RE = re.compile(r"<!--\s*" + DEPLOYMENT_MARKER + r"\s*\n(.*?)\n" + DEPLOYMENT_MARKER + r"\s*-->", re.S)
 OWNER_PUBLISH_RE = re.compile(r"<!--\s*" + OWNER_PUBLISH_MARKER + r"\s*\n(.*?)\n" + OWNER_PUBLISH_MARKER + r"\s*-->", re.S)
 OWNER_HOLD_RE = re.compile(r"<!--\s*" + OWNER_HOLD_MARKER + r"\s*\n(.*?)\n" + OWNER_HOLD_MARKER + r"\s*-->", re.S)
@@ -31,7 +39,28 @@ CASE_RE = re.compile(r"W-\d{4}\Z")
 REGISTRY_CASE_RE = re.compile(r"K-\d{4}\Z")
 CLAIM_RE = re.compile(r"W-\d{4}\.C\d+\Z")
 MANIFEST_RE = re.compile(r"content/published/releases/record__([^/]+)__([0-9]+(?:\.[0-9]+)*)\.txt\Z")
+SCHOLARLY_REPORT_MANIFEST_RE = re.compile(
+    r"content/published/releases/scholarly_report__([a-z0-9]+(?:-[a-z0-9]+)*)__([0-9]+(?:\.[0-9]+)*)\.txt\Z")
 NOTE_RE = re.compile(r"content/published/files/technical-notes/[a-z0-9]+(?:-[a-z0-9]+)*/v[0-9]+(?:\.[0-9]+)*\.pdf\Z")
+SCHOLARLY_REPORT_RE = re.compile(
+    r"content/published/scholarly_reports/([a-z0-9]+(?:-[a-z0-9]+)*)/v([0-9]+(?:\.[0-9]+)*)\.json\Z")
+SCHOLARLY_REPORT_RENDITION_MANIFEST_RE = re.compile(
+    r"content/published/releases/scholarly_report_rendition__([a-z0-9]+(?:-[a-z0-9]+)*)__([0-9]+(?:\.[0-9]+)*)\.txt\Z")
+SCHOLARLY_REPORT_RENDITION_RE = re.compile(
+    r"content/published/scholarly_report_renditions/([a-z0-9]+(?:-[a-z0-9]+)*)/v([0-9]+(?:\.[0-9]+)*)\.json\Z")
+SCHOLARLY_REPORT_FIELDS = {"schema", "case_id", "case_version", "note_path", "title", "abstract",
+                           "report_number", "reference_issue", "supersedes_note_version",
+                           "supersedes_report_edition"}
+SCHOLARLY_REPORT_REQUIRED_FIELDS = {"schema", "case_id", "case_version", "note_path", "title", "abstract"}
+SCHOLARLY_REPORT_V2_FIELDS = {"schema", "report_number", "case_id", "case_version", "note_path", "title",
+                              "abstract", "reference_issue", "supersedes_note_version", "supersedes_report_edition",
+                              "disposition", "authors", "author_basis", "edition_date", "issued_on",
+                              "public_release_date", "abstract_basis", "supersedes_report_id", "pdf_sha256",
+                              "full_text_html", "full_text_sha256", "presentation_alias_of", "access", "printed_edition"}
+CASE_ID_RE = re.compile(r"[A-Z]{2,4}-\d{4}-\d{3}\Z")
+REPORT_NUMBER_RE = re.compile(r"[A-Z]{2,4}-\d{4}-\d{3}(?:-[A-Z0-9]+)*\Z")
+NOTE_PATH_RE = re.compile(r"technical-notes/[a-z0-9]+(?:-[a-z0-9]+)*/v[0-9]+(?:\.[0-9]+)*\.pdf\Z")
+VERSION_RE = re.compile(r"\d+(?:\.\d+)*\Z")
 SNAPSHOT_RE = re.compile(r"content/published/snapshots/[0-9]{4}-[0-9]{2}\.json\Z")
 DATED_DEPLOYMENT_REPORT_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}).*(?:DEPLOYMENT|LIVE_SITE_AUDIT)", re.I)
 AUTHORIZATIONS = {"standing_open", "case_publish", "standing_correction", "context_only"}
@@ -149,10 +178,14 @@ def changed_paths(repo: Path, base: str) -> list[tuple[str, str]]:
 
 
 def check_public_change_set(repo: Path, changes: list[tuple[str, str]]) -> list[str]:
-    """Allow only paired immutable record releases and their referenced versioned PDFs."""
+    """Allow paired immutable case/report descriptions, release manifests and case-note PDFs."""
     records = set()
     manifests = set()
     notes = set()
+    scholarly_reports = set()
+    scholarly_report_manifests = set()
+    scholarly_renditions = set()
+    scholarly_rendition_manifests = set()
     for status, path in changes:
         if path == OPERATIONAL_README:
             _require(status == "M", "the published-channel operational README may be updated but not deleted or re-added")
@@ -161,12 +194,24 @@ def check_public_change_set(repo: Path, changes: list[tuple[str, str]]) -> list[
             raise GuardError(f"public path is immutable or has no release procedure: {path}")
         record = versioned_record(path)
         manifest = MANIFEST_RE.fullmatch(path)
+        scholarly_report = SCHOLARLY_REPORT_RE.fullmatch(path)
+        scholarly_report_manifest = SCHOLARLY_REPORT_MANIFEST_RE.fullmatch(path)
+        scholarly_rendition = SCHOLARLY_REPORT_RENDITION_RE.fullmatch(path)
+        scholarly_rendition_manifest = SCHOLARLY_REPORT_RENDITION_MANIFEST_RE.fullmatch(path)
         note = NOTE_RE.fullmatch(path)
         snapshot = SNAPSHOT_RE.fullmatch(path)
         if record:
             records.add(record)
         elif manifest:
             manifests.add((manifest.group(1), manifest.group(2)))
+        elif scholarly_report:
+            scholarly_reports.add((scholarly_report.group(1), scholarly_report.group(2)))
+        elif scholarly_report_manifest:
+            scholarly_report_manifests.add((scholarly_report_manifest.group(1), scholarly_report_manifest.group(2)))
+        elif scholarly_rendition:
+            scholarly_renditions.add((scholarly_rendition.group(1), scholarly_rendition.group(2)))
+        elif scholarly_rendition_manifest:
+            scholarly_rendition_manifests.add((scholarly_rendition_manifest.group(1), scholarly_rendition_manifest.group(2)))
         elif note:
             notes.add(path)
         elif snapshot:
@@ -174,6 +219,10 @@ def check_public_change_set(repo: Path, changes: list[tuple[str, str]]) -> list[
         else:
             raise GuardError(f"unrecognized path under content/published: {path}")
     _require(records == manifests, "new public records and exact release manifests must be added together; orphan manifests are refused")
+    _require(scholarly_reports == scholarly_report_manifests,
+             "new scholarly reports and exact release manifests must be added together; orphan manifests are refused")
+    _require(scholarly_renditions == scholarly_rendition_manifests,
+             "new scholarly-report renditions and exact release manifests must be added together; orphan manifests are refused")
     record_paths = {identity: f"content/published/records/{identity[0]}/v{identity[1]}.json" for identity in records}
     referenced_notes = set()
     for identity, rel in record_paths.items():
@@ -191,6 +240,193 @@ def check_public_change_set(repo: Path, changes: list[tuple[str, str]]) -> list[
                     raise GuardError("new technical-note bytes cannot be read") from None
                 _require(digest == entry.get("sha256"), "new technical-note bytes do not match the record hash")
     _require(notes == referenced_notes, "new technical-note PDFs must be referenced by a paired new record")
+    for report_id, edition in scholarly_renditions:
+        rel = f"content/published/scholarly_report_renditions/{report_id}/v{edition}.json"
+        manifest_rel = f"content/published/releases/scholarly_report_rendition__{report_id}__{edition}.txt"
+        try:
+            rendition_path = repo / Path(rel)
+            manifest_path = repo / Path(manifest_rel)
+            companion_path = repo / "content/published/scholarly_reports" / report_id / f"v{edition}.json"
+            for source_path in (rendition_path, manifest_path, companion_path):
+                _require(source_path.resolve().is_relative_to(repo.resolve()),
+                         "scholarly-report rendition path resolves outside the repository")
+            data = json.loads(rendition_path.read_text(encoding="utf-8"))
+            manifest = manifest_path.read_bytes()
+            companion = companion_path.read_bytes()
+            report = json.loads(companion.decode("utf-8"))
+            _require(isinstance(report, dict) and isinstance(report.get("note_path"), str) and
+                     NOTE_PATH_RE.fullmatch(report["note_path"]) is not None,
+                     "scholarly-report rendition has an unsafe companion note path")
+            _require("full_text_html" not in report and "full_text_sha256" not in report,
+                     "scholarly-report rendition companion already contains inline full text")
+            pdf_path = repo / "content/published/files" / Path(*report["note_path"].split("/"))
+            _require(pdf_path.resolve().is_relative_to(repo.resolve()),
+                     "scholarly-report rendition PDF resolves outside the repository")
+            pdf = pdf_path.read_bytes()
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError, KeyError):
+            raise GuardError("new scholarly-report rendition, companion, manifest or PDF is unavailable") from None
+        _require(set(data) == {"schema", "companion_sha256", "pdf_sha256", "full_text_html", "full_text_sha256"} and
+                 data.get("schema") == 1 and isinstance(data.get("full_text_html"), str) and data["full_text_html"].strip(),
+                 "scholarly-report rendition has unknown, missing or invalid fields")
+        _require(data["companion_sha256"] == sha256(companion) and data["pdf_sha256"] == sha256(pdf) and
+                 data["full_text_sha256"] == sha256(data["full_text_html"].encode("utf-8")),
+                 "scholarly-report rendition does not bind the exact companion, PDF and full-text bytes")
+        expected_manifest = (f"as-stated-release v1\nkind: scholarly_report_rendition\nid: {report_id}\n"
+                             f"version: {edition}\nsha256: {sha256(rendition_path.read_bytes())}\n").encode("utf-8")
+        _require(manifest == expected_manifest, "scholarly-report rendition manifest does not bind exact rendition bytes")
+    for report_id, edition in scholarly_reports:
+        rel = f"content/published/scholarly_reports/{report_id}/v{edition}.json"
+        manifest_rel = f"content/published/releases/scholarly_report__{report_id}__{edition}.txt"
+        try:
+            report_path = repo / Path(rel)
+            manifest_path = repo / Path(manifest_rel)
+            _require(report_path.resolve().is_relative_to(repo.resolve()) and
+                     manifest_path.resolve().is_relative_to(repo.resolve()),
+                     "scholarly-report release files resolve outside the repository")
+            report_bytes = report_path.read_bytes()
+            report = json.loads(report_bytes.decode("utf-8"))
+            manifest_bytes = manifest_path.read_bytes()
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            raise GuardError("new scholarly report or release statement is unreadable") from None
+        _require(len(report_bytes) <= 50_000 and isinstance(report, dict),
+                 "new scholarly report has unknown, missing or oversized fields")
+        schema = report.get("schema")
+        if schema == 1:
+            _require(set(report) <= SCHOLARLY_REPORT_FIELDS and SCHOLARLY_REPORT_REQUIRED_FIELDS <= set(report),
+                     "new scholarly report has unknown, missing or oversized fields")
+        elif schema == 2:
+            _require(set(report) <= SCHOLARLY_REPORT_V2_FIELDS and
+                     {"schema", "case_id", "case_version", "note_path", "title", "disposition", "authors",
+                      "author_basis", "access", "printed_edition", "issued_on", "public_release_date",
+                      "pdf_sha256"} <= set(report),
+                     "new schema-v2 scholarly report has unknown or missing fields")
+        else:
+            raise GuardError("new scholarly report has unsupported schema")
+        case_id, case_version = report["case_id"], report["case_version"]
+        _require(report.get("schema") in {1, 2} and isinstance(case_id, str) and
+                 CASE_ID_RE.fullmatch(case_id) is not None and isinstance(case_version, str) and
+                 VERSION_RE.fullmatch(case_version) is not None and
+                 VERSION_RE.fullmatch(edition) is not None,
+                 "new scholarly-report identity does not match its immutable public path")
+        _require(isinstance(report.get("note_path"), str) and
+                 NOTE_PATH_RE.fullmatch(report["note_path"]) is not None,
+                 "new scholarly report has an unsafe technical-note path")
+        case_rel = f"content/published/records/{case_id}/v{case_version}.json"
+        try:
+            case_path = repo / Path(case_rel)
+            _require(case_path.resolve().is_relative_to(repo.resolve()),
+                     "scholarly-report case reference resolves outside the repository")
+            case = json.loads(case_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            raise GuardError("new scholarly report is not bound to a readable public case version") from None
+        _require(isinstance(case, dict), "new scholarly report is not bound to a public case record")
+        matching_notes = [note for note in case.get("technical_notes", [])
+                          if isinstance(note, dict) and note.get("path") == report["note_path"]]
+        _require(isinstance(report.get("title"), str) and 0 < len(report["title"].strip()) <= 500,
+                 "new scholarly report needs a bounded title")
+        if schema == 1:
+            _require(isinstance(report.get("abstract"), str) and len(report["abstract"].split()) >= 15 and
+                     len(report["abstract"]) <= 10_000,
+                     "new schema-v1 scholarly report needs a substantive abstract")
+        else:
+            _require(report.get("disposition") in {"report", "correction", "presentation_alias", "superseded"} and
+                     isinstance(report.get("authors"), list) and report["authors"] and
+                     all(isinstance(a, str) and a.strip() for a in report["authors"]) and
+                     report.get("author_basis") in {"printed_byline", "pdf_metadata", "release_author_attribution"} and
+                     report.get("access") in {"author_abstract", "full_text_pdf", "full_text_html"} and
+                     isinstance(report.get("printed_edition"), str) and VERSION_RE.fullmatch(report["printed_edition"]) and
+                     isinstance(report.get("issued_on"), str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", report["issued_on"]) and
+                     isinstance(report.get("public_release_date"), str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", report["public_release_date"]) and
+                     isinstance(report.get("pdf_sha256"), str) and SHA_RE.fullmatch(report["pdf_sha256"]),
+                     "schema-v2 report has incomplete provenance or access metadata")
+            if report["access"] == "author_abstract":
+                _require(report.get("abstract_basis") in {"verbatim_pdf", "author_approved"} and
+                         isinstance(report.get("abstract"), str) and 15 <= len(report["abstract"].split()) <= 10_000,
+                         "author-abstract route requires sourced substantive abstract text")
+            else:
+                _require("abstract" not in report and "abstract_basis" not in report,
+                         "non-abstract route cannot claim an abstract")
+            if report["access"] == "full_text_html":
+                _require(isinstance(report.get("full_text_html"), str) and report["full_text_html"].strip() and
+                         report.get("full_text_sha256") == sha256(report["full_text_html"].encode("utf-8")) and
+                         not re.search(r"<script|<form|<meta|<link|\bon[a-z]+\s*=|url\s*\(",
+                                       report["full_text_html"], re.I),
+                         "schema-v2 full-text HTML is missing, stale or active")
+            else:
+                _require("full_text_html" not in report and "full_text_sha256" not in report,
+                         "non-HTML route cannot carry a full-text rendition")
+        report_number = report.get("report_number", case_id)
+        _require(isinstance(report_number, str) and REPORT_NUMBER_RE.fullmatch(report_number) is not None,
+                 "new scholarly report has an invalid report number")
+        if "reference_issue" in report:
+            _require(isinstance(report["reference_issue"], str) and
+                     re.fullmatch(r"[A-Za-z0-9-]+", report["reference_issue"]) is not None,
+                     "new scholarly report has an invalid source-paper issue")
+        for field in ("supersedes_note_version", "supersedes_report_edition"):
+            if field in report:
+                _require(isinstance(report[field], str) and VERSION_RE.fullmatch(report[field]) is not None and
+                         tuple(map(int, report[field].split("."))) < tuple(map(int, edition.split("."))),
+                         f"new scholarly report has an invalid {field}")
+        if report.get("supersedes_note_version"):
+            old_path = report["note_path"].rsplit("/", 1)[0] + f"/v{report['supersedes_note_version']}.pdf"
+            history_dir = repo / "content/published/records" / case_id
+            _require(history_dir.resolve().is_relative_to(repo.resolve()),
+                     "scholarly report case history resolves outside the repository")
+            found_old_note = False
+            for old_record_path in history_dir.glob("v*.json"):
+                try:
+                    old_record = json.loads(old_record_path.read_text(encoding="utf-8"))
+                except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                    raise GuardError("scholarly report correction history is unreadable") from None
+                if any(isinstance(item, dict) and item.get("path") == old_path
+                       for item in old_record.get("technical_notes", [])):
+                    found_old_note = True
+                    break
+            _require(found_old_note, "scholarly report supersedes a note absent from public case history")
+        if report.get("supersedes_report_edition"):
+            old_edition = report["supersedes_report_edition"]
+            old_report_rel = f"content/published/scholarly_reports/{report_id}/v{old_edition}.json"
+            old_manifest_rel = f"content/published/releases/scholarly_report__{report_id}__{old_edition}.txt"
+            try:
+                old_report_path = repo / Path(old_report_rel)
+                old_manifest_path = repo / Path(old_manifest_rel)
+                _require(old_report_path.resolve().is_relative_to(repo.resolve()) and
+                         old_manifest_path.resolve().is_relative_to(repo.resolve()),
+                         "superseded scholarly-report edition resolves outside the repository")
+                old_report_bytes = old_report_path.read_bytes()
+                old_report = json.loads(old_report_bytes.decode("utf-8"))
+                old_manifest = old_manifest_path.read_bytes()
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                raise GuardError("superseded scholarly-report edition is not readable") from None
+            expected_old_manifest = (f"as-stated-release v1\nkind: scholarly_report\nid: {report_id}\n"
+                                     f"version: {old_edition}\nsha256: {sha256(old_report_bytes)}\n").encode("utf-8")
+            _require(old_manifest == expected_old_manifest and isinstance(old_report, dict) and
+                     old_report.get("case_id") == case_id and
+                     old_report.get("report_number", case_id) == report_number,
+                     "superseded scholarly-report edition has different identity or release bytes")
+        expected_manifest = (f"as-stated-release v1\nkind: scholarly_report\nid: {report_id}\n"
+                             f"version: {edition}\nsha256: {sha256(report_bytes)}\n").encode("utf-8")
+        _require(manifest_bytes == expected_manifest,
+                 "new scholarly-report release statement does not match its immutable metadata bytes")
+        _require(case.get("status") == "published" and len(matching_notes) == 1 and
+                 matching_notes[0].get("version") == edition,
+                 "new scholarly report does not match a technical note in its exact released case version")
+        note_path = "content/published/files/" + report["note_path"]
+        try:
+            note_file = repo / Path(note_path)
+            _require(note_file.resolve().is_relative_to(repo.resolve()),
+                     "scholarly report PDF resolves outside the repository")
+            note_bytes = note_file.read_bytes()
+        except OSError:
+            raise GuardError("scholarly report PDF cannot be read") from None
+        _require(sha256(note_bytes) == matching_notes[0].get("sha256"),
+                 "scholarly report PDF does not match the exact note hash in its public case record")
+        if schema == 2:
+            _require(report["pdf_sha256"] == sha256(note_bytes) and
+                     report["authors"] == [matching_notes[0].get("creator")],
+                     "schema-v2 report author or PDF hash differs from its released note")
+        _require(note_bytes.startswith(b"%PDF-") and len(note_bytes) <= 5 * 1024 * 1024,
+                 "scholarly report PDF is missing or exceeds Google Scholar's 5 MB limit")
     return [path for status, path in changes]
 
 
@@ -354,13 +590,245 @@ def find_release_record_control(control_root: Path, public_id: str, version: str
     return matches[0]
 
 
+def find_scholarly_report_review(control_root: Path, report_id: str, edition: str) -> tuple[str, dict]:
+    records = control_root / "04_Publication" / "Release_Records"
+    matches = []
+    for path in markdown_files(records):
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            continue
+        blocks = marker_blocks(text, SCHOLARLY_REPORT_REVIEW_MARKER,
+                               SCHOLARLY_REPORT_REVIEW_RE, "scholarly-report review")
+        if not blocks:
+            continue
+        try:
+            data = json.loads(blocks[0].group(1))
+        except json.JSONDecodeError:
+            raise GuardError("a scholarly-report review block is malformed") from None
+        if isinstance(data, dict) and data.get("report_id") == report_id and data.get("edition") == edition:
+            matches.append((path.relative_to(control_root).as_posix(), data))
+    if len(matches) != 1:
+        raise GuardError(f"expected one private scholarly-report review for {report_id} v{edition}; found {len(matches)}")
+    relpath, data = matches[0]
+    expected_name = re.compile(
+        rf"\d{{4}}-\d{{2}}-\d{{2}}__SCHOLARLY_REPORT__{re.escape(report_id)}__v{re.escape(edition)}__REVIEW\.md")
+    _require(expected_name.fullmatch(Path(relpath).name) is not None,
+             "private scholarly-report review filename is not bound to the exact report edition")
+    safe_control_note_path(control_root, relpath)
+    return relpath, data
+
+
+def validate_new_scholarly_report(repo: Path, control_root: Path,
+                                  report_id: str, edition: str) -> str:
+    report_rel = f"content/published/scholarly_reports/{report_id}/v{edition}.json"
+    manifest_rel = f"content/published/releases/scholarly_report__{report_id}__{edition}.txt"
+    try:
+        report_path = repo / Path(report_rel)
+        manifest_path = repo / Path(manifest_rel)
+        _require(report_path.resolve().is_relative_to(repo.resolve()) and
+                 manifest_path.resolve().is_relative_to(repo.resolve()),
+                 "scholarly-report release files resolve outside the repository")
+        report_bytes = report_path.read_bytes()
+        report = json.loads(report_bytes.decode("utf-8"))
+        manifest_bytes = manifest_path.read_bytes()
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        raise GuardError("new scholarly-report metadata or manifest is unavailable") from None
+    _require(isinstance(report, dict) and report.get("schema") in {1, 2} and
+             isinstance(report.get("case_id"), str) and CASE_ID_RE.fullmatch(report["case_id"]) is not None and
+             isinstance(report.get("case_version"), str) and VERSION_RE.fullmatch(report["case_version"]) is not None and
+             isinstance(report.get("note_path"), str) and NOTE_PATH_RE.fullmatch(report["note_path"]) is not None,
+             "new scholarly-report metadata has an invalid source binding")
+    if report["schema"] == 2:
+        _require(report.get("disposition") in {"report", "correction", "presentation_alias", "superseded"} and
+                 isinstance(report.get("authors"), list) and report["authors"] and
+                 all(isinstance(a, str) and a.strip() for a in report["authors"]) and
+                 report.get("author_basis") in {"printed_byline", "pdf_metadata", "release_author_attribution"} and
+                 report.get("access") in {"author_abstract", "full_text_pdf", "full_text_html"} and
+                 isinstance(report.get("printed_edition"), str) and
+                 re.fullmatch(r"\d+(?:\.\d+)*", report["printed_edition"]) and
+                 isinstance(report.get("issued_on"), str) and
+                 re.fullmatch(r"\d{4}-\d{2}-\d{2}", report["issued_on"]) and
+                 isinstance(report.get("public_release_date"), str) and
+                 re.fullmatch(r"\d{4}-\d{2}-\d{2}", report["public_release_date"]),
+                 "new scholarly-report metadata has incomplete provenance or disposition")
+        if report["access"] == "author_abstract":
+            _require(report.get("abstract_basis") in {"verbatim_pdf", "author_approved"} and
+                     isinstance(report.get("abstract"), str) and report["abstract"].strip(),
+                     "author-abstract access needs sourced abstract text")
+        else:
+            _require("abstract_basis" not in report and not report.get("abstract"),
+                     "non-abstract access must not claim abstract provenance")
+        _require(report["disposition"] != "presentation_alias" or
+                 isinstance(report.get("presentation_alias_of"), str) and report["presentation_alias_of"].strip(),
+                 "presentation alias has no exact target")
+        _require(report["disposition"] != "superseded" or
+                 isinstance(report.get("supersedes_report_id"), str) and report["supersedes_report_id"].strip(),
+                 "superseded scholarly report has no target relationship")
+        if report["access"] == "full_text_html":
+            _require(isinstance(report.get("full_text_html"), str) and report["full_text_html"].strip() and
+                     report.get("full_text_sha256") == sha256(report["full_text_html"].encode("utf-8")),
+                     "full-text HTML does not match its bound hash")
+            _require("<script" not in report["full_text_html"].lower() and
+                     "<form" not in report["full_text_html"].lower() and
+                     "<meta" not in report["full_text_html"].lower() and
+                     "<link" not in report["full_text_html"].lower() and
+                     not re.search(r"W-\d{4}|[A-Za-z]:\\|[A-Za-z]:/(?:Users|Windows|Program Files)|/Users/|/home/\w|\.tex\b|name\s*=\s*['\"]src", report["full_text_html"], re.I) and
+                     "url(" not in report["full_text_html"].lower() and
+                     not re.search(r"\bon[a-z]+\s*=", report["full_text_html"], re.I),
+                     "full-text HTML contains active or private references")
+    report_sha = sha256(report_bytes)
+    expected_manifest = (f"as-stated-release v1\nkind: scholarly_report\nid: {report_id}\n"
+                         f"version: {edition}\nsha256: {report_sha}\n").encode("utf-8")
+    _require(manifest_bytes == expected_manifest,
+             "new scholarly-report manifest does not bind the exact metadata bytes")
+    case_rel = f"content/published/records/{report['case_id']}/v{report['case_version']}.json"
+    case_path = repo / Path(case_rel)
+    note_rel = f"content/published/files/{report['note_path']}"
+    note_path = repo / Path(note_rel)
+    try:
+        _require(case_path.resolve().is_relative_to(repo.resolve()) and
+                 note_path.resolve().is_relative_to(repo.resolve()),
+                 "scholarly-report source files resolve outside the repository")
+        case_bytes = case_path.read_bytes()
+        case = json.loads(case_bytes.decode("utf-8"))
+        note_bytes = note_path.read_bytes()
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        raise GuardError("new scholarly-report source record or PDF is unavailable") from None
+    matches = [item for item in case.get("technical_notes", [])
+               if item.get("path") == report["note_path"]]
+    _require(case.get("status") == "published" and len(matches) == 1 and
+             matches[0].get("version") == edition and matches[0].get("sha256") == sha256(note_bytes),
+             "new scholarly-report metadata does not bind to one released note in its exact case version")
+    _require(report["schema"] != 2 or report["authors"] == [matches[0].get("creator")],
+             "report author differs from the verified technical-note creator")
+    if report.get("schema") == 2 and report.get("pdf_sha256") is not None:
+        _require(report["pdf_sha256"] == sha256(note_bytes),
+                 "scholarly-report metadata PDF hash does not match the released bytes")
+    note = matches[0]
+    relpath, review = find_scholarly_report_review(control_root, report_id, edition)
+    required = {"control_schema", "report_id", "edition", "metadata_sha256", "manifest_sha256",
+                "case_id", "case_version", "case_sha256", "note_path", "note_sha256",
+                "review_status", "reviewed_at", "reviewer", "review_effort"}
+    if report.get("schema") == 2 and report.get("access") == "full_text_html":
+        required.add("full_text_sha256")
+    _require(set(review) == required and review.get("control_schema") == 1 and
+             review.get("report_id") == report_id and review.get("edition") == edition and
+             review.get("metadata_sha256") == report_sha and
+             review.get("manifest_sha256") == sha256(manifest_bytes) and
+             review.get("case_id") == report["case_id"] and
+             review.get("case_version") == report["case_version"] and
+             review.get("case_sha256") == sha256(case_bytes) and
+             review.get("note_path") == report["note_path"] and
+             review.get("note_sha256") == sha256(note_bytes) and
+             ("full_text_sha256" not in required or
+              review.get("full_text_sha256") == report.get("full_text_sha256")) and
+             review.get("review_status") == "pass",
+             "private scholarly-report review does not bind the exact metadata, case record and PDF")
+    try:
+        datetime.strptime(review.get("reviewed_at", ""), "%Y-%m-%d")
+    except (TypeError, ValueError):
+        raise GuardError("private scholarly-report review needs a valid date") from None
+    _require(isinstance(review.get("reviewer"), str) and review["reviewer"].strip() and
+             isinstance(review.get("review_effort"), str) and review["review_effort"].strip(),
+             "private scholarly-report review needs reviewer and effort information")
+    return relpath
+
+
+def validate_new_scholarly_report_rendition(repo: Path, control_root: Path,
+                                            report_id: str, edition: str) -> str:
+    _require(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", report_id) is not None and
+             VERSION_RE.fullmatch(edition) is not None,
+             "scholarly-report rendition has an invalid identity")
+    rendition_rel = f"content/published/scholarly_report_renditions/{report_id}/v{edition}.json"
+    manifest_rel = f"content/published/releases/scholarly_report_rendition__{report_id}__{edition}.txt"
+    companion_rel = f"content/published/scholarly_reports/{report_id}/v{edition}.json"
+    try:
+        rendition_path = repo / Path(rendition_rel)
+        manifest_path = repo / Path(manifest_rel)
+        companion_path = repo / Path(companion_rel)
+        for source_path in (rendition_path, manifest_path, companion_path):
+            _require(source_path.resolve().is_relative_to(repo.resolve()),
+                     "scholarly-report rendition source path resolves outside the repository")
+        data = json.loads(rendition_path.read_text(encoding="utf-8"))
+        rendition_bytes = rendition_path.read_bytes()
+        manifest_bytes = manifest_path.read_bytes()
+        companion_bytes = companion_path.read_bytes()
+        companion = json.loads(companion_bytes.decode("utf-8"))
+        _require(isinstance(companion, dict) and isinstance(companion.get("note_path"), str) and
+                 NOTE_PATH_RE.fullmatch(companion["note_path"]) is not None,
+                 "scholarly-report rendition companion has an unsafe note path")
+        _require("full_text_html" not in companion and "full_text_sha256" not in companion,
+                 "scholarly-report rendition companion already contains inline full text")
+        pdf_path = repo / "content/published/files" / Path(*companion["note_path"].split("/"))
+        _require(pdf_path.resolve().is_relative_to(repo.resolve()),
+                 "scholarly-report rendition PDF resolves outside the repository")
+        pdf_bytes = pdf_path.read_bytes()
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, KeyError):
+        raise GuardError("scholarly-report rendition source, companion, manifest or PDF is unavailable") from None
+    _require(set(data) == {"schema", "companion_sha256", "pdf_sha256", "full_text_html", "full_text_sha256"} and
+             data.get("schema") == 1 and isinstance(data.get("full_text_html"), str) and data["full_text_html"].strip(),
+             "scholarly-report rendition has unknown, missing or invalid fields")
+    full_hash = sha256(data["full_text_html"].encode("utf-8"))
+    _require(data.get("companion_sha256") == sha256(companion_bytes) and
+             data.get("pdf_sha256") == sha256(pdf_bytes) and data.get("full_text_sha256") == full_hash,
+             "scholarly-report rendition does not bind exact companion, PDF and full-text hashes")
+    expected_manifest = (f"as-stated-release v1\nkind: scholarly_report_rendition\nid: {report_id}\n"
+                         f"version: {edition}\nsha256: {sha256(rendition_bytes)}\n").encode("utf-8")
+    _require(manifest_bytes == expected_manifest,
+             "scholarly-report rendition manifest does not bind the exact rendition bytes")
+    review_dir = control_root / "04_Publication" / "Release_Records"
+    expected_glob = f"????-??-??__SCHOLARLY_REPORT_RENDITION__{report_id}__v{edition}__REVIEW.md"
+    pattern = re.compile(
+        rf"\d{{4}}-\d{{2}}-\d{{2}}__SCHOLARLY_REPORT_RENDITION__{re.escape(report_id)}__v{re.escape(edition)}__REVIEW\.md")
+    matches = []
+    for path in sorted(review_dir.glob(expected_glob)) if review_dir.is_dir() else []:
+        _require(path.resolve().is_relative_to(control_root.resolve()),
+                 "scholarly-report rendition review path escapes the private control root")
+        try:
+            review_text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            raise GuardError("a matching scholarly-report rendition review cannot be read") from None
+        blocks = marker_blocks(review_text, SCHOLARLY_REPORT_RENDITION_REVIEW_MARKER,
+                               SCHOLARLY_REPORT_RENDITION_REVIEW_RE, "scholarly-report rendition review")
+        for block in blocks:
+            try:
+                review_data = json.loads(block.group(1))
+            except json.JSONDecodeError:
+                raise GuardError("a scholarly-report rendition review block is malformed") from None
+            if isinstance(review_data, dict) and review_data.get("report_id") == report_id and review_data.get("edition") == edition:
+                matches.append((path, review_data))
+    _require(len(matches) == 1 and pattern.fullmatch(matches[0][0].name) is not None,
+             f"expected one private hash-bound scholarly-report rendition review for {report_id} v{edition}")
+    path, review = matches[0]
+    expected = {"control_schema", "report_id", "edition", "rendition_sha256", "manifest_sha256",
+                "companion_sha256", "pdf_sha256", "full_text_sha256", "review_status", "reviewed_at",
+                "reviewer", "review_effort"}
+    _require(set(review) == expected and review.get("control_schema") == 1 and
+             review.get("report_id") == report_id and review.get("edition") == edition and
+             review.get("rendition_sha256") == sha256(rendition_bytes) and
+             review.get("manifest_sha256") == sha256(manifest_bytes) and
+             review.get("companion_sha256") == sha256(companion_bytes) and
+             review.get("pdf_sha256") == sha256(pdf_bytes) and review.get("full_text_sha256") == full_hash and
+             review.get("review_status") == "pass" and isinstance(review.get("reviewer"), str) and review["reviewer"].strip() and
+             isinstance(review.get("review_effort"), str) and review["review_effort"].strip(),
+             "private scholarly-report rendition review does not bind exact artifact hashes")
+    try:
+        datetime.strptime(review.get("reviewed_at", ""), "%Y-%m-%d")
+    except (TypeError, ValueError):
+        raise GuardError("private scholarly-report rendition review needs a valid date") from None
+    safe_control_note_path(control_root, path.relative_to(control_root).as_posix())
+    return path.relative_to(control_root).as_posix()
+
+
 def parse_release_marker(control_root: Path, public_id: str, version: str) -> dict:
     return find_release_record_control(control_root, public_id, version)[1]
 
 
 def validate_release_control_freshness(control_root: Path, deployed: dict,
                                        new_records: list[tuple[str, str]],
-                                       manifest_bindings: dict[str, tuple[str, str]] | None = None) -> None:
+                                       manifest_bindings: dict[str, tuple[str, str]] | None = None,
+                                       new_scholarly_reviews: list[str] | None = None) -> None:
     baseline = deployed.get("release_records_inventory")
     _require(isinstance(baseline, list), "deployment marker needs its private release-record inventory")
     baseline_map = {}
@@ -405,6 +873,11 @@ def validate_release_control_freshness(control_root: Path, deployed: dict,
                  "the private release JSON copy does not bind the exact public JSON bytes")
         expected_new.add(manifest_path)
         expected_new.add(private_json_path)
+    for relpath in new_scholarly_reviews or []:
+        safe_control_note_path(control_root, relpath)
+        _require(relpath not in baseline_map and relpath in current_map,
+                 "a new scholarly-report review must be a new inventoried private release record")
+        expected_new.add(relpath)
     extras = set(current_map) - set(baseline_map)
     _require(extras == expected_new,
              "private release-record changes do not match the public record versions in this push")
@@ -1865,6 +2338,15 @@ def parse_manifest_bytes(data: bytes, public_id: str, version: str, record_bytes
 
 def validate_new_records(repo: Path, base: str, added: list[str], control_root: Path, deployment_dir: Path) -> None:
     records = [path for path in added if versioned_record(path)]
+    scholarly_reports = []
+    scholarly_renditions = []
+    for path in added:
+        match = SCHOLARLY_REPORT_RE.fullmatch(path)
+        if match:
+            scholarly_reports.append((match.group(1), match.group(2)))
+        rendition_match = SCHOLARLY_REPORT_RENDITION_RE.fullmatch(path)
+        if rendition_match:
+            scholarly_renditions.append((rendition_match.group(1), rendition_match.group(2)))
     deployed = current_deployment(deployment_dir, control_root)
     new_id_versions = [versioned_record(path) for path in records]
     validate_version_monotonicity(repo, deployed["source_commit"], [item for item in new_id_versions if item])
@@ -1883,8 +2365,16 @@ def validate_new_records(repo: Path, base: str, added: list[str], control_root: 
             _require(manifest_path.is_file(), "the public release manifest is unavailable")
             manifest_bindings[manifest_rel] = (sha256((repo / Path(rel)).read_bytes()),
                                                 sha256(manifest_path.read_bytes()))
+    scholarly_review_paths = [
+        validate_new_scholarly_report(repo, control_root, report_id, edition)
+        for report_id, edition in scholarly_reports
+    ]
+    scholarly_review_paths.extend(
+        validate_new_scholarly_report_rendition(repo, control_root, report_id, edition)
+        for report_id, edition in scholarly_renditions
+    )
     validate_release_control_freshness(control_root, deployed, [item for item in new_id_versions if item],
-                                       manifest_bindings)
+                                       manifest_bindings, scholarly_review_paths)
     _require(git_success(repo, "merge-base", "--is-ancestor", deployed["source_commit"], base),
              "the verified deployed source is not an ancestor of the release base")
     if not records:

@@ -156,6 +156,33 @@ For any new public record version:
 
 Nothing in the private research archive is copied here automatically.
 
+## Scholarly report editions
+
+Report-specific title and abstract text live in immutable companions at
+`content/published/scholarly_reports/<report-id>/v<edition>.json`, each bound by its own release manifest. A companion
+identifies one exact published case version and one released technical-note PDF. Its report ID and edition distinguish
+the citable report from the evolving case record. The case record and PDF remain the source for the creator, release
+date, report version, path, rights and file hash; issue information for the cited source paper is stored with the report
+description only when verified. The builder joins these inputs and generates the HTML, metadata tags, references, index
+entry and citation together. No report metadata is repeated in `site.json`.
+
+Schema-v2 companions distinguish reports, corrections, presentation aliases and superseded editions. They also separate
+author abstracts from direct searchable PDFs and full-text HTML; no editorial summary is presented as an author-written
+abstract. A full-text HTML artifact is sanitized, self-contained, hash-bound, and followed by its ordered References
+section. The three historical schema-v1 pilots remain compatible and their curated abstracts are labelled “As Stated
+scope summary.”
+
+Each edition normally has a permanent version-specific HTML and PDF URL. TECP v1.0 keeps its deployed family URL
+`technical-notes/tecp-candidate-pooling/` as the canonical landing page; its former `v1.0.html` address is a noindex
+compatibility link without citation metadata. Future editions keep versioned URLs. Other report-family URLs are
+non-indexed gateways, and presentation aliases and superseded editions are excluded from report indexing. A case update
+automatically regenerates the current-case notices and every dependent view from the newest public case version. It does
+not change the abstract provenance, byline, report date or report PDF, and needs no scholarly companion update. Preparing
+a genuinely new report or report edition requires its companion, exact manifest and a hash-bound private metadata review
+addendum in the existing `04_Publication/Release_Records` inventory. That addendum checks source consistency; it does not
+replace case-level scientific review or publication authorization. The private project path and review record are never
+copied to this repository.
+
 ## Licence
 
 Code: MIT (see `LICENSE`). Text and data on the site: CC BY 4.0.

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: shi-fixed-point-theorem
+version: 1.0
+sha256: 6a40cf31ca394b254467f8451db44dc58641732dc33b9359874aa11546ebc531

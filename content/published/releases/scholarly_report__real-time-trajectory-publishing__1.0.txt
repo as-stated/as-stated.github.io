@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: real-time-trajectory-publishing
+version: 1.0
+sha256: e1e9e8f0b374032ae6780360c6215bbd9aaa406aab487bd0cc0f5401bb93f5eb

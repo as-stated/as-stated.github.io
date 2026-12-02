@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: tecp-candidate-pooling
+version: 1.0
+sha256: 88cc8d9eeb4f2049f1bc251532b4338343b660689a4aae3773c1ddb670bec092

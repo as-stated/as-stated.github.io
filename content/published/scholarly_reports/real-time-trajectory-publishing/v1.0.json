@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-023",
+  "case_id": "TA-2026-023",
+  "case_version": "1.0",
+  "note_path": "technical-notes/real-time-trajectory-publishing/v1.0.pdf",
+  "title": "Equation (4) Omits Frequency-Dependent Variance",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "release_author_attribution",
+  "printed_edition": "1",
+  "issued_on": "2026-11-27",
+  "public_release_date": "2026-11-27",
+  "access": "full_text_html",
+  "full_text_html": "<div class=\"report-fulltext-rendered\"><style>.report-fulltext-rendered pre{white-space:pre-wrap;overflow-wrap:anywhere;font:0.92rem/1.55 ui-serif,Georgia,\"Times New Roman\",serif;margin:0}.report-fulltext-rendered img { max-width:100%; height:auto; }</style><pre class=\"report-full-text-body\">AS STATED                                                                          TECHNICAL NOTE\r\n\r\n\r\n\r\nEquation (4) Omits Frequency-Dependent Variance\r\nHongyi Zhang et al., Real-Time Trajectory Publishing in Mobile Crowdsensing Under Local Differential\r\nPrivacy, Entropy 28(10) (2026), 1052. doi:10.3390/e28101052.\r\n\r\nFinding. Under the paper’s stated Optimized Unary Encoding mechanism and fixed-\r\ndataset interpretation, Equation (4) omits the variance contributed by users whose true\r\nunary bit is 1. The correct count-estimator variance includes an additional n f<sub>x</sub> term.\r\n\r\nDerivation\r\nFor each user, the reported bit is Bernoulli with probability p = 1/2 when the true bit is\r\n1, and q = 1/(e<sup>ε</sup> + 1) when the true bit is 0. Let m = n f<sub>x</sub> be the number of users whose\r\ntrue category is x, and let g be the sum of their reported bits and all other reported bits.\r\nEquation (3) defines\r\ng̃(x) = (g − nq)/(p − q).\r\n\r\nConditional on the fixed dataset, independence of the randomized bits gives\r\n\r\nVar(g̃(x)) = [mp(1 − p) +\r\n(n − m)q(1 − q)]/(p − q)².\r\n\r\nSince p − q = (e<sup>ε</sup> − 1)/(2(e<sup>ε</sup> + 1)), this simplifies to\r\n\r\nVar(g̃(x)) = n[4e<sup>ε</sup>/(e<sup>ε</sup> − 1)²]\r\n+ nf<sub>x</sub>.\r\n\r\nEquation (4) includes only the first term. For the normalized frequency estimate f̂<sub>x</sub> = g̃(x)/n, the corresponding variance is\r\n\r\nVar(f̂<sub>x</sub>) = 4e<sup>ε</sup>/[n(e<sup>ε</sup> − 1)²]\r\n+ f<sub>x</sub>/n.\r\n\r\nOne-user certificate\r\nTake one user, a two-value domain, true value x, and ϵ = ln 3. Then p = 1/2 and q = 1/4,\r\nso\r\n                               g̃(x) = 4Y − 1 ∈ {−1, 3}\r\nwith equal probabilities. The estimator has mean 1 and variance 4. Equation (4) gives 4e<sup>ε</sup>/(e<sup>ε</sup> − 1)² = 3.\r\nThe discrepancy is exactly the omitted term n f<sub>x</sub> = 1. Equation (4) is exact when the true\r\ncount is zero; it is not the general variance.\r\n\r\nScope and downstream use\r\nThe same missing frequency term appears in the normalized variance used in Equation\r\n(8) and in the OUE update cost in Equation (13). For the refinement criterion in Equation\r\n(9), the omitted p<sub>g</sub>/n term is constant across candidate grid scales when the coarse cell and\r\nreporting users are fixed, so it does not by itself change that argmin.\r\n\r\n\r\nVersion 1 · 27 November 2026                                                                      1\r\nAS STATED                                                                  TECHNICAL NOTE\r\n\r\n\r\n\r\nEquation (12) further normalizes transition counts row by row. The variance of those\r\nMarkov probabilities is not simply the raw single-frequency variance, so this correction\r\nalone does not reconstruct every transition-selection decision. It does not invalidate OUE’s\r\nlocal differential privacy guarantee or establish that the reported experiments are false.\r\n\r\n\r\n\r\n\r\nVersion 1 · 27 November 2026                                                               2\r</pre></div>",
+  "full_text_sha256": "2a1db62aa301959731a0c97033659a81f74e66de85dcdd089d10022406e21faf",
+  "pdf_sha256": "fff8d96b4d4f06047d959874383431611a84cdb0e10841f54757f284b8d7cb58",
+  "reference_issue": "10"
+}

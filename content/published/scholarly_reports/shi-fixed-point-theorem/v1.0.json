@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-019",
+  "case_id": "TA-2026-019",
+  "case_version": "1.1",
+  "note_path": "technical-notes/shi-fixed-point-theorem/v1.0.pdf",
+  "title": "Bounded Orbits Do Not Yield the Claimed Fixed Point",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "release_author_attribution",
+  "printed_edition": "1",
+  "issued_on": "2026-11-27",
+  "public_release_date": "2026-11-27",
+  "access": "full_text_html",
+  "full_text_html": "<div class=\"report-fulltext-rendered\"><style>.report-fulltext-rendered pre{white-space:pre-wrap;overflow-wrap:anywhere;font:0.92rem/1.55 ui-serif,Georgia,\"Times New Roman\",serif;margin:0}.report-fulltext-rendered img { max-width:100%; height:auto; }</style><pre class=\"report-full-text-body\">AS STATED                                                                            TECHNICAL NOTE\r\n\r\n\r\n\r\nBounded Orbits Do Not Yield the Claimed Fixed Point\r\nJie Shi, A fixed-point theorem for generalized strictly nonexpansive mappings on bounded sets in complete\r\nmetric spaces, AIMS Mathematics 11(3) (2026), 7143–7154. doi:10.3934/math.2026294.\r\n\r\nFinding. Theorem 3.1 and Corollaries 3.2–3.4 fail under their stated hypotheses. The\r\nexamples below are complete, bounded, and strictly nonexpansive. Uniqueness of a fixed\r\npoint, when one exists, remains valid.\r\n\r\nA complete bounded space with no fixed point\r\nLet X = N+ = {1, 2, . . .}, put ϕ(n) = 1/n, and define d(u, v) = 0 when u = v, and d(u, v) = 1 + |ϕ(u) − ϕ(v)| when u ≠ v.\r\n\r\nThis is a metric: for three distinct points the triangle inequality follows from that for\r\nabsolute value and the two unit terms. Distinct points are at distance at least 1 and at most\r\n2, so X is bounded and every Cauchy sequence is eventually constant. Thus X is complete\r\nand discrete.\r\nSet T (n) = n + 1. For n &lt; m,\r\nd(Tn, Tm) = 1 + (m − n)/[(n + 1)(m + 1)] &lt; 1 + (m − n)/(nm) = d(n, m).\r\nHence T is strictly nonexpansive and continuous. It also satisfies the paper’s generalized\r\ncondition (1.7), since that condition’s maximum is at least d( x, y). Every orbit is bounded\r\nbecause X is bounded, but T has no fixed point. This refutes the existence conclusion of\r\nTheorem 3.1. Taking M = X also refutes Corollaries 3.3 and 3.4.\r\n\r\nA unique fixed point without global convergence\r\nAdd a point p with ϕ( p) = 0, use the same distance rule, and set T ( p) = p. For every n,\r\nd(Tp, Tn) = 1 + 1/(n + 1) &lt; 1 + 1/n = d(p, n).\r\nThe map is again strictly nonexpansive and has the unique fixed point p. However,\r\nd(T<sup>k</sup>n, p) = 1 + 1/(n + k) → 1,\r\nso the orbit of n does not converge to p. Distinct points remain at distance at least 1, so\r\nit does not converge to any point. This refutes Corollary 3.2 and the global convergence\r\nconclusion of Theorem 3.1 even when a unique fixed point exists.\r\n\r\nScope\r\nIf p ≠ q are both fixed points, the defining condition gives d( p, q) = d( T p, Tq) &lt; d( p, q),\r\nwhich is impossible. Thus uniqueness conditional on existence is correct. The examples\r\nchallenge the stated existence and convergence conclusions; they do not establish that every\r\nresult in the article is false.\r\nThe VOR’s proof also uses completeness as if it made every bounded hyperpoint near-\r\nstandard. Completeness alone does not imply this. The explicit examples above suffice to\r\nrefute the conclusions independently of that proof defect.\r\n\r\n\r\nVersion 1 · 27 November 2026                                                                           1\r</pre></div>",
+  "full_text_sha256": "39495f15976c91ee44f43a92621f5f00c270477d0a294407764541ee4def55b8",
+  "pdf_sha256": "b42cdc5ff1b5578a0de46580838c9321719c7c511112f2dd6aa7d5b6ecadcb43",
+  "reference_issue": "3"
+}

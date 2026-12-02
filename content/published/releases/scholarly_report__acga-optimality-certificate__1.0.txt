@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: acga-optimality-certificate
+version: 1.0
+sha256: 468beafe9d162ec87d5d4d20c76f5bc3b2bab32f7a0e3b4dcb320fe3b5943913

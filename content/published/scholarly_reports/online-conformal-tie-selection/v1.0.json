@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-025",
+  "case_id": "TA-2026-025",
+  "case_version": "1.0",
+  "note_path": "technical-notes/online-conformal-tie-selection/v1.0.pdf",
+  "title": "Tie selection in online conformal quantile tracking",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-11-30",
+  "public_release_date": "2026-11-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "1873abe03369515abc004ec376d569989c19c803a626f815e7f5d8ee71480427"
+}

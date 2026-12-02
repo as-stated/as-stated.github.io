@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-004",
+  "case_id": "TA-2026-004",
+  "case_version": "1.4",
+  "note_path": "technical-notes/alpha-core-nonemptiness/v1.1.pdf",
+  "title": "A counterexample to Proposition 4.1 in Non-emptiness of the alpha-core",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "release_author_attribution",
+  "printed_edition": "1.1",
+  "issued_on": "2026-11-16",
+  "public_release_date": "2026-11-16",
+  "access": "author_abstract",
+  "abstract_basis": "verbatim_pdf",
+  "abstract": "Basile and Scalzo (2020) state in Proposition 4.1 that if every preference correspondence has open graph, then the game satisfies the coalitional deviation property. I believe the proposition is false on the unrestricted strategy-space domain used in the paper. The proof passes from pointwise openness along an entire blocking fibre to one neighborhood that works uniformly along that fibre; this requires a compactness or other uniformity argument. I give a two-player counterexample on R² with open-graph, irreflexive (indeed asymmetric) preferences. Every profile is alpha-blocked, but no fixed deviation works throughout any neighborhood. The later compact-domain Theorems 4.1 and 4.2 are not challenged.",
+  "reference_issue": "4",
+  "pdf_sha256": "33dbf9208982168b9cebf8d6228704d660283747fa128ad63354416748ab53e7"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-020",
+  "case_id": "TA-2026-020",
+  "case_version": "1.0",
+  "note_path": "technical-notes/exact-approaches-convex-adjustable-robust-optimization/v1.0.pdf",
+  "title": "Signed Uncertainty Breaks the Convexity Conclusion",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "release_author_attribution",
+  "printed_edition": "1",
+  "issued_on": "2026-11-27",
+  "public_release_date": "2026-11-27",
+  "access": "full_text_html",
+  "full_text_html": "<div class=\"report-fulltext-rendered\"><style>.report-fulltext-rendered { font-family: serif; line-height: 1.55; }\n.report-fulltext-rendered h1 { font-size: 1.65em; line-height: 1.2; }\n.report-fulltext-rendered h2 { font-size: 1.25em; margin-top: 1.5em; }\n.report-fulltext-rendered .math-display { text-align: center; margin: 1em 0; font-family: serif; }\n.report-fulltext-rendered .source-citation { font-style: italic; }\n.report-fulltext-rendered img { max-width:100%; height:auto; }</style><p><strong>AS STATED TECHNICAL NOTE</strong></p><h1>Signed Uncertainty Breaks the Convexity Conclusion</h1><p class=\"source-citation\">Henri Lefebvre, Enrico Malaguti & Michele Monaci, Exact approaches for convex adjustable robust optimization, Mathematical Programming 218 (2026), 439–476. doi:10.1007/s10107-025-02311-3.</p>\n<p><strong>Finding.</strong> Theorem 2’s equivalence formulation is supported. Its additional claim that the formulation is a convex MINLP whenever X is a convex MINLP set is false without a sign-compatible restriction on the uncertainty set Ξ.</p>\n<h2>A compact-recourse instance</h2>\n<p>Set X = [−1, 1], Ξ = {−1}, and define</p>\n<p class=\"math-display\">F(x) = x², &nbsp; g₁(x, y) = y², &nbsp; g₀(x, y) = y.</p>\n<p>These functions are real-valued and convex. For the only uncertainty value,</p>\n<p class=\"math-display\">Y(x, −1) = {y : y² ≤ x²} = [−|x|, |x|].</p>\n<p>Every recourse set is compact and nonempty, and g₀ is continuous. The paper’s Lemma 1 therefore supplies Assumption 2. The robust recourse value is</p>\n<p class=\"math-display\">inf<sub>y ∈ Y(x,−1)</sub> g₀(x, y) = −|x|.</p>\n<p>The epigraph represented by the theorem is</p>\n<p class=\"math-display\">E = {(x₀, x) : x ∈ [−1, 1], x₀ ≥ −|x|}.</p>\n<p>It is nonconvex: (−1, −1) and (−1, 1) belong to E, but their midpoint (−1, 0) does not.</p>\n<h2>A nonconvex semi-infinite cut</h2>\n<p>In the paper’s multiplier set Λ, choose a small t &gt; 0 and set</p>\n<p class=\"math-display\">λ₀ = t, &nbsp; λ₁ = t/2, &nbsp; u₀ = t, &nbsp; u₁ = −t, &nbsp; ξ = −1.</p>\n<p>This is admissible when t is small enough that ‖(λ₀, λ₁)‖ ≤ 1. For g₀(y) = y, its conjugate is finite at u₀/λ₀ = 1 and equals zero there. For g₁(y) = y², the conjugate is u²/4. Substitution in the paper’s σ gives</p>\n<p class=\"math-display\">σ(x₀, x) = −t (x₀ + (1 + x²)/2).</p>\n<p>The cut σ ≤ 0 contains (−1, −1) and (−1, 1), where it equals zero, but excludes their midpoint (−1, 0), where it equals t/2 &gt; 0. Thus the semi-infinite formulation itself has a nonconvex feasible cut.</p>\n<h2>Scope and repair</h2>\n<p>Assumptions 1–2 require convex data and closedness of the stated Z-sets; they do not require Ξ ⊆ ℝ<sub>+</sub>. The proof’s term λᵀ F(x)ξ is a nonnegative weighted sum of convex functions only when the uncertainty signs (or a stronger sign-compatibility condition) make its coefficients nonnegative.</p>\n<p>Theorem 2’s equivalence between the original problem and its semi-infinite formulation survives this example: both have the same nonconvex epigraph. The defect is the added convex-MINLP classification. A simple sufficient repair is to assume Ξ ⊆ ℝ<sub>+</sub><sup>n<sub>Ξ</sub></sup>. This note does not challenge later fixed-x separation formulations or applications whose uncertainty is nonnegative.</p>\n</div>",
+  "full_text_sha256": "314feff22493e5e077b6154d7c5c70f211d7b7ebfae69a4944b576c331c3f07f",
+  "pdf_sha256": "12995763ae42854934162f7a5367cd8ecd4a5a5507fb96471afe850e59110a3e",
+  "reference_issue": "1-2"
+}

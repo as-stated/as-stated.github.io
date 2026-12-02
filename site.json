@@ -13,21 +13,11 @@
   "metrics_version": "1.2",
   "home": {
     "intro": [
-      "As Stated examines published theoretical claims one at a time: theorems, lemmas, propositions, algorithms and constructions in game theory, mechanism design, and matching and social choice. Each record gives the exact claim, what was tested, what was found, how the finding was verified and what it does not establish."
+      "As Stated examines published theoretical claims one at a time: theorems, lemmas, propositions, algorithms and constructions in game theory, mechanism design, matching and social choice, statistics and econometrics. Each record gives the exact claim, what was tested, what was found, how the finding was verified and what it does not establish."
     ]
   },
   "pages": {
     "statistics": false,
     "updates": false
-  },
-  "scholarly_reports": [
-    {
-      "case": "TA-2026-024",
-      "record_version": "1.0",
-      "note_path": "technical-notes/tecp-candidate-pooling/v1.0.pdf",
-      "note_sha256": "fd5a720c7fa01b1c20470ca40c0d7633db2d5b5252b7c37688d132138ca6fbc6",
-      "title": "Question-level coverage and candidate pooling in TECP",
-      "abstract": "The correct-candidate pooling rule in Section 3.3 of Xu and Lu need not attain nominal question-level coverage under exchangeability of questions. A finite construction with four independent calibration questions and one independent test question gives coverage of 21/32 rather than the nominal 4/5, under both the stated order statistic and conventional higher interpolation. The example concerns the mismatch between candidate-weighted calibration and question-weighted coverage, not empirical performance of a named model or the all-candidate variant. A stronger candidate-level exchangeability hypothesis is not implied by question exchangeability."
-    }
-  ]
+  }
 }

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: scop-lower-fcr-bound
+version: 2.0
+sha256: 305a7d23c1b74e2b4388170ab8564f8e65543d1bc18c920621a56db6e646e156

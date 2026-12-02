@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "case_id": "TA-2026-016",
+  "case_version": "1.3",
+  "note_path": "technical-notes/scop-lower-fcr-bound/v2.0.pdf",
+  "title": "Correction: the lower FCR bound for SCOP",
+  "abstract": "This correction withdraws the earlier raw-score characterization of Theorem 2, equation (9). Supplementary Material Appendix A.1 explicitly applies marginal probability-integral transforms, preserves the rank-based procedure and uses uniform probability-scale scores for the ensuing results. The conditional binomial calculation and lower bound are valid on that scale. The remaining Open issue is a main-text definition and notation gap: the theorem does not state locally that T now denotes the transformed score. The note does not challenge the procedure, upper guarantee, empirical findings or intended lower-bound calculation.",
+  "reference_issue": "3",
+  "supersedes_note_version": "1.0"
+}

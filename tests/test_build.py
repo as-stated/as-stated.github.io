@@ -4,6 +4,8 @@ Tests generate their data at run time with tests/fixtures.py, so a fresh clone n
 
 The layout tests need Microsoft Edge or Google Chrome; they are skipped when neither is installed."""
 import functools
+import base64
+from collections import Counter
 import html as html_module
 import http.server
 import importlib.util
@@ -16,7 +18,9 @@ import subprocess
 import sys
 import tempfile
 import threading
+from unittest import mock
 import unittest
+import copy
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -162,7 +166,7 @@ class BuildTests(unittest.TestCase):
         ids = {f.resolve(): parse(f).ids for f in self.html_files(out)}
         for f in self.html_files(out):
             for link in parse(f).links:
-                if re.match(r"^(https?:|mailto:)", link):
+                if re.match(r"^(https?:|mailto:|data:)", link):
                     continue
                 path, _, anchor = link.partition("#")
                 target = (f.parent / path).resolve() if path else f.resolve()
@@ -817,28 +821,33 @@ def find_browser():
 
 LAYOUT_PAGES = ["", "cases/", "cases/TEST-2000-001/", "cases/TEST-2000-002/v1.0/", "cases/TEST-2000-007/",
                 "statistics/", "statistics/2000-03/", "methodology/", "definitions/", "updates/", "about/", "404.html"]
-WIDTHS = [360, 390, 768, 1280]
+WIDTHS = [360, 390, 768, 1280, 1360]
 
 # Loads every page in same-origin iframes at fixed widths and reports horizontal overflow, whether the
 # stylesheet and script took effect, and whether the case filters work. Written next to the built site.
 HARNESS = """<!doctype html><meta charset="utf-8"><body><pre id="result">pending</pre><script>
 const pages = %s, widths = %s, out = [];
-function load(src, w) { return new Promise(res => { const f = document.createElement("iframe");
-  f.style.width = w + "px"; f.style.height = "800px"; f.style.border = "0"; f.onload = () => res(f); f.src = src;
+function load(src, w, h) { return new Promise(res => { const f = document.createElement("iframe");
+  f.style.width = w + "px"; f.style.height = h + "px"; f.style.border = "0"; f.onload = () => res(f); f.src = src;
   document.body.appendChild(f); }); }
 (async () => {
   for (const p of pages) for (const w of widths) {
-    const f = await load("/" + p, w), d = f.contentDocument, html = d.documentElement;
-    const wide = [...d.body.querySelectorAll("*")].filter(e => e.getBoundingClientRect().right > w + 1)
-      .slice(0, 3).map(e => e.tagName.toLowerCase() + "." + e.className);
-    out.push({page: p, width: w, scrollWidth: html.scrollWidth, wide: wide,
+    const h = w === 390 ? 844 : (w >= 1280 ? 900 : 800);
+    const f = await load("/" + p, w, h), d = f.contentDocument, html = d.documentElement;
+    const wide = [...d.body.querySelectorAll("*")].filter(e => e.getBoundingClientRect().right > w + 1 || e.scrollWidth > e.clientWidth + 1)
+      .slice(0, 5).map(e => e.tagName.toLowerCase() + "." + e.className + ":" + e.clientWidth + "/" + e.scrollWidth);
+    if (p.includes("agentmixer") && w === 360) out.push({debug: [...d.querySelectorAll(".report-full-text *")]
+      .filter(e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > w + 1)
+      .map(e => e.tagName.toLowerCase() + "." + e.className + ":" + e.clientWidth + "/" + e.scrollWidth + ":" + Math.round(e.getBoundingClientRect().right)).slice(0, 30)});
+    out.push({page: p, width: w, height: h, scrollWidth: html.scrollWidth, wide: wide,
       styled: f.contentWindow.getComputedStyle(d.querySelector(".mast")).borderBottomStyle === "solid",
       js: html.getAttribute("data-js") === "1"});
     if (p === "cases/" && w === 390 && d.getElementById("f-fam")) {
       const sel = d.getElementById("f-fam"); sel.value = [...sel.options].some(o => o.value === "construction") ? "construction" : "none"; sel.dispatchEvent(new Event("change"));
       const shown = [...d.querySelectorAll("#case-index tr.ix-row")].filter(r => !r.hidden && !r.parentElement.hidden).length;
       out.push({filter: sel.value, shown: shown, count: d.getElementById("f-count").textContent,
-                formVisible: !d.getElementById("filters").hidden});
+                formVisible: !d.getElementById("filters").hidden,
+                moreOpen: d.getElementById("filter-more").open});
       const track = d.getElementById("f-track");
       if ([...track.options].some(o => o.value === "operations_research")) {
         sel.value = ""; sel.dispatchEvent(new Event("change"));
@@ -848,6 +857,40 @@ function load(src, w) { return new Promise(res => { const f = document.createEle
           out.push({trackFilter: value, shown: n, count: d.getElementById("f-count").textContent});
         }
       }
+    }
+    if (p.startsWith("technical-notes/") && w === 390 && (d.querySelector(".report-abstract") || d.querySelector(".report-fulltext-rendered"))) {
+      const abstract = d.querySelector(".report-abstract"), sidebar = d.querySelector(".report-sidebar");
+      const fulltext = d.querySelector(".report-fulltext-rendered") || d.querySelector(".report-fulltext");
+      out.push({reportLayout: p, abstractBottom: abstract ? abstract.getBoundingClientRect().bottom : null,
+                sidebarTop: sidebar.getBoundingClientRect().top, fulltextTop: fulltext.getBoundingClientRect().top});
+    }
+    if (p.startsWith("technical-notes/") && d.querySelector(".report-fulltext-rendered")) {
+      const root = d.querySelector(".report-fulltext-rendered"), bounds = root.getBoundingClientRect();
+      const equations = [...root.querySelectorAll(".math-display, center, .centerline")]
+        .filter(e => !e.closest(".report-equation-scroll"));
+      const clipped = equations.flatMap(e => {
+        const r = d.createRange(); r.selectNodeContents(e);
+        return [...r.getClientRects()].filter(x => x.width > 0 && (x.left < bounds.left - 1 || x.right > bounds.right + 1))
+          .map(x => ({tag:e.tagName, cls:e.className, left:Math.round(x.left), right:Math.round(x.right), width:w}));
+      });
+      const scrollers = [...root.querySelectorAll(".report-equation-scroll")].map(e => {
+        const hint = e.querySelector(".report-equation-scroll-hint"), inner = e.querySelector(".report-equation-scroll-inner");
+        const keyboard = e.tabIndex === 0 && e.getAttribute("role") === "region" && !!e.getAttribute("aria-label");
+        const hinted = !!hint && getComputedStyle(hint).display !== "none" && hint.textContent.includes("Scroll horizontally");
+        e.scrollLeft = 0;
+        const startVisible = !!inner && inner.getBoundingClientRect().left >= e.getBoundingClientRect().left - 1;
+        try { e.focus({focusVisible:true}); } catch (_) { e.focus(); }
+        const focusStyle = getComputedStyle(e), focusVisible = e.matches(":focus-visible") && focusStyle.outlineStyle !== "none" && parseFloat(focusStyle.outlineWidth) >= 2 && focusStyle.outlineColor !== "rgba(0, 0, 0, 0)";
+        e.scrollLeft = e.scrollWidth;
+        const terminalVisible = !!inner && inner.getBoundingClientRect().right <= e.getBoundingClientRect().right + 1;
+        const verticalScrollAvailable = getComputedStyle(d.documentElement).overflowY !== "hidden" && d.documentElement.scrollHeight >= d.documentElement.clientHeight;
+        const mathPlate = [...e.querySelectorAll("img.math-display, img.math")].every(img => getComputedStyle(img).backgroundColor === "rgb(251, 250, 247)");
+        e.scrollLeft = 0;
+        return {keyboard, hinted, startVisible, terminalVisible, focusVisible, verticalScrollAvailable, mathPlate, overflow:e.scrollWidth > e.clientWidth + 1};
+      });
+      const images = [...root.querySelectorAll(".report-equation-scroll-inner img.math-display")]
+        .map(img => ({naturalWidth:img.naturalWidth, renderedWidth:img.getBoundingClientRect().width}));
+      out.push({reportEquations:p, width:w, clipped, scrollers, images});
     }
     f.remove();
   }
@@ -888,6 +931,18 @@ class LayoutTests(unittest.TestCase):
         raw = m.group(1).replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">") if m else ""
         cls.results = json.loads(raw) if raw.startswith("[") else None
         cls.raw = raw or r.stdout[-2000:] + r.stderr[-2000:]
+        cls.report_320_results = None
+        if getattr(cls, "REPORT_320_PAGES", None):
+            (cls.tmp / "site" / "__report_320_harness.html").write_text(
+                HARNESS % (json.dumps(cls.REPORT_320_PAGES), json.dumps([320])), encoding="utf-8")
+            report_url = f"http://127.0.0.1:{cls.server.server_address[1]}/__report_320_harness.html"
+            report_profile = cls.tmp / "report_profile"
+            result = subprocess.run([find_browser(), "--headless=new", "--disable-gpu", "--no-first-run", *sandbox,
+                                     f"--user-data-dir={report_profile}", "--virtual-time-budget=60000", "--dump-dom", report_url],
+                                    capture_output=True, text=True, encoding="utf-8", timeout=300)
+            match = re.search(r'<pre id="result">(.*?)</pre>', result.stdout, re.S)
+            report_raw = match.group(1).replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">") if match else ""
+            cls.report_320_results = json.loads(report_raw) if report_raw.startswith("[") else None
 
     @classmethod
     def tearDownClass(cls):
@@ -921,16 +976,64 @@ class LayoutTests(unittest.TestCase):
 
 class ProductionLayoutTests(LayoutTests):
     """Layout of the production build (published channel, optional pages off)."""
-    PAGES = ["", "cases/", "cases/TA-2026-001/", "cases/TA-2026-002/", "cases/TA-2026-003/", "cases/TA-2026-004/", "cases/TA-2026-005/", "cases/TA-2026-006/", "cases/TA-2026-007/", "cases/TA-2026-008/", "cases/TA-2026-010/", "cases/TA-2026-012/", "cases/TA-2026-013/", "cases/TA-2026-014/", "cases/TA-2026-015/", "cases/TA-2026-016/", "cases/TA-2026-017/", "cases/TA-2026-018/", "cases/TA-2026-019/", "cases/TA-2026-020/", "cases/TA-2026-021/", "cases/TA-2026-022/", "cases/TA-2026-023/", "cases/TA-2026-024/", "cases/TA-2026-025/", "cases/TA-2026-026/", "cases/TA-2026-027/", "cases/TA-2026-028/", "methodology/", "definitions/", "about/", "technical-reports/", "technical-notes/tecp-candidate-pooling/", "404.html"]
+    PAGES = ['', 'cases/', 'cases/TA-2026-001/', 'cases/TA-2026-002/', 'cases/TA-2026-003/', 'cases/TA-2026-004/', 'cases/TA-2026-005/', 'cases/TA-2026-006/', 'cases/TA-2026-007/', 'cases/TA-2026-008/', 'cases/TA-2026-010/', 'cases/TA-2026-012/', 'cases/TA-2026-013/', 'cases/TA-2026-014/', 'cases/TA-2026-015/', 'cases/TA-2026-016/', 'cases/TA-2026-017/', 'cases/TA-2026-018/', 'cases/TA-2026-019/', 'cases/TA-2026-020/', 'cases/TA-2026-021/', 'cases/TA-2026-022/', 'cases/TA-2026-023/', 'cases/TA-2026-024/', 'cases/TA-2026-025/', 'cases/TA-2026-026/', 'cases/TA-2026-027/', 'cases/TA-2026-028/', 'methodology/', 'definitions/', 'about/', 'technical-reports/', 'technical-notes/tecp-candidate-pooling/', 'technical-notes/tecp-candidate-pooling/v1.0.html', '404.html', 'technical-notes/scop-lower-fcr-bound/', 'technical-notes/scop-lower-fcr-bound/v2.0.html', 'technical-notes/pathwise-best-response-spaces/', 'technical-notes/pathwise-best-response-spaces/v1.0.html']
+    PAGES += [f'technical-notes/{slug}/v{edition}.html' for slug, edition in (
+        ('agentmixer', '1.1'), ('imperfect-synthetic-controls', '1.1'), ('paths-to-equilibrium', '1.1'),
+        ('principal-strata-mediation', '1.1'), ('randomization-confidence-intervals', '1.1'),
+        ('utility-heterogeneity-bne', '1.1'), ('ancova-randomization-interval', '1.1'),
+        ('shi-fixed-point-theorem', '1.0'), ('exact-approaches-convex-adjustable-robust-optimization', '1.0'),
+        ('stochastic-delay-transmission', '1.0'), ('fairness-accuracy-adversarial-robustness', '1.1'),
+        ('real-time-trajectory-publishing', '1.0'))]
+    REPORT_320_PAGES = ["technical-notes/scop-lower-fcr-bound/v2.0.html"] + [
+        f"technical-notes/{slug}/v{edition}.html" for slug, edition in (
+            ('agentmixer', '1.1'), ('imperfect-synthetic-controls', '1.1'), ('paths-to-equilibrium', '1.1'),
+            ('principal-strata-mediation', '1.1'), ('randomization-confidence-intervals', '1.1'),
+            ('utility-heterogeneity-bne', '1.1'), ('ancova-randomization-interval', '1.1'),
+            ('shi-fixed-point-theorem', '1.0'), ('exact-approaches-convex-adjustable-robust-optimization', '1.0'),
+            ('stochastic-delay-transmission', '1.0'), ('fairness-accuracy-adversarial-robustness', '1.1'),
+            ('real-time-trajectory-publishing', '1.0'))]
 
     @classmethod
     def project_root(cls):
         return ROOT
 
+    def test_all_thirteen_fulltext_reports_fit_a_320px_viewport(self):
+        self.assertIsNotNone(self.report_320_results, self.raw)
+        pages = [r for r in self.report_320_results if "page" in r]
+        self.assertEqual(len(pages), 13)
+        for r in pages:
+            self.assertLessEqual(r["scrollWidth"], r["width"], f"/{r['page']} at 320px: {r['wide']}")
+
+    def test_report_equations_reflow_or_have_accessible_scrollers(self):
+        self.assertIsNotNone(self.results, self.raw)
+        checks = [r for r in self.results if "reportEquations" in r]
+        self.assertTrue(checks)
+        self.assertFalse([r for r in checks if r["clipped"]], checks)
+        for r in checks:
+            for scroller in r["scrollers"]:
+                self.assertTrue(scroller["keyboard"], r)
+                self.assertTrue(scroller["hinted"], r)
+                self.assertTrue(scroller["startVisible"], r)
+                self.assertTrue(scroller["terminalVisible"], r)
+                self.assertTrue(scroller["focusVisible"], r)
+                self.assertTrue(scroller["verticalScrollAvailable"], r)
+                self.assertTrue(scroller["mathPlate"], r)
+
+    def test_desktop_equation_images_stay_near_intrinsic_width(self):
+        self.assertIsNotNone(self.results, self.raw)
+        desktop = [r for r in self.results if r.get("reportEquations") and r.get("width") == 1360]
+        principal = next((r for r in desktop if "principal-strata-mediation" in r["reportEquations"]), None)
+        self.assertIsNotNone(principal, desktop)
+        self.assertTrue(principal["images"], principal)
+        enlarged = [(item["naturalWidth"], item["renderedWidth"]) for report in desktop
+                    for item in report["images"] if item["renderedWidth"] > item["naturalWidth"] * 1.5 + 3]
+        self.assertFalse(enlarged, enlarged)
+
     def test_case_filters_work(self):
         self.assertIsNotNone(self.results, self.raw)
         f = next(x for x in self.results if "filter" in x)
         self.assertTrue(f["formVisible"])
+        self.assertFalse(f["moreOpen"], "secondary filters should start collapsed on a phone")
         self.assertEqual(f["filter"], "construction")
         self.assertEqual(f["shown"], 7)
 
@@ -941,6 +1044,24 @@ class ProductionLayoutTests(LayoutTests):
         self.assertEqual(by_track["operations_research"]["count"], "4 of 33 claims, in 4 papers")
         self.assertEqual(by_track["theoretical_computer_science"]["shown"], 3)
         self.assertEqual(by_track["theoretical_computer_science"]["count"], "3 of 33 claims, in 2 papers")
+
+    def test_scholarly_abstract_and_full_text_precede_citation_panel_on_phone(self):
+        self.assertIsNotNone(self.results, self.raw)
+        pages = {x["reportLayout"]: x for x in self.results if "reportLayout" in x}
+        expected = {"technical-notes/scop-lower-fcr-bound/v2.0.html"}
+        expected.update(f"technical-notes/{slug}/v{edition}.html" for slug, edition in (
+            ("agentmixer", "1.1"), ("imperfect-synthetic-controls", "1.1"), ("paths-to-equilibrium", "1.1"),
+            ("principal-strata-mediation", "1.1"), ("randomization-confidence-intervals", "1.1"),
+            ("utility-heterogeneity-bne", "1.1"), ("ancova-randomization-interval", "1.1"),
+            ("shi-fixed-point-theorem", "1.0"), ("exact-approaches-convex-adjustable-robust-optimization", "1.0"),
+            ("stochastic-delay-transmission", "1.0"), ("fairness-accuracy-adversarial-robustness", "1.1"),
+            ("real-time-trajectory-publishing", "1.0")))
+        self.assertEqual(set(pages), expected)
+        for path, positions in pages.items():
+            if positions["abstractBottom"] is not None:
+                self.assertLess(positions["abstractBottom"], positions["sidebarTop"], path)
+                self.assertLessEqual(positions["abstractBottom"], 844, f"full abstract should fit the 390x844 target: {path}")
+            self.assertLess(positions["fulltextTop"], positions["sidebarTop"], path)
 
 
 class ProductionTests(unittest.TestCase):
@@ -965,9 +1086,9 @@ class ProductionTests(unittest.TestCase):
         for rid in self.content.records:
             self.assertTrue((self.out / f"data/records/{rid}/v1.0.json").exists())
 
-    def test_navigation_is_cases_methodology_definitions_about(self):
+    def test_navigation_links_cases_reports_and_methods(self):
         nav = re.search(r'<nav class="nav"[^>]*>(.*?)</nav>', (self.out / "index.html").read_text(encoding="utf-8")).group(1)
-        self.assertEqual(re.findall(r">([^<]+)</a>", nav), ["Cases", "Methodology", "Definitions", "About"])
+        self.assertEqual(re.findall(r">([^<]+)</a>", nav), ["Cases", "Technical reports", "Methodology", "Definitions", "About"])
 
     def test_statistics_and_updates_are_not_built_or_linked(self):
         for path in ["statistics/index.html", "updates/index.html", "feed.xml"]:
@@ -981,7 +1102,7 @@ class ProductionTests(unittest.TestCase):
         items = fixtures.records()
         names = {a for r in items for a in r["work"]["authors"]} | {r["work"]["title"] for r in items}
         for name, text in self.pages().items():
-            self.assertNotRegex(text, r"TEST-2000|noindex", name)
+            self.assertNotRegex(text, r"TEST-2000", name)
             for n in names:
                 self.assertNotIn(n, text, name)
 
@@ -1041,35 +1162,473 @@ class ProductionTests(unittest.TestCase):
         self.assertNotIn("No case records have been released yet.", cases)
 
     def test_scholarly_report_pilot_matches_immutable_pdf(self):
-        report = "technical-notes/tecp-candidate-pooling/"
-        page = (self.out / report / "index.html").read_text(encoding="utf-8")
+        report_url = "technical-notes/tecp-candidate-pooling/"
+        page = (self.out / "technical-notes/tecp-candidate-pooling/index.html").read_text(encoding="utf-8")
+        pdf = "technical-notes/tecp-candidate-pooling/v1.0.pdf"
         tags = dict(re.findall(r'<meta name="(citation_[^"]+)" content="([^"]+)">', page))
-        self.assertEqual(tags, {
-            "citation_title": "Question-level coverage and candidate pooling in TECP",
-            "citation_author": "As Stated",
-            "citation_publication_date": "2026/11/30",
-            "citation_technical_report_institution": "As Stated",
-            "citation_technical_report_number": "TA-2026-024",
-            "citation_pdf_url": "https://as-stated.github.io/" + report + "v1.0.pdf",
-        })
-        self.assertIn("<h2>Abstract</h2>", page)
+        self.assertEqual(tags, {})
+        self.assertIn('name="robots" content="noindex,follow"', page)
+        self.assertIn(pdf, page)
         self.assertNotIn(" ? ", page)
         self.assertNotIn(" ? ", (self.out / "technical-reports/index.html").read_text(encoding="utf-8"))
-        self.assertIn('class="scholarly-grid"', page)
-        self.assertIn('class="report-sidebar"', page)
-        self.assertIn('data-copy="cite-report"', page)
-        self.assertIn("21/32", page)
-        self.assertIn("10.3390/math13203351", page)
-        self.assertIn("https://as-stated.github.io/" + report, page)
-        self.assertIn("https://as-stated.github.io/" + report, (self.out / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn("Technical report PDF", page)
+        sitemap = (self.out / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn("https://as-stated.github.io/" + pdf, sitemap)
+        self.assertNotIn("https://as-stated.github.io/" + report_url + "</loc>", sitemap)
+        alias = (self.out / "technical-notes/tecp-candidate-pooling/v1.0.html").read_text(encoding="utf-8")
+        self.assertIn('name="robots" content="noindex,follow"', alias)
+        self.assertEqual(dict(re.findall(r'<meta name="(citation_[^"]+)" content="([^"]+)"', alias)), {})
+        self.assertIn("Read the report PDF", alias)
+        self.assertNotIn("https://as-stated.github.io/technical-notes/tecp-candidate-pooling/v1.0.html</loc>", sitemap)
+        robots = (self.out / "robots.txt").read_text(encoding="utf-8").splitlines()
+        self.assertIn("Disallow: /technical-notes/", robots)
+        self.assertIn("Allow: /technical-notes/tecp-candidate-pooling/$", robots)
+        self.assertIn("Allow: /technical-notes/tecp-candidate-pooling/v1.0.html$", robots)
+        # Indexable Scholar routes remain explicitly crawlable under the broad
+        # technical-notes disallow.
+        self.assertIn("Allow: /technical-notes/shi-fixed-point-theorem/v1.0.html", robots)
+        self.assertIn("Allow: /technical-notes/shi-fixed-point-theorem/v1.0.pdf", robots)
         case = (self.out / "cases/TA-2026-024/index.html").read_text(encoding="utf-8")
         self.assertIn("Cite technical report", case)
         self.assertNotIn('name="citation_title"', case)
         self.assertEqual(case.count("Read technical note (PDF)"), 1)
         self.assertIn("Question-level coverage and candidate pooling in TECP",
                       (self.out / "technical-reports/index.html").read_text(encoding="utf-8"))
-        self.assertEqual(build.sha256_bytes((self.out / report / "v1.0.pdf").read_bytes()),
+        reports = (self.out / "technical-reports/index.html").read_text(encoding="utf-8")
+        self.assertIn("technical-notes/tecp-candidate-pooling/v1.0.pdf", reports)
+        self.assertIn("Stable citation", page)
+        self.assertIn("As Stated scope summary", page)
+        tecp_report = self.content.scholarly_reports["tecp-candidate-pooling"][0]
+        self.assertIn(tecp_report["abstract"], page)
+        latest_case = self.content.records["TA-2026-024"][-1]
+        self.assertIn("Confirmed", page)
+        self.assertIn(latest_case["claims"][0]["result"]["summary"], page)
+        self.assertIn(f"cases/TA-2026-024/v{latest_case['version']}/", page)
+        case = (self.out / "cases/TA-2026-024/index.html").read_text(encoding="utf-8")
+        self.assertRegex(case, r'href="[^"]*technical-notes/tecp-candidate-pooling/"[^>]*>Cite technical report</a>')
+        self.assertIn("technical-notes/tecp-candidate-pooling/v1.0.pdf",
+                      (self.out / "technical-reports/index.html").read_text(encoding="utf-8"))
+        self.assertEqual(build.sha256_bytes((self.out / pdf).read_bytes()),
                          "fd5a720c7fa01b1c20470ca40c0d7633db2d5b5252b7c37688d132138ca6fbc6")
+
+    def test_tecp_report_family_title_links_to_catalogue_and_pdf_action_to_pdf(self):
+        reports = (self.out / "technical-reports/index.html").read_text(encoding="utf-8")
+        item = re.search(
+            r'<li class="report-index-item"><div><a class="report-index-title" href="([^"]+)">'
+            r'Question-level coverage and candidate pooling in TECP</a>.*?'
+            r'<a class="report-index-pdf" href="([^"]+)">PDF',
+            reports, re.S)
+        self.assertIsNotNone(item)
+        self.assertEqual(item.group(1), "../technical-notes/tecp-candidate-pooling/")
+        self.assertEqual(item.group(2), "../technical-notes/tecp-candidate-pooling/v1.0.pdf")
+
+    def test_scop_without_verified_additive_rendition_is_catalog_only(self):
+        content = copy.deepcopy(self.content)
+        content.scholarly_report_renditions.pop(("scop-lower-fcr-bound", "2.0"), None)
+        site = build.Site(content, self.site.cfg, pretty=True)
+        build.collect_scholarly_reports(site)
+        build.render_scholarly_reports(site)
+        path = "technical-notes/scop-lower-fcr-bound/v2.0.html"
+        page = site.pages[path]
+        self.assertIn('name="robots" content="noindex,follow"', page)
+        self.assertNotIn('name="citation_title"', page)
+        self.assertNotIn('<link rel="canonical"', page)
+        self.assertIn("technical-notes/scop-lower-fcr-bound/v2.0.pdf", page)
+        self.assertNotIn("technical-notes/scop-lower-fcr-bound/v2.0.pdf", site.sitemap_paths)
+        self.assertNotIn(path, site.sitemap_paths)
+
+    def test_scop_v3_schema_two_correction_uses_inline_fulltext_without_sidecar(self):
+        content = copy.deepcopy(self.content)
+        report_id = "scop-lower-fcr-bound"
+        prior = content.scholarly_reports[report_id][-1]
+        case_id = prior["case_id"]
+        latest = copy.deepcopy(content.records[case_id][-1])
+        latest["version"] = "1.4"
+        latest["released"] = "2026-12-03"
+        note = copy.deepcopy(latest["technical_notes"][-1])
+        note.update({"version": "3.0", "path": "technical-notes/scop-lower-fcr-bound/v3.0.pdf",
+                     "date": "2026-12-03", "sha256": "a" * 64})
+        latest["technical_notes"].append(note)
+        latest["changelog"].append({"version": "1.4", "date": "2026-12-03",
+                                    "change": "Added the third report edition.", "our_correction": False})
+        content.records[case_id].append(latest)
+        fragment = '<div class="report-fulltext-rendered"><p>Complete third edition full text.</p></div>'
+        edition = {"schema": 2, "disposition": "correction", "case_id": case_id,
+                   "case_version": "1.4", "note_path": note["path"], "title": "SCOP corrected report",
+                   "authors": ["As Stated"], "author_basis": "release_author_attribution",
+                   "access": "full_text_html", "printed_edition": "3", "issued_on": "2026-12-03",
+                   "public_release_date": "2026-12-03", "pdf_sha256": "a" * 64,
+                   "full_text_html": fragment, "full_text_sha256": build.sha256_bytes(fragment.encode()),
+                   "supersedes_report_edition": "2.0", "edition": "3.0", "report_number": case_id}
+        content.scholarly_reports[report_id].append(edition)
+        self.assertNotIn((report_id, "3.0"), content.scholarly_report_renditions)
+        site = build.Site(content, self.site.cfg, pretty=True)
+        build.collect_scholarly_reports(site)
+        build.render_scholarly_reports(site)
+        current = site.pages["technical-notes/scop-lower-fcr-bound/v3.0.html"]
+        self.assertEqual(site.reports[report_id][-1]["report_route"], "html")
+        self.assertIn('<link rel="canonical" href="https://as-stated.github.io/technical-notes/scop-lower-fcr-bound/v3.0.html">', current)
+        self.assertIn('name="citation_title"', current)
+        self.assertIn(fragment, current)
+        self.assertIn("technical-notes/scop-lower-fcr-bound/v3.0.html", site.indexable_pages)
+        self.assertIn("technical-notes/scop-lower-fcr-bound/v2.0.html", site.pages)
+
+    def test_competing_inline_and_additive_scop_fulltext_is_rejected(self):
+        content = copy.deepcopy(self.content)
+        report = content.scholarly_reports["scop-lower-fcr-bound"][0]
+        inline = '<div class="report-fulltext-rendered"><p>Inline body.</p></div>'
+        rendition_html = '<div class="report-fulltext-rendered"><p>Different sidecar body.</p></div>'
+        report.pop("_full_text_from_additive_rendition", None)
+        report["full_text_html"] = inline
+        report["full_text_sha256"] = build.sha256_bytes(inline.encode())
+        original_path = ROOT / "content/published/scholarly_reports/scop-lower-fcr-bound/v2.0.json"
+        companion = json.loads(original_path.read_text(encoding="utf-8"))
+        companion.update({"full_text_html": inline, "full_text_sha256": build.sha256_bytes(inline.encode())})
+        companion_bytes = (json.dumps(companion, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        pdf_path = ROOT / "content/published/files" / report["note_path"]
+        pdf_bytes = pdf_path.read_bytes()
+        content.scholarly_report_renditions[("scop-lower-fcr-bound", "2.0")] = {
+            "schema": 1, "companion_sha256": build.sha256_bytes(companion_bytes),
+            "pdf_sha256": build.sha256_bytes(pdf_bytes), "full_text_html": rendition_html,
+            "full_text_sha256": build.sha256_bytes(rendition_html.encode())}
+        site = build.Site(content, self.site.cfg, pretty=True)
+        with self.assertRaisesRegex(build.BuildError, "competing inline and additive full text"):
+            build.collect_scholarly_reports(site)
+
+    def test_content_load_rejects_inline_scop_body_when_hash_bound_sidecar_exists(self):
+        original = build.Content.released
+        inline = '<div class="report-fulltext-rendered"><p>Competing inline content.</p></div>'
+        def inject_inline(content, kind, report_id, edition, path):
+            value = original(content, kind, report_id, edition, path)
+            if kind == "scholarly_report" and report_id == "scop-lower-fcr-bound" and edition == "2.0":
+                value["full_text_html"] = inline
+                value["full_text_sha256"] = build.sha256_bytes(inline.encode())
+            return value
+        with mock.patch.object(build.Content, "released", inject_inline):
+            with self.assertRaisesRegex(build.BuildError, "conflicts with inline full text"):
+                build.Content("published", ROOT).load()
+
+    def test_pathwise_pdf_exception_is_limited_to_v1_0(self):
+        content = copy.deepcopy(self.content)
+        edition = content.scholarly_reports["pathwise-best-response-spaces"][0]
+        case_records = content.records[edition["case_id"]]
+        case = next(item for item in case_records if item["version"] == edition["case_version"])
+        prior_note = next(item for item in case["technical_notes"] if item["path"] == edition["note_path"])
+        pdf_bytes = (ROOT / "content/published/files" / prior_note["path"]).read_bytes() + b"\n% distinct future-edition test PDF\n"
+        pdf_path = self.tmp / "manifest-fixture" / "content" / "published" / "files" / "technical-notes/pathwise-best-response-spaces/v1.1.pdf"
+        pdf_path.parent.mkdir(parents=True, exist_ok=True)
+        pdf_path.write_bytes(pdf_bytes)
+        note_hash = build.sha256_bytes(pdf_bytes)
+        note = dict(prior_note, version="1.1", path="technical-notes/pathwise-best-response-spaces/v1.1.pdf",
+                    date="2026-12-03", sha256=note_hash)
+        case["technical_notes"].append(note)
+        case_bytes = (json.dumps(case, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        case_path = self.tmp / "manifest-fixture" / "content" / "published" / "records" / edition["case_id"] / f"v{case['version']}.json"
+        case_path.parent.mkdir(parents=True, exist_ok=True)
+        case_path.write_bytes(case_bytes)
+        manifest = build.release_statement("record", edition["case_id"], case["version"], build.sha256_bytes(case_bytes))
+        manifest_path = self.tmp / "manifest-fixture" / "content" / "published" / "releases" / f"record__{edition['case_id']}__{case['version']}.txt"
+        manifest_path.parent.mkdir(parents=True, exist_ok=True)
+        manifest_path.write_bytes(manifest)
+        self.assertIn(build.sha256_bytes(case_bytes).encode("ascii"), manifest)
+        self.assertNotEqual(note_hash, prior_note["sha256"])
+        future = dict(edition, edition="1.1", note_path=note["path"],
+                      title=edition["title"] + " revised", supersedes_report_edition="1.0")
+        content.scholarly_reports["pathwise-best-response-spaces"].append(future)
+        site = build.Site(content, self.site.cfg, pretty=True)
+        build.collect_scholarly_reports(site)
+        build.render_scholarly_reports(site)
+        self.assertEqual([r["report_route"] for r in site.reports["pathwise-best-response-spaces"]],
+                         ["direct_pdf", "html"])
+        current = site.pages["technical-notes/pathwise-best-response-spaces/v1.1.html"]
+        self.assertIn('name="citation_title"', current)
+        self.assertIn('<link rel="canonical"', current)
+        self.assertIn("technical-notes/pathwise-best-response-spaces/v1.1.html", site.indexable_pages)
+        index = site.pages["technical-reports/index.html"]
+        self.assertEqual(index.count("Pathwise best responses and equilibrium products"), 1)
+
+    def test_varied_scholarly_reports_have_distinct_references_and_corrections(self):
+        cases = {
+            "scop-lower-fcr-bound": ("technical-notes/scop-lower-fcr-bound/v2.0.html", "Correction: the lower FCR bound for SCOP",
+                                     "technical-notes/scop-lower-fcr-bound/v2.0.pdf", "Biometrika 111(3)"),
+            "pathwise-best-response-spaces": ("technical-notes/pathwise-best-response-spaces/v1.0.html",
+                                               "Pathwise best responses and equilibrium products",
+                                               "technical-notes/pathwise-best-response-spaces/v1.0.pdf",
+                                               "Mathematics 14(12), 2134"),
+        }
+        for report_id, (directory, title, pdf, reference) in cases.items():
+            page = (self.out / directory).read_text(encoding="utf-8")
+            tags = dict(re.findall(r'<meta name="(citation_[^"]+)" content="([^"]+)">', page))
+            if report_id == "scop-lower-fcr-bound":
+                self.assertEqual(tags["citation_title"], title, report_id)
+                self.assertEqual(tags["citation_author"], "As Stated", report_id)
+                self.assertEqual(tags["citation_pdf_url"], "https://as-stated.github.io/" + pdf, report_id)
+                self.assertIn(reference, page, report_id)
+                self.assertIn("As Stated case update (", page, report_id)
+                self.assertIn("Open the current case record", page, report_id)
+                self.assertLess(page.index('class="report-abstract"'), page.index('class="report-sidebar"'), report_id)
+            else:
+                self.assertNotIn('name="citation_title"', page, report_id)
+                self.assertIn('name="robots" content="noindex,follow"', page, report_id)
+                self.assertIn(pdf, page, report_id)
+            self.assertEqual(build.sha256_bytes((self.out / pdf).read_bytes()),
+                             next(report["note"]["sha256"] for report in self.site.reports[report_id]), report_id)
+        scop = (self.out / "technical-notes/scop-lower-fcr-bound/v2.0.html").read_text(encoding="utf-8")
+        self.assertIn("corrects and supersedes technical-note version 1.0", scop)
+        self.assertIn("scop-lower-fcr-bound/v1.0.pdf", scop)
+        self.assertIn("The remaining Open issue", scop)
+        self.assertIn("Appendix A.1 states", scop)
+        self.assertIn("p = T<sub>(κ̂ + 1)</sub>", scop)
+        self.assertIn("F<sub>T</sub>(T<sub>(κ̂ + 1)</sub>)", scop)
+        fulltext_end = scop.index("</div>", scop.index('class="report-fulltext-rendered"'))
+        self.assertGreater(scop.rfind("<h2>References</h2>"), fulltext_end)
+        pathwise = (self.out / "technical-notes/pathwise-best-response-spaces/v1.0.html").read_text(encoding="utf-8")
+        self.assertIn("technical-notes/pathwise-best-response-spaces/v1.0.pdf", pathwise)
+        self.assertNotIn('name="citation_title"', pathwise)
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        directory = (self.out / "cases/index.html").read_text(encoding="utf-8")
+        for page in (home, directory):
+            self.assertRegex(page, r'href="(?:\.\./)?technical-reports/"')
+        self.assertIn("statistics and econometrics", home)
+
+    def test_case_updates_regenerate_current_notice_without_changing_report_edition(self):
+        record = self.content.latest("TA-2026-024")
+        previous_date = record["released"]
+        try:
+            record["released"] = "2026-12-03"
+            build.collect_scholarly_reports(self.site)
+            build.render_scholarly_reports(self.site)
+            page = self.site.pages["technical-notes/tecp-candidate-pooling/index.html"]
+            self.assertIn("As Stated case update (3 December 2026", page)
+            self.assertIn("Version 1.0", page)
+            self.assertIn("case version 1.1", page)
+        finally:
+            record["released"] = previous_date
+            build.collect_scholarly_reports(self.site)
+            build.render_scholarly_reports(self.site)
+
+    def test_schema_v2_html_is_rendered_bound_and_references_follow_full_text(self):
+        fulltext = [report for editions in self.site.reports.values() for report in editions
+                    if report.get("schema") == 2 and report.get("access") == "full_text_html"]
+        self.assertEqual(len(fulltext), 12)
+        for report in fulltext:
+            fragment = report["full_text_html"]
+            self.assertEqual(build.sha256_bytes(fragment.encode("utf-8")), report["full_text_sha256"])
+            page = self.site.pages[report["page"]]
+            self.assertIn('<div class="report-fulltext-rendered">', page)
+            self.assertNotIn('&lt;div class="report-fulltext-rendered"', page)
+            self.assertLess(page.index('class="report-fulltext-rendered"'),
+                            page.index('<h2>References</h2>', page.index('class="report-fulltext-rendered"')))
+            self.assertNotRegex(fragment, r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufffd]|&#(?:0*(?:18|19)|x0*(?:12|13));?')
+            rendered = self.site.pages[report["page"]]
+            self.assertEqual(rendered.count('class="report-equation-scroll"'),
+                             len(re.findall(r'<div\s+class=[\'\"](?:[^\'\"]*\s)?math-display(?:\s[^\'\"]*)?[\'\"]\s*>.*?<img\b.*?</div>',
+                                            fragment, re.I | re.S)))
+            if 'class="report-equation-scroll"' in rendered:
+                self.assertIn('tabindex="0" role="region" aria-label="Scrollable equation"', rendered)
+                self.assertIn("Scroll horizontally if needed", rendered)
+        for report in [r for editions in self.site.reports.values() for r in editions
+                       if r.get("schema") == 2 and r.get("access") in {"author_abstract", "full_text_html"}]:
+            page = self.site.pages[report["page"]]
+            tags = dict(re.findall(r'<meta name="(citation_[^\"]+)" content="([^\"]*)">', page))
+            self.assertEqual(tags.get("citation_author"), "; ".join(report["authors"]))
+            self.assertEqual(tags.get("citation_publication_date"), report["public_release_date"].replace("-", "/"))
+        exact = next(r["full_text_html"] for r in fulltext if r["report_id"] == "exact-approaches-convex-adjustable-robust-optimization")
+        stochastic = next(r["full_text_html"] for r in fulltext if r["report_id"] == "stochastic-delay-transmission")
+        real_time = next(r["full_text_html"] for r in fulltext if r["report_id"] == "real-time-trajectory-publishing")
+        shi = next(r["full_text_html"] for r in fulltext if r["report_id"] == "shi-fixed-point-theorem")
+        fairness = next(r["full_text_html"] for r in fulltext if r["report_id"] == "fairness-accuracy-adversarial-robustness")
+        real_time_flat = re.sub(r"\s+", " ", real_time)
+        shi_flat = re.sub(r"\s+", " ", shi)
+        shi_visible_flat = html_module.unescape(shi_flat)
+        fairness_flat = re.sub(r"\s+", " ", fairness)
+        self.assertIn("−t (x₀ + (1 + x²)/2)", exact)
+        self.assertIn("Mathematical Programming 218 (2026), 439–476", exact)
+        self.assertIn("Φ((1 + 0.5h) / (0.05√h))", stochastic)
+        self.assertIn("Theorem 11’s population bound fails even for the zero-noise rational update.", stochastic)
+        self.assertIn("g̃(x) = (g − nq)/(p − q)", real_time)
+        self.assertIn("[mp(1 − p) + (n − m)q(1 − q)]/(p − q)²", real_time_flat)
+        self.assertIn("n[4e<sup>ε</sup>/(e<sup>ε</sup> − 1)²] + nf<sub>x</sub>", real_time_flat)
+        self.assertIn("4e<sup>ε</sup>/[n(e<sup>ε</sup> − 1)²] + f<sub>x</sub>/n", real_time_flat)
+        self.assertIn("4e<sup>ε</sup>/(e<sup>ε</sup> − 1)² = 3", real_time_flat)
+        self.assertIn("e<sup>ε</sup>", real_time)
+        self.assertIn("f<sub>x</sub>", real_time)
+        self.assertIn("the omitted p<sub>g</sub>/n term", real_time_flat)
+        self.assertNotIn("omitted p g /n term", real_time_flat)
+        self.assertNotIn("e^ε", real_time)
+        self.assertIn("Ξ ⊆ ℝ<sub>+</sub><sup>n<sub>Ξ</sub></sup>", exact)
+        self.assertNotIn("ℝ₊ⁿξ", exact)
+        self.assertIn("d(T<sup>k</sup>n, p) = 1 + 1/(n + k) → 1", shi_flat)
+        self.assertIn("T<sup>k</sup>", shi)
+        self.assertNotIn("Tᵏ", shi)
+        self.assertIn("d(Tp, Tn) = 1 + 1/(n + 1) < 1 + 1/n = d(p, n)", shi_visible_flat)
+        self.assertIn("d(Tn, Tm) = 1 + (m − n)/[(n + 1)(m + 1)] &lt; 1 + (m − n)/(nm) = d(n, m).", shi)
+        self.assertIn("L<sub>DP</sub> = |(1 − q<sub>1</sub>)μ<sub>01</sub> + q<sub>1</sub>μ<sub>11</sub> − {(1 − q<sub>0</sub>)μ<sub>00</sub> + q<sub>0</sub>μ<sub>10</sub>}|", fairness_flat)
+        self.assertIn("L<sub>EOd</sub> = |μ<sub>00</sub> − μ<sub>01</sub>| + |μ<sub>10</sub> − μ<sub>11</sub>|", fairness_flat)
+        self.assertIn("q<sub>0</sub> ≠ q<sub>1</sub>", fairness_flat)
+        self.assertIn("L<sub>EOd</sub> ≥ |μ<sub>00</sub> + μ<sub>10</sub> − μ<sub>01</sub> − μ<sub>11</sub>|", fairness_flat)
+        exact_page = self.site.pages["technical-notes/exact-approaches-convex-adjustable-robust-optimization/v1.0.html"]
+        stochastic_page = self.site.pages["technical-notes/stochastic-delay-transmission/v1.0.html"]
+        self.assertIn("218(1-2)", exact_page)
+        self.assertIn("10.1007/s10107-025-02311-3", exact_page)
+        self.assertIn("IET Systems Biology 20(1)", stochastic_page)
+        self.assertIn("10.1049/syb2.70086", stochastic_page)
+        imperfect_page = self.site.pages["technical-notes/imperfect-synthetic-controls/v1.1.html"]
+        self.assertIn("41(3), 253–264", imperfect_page)
+        self.assertIn("10.1002/jae.70035", imperfect_page)
+
+    def test_abstract_order_and_literal_printed_editions_match_source(self):
+        alpha = self.content.scholarly_reports["alpha-core-nonemptiness"][0]
+        believe = "I believe the proposition is false on the unrestricted strategy-space domain used in the paper."
+        proof = "The proof passes from pointwise openness along an entire blocking fibre to one neighborhood that works uniformly along that fibre; this requires a compactness or other uniformity argument."
+        self.assertLess(alpha["abstract"].index(believe), alpha["abstract"].index(proof))
+        self.assertIn("R²", alpha["abstract"])
+        for report_id in ("exact-approaches-convex-adjustable-robust-optimization", "stochastic-delay-transmission"):
+            report = self.content.scholarly_reports[report_id][0]
+            self.assertEqual(report["printed_edition"], "1", report_id)
+            self.assertEqual(report["edition"], "1.0", report_id)
+
+    def test_shi_inequalities_have_grouped_fractions_without_orphan_rows(self):
+        shi = next(report["full_text_html"] for editions in self.site.reports.values()
+                   for report in editions if report["report_id"] == "shi-fixed-point-theorem")
+        self.assertIn("d(Tn, Tm) = 1 + (m − n)/[(n + 1)(m + 1)] &lt; 1 + (m − n)/(nm) = d(n, m).", shi)
+        self.assertIn("d(Tp, Tn) = 1 + 1/(n + 1) &lt; 1 + 1/n = d(p, n).", shi)
+        self.assertIn("d(T<sup>k</sup>n, p) = 1 + 1/(n + k) → 1", shi)
+        for orphan in ("m−n             m−n", "1       1"):
+            self.assertNotIn(orphan, shi)
+        self.assertNotRegex(shi, r"\r\n\s*1\s*\r\n\s*d\(T<sup>k</sup>")
+
+    def test_png_equation_alt_text_and_light_plate_contrast(self):
+        report_files = list((ROOT / "content/published/scholarly_reports").rglob("v*.json"))
+        sources = []
+        for path in report_files:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if data.get("full_text_html") and re.search(r"<img\b", data["full_text_html"]):
+                sources.append((path.parent.name, data["full_text_html"]))
+        scop_path = ROOT / "content/published/scholarly_report_renditions/scop-lower-fcr-bound/v2.0.json"
+        scop = json.loads(scop_path.read_text(encoding="utf-8"))["full_text_html"]
+        sources.append(("scop-lower-fcr-bound", scop))
+        total = 0
+        for report_id, fragment in sources:
+            alts = re.findall(r"<img\s+alt='([^']*)'", fragment, re.S)
+            self.assertTrue(all(alt.strip() and not re.search(r"\d\s*-{2,}|\b√\s*--", alt) for alt in alts), report_id)
+            for encoded in re.findall(r"src=\"data:image/png;base64,([^\"]+)\"", fragment):
+                total += 1
+                from PIL import Image
+                image = Image.open(io.BytesIO(base64.b64decode(encoded))).convert("RGBA")
+                visible = Counter((r, g, b) for r, g, b, a in image.getdata() if a >= 128)
+                self.assertTrue(visible, report_id)
+                r, g, b = visible.most_common(1)[0][0]
+                def luminance(channel):
+                    value = channel / 255
+                    return value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4
+                glyph = 0.2126 * luminance(r) + 0.7152 * luminance(g) + 0.0722 * luminance(b)
+                plate = 0.2126 * luminance(251) + 0.7152 * luminance(250) + 0.0722 * luminance(247)
+                self.assertGreaterEqual((plate + 0.05) / (glyph + 0.05), 4.5, (report_id, r, g, b))
+        self.assertEqual(total, 39)
+        ancova_report = json.loads((ROOT / "content/published/scholarly_reports/ancova-randomization-interval/v1.1.json").read_text(encoding="utf-8"))
+        ancova_alts = re.findall(r"<img\s+alt='([^']*)'", ancova_report["full_text_html"], re.S)
+        expected_ancova = "min_{q∈𝒵}(2q−1)′r_q=12/23&gt;0; max_{q∈𝒵}(2q−1)′r_q=4"
+        self.assertIn(expected_ancova, ancova_alts)
+        self.assertFalse(any(alt.endswith("max_{q∈𝒵}=4") for alt in ancova_alts))
+        css = (ROOT / "static/style.css").read_text(encoding="utf-8")
+        self.assertIn("background: #fbfaf7", css)
+        self.assertRegex(css, r"\.report-equation-scroll:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--accent\)")
+
+    def test_fulltext_guard_rejects_active_or_external_markup(self):
+        good = next(report["full_text_html"] for editions in self.site.reports.values() for report in editions
+                    if report.get("schema") == 2 and report.get("access") == "full_text_html")
+        for bad in (good.replace("</div>", "<script>alert(1)</script></div>", 1),
+                    good.replace("<div class=", '<div onclick="bad" class=', 1),
+                    good.replace("data:image/png;base64,", "https://example.com/image.png", 1),
+                    good + chr(18), good + "&#x12;", good + "&#19;", good + "\uFFFD"):
+            with self.assertRaises(build.BuildError):
+                build.validate_fulltext_fragment(bad, "test fulltext")
+
+    def test_changed_scholarly_abstract_fails_its_release_hash(self):
+        report = self.content.scholarly_reports["tecp-candidate-pooling"][0]
+        altered = dict(report)
+        altered["abstract"] += " Altered after release."
+        tmp = self.tmp / "altered-report.json"
+        tmp.write_text(json.dumps(altered, ensure_ascii=False), encoding="utf-8")
+        with self.assertRaisesRegex(build.BuildError, "release statement does not match"):
+            self.content.released("scholarly_report", "tecp-candidate-pooling", "1.0", tmp)
+
+    def test_new_report_edition_keeps_old_page_and_supersedes_it_explicitly(self):
+        content = copy.deepcopy(self.content)
+        records = content.records["TA-2026-024"]
+        latest = copy.deepcopy(records[-1])
+        latest["version"] = "1.2"
+        latest["released"] = "2026-12-03"
+        note = copy.deepcopy(latest["technical_notes"][0])
+        note.update({"version": "1.1", "path": "technical-notes/tecp-candidate-pooling/v1.1.pdf",
+                     "date": "2026-12-03"})
+        note["sha256"] = "a" * 64
+        latest["technical_notes"].append(note)
+        records.append(latest)
+        new_edition = {
+            "schema": 1, "case_id": "TA-2026-024", "case_version": "1.2",
+            "note_path": "technical-notes/tecp-candidate-pooling/v1.1.pdf",
+            "title": "Revised report title", "abstract": "A later report edition documents the revised analysis and its exact scope. "
+            "It replaces the previous edition while preserving that earlier edition and PDF as citable history.",
+            "supersedes_report_edition": "1.0",
+        }
+        build.validate_scholarly_report(new_edition, "tecp-candidate-pooling", "1.1", content.records)
+        history = content.scholarly_reports["tecp-candidate-pooling"] + [
+            dict(new_edition, report_id="tecp-candidate-pooling", edition="1.1", report_number="TA-2026-024")]
+        build.validate_scholarly_report_history({"tecp-candidate-pooling": history}, content.records)
+        content.scholarly_reports["tecp-candidate-pooling"] = history
+        site = build.Site(content, self.site.cfg, pretty=True)
+        build.collect_scholarly_reports(site)
+        build.render_scholarly_reports(site)
+        older = site.pages["technical-notes/tecp-candidate-pooling/index.html"]
+        alias = site.pages["technical-notes/tecp-candidate-pooling/v1.0.html"]
+        current = site.pages["technical-notes/tecp-candidate-pooling/v1.1.html"]
+        self.assertIn('name="robots" content="noindex,follow"', older)
+        self.assertNotIn('name="citation_title"', older)
+        self.assertIn("tecp-candidate-pooling/v1.0.pdf", older)
+
+        self.assertIn('name="robots" content="noindex,follow"', alias)
+        self.assertNotIn('name="citation_title"', alias)
+        self.assertIn("Read the report PDF", alias)
+        self.assertIn("This edition supersedes report version 1.0", current)
+        self.assertIn('rel="canonical" href="https://as-stated.github.io/technical-notes/tecp-candidate-pooling/v1.1.html"', current)
+        self.assertNotIn('name="citation_title"', older)
+        self.assertIn("technical-notes/tecp-candidate-pooling/v1.1.html", site.pages)
+        self.assertNotIn("index.html", current.split('id="cite-report"', 1)[1])
+        self.assertIn("Other report editions", current)
+
+
+    def test_distinct_reports_can_bind_to_one_case_but_numbers_stay_unique(self):
+        abstract = "This report gives a precise account of its scope and finding with enough context for an independent scholarly citation."
+        records = {"TA-2026-999": [
+            {"version": "1.0", "technical_notes": [
+                {"version": "1.0", "path": "technical-notes/first-report/v1.0.pdf"}]},
+            {"version": "1.1", "technical_notes": [
+                {"version": "1.1", "path": "technical-notes/first-report/v1.1.pdf"},
+                {"version": "1.0", "path": "technical-notes/supplement/v1.0.pdf"}]},
+        ]}
+        first = {"schema": 1, "case_id": "TA-2026-999", "case_version": "1.0",
+                 "note_path": "technical-notes/first-report/v1.0.pdf", "title": "First report", "abstract": abstract}
+        revised = {"schema": 1, "case_id": "TA-2026-999", "case_version": "1.1",
+                   "note_path": "technical-notes/first-report/v1.1.pdf", "title": "First report, revised",
+                   "abstract": abstract, "supersedes_report_edition": "1.0"}
+        supplemental = {"schema": 1, "case_id": "TA-2026-999", "case_version": "1.1",
+                        "note_path": "technical-notes/supplement/v1.0.pdf", "title": "Supplementary report",
+                        "abstract": abstract, "report_number": "TA-2026-999-SUPP"}
+        build.validate_scholarly_report(first, "first-report", "1.0", records)
+        build.validate_scholarly_report(revised, "first-report", "1.1", records)
+        build.validate_scholarly_report(supplemental, "supplement-report", "1.0", records)
+        build.validate_scholarly_report_history({
+            "first-report": [dict(first, edition="1.0"), dict(revised, edition="1.1")],
+            "supplement-report": [dict(supplemental, edition="1.0")],
+        }, records)
+        supplemental["report_number"] = "TA-2026-999"
+        with self.assertRaisesRegex(build.BuildError, "shared by distinct reports"):
+            build.validate_scholarly_report_history({
+                "first-report": [dict(first, edition="1.0")],
+                "supplement-report": [dict(supplemental, edition="1.0")],
+            }, records)
 
     def test_public_technical_notes_have_one_simple_action_and_verified_assets(self):
         expected = {

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-027",
+  "case_id": "TA-2026-027",
+  "case_version": "1.0",
+  "note_path": "technical-notes/rapid-gradient-null-update/v1.0.pdf",
+  "title": "A zero rapid gradient at a nonstationary point",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-11-30",
+  "public_release_date": "2026-11-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "b9f81369c79a025d458c31cb887d52f12d3218776e4ed944b88d8f896ca55a75"
+}

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "case_id": "TA-2026-024",
+  "case_version": "1.0",
+  "note_path": "technical-notes/tecp-candidate-pooling/v1.0.pdf",
+  "title": "Question-level coverage and candidate pooling in TECP",
+  "abstract": "The correct-candidate pooling rule in Section 3.3 of Xu and Lu need not attain nominal question-level coverage under exchangeability of questions. A finite construction with four independent calibration questions and one independent test question gives coverage of 21/32 rather than the nominal 4/5, under both the stated order statistic and conventional higher interpolation. The example concerns the mismatch between candidate-weighted calibration and question-weighted coverage, not empirical performance of a named model or the all-candidate variant. A stronger candidate-level exchangeability hypothesis is not implied by question exchangeability.",
+  "reference_issue": "20"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-026",
+  "case_id": "TA-2026-026",
+  "case_version": "1.0",
+  "note_path": "technical-notes/acga-optimality-certificate/v1.0.pdf",
+  "title": "A nonoptimal stopping point in ACGA",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-11-30",
+  "public_release_date": "2026-11-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "f524caee105bf5a787a06f30d72af8dfd15731efe236075f29b43e297434b6b6"
+}
