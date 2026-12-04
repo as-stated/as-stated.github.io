@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: theta-parametric-topology-sequences
+version: 1.0
+sha256: e9b79e228a92b426569456910a1b57da1b5c46ddd208b2e72425e1518fc527f7

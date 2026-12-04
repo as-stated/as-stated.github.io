@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-030",
+  "case_id": "TA-2026-030",
+  "case_version": "1.0",
+  "note_path": "technical-notes/eco-epidemiological-e2-stability/v1.0.pdf",
+  "title": "The claimed global stability of E₂ fails",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-04",
+  "public_release_date": "2026-12-05",
+  "access": "full_text_pdf",
+  "pdf_sha256": "0b1a2d4d2ce35728960ebd94c3c9972f810378a340d5c7735ebf0e1583a44201"
+}

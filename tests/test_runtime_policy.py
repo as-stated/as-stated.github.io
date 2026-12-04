@@ -2294,7 +2294,8 @@ class LiveScholarlyAuditTests(unittest.TestCase):
             def get(_self, requested):
                 return (200, body) if requested == path else base.get(requested)
         findings = self.audit.audit_scholarly_reports(InjectedPage(), ROOT, baseline=True, baseline_state=state)
-        self.assertTrue(any("citation title differs from report metadata" in item for item in findings), findings)
+        self.assertTrue(any("direct-PDF helper page must not claim report citation metadata/canonical status" in item
+                            for item in findings), findings)
 
     def _tecp_baseline_fixture(self, *, companion=False, alias_status=404, alias_in_sitemap=False,
                                tamper_pdf=False, tamper_title=False, missing_robot_rule=None):

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-033",
+  "case_id": "TA-2026-033",
+  "case_version": "1.0",
+  "note_path": "technical-notes/degenerate-transportation-pivot/v1.1.pdf",
+  "title": "A degenerate transportation pivot can leave cost unchanged",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.1",
+  "issued_on": "2026-12-05",
+  "public_release_date": "2026-12-05",
+  "access": "full_text_pdf",
+  "pdf_sha256": "4d2354a6f84ae61b7a0c65640247ce238f2e1533e7466fd75ab1c720762d4086"
+}

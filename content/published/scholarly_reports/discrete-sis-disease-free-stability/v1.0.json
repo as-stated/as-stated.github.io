@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-029",
+  "case_id": "TA-2026-029",
+  "case_version": "1.0",
+  "note_path": "technical-notes/discrete-sis-disease-free-stability/v1.0.pdf",
+  "title": "An unstable disease-free equilibrium under Theorem 2.4",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-04",
+  "public_release_date": "2026-12-05",
+  "access": "full_text_pdf",
+  "pdf_sha256": "52a2ceb86dbbd5f290e381c135137bf336d5563496a21727a8b05a28feaa477b"
+}

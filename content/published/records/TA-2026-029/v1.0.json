@@ -1,0 +1,120 @@
+{
+  "public_id": "TA-2026-029",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-05",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Global dynamic analyzes of the discrete SIS models with application to daily reported cases",
+  "headline": "Open finding: Theorem 2.4 admits parameters at which the disease-free equilibrium is unstable.",
+  "work": {
+    "authors": [
+      "Jiaojiao Wang",
+      "Qianqian Zhang",
+      "Sanyi Tang"
+    ],
+    "title": "Global dynamic analyzes of the discrete SIS models with application to daily reported cases",
+    "venue": "Advances in Continuous and Discrete Models",
+    "year": 2024,
+    "volume": "2024",
+    "pages": "31",
+    "doi": "10.1186/s13662-024-03829-0"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2.4: global asymptotic stability of the disease-free equilibrium",
+      "kind": "theorem",
+      "role": "main",
+      "page": "Theorem 2.4, p. 7; model and threshold definitions, pp. 2-4",
+      "gist": "Theorem 2.4 asserts global asymptotic stability of the disease-free equilibrium whenever sigma_1 < sigma_hat_1 and R_0 < r sigma_hat_1 / exp(r-1).",
+      "statement": "Theorem 2.4 asserts global asymptotic stability of the disease-free equilibrium whenever sigma_1 < sigma_hat_1 and R_0 < r sigma_hat_1 / exp(r-1).",
+      "conditions": [
+        "The model's printed parameter ranges apply.",
+        "The two strict inequalities displayed in Theorem 2.4 hold.",
+        "The separate 0 < r < 2 restriction stated in Theorem 2.1 is not included in Theorem 2.4."
+      ],
+      "quantifiers": "For every parameter case satisfying the two displayed strict inequalities, the disease-free equilibrium is asserted to be globally asymptotically stable.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "At K=1, beta=1/100, sigma=sigma_1=1/2 and r=3, both printed threshold inequalities hold, yet the disease-free equilibrium is unstable.",
+        "witness": "In model (1.2), take K=1, beta=1/100, sigma=sigma_1=1/2 and r=3. The model definitions give R_0=1/50 and sigma_hat_1=10000/10201>1/2; also r sigma_hat_1/e^(r-1)>30000/81608>1/50, using e^2<8.",
+        "argument": "The infection-free line is invariant and follows S_(t+1)=S_t exp(3(1-S_t)). At S=1 the multiplier is 1-r=-2, whose modulus exceeds 1. Thus the disease-free equilibrium is locally unstable despite Theorem 2.4 conditions.",
+        "not_claimed": [
+          "Only Theorem 2.4 is challenged.",
+          "No conclusion about data fit, forecasts or other results is made."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Include the missing 0 < r < 2 restriction from Theorem 2.1 or prove a corrected stability result; no corrected theorem is established here."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Theorem 2.4, p. 7; model and threshold definitions, pp. 2-4",
+        "detail": "The locked publisher Version of Record was checked visually at the cited passages, including the statement, definitions, assumptions and decisive steps."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-04",
+          "session": "informed",
+          "detail": "A separate GPT-6.2 Sol review at Medium effort and an independent informed mathematical check confirmed this scoped finding against the locked publisher Version of Record. No human verification is claimed."
+        }
+      ],
+      "novelty": "Publisher correction/erratum notices and Crossref update-to/relation records were checked on 4 December 2026; none was found. Bounded exact-title and issue-specific searches found no separate prior refutation. Private or unindexed reports are not excluded."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-04",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "52a2ceb86dbbd5f290e381c135137bf336d5563496a21727a8b05a28feaa477b",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/discrete-sis-disease-free-stability/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-05",
+      "type": "audit",
+      "label": "A separate GPT-6.2 Sol review at Medium effort rechecked the source, witness and stated scope."
+    },
+    {
+      "date": "2026-12-04",
+      "type": "source",
+      "label": "The publisher Version of Record was checked at the cited locations."
+    },
+    {
+      "date": "2026-12-05",
+      "type": "release",
+      "label": "Initial Open finding; no author or human confirmation claimed."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-05",
+      "change": "Initial Open finding with the scoped technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI systems assisted with discovery, mathematical analysis and a separate GPT-6.2 Sol review at Medium effort. No human or author verification is claimed."
+  }
+}

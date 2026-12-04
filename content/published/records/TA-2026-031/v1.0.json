@@ -1,0 +1,120 @@
+{
+  "public_id": "TA-2026-031",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-05",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Analysis and optimal control strategies of epidemic models with nonlinear incidence rates",
+  "headline": "Open finding: an invariant disease-free state in Ω prevents the claimed global attraction to an endemic equilibrium.",
+  "work": {
+    "authors": [
+      "Canglang Chen",
+      "Zhongyi Xiang"
+    ],
+    "title": "Analysis and optimal control strategies of epidemic models with nonlinear incidence rates",
+    "venue": "Advances in Continuous and Discrete Models",
+    "year": 2025,
+    "volume": "2025",
+    "pages": "92",
+    "doi": "10.1186/s13662-025-03950-8"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 4: global asymptotic stability of the endemic equilibrium for R_0 > 1",
+      "kind": "theorem",
+      "role": "main",
+      "page": "Theorem 4, p. 15; R_0 and Omega, pp. 7-8; model, p. 5",
+      "gist": "Theorem 4 asserts global asymptotic stability of the endemic equilibrium on Omega whenever R_0 > 1.",
+      "statement": "Theorem 4 asserts global asymptotic stability of the endemic equilibrium on Omega whenever R_0 > 1.",
+      "conditions": [
+        "R_0 > 1.",
+        "The printed feasible region Omega includes disease-free states.",
+        "The infection-free face is invariant."
+      ],
+      "quantifiers": "Every initial state in the printed feasible region Omega is covered by the global asymptotic stability claim when R_0 > 1.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "With R0=2, the feasible region includes an invariant disease-free equilibrium distinct from an endemic equilibrium, so global attraction on Ω fails.",
+        "witness": "Set d=2 and beta=40, with every other parameter in model (1) equal to 1. Then R0=2. The disease-free equilibrium lies in Ω because its total population is Λ/mu=1. For the same parameters the equilibrium equations also have a distinct endemic equilibrium in Ω.",
+        "argument": "On the infection-free face E=Q=I=0, infection remains zero. The disease-free equilibrium is therefore a constant trajectory and cannot converge to a distinct endemic equilibrium. Since it is included in the claimed domain Ω, the unrestricted global-attraction statement fails.",
+        "not_claimed": [
+          "No refutation for initial states with strictly positive infection is claimed.",
+          "The separate Lyapunov derivative algebra issue is not needed for this counterexample.",
+          "Other results and the optimal-control analysis are outside scope."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Qualify the attraction domain to exclude the infection-free invariant face or prove a corrected full-domain claim; no result for strictly positive-infection initial states is established."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Theorem 4, p. 15; R_0 and Omega, pp. 7-8; model, p. 5",
+        "detail": "The locked publisher Version of Record was checked visually at the cited passages, including the statement, definitions, assumptions and decisive steps."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-04",
+          "session": "informed",
+          "detail": "A separate GPT-6.2 Sol review at Medium effort and an independent informed mathematical check confirmed this scoped finding against the locked publisher Version of Record. No human verification is claimed."
+        }
+      ],
+      "novelty": "Publisher correction/erratum notices and Crossref update-to/relation records were checked on 4 December 2026; none was found. Bounded exact-title and issue-specific searches found no separate prior refutation. Private or unindexed reports are not excluded."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-04",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "209bd8f1e4c0b1ea2c59900d211d8c18be8e868b1258ebc4aa219236130acc70",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/h5n1-endemic-global-stability/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-05",
+      "type": "audit",
+      "label": "A separate GPT-6.2 Sol review at Medium effort rechecked the source, witness and stated scope."
+    },
+    {
+      "date": "2026-12-04",
+      "type": "source",
+      "label": "The publisher Version of Record was checked at the cited locations."
+    },
+    {
+      "date": "2026-12-05",
+      "type": "release",
+      "label": "Initial Open finding; no author or human confirmation claimed."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-05",
+      "change": "Initial Open finding with the scoped technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI systems assisted with discovery, mathematical analysis and a separate GPT-6.2 Sol review at Medium effort. No human or author verification is claimed."
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "public_id": "TA-2026-030",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-05",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Effect of fear and refuge in eco-epidemiological model with predator supported by additional food",
+  "headline": "Open finding: the stated feasible region contains positive-prey states that cannot approach E₂.",
+  "work": {
+    "authors": [
+      "Raktim Kar",
+      "Santosh Biswas",
+      "A. K. Pal",
+      "Juan J. Nieto"
+    ],
+    "title": "Effect of fear and refuge in eco-epidemiological model with predator supported by additional food",
+    "venue": "Nonlinear Dynamics",
+    "year": 2026,
+    "volume": "114",
+    "pages": "257",
+    "doi": "10.1007/s11071-025-12124-w"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 4: global asymptotic stability of E_2 whenever it exists",
+      "kind": "theorem",
+      "role": "main",
+      "page": "Theorem 4, p. 9; model and feasible region, pp. 3-4; internal numerical report, p. 28",
+      "gist": "Theorem 4 asserts global asymptotic stability of E_2 whenever it exists on the stated feasible region.",
+      "statement": "Theorem 4 asserts global asymptotic stability of E_2 whenever it exists on the stated feasible region.",
+      "conditions": [
+        "The equilibrium existence condition r_2 > d_2 holds.",
+        "The theorem states no restriction to the invariant ray n=p_i=0.",
+        "The feasible region permits positive prey density n."
+      ],
+      "quantifiers": "Every admissible initial state in the stated feasible region is covered by the global asymptotic stability claim whenever E_2 exists.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "At admissible parameters, prey grows away from E2 at relative rate 13/24, contradicting global attraction on the stated feasible region.",
+        "witness": "Take r1=1, r2=2, d1=1/10, d2=d3=1, alpha=1/10, m=g=1/2, and nu=a=f=eta=e=gamma=beta=1. The existence condition r2>d2 holds and E2=(n,p_s,p_i)=(0,1/2,0).",
+        "argument": "At E2 the prey per-capita growth rate is 13/24>0. If a trajectory with n(0)>0 converged to E2, continuity would eventually give n_dot/n >=13/48, forcing n to grow exponentially rather than tend to zero. So E2 is not globally attractive on the printed region.",
+        "not_claimed": [
+          "No claim is made about other equilibria, optimal control or ecological interpretation.",
+          "The paper's separate positive eigenvalue report at a different numerical parameter set is recorded as internal inconsistency, not a correction."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "The p_s-only Lyapunov calculation applies on the invariant ray n=p_i=0, not the full feasible region. Additional hypotheses are needed for a full-domain global-attraction claim; no replacement theorem is established."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Theorem 4, p. 9; model and feasible region, pp. 3-4; internal numerical report, p. 28",
+        "detail": "The locked publisher Version of Record was checked visually at the cited passages, including the statement, definitions, assumptions and decisive steps."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-04",
+          "session": "informed",
+          "detail": "A separate GPT-6.2 Sol review at Medium effort and an independent informed mathematical check confirmed this scoped finding against the locked publisher Version of Record. No human verification is claimed."
+        }
+      ],
+      "novelty": "Publisher correction/erratum notices and Crossref update-to/relation records were checked on 4 December 2026; none was found. The paper's own section 11.5 reports a positive eigenvalue under different parameters and calls E_2 unstable; private or unindexed reports are not excluded."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-04",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "0b1a2d4d2ce35728960ebd94c3c9972f810378a340d5c7735ebf0e1583a44201",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/eco-epidemiological-e2-stability/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-05",
+      "type": "audit",
+      "label": "A separate GPT-6.2 Sol review at Medium effort rechecked the source, witness and stated scope."
+    },
+    {
+      "date": "2026-12-04",
+      "type": "source",
+      "label": "The publisher Version of Record was checked at the cited locations."
+    },
+    {
+      "date": "2026-12-05",
+      "type": "release",
+      "label": "Initial Open finding; no author or human confirmation claimed."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-05",
+      "change": "Initial Open finding with the scoped technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI systems assisted with discovery, mathematical analysis and a separate GPT-6.2 Sol review at Medium effort. No human or author verification is claimed."
+  }
+}

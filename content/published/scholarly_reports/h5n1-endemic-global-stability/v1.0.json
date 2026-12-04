@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-031",
+  "case_id": "TA-2026-031",
+  "case_version": "1.0",
+  "note_path": "technical-notes/h5n1-endemic-global-stability/v1.0.pdf",
+  "title": "An invariant disease-free state defeats the global claim",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-04",
+  "public_release_date": "2026-12-05",
+  "access": "full_text_pdf",
+  "pdf_sha256": "209bd8f1e4c0b1ea2c59900d211d8c18be8e868b1258ebc4aa219236130acc70"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-032",
+  "case_id": "TA-2026-032",
+  "case_version": "1.0",
+  "note_path": "technical-notes/theta-parametric-topology-sequences/v1.0.pdf",
+  "title": "Three properties fail under the printed generalized metric axioms",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-04",
+  "public_release_date": "2026-12-05",
+  "access": "full_text_pdf",
+  "pdf_sha256": "9c7a08db4ba4e4b3a46557a3618b9ea91ba4aca679c2c74cc37b96d05f9b1af2"
+}
