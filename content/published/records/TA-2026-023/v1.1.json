@@ -1,0 +1,222 @@
+{
+  "public_id": "TA-2026-023",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-05",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Real-Time Trajectory Publishing in Mobile Crowdsensing Under Local Differential Privacy",
+  "headline": "Open finding: Equation (4) omits the nf_x term from the fixed-dataset OUE count-estimator variance.",
+  "work": {
+    "authors": [
+      "Hongyi Zhang",
+      "Liquan Chen",
+      "Huiyu Fang",
+      "Jianchang Lai",
+      "Xinyuan Sun"
+    ],
+    "title": "Real-Time Trajectory Publishing in Mobile Crowdsensing Under Local Differential Privacy",
+    "venue": "Entropy",
+    "year": 2026,
+    "volume": "28",
+    "pages": "1052",
+    "doi": "10.3390/e28101052"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Equation (4) OUE count-estimator variance",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "Full PMC HTML/JATS article; equation identifiers retained in the source files",
+      "gist": "For the paper's OUE estimator and a fixed input dataset, Equation (4) omits the variance contribution from true-one reports.",
+      "statement": "Conditional on a fixed dataset, the OUE count estimator variance is n*4*exp(epsilon)/(exp(epsilon)-1)^2 + n*f_x; Equation (4) omits n*f_x.",
+      "conditions": [
+        "Each user's randomized bit is Bernoulli with p=1/2 for a true bit 1 and q=1/(e^epsilon+1) for a true bit 0.",
+        "The estimator is the unbiased count estimator in Equation (3), conditional on a fixed dataset and independent randomization.",
+        "Equation (4) states the variance without the true-bit count term."
+      ],
+      "quantifiers": "The displayed Equation (4) variance formula is asserted for the OUE estimator across the stated dataset sizes and frequencies; it is exact when the true count is zero but not in general.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "summary": "For one user at epsilon ln(3) and true frequency 1, the unbiased estimate has variance 4 while Equation (4) gives 3; the missing term is n*f_x.",
+        "witness": "Set n=1, epsilon=ln(3), and let the one user's true category be x. Then p=1/2, q=1/4, and the unbiased estimator is 4Y-1, taking values -1 and 3 with equal probability. Its mean is 1 and variance is 4, while Equation (4) gives 3.",
+        "argument": "For a fixed dataset with m=n*f_x true-one users, the aggregate is a sum of m Bernoulli(1/2) variables and n-m Bernoulli(1/(exp(epsilon)+1)) variables. Dividing the summed variance by (p-q)^2 gives m+n*4*exp(epsilon)/(exp(epsilon)-1)^2. The missing term is exactly n*f_x, and the normalized frequency variance also omits f_x/n.",
+        "not_claimed": [
+          "The correction does not invalidate the OUE local differential privacy guarantee.",
+          "The note does not establish that reported experiments are false.",
+          "Equation (9)'s scale argmin may remain unchanged when the omitted term is constant across candidate scales."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Add the n*f_x term and recompute downstream variance expressions that use Equation (4); the scope is limited to the variance formulas."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "Equations (2)–(4), (8)–(9), and (11)–(15) in the full PMC article HTML/JATS",
+        "detail": "The full PMC article HTML/JATS text, including Equations (2)–(4), was checked. PDF endpoints returned wrappers rather than a page-renderable article PDF, so rendered-page verification remains partial."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-11-27",
+          "session": "informed",
+          "detail": "A fresh hostile reconstruction checked the decisive witness against the source and recorded its scope and nonclaims."
+        },
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-11-27",
+          "session": "informed",
+          "detail": "An independent senior AI review in a separate read-only session confirmed the narrowly stated finding; this is not human verification."
+        }
+      ],
+      "novelty": "No correction or prior public identification of the precise variance omission surfaced in the bounded publisher/PMC, DOI/title, and correction searches on 2026-11-27. This does not exclude private or unindexed discussion."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-11-27",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "fff8d96b4d4f06047d959874383431611a84cdb0e10841f54757f284b8d7cb58",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/real-time-trajectory-publishing/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-27",
+      "type": "audit",
+      "label": "A deep audit identified the scoped issue and preserved a reproducible counterexample."
+    },
+    {
+      "date": "2026-11-27",
+      "type": "source",
+      "label": "The primary source was checked at Equations (2)–(4), (8)–(9), and (11)–(15) in the full PMC article HTML/JATS; source level partial."
+    },
+    {
+      "date": "2026-11-27",
+      "type": "release",
+      "label": "Prepared as an Open finding with the exact As Stated technical note; no author position or human verification is claimed."
+    },
+    {
+      "date": "2026-12-05",
+      "type": "formal_verification",
+      "label": "Added optional machine-checked Lean formalizations of encoded statements; this separate layer does not change finding status or author position."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-11-27",
+      "change": "Initial Open finding with the exact As Stated technical note; no author agreement or human verification is claimed."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-05",
+      "change": "Added optional, hash-bound Lean formalization and reproduction files. Claim text, evidence, finding status, author position, and source scope are unchanged."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding is Open; no human verification, author agreement, or author position is claimed."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "Equations (2)–(4): one-user conditional count variance",
+      "statement": "For one fixed true-one user with ε=log(3), the OUE report is Bernoulli(1/2), the estimator 4Y−1 has conditional variance 4, and Eq. (4) gives 3.",
+      "fidelity": "This is one fixed true-one-user conditional count-variance calculation, with no sampling variation. The source is PMC JATS; no rendered PDF was retained.",
+      "source": {
+        "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W58Variance.lean",
+        "sha256": "b05ce589fff6b055340649e1c8105858fa65aeedb7012238fceeccadca379887"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-05/README.md",
+          "sha256": "cfec6ede8b4a19043b759f69a33900338b95054d80259908c66c9b4169f0a181"
+        },
+        {
+          "path": "lean-verification/2026-12-05/reproduce.ps1",
+          "sha256": "af753278ec38cedb34faae2d4f3f665bbcd40a7e921ab80bfa0401e332526116"
+        },
+        {
+          "path": "lean-verification/2026-12-05/VerificationResults.json",
+          "sha256": "37a3794fc7074b0b2dcee9fd2e4b5ee36938eaefae9ab3909e559431118ab021"
+        },
+        {
+          "path": "lean-verification/2026-12-05/lean-verification-2026-12-05.zip",
+          "sha256": "60f118d4d9a22189b9bf608cecc3a6faa83fe3f19f93c0876b78a9947ec655cd"
+        },
+        {
+          "path": "lean-verification/2026-12-05/FirstWave/LeanVerification.lean",
+          "sha256": "56404939bf9a51d5176dbb093df206fef02e2813424305de32c156676a6825f8"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave.lean",
+          "sha256": "d9d055584be1164a08752f27f6e12885c6c85f8289571bd550d0082fa7f00d4f"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W55ConvexMINLP.lean",
+          "sha256": "2eedf2cbd04527afc9bf1fc060e7b0450f29a726e1eb3e78b8be5bebbf5a5da4"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W57Fairness.lean",
+          "sha256": "1f9582cbabd1a02e765415403cf74b41ec0c6f177ab7a2f434f4238c1310d0bc"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W62RapidGradient.lean",
+          "sha256": "d6793c78e1f48c5840f80b8919808c20d7870c5d960c27590f91ee28524a72cf"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W68Transportation.lean",
+          "sha256": "7758fa6aee623d0c738ab20321b24685edc5421a1f2cc55ec2b209b99eb3b0fe"
+        },
+        {
+          "path": "lean-verification/2026-12-05/FirstWave/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-05/FirstWave/lakefile.lean",
+          "sha256": "51f6784a88e26f11b551d088b56fd8232bb8410898524003d289f1b2f33552aa"
+        },
+        {
+          "path": "lean-verification/2026-12-05/FirstWave/lake-manifest.json",
+          "sha256": "56a69a22bdab59105c2a100a8ad49a29bb4c1d6ee3f138fed93fe82cd804259a"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/lakefile.lean",
+          "sha256": "564f8fa93bc979ce126488a1681004033dc69cec89ce38087d723bf907723672"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/lake-manifest.json",
+          "sha256": "498159b48308635e92fba04ca06019d94a7bce66741b5baf538194ebee14d0cd"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-05"
+    }
+  ]
+}

@@ -26,11 +26,14 @@ import io
 import json
 import re
 import shutil
+import stat
+import struct
 import sys
 import base64
+import zipfile
 from html.parser import HTMLParser
 from datetime import date
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
@@ -242,7 +245,7 @@ class Content:
         for f in sorted(rdir.glob("*/v*.json")) if rdir.exists() else []:
             rid, version = f.parent.name, f.stem[1:]
             rec = self.released("record", rid, version, f)
-            validate_any(rec, rid, version)
+            validate_any(rec, rid, version, self.root / "static")
             self.records.setdefault(rid, []).append(rec)
         for rid in self.records:
             self.records[rid].sort(key=lambda r: vkey(r["version"]))
@@ -407,7 +410,14 @@ def _keys(obj, allowed, where):
     _require(not unknown, f"{where}: unknown fields {sorted(unknown)}")
 CLAIM_KEYS_V2 = {"id", "label", "kind", "role", "page", "gist", "statement", "conditions", "quantifiers",
                  "result", "vor_check", "evidence", "author_response", "novelty"}
-RECORD_KEYS_V3 = RECORD_KEYS_V2 | {"primary_claim_id", "outreach"}
+RECORD_KEYS_V3 = RECORD_KEYS_V2 | {"primary_claim_id", "outreach", "formal_checks"}
+FORMAL_CHECK_KEYS = {"claim_id", "role", "label", "statement", "fidelity", "source",
+                     "reproduction", "toolchain", "mathlib", "result", "checked_on"}
+FORMAL_ASSET_KEYS = {"path", "sha256"}
+FORMAL_ASSET_PATH_RE = re.compile(r"lean-verification/(\d{4}-\d{2}-\d{2})/[A-Za-z0-9][A-Za-z0-9._/-]*\Z")
+FORMAL_ASSET_SUFFIXES = {".lean", ".md", ".ps1", ".json", ".zip"}
+FORMAL_BUNDLE_TEXT_SUFFIXES = {".lean", ".md", ".ps1", ".json"}
+FORMAL_MATHLIB_REVISION = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 CLAIM_KEYS_V3 = (CLAIM_KEYS_V2 - {"author_response"}) | {
     "author_response", "unresolved_context", "publication_revision", "status_provenance"}
 OUTREACH_STATES = {
@@ -532,7 +542,325 @@ def validate_historical_schema2_bridge(records, verified, croot=None):
     return True
 
 
-def validate_any(rec, rid, version):
+def validate_formal_asset(asset, where, static_root, source=False):
+    _keys(asset, FORMAL_ASSET_KEYS, f"{where}: formal-check asset")
+    path = asset.get("path")
+    _require(isinstance(path, str) and formal_asset_relative(path) is not None,
+             f"{where}: formal-check asset path must be inside the dated Lean static bundle")
+    relative = PurePosixPath(path)
+    _require(path == relative.as_posix() and not relative.is_absolute() and ".." not in relative.parts,
+             f"{where}: formal-check asset path is not canonical")
+    suffix = relative.suffix.lower()
+    _require(suffix == ".lean" if source else
+             suffix in FORMAL_ASSET_SUFFIXES or relative.name == "lean-toolchain",
+             f"{where}: unsupported formal-check asset type")
+    _require(isinstance(asset.get("sha256"), str) and SHA256_RE.fullmatch(asset["sha256"]) is not None,
+             f"{where}: formal-check asset needs a lowercase SHA-256")
+    root = Path(static_root or ROOT / "static").resolve(strict=True)
+    target = root
+    for part in relative.parts:
+        target = target / part
+    try:
+        resolved_target = target.resolve(strict=True)
+    except OSError:
+        raise BuildError(f"{where}: formal-check asset is missing: {path}") from None
+    try:
+        resolved_target.relative_to(root)
+    except ValueError:
+        raise BuildError(f"{where}: formal-check asset resolves outside the static root: {path}") from None
+    _require(not any((root.joinpath(*relative.parts[:index])).is_symlink()
+                     for index in range(1, len(relative.parts) + 1)),
+             f"{where}: formal-check assets cannot use symlinks")
+    _require(resolved_target.is_file(), f"{where}: formal-check asset is missing: {path}")
+    _require(sha256_bytes(resolved_target.read_bytes()) == asset["sha256"],
+             f"{where}: formal-check asset hash does not match: {path}")
+    return path
+
+
+def formal_asset_relative(path):
+    """Return the path below a valid dated Lean bundle directory, or None."""
+    if not isinstance(path, str):
+        return None
+    match = FORMAL_ASSET_PATH_RE.fullmatch(path)
+    if match is None:
+        return None
+    try:
+        date.fromisoformat(match.group(1))
+    except ValueError:
+        return None
+    prefix = f"lean-verification/{match.group(1)}/"
+    return path[len(prefix):]
+
+
+def safe_formal_bundle_relative_path(name):
+    """Return one portable Windows-safe bundle path, or None if it is ambiguous or unsafe."""
+    if (not isinstance(name, str) or not name or
+            re.search(r"[\x00-\x1f\x7f-\x9f]", name) or "\\" in name or ":" in name or
+            any(char in name for char in '<>"|?*')):
+        return None
+    if name.startswith("/"):
+        return None
+    path = PurePosixPath(name)
+    if path.is_absolute() or path.as_posix() != name:
+        return None
+    parts = name.split("/")
+    if any(part in {"", ".", ".."} or part.endswith((".", " ")) for part in parts):
+        return None
+    reserved = {"CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$"}
+    reserved.update(f"COM{i}" for i in range(1, 10))
+    reserved.update(f"LPT{i}" for i in range(1, 10))
+    reserved.update(f"COM{i}" for i in ("¹", "²", "³"))
+    reserved.update(f"LPT{i}" for i in ("¹", "²", "³"))
+    for part in parts:
+        stem = part.split(".", 1)[0].rstrip(" .").upper()
+        if stem in reserved:
+            return None
+    return name
+
+
+def safe_formal_zip_member_name(name):
+    """Return a canonical file-member path, or None for unsafe names."""
+    return safe_formal_bundle_relative_path(name)
+
+
+def validate_formal_path_inventory(entries, allow_directories):
+    """Validate normalized (name, kind) pairs and return their safe spellings."""
+    seen = {}
+    component_spellings = {}
+    file_paths = set()
+    normalized_entries = []
+    for name, kind in entries:
+        normalized = safe_formal_bundle_relative_path(name)
+        _require(normalized is not None, "dated Lean bundle contains an unsafe or aliased path")
+        _require(kind in {"file", "directory"}, "dated Lean bundle contains a special filesystem entry")
+        _require(allow_directories or kind != "directory",
+                 "source bundle ZIP contains an explicit directory entry")
+        folded = normalized.casefold()
+        _require(folded not in seen, "dated Lean bundle contains duplicate or case-aliased paths")
+        parts = normalized.split("/")
+        for index in range(1, len(parts) + 1):
+            prefix = "/".join(parts[:index])
+            prefix_folded = prefix.casefold()
+            prior = component_spellings.get(prefix_folded)
+            _require(prior is None or prior == prefix,
+                     "dated Lean bundle contains case-aliased path components")
+            component_spellings[prefix_folded] = prefix
+            if index < len(parts):
+                _require(prefix_folded not in file_paths,
+                         "dated Lean bundle contains a file/ancestor path conflict")
+        if kind == "file":
+            _require(not any(existing.startswith(folded + "/") for existing in file_paths),
+                     "dated Lean bundle contains a file/ancestor path conflict")
+            file_paths.add(folded)
+        seen[folded] = kind
+        normalized_entries.append((normalized, kind))
+    return normalized_entries
+
+
+def formal_zip_member_kind(info):
+    """Return member kind, rejecting Unix symlink and special-file modes."""
+    if info.create_system == 3:
+        mode = (info.external_attr >> 16) & 0xFFFF
+        file_type = stat.S_IFMT(mode)
+        if file_type not in {0, stat.S_IFREG, stat.S_IFDIR}:
+            return None
+        if info.is_dir() != (file_type == stat.S_IFDIR):
+            return None
+    return "directory" if info.is_dir() else "file"
+
+
+def formal_zip_local_extra_length(archive, info):
+    """Read the local-header extra length, which ZipInfo exposes only for the central entry."""
+    fileobj = archive.fp
+    if fileobj is None:
+        return None
+    position = fileobj.tell()
+    try:
+        fileobj.seek(info.header_offset)
+        header = fileobj.read(30)
+        if len(header) != 30 or header[:4] != b"PK\x03\x04":
+            return None
+        filename_length, extra_length = struct.unpack_from("<HH", header, 26)
+        fileobj.seek(filename_length, 1)
+        extra = fileobj.read(extra_length)
+        if len(extra) != extra_length:
+            return None
+        return extra_length
+    finally:
+        fileobj.seek(position)
+
+
+def read_formal_zip_inventory(archive):
+    """Check the deterministic text-only ZIP envelope and return decompressed file contents."""
+    _require(not archive.comment, "source bundle ZIP has unsupported archive metadata")
+    entries = []
+    infos = archive.infolist()
+    for info in infos:
+        _require(not info.comment and not info.extra and formal_zip_local_extra_length(archive, info) == 0,
+                 "source bundle ZIP has unsupported member metadata")
+        _require(not info.is_dir(), "source bundle ZIP contains an explicit directory entry")
+        member_path = safe_formal_zip_member_name(info.orig_filename)
+        _require(member_path is not None, "source bundle ZIP contains an unsafe or aliased member path")
+        kind = formal_zip_member_kind(info)
+        _require(kind == "file", "source bundle ZIP contains a symlink or special member")
+        entries.append((member_path, kind))
+    normalized = validate_formal_path_inventory(entries, allow_directories=False)
+    inventory = {}
+    for (member_path, _kind), info in zip(normalized, infos):
+        suffix = PurePosixPath(member_path).suffix.lower()
+        _require(suffix in FORMAL_BUNDLE_TEXT_SUFFIXES or
+                 PurePosixPath(member_path).name == "lean-toolchain",
+                 "source bundle ZIP contains an unsupported file type")
+        try:
+            inventory[member_path] = archive.read(info)
+        except (OSError, RuntimeError, zipfile.BadZipFile, NotImplementedError):
+            raise BuildError("source bundle ZIP member could not be read") from None
+    return inventory
+
+
+def validate_formal_checks(rec, rid, version, static_root=None):
+    """Validate the narrow optional Lean lane without changing claim evidence or support."""
+    checks = rec.get("formal_checks")
+    if checks is None:
+        return
+    where = f"record {rid} v{version}"
+    _require(isinstance(checks, list) and checks,
+             f"{where}: formal_checks must be a non-empty list when present")
+    claim_ids = {claim.get("id") for claim in rec.get("claims", [])}
+    seen = set()
+    for index, check in enumerate(checks, start=1):
+        label = f"{where}: formal check {index}"
+        _keys(check, FORMAL_CHECK_KEYS, label)
+        _require(check.get("role") in {"counterexample", "supplementary_theorem"},
+                 f"{label}: unsupported role")
+        claim_id = check.get("claim_id")
+        if check["role"] == "counterexample":
+            _require(isinstance(claim_id, str) and claim_id in claim_ids,
+                     f"{label}: a counterexample check must name an existing claim")
+            claim = next(item for item in rec["claims"] if item["id"] == claim_id)
+            _require(claim.get("result", {}).get("outcome") == "defect_found" and
+                     claim.get("result", {}).get("status") in {"open", "confirmed"},
+                     f"{label}: a counterexample check can only describe an Open or Confirmed defect claim")
+        else:
+            _require(claim_id is None,
+                     f"{label}: supplementary theorems must remain separate from case claims")
+        _require(isinstance(check.get("label"), str) and check["label"].strip() and
+                 isinstance(check.get("statement"), str) and check["statement"].strip() and
+                 isinstance(check.get("fidelity"), str) and check["fidelity"].strip(),
+                 f"{label}: label, encoded statement and fidelity note are required")
+        _require(check.get("toolchain") == "leanprover/lean4:v4.36.0" and
+                 check.get("mathlib") == "v4.36.0",
+                 f"{label}: toolchain and Mathlib pins must match the checked pilot")
+        _require(check.get("result") == "passed" and
+                 re.fullmatch(r"\d{4}-\d{2}-\d{2}", check.get("checked_on", "")) is not None,
+                 f"{label}: a successful check date is required")
+        for field in ("label", "statement", "fidelity"):
+            mathml.check(check[field], f"{label}: {field}", math=False)
+        source_path = validate_formal_asset(check.get("source"), label, static_root, source=True)
+        reproduction = check.get("reproduction")
+        _require(isinstance(reproduction, list) and reproduction,
+                 f"{label}: hashed reproduction assets are required")
+        paths = {source_path}
+        source_relative = formal_asset_relative(source_path)
+        source_prefix = source_path[:-len(source_relative)]
+        asset_hashes = {source_relative: check["source"]["sha256"]}
+        for asset in reproduction:
+            asset_path = validate_formal_asset(asset, label, static_root)
+            _require(asset_path.startswith(source_prefix), f"{label}: all assets must use the same dated bundle directory")
+            _require(asset_path not in paths, f"{label}: duplicate formal-check asset path")
+            paths.add(asset_path)
+            asset_hashes[formal_asset_relative(asset_path)] = asset["sha256"]
+        _require(any(path.endswith("/README.md") for path in paths) and
+                 any(path.endswith("/reproduce.ps1") for path in paths) and
+                 any(path.endswith("/VerificationResults.json") for path in paths) and
+                 any(path.endswith(".zip") for path in paths),
+                 f"{label}: reproduction needs instructions, script, checked output and pinned source bundle")
+        results_rel = next(path for path in paths if path.endswith("/VerificationResults.json"))
+        results_path = Path(static_root or ROOT / "static").joinpath(*PurePosixPath(results_rel).parts)
+        try:
+            run = json.loads(results_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            raise BuildError(f"{label}: linked machine results are not valid UTF-8 JSON") from None
+        _require(isinstance(run, dict) and run.get("status") == "passed" and
+                 run.get("toolchain") == "leanprover/lean4:v4.36.0" and
+                 run.get("mathlib_tag") == "v4.36.0" and
+                 run.get("mathlib_revision") == FORMAL_MATHLIB_REVISION and
+                 isinstance(run.get("lean_version"), str) and
+                 run["lean_version"].startswith("Lean (version 4.36.0,") and
+                 isinstance(run.get("lake_version"), str) and
+                 run["lake_version"].startswith("Lake version 5.0.0"),
+                 f"{label}: linked machine results do not record the pinned successful Lean and Mathlib run")
+        run_checks = run.get("checks")
+        _require(isinstance(run_checks, list) and run_checks and
+                 all(isinstance(item, dict) and type(item.get("exit_code")) is int and item["exit_code"] == 0
+                     for item in run_checks),
+                 f"{label}: every linked machine check must have exit code 0")
+        source_items = run.get("source_hashes")
+        pin_items = run.get("pin_hashes")
+        _require(isinstance(source_items, list) and source_items and isinstance(pin_items, list) and pin_items,
+                 f"{label}: linked machine results need source and pin hashes")
+
+        def verify_inventory(items, kind):
+            inventory = {}
+            for item in items:
+                _require(isinstance(item, dict) and isinstance(item.get("path"), str) and
+                         isinstance(item.get("sha256"), str) and SHA256_RE.fullmatch(item["sha256"]) is not None,
+                         f"{label}: malformed {kind} hash in machine results")
+                relative = PurePosixPath(item["path"])
+                _require(item["path"] == relative.as_posix() and not relative.is_absolute() and
+                         ".." not in relative.parts,
+                         f"{label}: non-relative {kind} path in machine results")
+                _require(item["path"] not in inventory, f"{label}: duplicate {kind} hash in machine results")
+                _require(asset_hashes.get(item["path"]) == item["sha256"],
+                         f"{label}: machine-result {kind} hash is missing or differs from the linked bundle")
+                inventory[item["path"]] = item["sha256"]
+            return inventory
+
+        source_inventory = verify_inventory(source_items, "source")
+        pin_inventory = verify_inventory(pin_items, "pin")
+        source_assets = {path: digest for path, digest in asset_hashes.items()
+                         if path.lower().endswith(".lean") and not path.lower().endswith("lakefile.lean")}
+        pin_assets = {path: digest for path, digest in asset_hashes.items()
+                      if path.lower().endswith(("lean-toolchain", "lakefile.lean", "lake-manifest.json"))}
+        _require(source_inventory == source_assets and pin_inventory == pin_assets,
+                 f"{label}: public bundle inventory must exactly match every checked source and pin")
+        source_rel = source_relative
+        _require(source_inventory.get(source_rel) == check["source"]["sha256"],
+                 f"{label}: this formal check's source hash is absent from the successful machine run")
+        zip_assets = [path for path in paths if path.lower().endswith(".zip")]
+        _require(len(zip_assets) == 1,
+                 f"{label}: exactly one pinned source bundle ZIP is required")
+        zip_relative = formal_asset_relative(zip_assets[0])
+        declared_loose_inventory = {path: digest for path, digest in asset_hashes.items()
+                                    if path != zip_relative}
+        static_path = Path(static_root or ROOT / "static").resolve(strict=True)
+        zip_path = static_path.joinpath(*PurePosixPath(zip_assets[0]).parts).resolve(strict=True)
+        try:
+            zip_path.relative_to(static_path)
+            with zipfile.ZipFile(zip_path) as archive:
+                zip_contents = read_formal_zip_inventory(archive)
+                zip_inventory = {path: sha256_bytes(content) for path, content in zip_contents.items()}
+            _require(zip_inventory == declared_loose_inventory,
+                     f"{label}: source bundle ZIP files and hashes must exactly match declared loose assets")
+        except BuildError:
+            raise
+        except (OSError, ValueError, zipfile.BadZipFile, RuntimeError):
+            raise BuildError(f"{label}: source bundle ZIP could not be validated") from None
+        package_revisions = run.get("package_revisions_before")
+        package_revisions_after = run.get("package_revisions_after")
+        _require(isinstance(package_revisions, list) and all(isinstance(item, dict) for item in package_revisions) and
+                 isinstance(package_revisions_after, list) and all(isinstance(item, dict) for item in package_revisions_after) and
+                 package_revisions_after == package_revisions,
+                 f"{label}: linked machine results have a malformed dependency revision inventory")
+        package_mathlib = [item for item in package_revisions if item.get("name") == "mathlib"]
+        _require(len(package_mathlib) == 1 and package_mathlib[0].get("revision") == FORMAL_MATHLIB_REVISION,
+                 f"{label}: linked machine results do not bind the Mathlib package commit")
+        key = (claim_id, check["role"], check["label"])
+        _require(key not in seen, f"{where}: duplicate formal check")
+        seen.add(key)
+
+
+def validate_any(rec, rid, version, static_root=None):
     """Schemas 1 and 2 are frozen; schema 3 adds public lifecycle facts without changing prior bytes."""
     if "schema" not in rec:
         return validate_record(rec, rid, version)
@@ -540,7 +868,7 @@ def validate_any(rec, rid, version):
         if rec["schema"] == 2:
             return validate_record_v2(rec, rid, version)
         if rec["schema"] == 3:
-            return validate_record_v3(rec, rid, version)
+            return validate_record_v3(rec, rid, version, static_root)
         raise BuildError(f"record {rid} v{version}: unknown schema {rec['schema']!r}")
     except mathml.MathError as exc:  # malformed or unsafe mathematics refuses the build like any other error
         raise BuildError(str(exc)) from None
@@ -662,12 +990,12 @@ def validate_record_v2(rec, rid, version, allow_unresolved_only_ids=None, allow_
         mathml.check(ch["outcome"], f"{where}: challenge outcome", math=False)
 
 
-def validate_record_v3(rec, rid, version):
+def validate_record_v3(rec, rid, version, static_root=None):
     """Validate public lifecycle facts. Authorization and readiness live in the private release record."""
     where = f"record {rid} v{version}"
     unknown = set(rec) - RECORD_KEYS_V3
     _require(not unknown, f"{where}: unknown fields {sorted(unknown)}")
-    missing = (RECORD_KEYS_V3 - {"technical_notes", "outreach"}) - set(rec)
+    missing = (RECORD_KEYS_V3 - {"technical_notes", "outreach", "formal_checks"}) - set(rec)
     _require(not missing, f"{where}: missing fields {sorted(missing)}")
     _require(rec["kind"] in RECORD_KINDS_V3, f"{where}: bad kind")
     for change in rec["changelog"]:
@@ -768,6 +1096,7 @@ def validate_record_v3(rec, rid, version):
     legacy["schema"] = 2
     legacy.pop("primary_claim_id", None)
     legacy.pop("outreach", None)
+    legacy.pop("formal_checks", None)
     for c in legacy["claims"]:
         c.pop("unresolved_context", None)
         c.pop("publication_revision", None)
@@ -803,6 +1132,7 @@ def validate_record_v3(rec, rid, version):
                  primary["result"].get("status") in {"open", "confirmed"} and primary["role"] == "main" and
                  sum(c["role"] == "main" for c in claims) == 1,
                  f"{where}: unresolved context requires a qualifying positive finding about the same paper")
+    validate_formal_checks(rec, rid, version, static_root)
 
 
 def context_claims_retired_by_correction(prior, current):
@@ -2092,6 +2422,48 @@ def latest_correction_descendant(versions, source_version, claim_id):
     return None
 
 
+def render_formal_checks(site, page, rec):
+    checks = rec.get("formal_checks", [])
+    if not checks:
+        return ""
+    cards = []
+    for check in checks:
+        role = ("Counterexample certificate" if check["role"] == "counterexample"
+                else "Supplementary theorem")
+        source = check["source"]
+        source_url = site.href(page, "static/" + source["path"])
+        assets = {asset["path"]: asset for asset in check["reproduction"]}
+        readme = next(asset for path, asset in assets.items() if path.endswith("/README.md"))
+        script = next(asset for path, asset in assets.items() if path.endswith("/reproduce.ps1"))
+        bundle = next(asset for path, asset in assets.items() if path.endswith(".zip"))
+        results = next(asset for path, asset in assets.items() if path.endswith("/VerificationResults.json"))
+        readme_url = site.href(page, "static/" + readme["path"])
+        script_url = site.href(page, "static/" + script["path"])
+        bundle_url = site.href(page, "static/" + bundle["path"])
+        related_claim = check.get("claim_id") or rec.get("primary_claim_id") or next(
+            (claim["id"] for claim in rec.get("claims", []) if claim.get("role") == "main"), None)
+        related_claim_html = (f'<p>Separate from <a href="#{E(related_claim)}">case claim {E(related_claim)}</a>.</p>'
+                              if check["role"] == "supplementary_theorem" and related_claim else "")
+        cards.append(f'''<article class="formal-check">
+  <p class="formal-check-meta">{E(role)} · Lean check passed on {E(check["checked_on"])} · Lean 4.36.0 · Mathlib v4.36.0</p>
+  <h3>{E(check["label"])}</h3>
+  <p><strong>Encoded target:</strong> {E(check["statement"])}</p>
+  <p><strong>Source-to-Lean fidelity:</strong> {E(check["fidelity"])}</p>
+  {related_claim_html}
+  <p><a href="{E(source_url)}">Download Lean source</a> · SHA-256 <code class="mono">{E(source["sha256"])}</code></p>
+  <p><a href="{E(readme_url)}">Reproduction instructions</a> · <a href="{E(script_url)}">PowerShell script</a> ·
+     <a href="{E(site.href(page, "static/" + results["path"]))}">Build results and axiom output</a>
+     (SHA-256 <code class="mono">{E(results["sha256"])}</code>) ·
+     <a href="{E(bundle_url)}">Download pinned source bundle</a></p>
+</article>''')
+    return ('''<section class="after formal-checks" id="formal-checks">
+<h2>Machine-checked Lean formalization (optional)</h2>
+  <p>Source-to-Lean translation was reviewed by GPT-6.2 Sol at Medium effort (AI-only; no human verification).
+This auxiliary check proves the encoded Lean statement with the pinned toolchain. It is separate from claim evidence,
+does not add confirmation support, and does not change the case status or author position. Translation fidelity is reviewed
+separately and scoped below.</p>''' + "\n".join(cards) + "</section>")
+
+
 def render_record(site, rec, frozen=False):
     rid, ver = rec["public_id"], rec["version"]
     page = f"cases/{rid}/v{ver}/index.html" if frozen else f"cases/{rid}/index.html"
@@ -2169,6 +2541,7 @@ def render_record(site, rec, frozen=False):
 </article>''')
     technical_note_section = (f'<section class="after technical-notes" id="technical-notes"><h2>As Stated technical note</h2>'
                               f'{"".join(technical_notes)}</section>' if technical_notes else "")
+    formal_check_section = render_formal_checks(site, page, rec)
     evidence_package = doi_html(site, rec["evidence"]["package_doi"]) if rec["evidence"].get("package_doi") else ""
     outreach_status = (rec.get("outreach") or {}).get("status")
     outreach_text = OUTREACH_STATES.get(outreach_status)
@@ -2221,6 +2594,7 @@ def render_record(site, rec, frozen=False):
 <article class="case-main">
   {overview}
   {''.join(render_claim(site, page, rec, c, i, n) for i, c in enumerate(claims, start=1))}
+  {formal_check_section}
   {technical_note_section}
   {outreach_section}
   <section class="after" id="corrections"><h2>Corrections and related record details</h2><dl class="rd">{''.join(resp)}</dl></section>
@@ -3085,12 +3459,129 @@ def scan_output(out_dir, denylist):
          "39be431b783d7ddc04fb9da3fbddd985dca58ab5088ddf2802f975a848dc968d"),
     }
     text_attachment_suffixes = {".csv", ".html", ".htm", ".json", ".md", ".txt", ".xml"}
+    formal_static_text_suffixes = FORMAL_BUNDLE_TEXT_SUFFIXES
     problems = []
     pats = [re.compile(p) for p in LEAK_PATTERNS]
     deny = [d for d in denylist if d]
-    for f in out_dir.rglob("*"):
-        if not f.is_file():
+
+    def dated_formal_bundle_entry(path):
+        try:
+            parts = PurePosixPath(path.relative_to(out_dir).as_posix()).parts
+        except ValueError:
+            return None
+        if len(parts) < 3 or parts[:2] != ("static", "lean-verification"):
+            return None
+        try:
+            if date.fromisoformat(parts[2]).isoformat() != parts[2]:
+                return None
+        except ValueError:
+            return None
+        return parts[2], "/".join(parts[3:])
+
+    def scan_formal_name(name):
+        for pattern in pats:
+            if pattern.search(name):
+                problems.append("dated Lean bundle name matches a privacy rule")
+        for term in deny:
+            if term.lower() in name.lower():
+                problems.append("dated Lean bundle name contains a private-denylist term")
+        if re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", name):
+            problems.append("dated Lean bundle name contains an e-mail address")
+
+    def scan_text(text, label, redacted=False):
+        for pattern in pats:
+            if pattern.search(text):
+                problems.append("dated Lean bundle content matches a privacy rule" if redacted
+                                else f"{label}: matches {pattern.pattern}")
+        for term in deny:
+            if term.lower() in text.lower():
+                problems.append("dated Lean bundle content contains a private-denylist term" if redacted
+                                else f"{label}: contains a private-denylist term")
+        if re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", text):
+            problems.append("dated Lean bundle content contains an e-mail address" if redacted
+                            else f"{label}: contains an e-mail address")
+
+    def scan_formal_zip(path):
+        try:
+            with zipfile.ZipFile(path) as archive:
+                for member in archive.infolist():
+                    member_name = member.orig_filename
+                    if member.is_dir() and member_name.endswith("/"):
+                        member_name = member_name[:-1]
+                    normalized_name = safe_formal_bundle_relative_path(member_name)
+                    if normalized_name is not None:
+                        scan_formal_name(normalized_name)
+                inventory = read_formal_zip_inventory(archive)
+        except Exception:
+            problems.append("dated Lean ZIP bundle failed structural validation")
+            return
+        for member_path, content in inventory.items():
+            try:
+                text = content.decode("utf-8", errors="strict")
+            except UnicodeDecodeError:
+                problems.append("dated Lean ZIP bundle contains undecodable text")
+                continue
+            scan_text(text, "dated Lean bundle", redacted=True)
+
+    all_paths = list(out_dir.rglob("*"))
+    formal_paths = {}
+    formal_path_groups = {}
+    formal_entries = set()
+    for path in all_paths:
+        dated = dated_formal_bundle_entry(path)
+        if dated is None or not dated[1]:
             continue
+        date_key, relative_name = dated
+        if path.is_symlink():
+            kind = "special"
+        elif path.is_dir():
+            kind = "directory"
+        elif path.is_file():
+            kind = "file"
+        else:
+            kind = "special"
+        formal_entries.add(path)
+        formal_path_groups.setdefault(date_key, []).append((relative_name, kind, path))
+    for grouped_entries in formal_path_groups.values():
+        grouped_entries.sort(key=lambda item: (item[0].count("/"), item[0].casefold(), item[0]))
+        try:
+            normalized = validate_formal_path_inventory(
+                [(name, kind) for name, kind, _path in grouped_entries], allow_directories=True)
+        except BuildError:
+            problems.append("dated Lean bundle contains an unsafe, aliased, or conflicting path")
+            continue
+        for (normalized_name, kind), (_name, _kind, path) in zip(normalized, grouped_entries):
+            formal_paths[path] = (normalized_name, kind)
+            scan_formal_name(normalized_name)
+
+    for f in all_paths:
+        if f in formal_entries:
+            normalized_name, kind = formal_paths.get(f, (None, "invalid"))
+            if kind == "directory":
+                continue
+            if kind != "file":
+                continue
+            relative = None
+            in_formal_bundle = True
+        else:
+            if not f.is_file():
+                continue
+            relative = f.relative_to(out_dir).as_posix()
+            normalized_name = None
+            in_formal_bundle = False
+        text = None
+        if in_formal_bundle:
+            if f.suffix.lower() == ".zip":
+                scan_formal_zip(f)
+                continue
+            if f.suffix.lower() not in formal_static_text_suffixes and f.name != "lean-toolchain":
+                problems.append("dated Lean bundle contains an unsupported file type")
+                continue
+            try:
+                text = f.read_bytes().decode("utf-8", errors="strict")
+            except (UnicodeDecodeError, OSError):
+                problems.append("dated Lean bundle text could not be decoded")
+                continue
         if f.suffix == ".pdf":
             try:
                 from pypdf import PdfReader
@@ -3188,18 +3679,13 @@ def scan_output(out_dir, denylist):
             except Exception:
                 problems.append(f"{f.relative_to(out_dir)}: PDF privacy scan could not complete")
                 continue
+        elif text is not None:
+            pass
         elif f.suffix in {".html", ".json", ".xml", ".css", ".js", ".txt"}:
             text = f.read_text(encoding="utf-8", errors="replace")
         else:
             continue
-        for p in pats:
-            if p.search(text):
-                problems.append(f"{f.relative_to(out_dir)}: matches {p.pattern}")
-        for d in deny:
-            if d.lower() in text.lower():
-                problems.append(f"{f.relative_to(out_dir)}: contains a private-denylist term")
-        for em in re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", text):
-            problems.append(f"{f.relative_to(out_dir)}: contains an e-mail address")
+        scan_text(text, relative or "", redacted=in_formal_bundle)
     return problems
 
 

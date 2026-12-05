@@ -1,0 +1,214 @@
+{
+  "public_id": "TA-2026-027",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-05",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Rapid Gradient Descent Method for Low-Rank Matrix Recovery",
+  "headline": "Open finding: Algorithm 1 permits a constant nonstationary execution.",
+  "work": {
+    "authors": [
+      "Yujing Zhang",
+      "Peng Wang",
+      "Detong Zhu"
+    ],
+    "title": "Rapid Gradient Descent Method for Low-Rank Matrix Recovery",
+    "venue": "Mathematics",
+    "year": 2026,
+    "volume": "14",
+    "pages": "343",
+    "doi": "10.3390/math14020343"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Equation (4) and Algorithm 1: zero rapid gradient",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "Equations (2)–(5) and Algorithm 1, pp. 3–4; Remark 1 p. 4",
+      "gist": "The printed rapid-gradient algorithm permits a nonzero accepted step size even when the approximate gradient vanishes and the true gradient does not.",
+      "statement": "The printed rapid-gradient algorithm permits a nonzero accepted step size even when the approximate gradient vanishes and the true gradient does not.",
+      "conditions": [
+        "Scalar factor problem with M=2 and nonzero initial factors.",
+        "Positive tolerance and initial step in (ε,1).",
+        "Equation (5) accepts a weak objective inequality."
+      ],
+      "quantifiers": "A permitted execution may choose any accepted nonzero step satisfying (5); no mandatory null-update fallback is specified.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "At u=v=4, the rapid gradient equals zero but the true gradient is (56,56); a constant step 1/2 indefinitely avoids the fallback.",
+        "witness": "M=2, u0=v0=4, ε=1/4, α0=1/2. Both fourth roots in (4) are 2, hence G=(0,0).",
+        "argument": "Equation (5) accepts equality and α=1/2 exceeds ε. Each update leaves the point unchanged, with objective 98 and true gradient norm 56√2. The exact calculation and 20 identical updates are reproduced; induction yields the infinite execution.",
+        "not_claimed": [
+          "No claim about a particular implementation or every step selection.",
+          "Theorem 1 with its additional global Lipschitz premise is not asserted refuted.",
+          "No repaired convergence theorem is established."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Detect zero or insufficient progress directly and check the true gradient before a null update; specify a suitable descent/stopping rule."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Equations (2)–(5) and Algorithm 1, pp. 3–4; Remark 1 p. 4",
+        "detail": "Published PDF retained; decisive equations and algorithm visually checked on pages 3–4."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-11-30",
+          "session": "informed",
+          "detail": "A separate informed AI session reconstructed the mathematical witness against the retained published source. No human verification is claimed."
+        }
+      ],
+      "novelty": "No separate correction of the precise issue surfaced in bounded title, correction/erratum and issue searches on 30 November 2026. Private or unindexed discussion is not excluded."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-11-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "b9f81369c79a025d458c31cb887d52f12d3218776e4ed944b88d8f896ca55a75",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/rapid-gradient-null-update/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-30",
+      "type": "audit",
+      "label": "A separate informed AI session reconstructed the scoped issue."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "source",
+      "label": "The published PDF was checked at the cited locations."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "release",
+      "label": "Initial Open finding; no author or human confirmation claimed."
+    },
+    {
+      "date": "2026-12-05",
+      "type": "formal_verification",
+      "label": "Added optional machine-checked Lean formalizations of encoded statements; this separate layer does not change finding status or author position."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-11-30",
+      "change": "Initial Open finding with the scoped technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-05",
+      "change": "Added optional, hash-bound Lean formalization and reproduction files. Claim text, evidence, finding status, author position, and source scope are unchanged."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI systems contributed to discovery and a separate informed mathematical reconstruction. No human or author verification is claimed."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "Algorithm 1: one admissible infinite weak-descent execution",
+      "statement": "For the scalar parameters M=2, u=v=4, ε=1/4, and αk=1/2, the safeguard accepts an infinite zero-displacement execution with approximate gradient (0,0), true gradient (56,56), and objective value 98.",
+      "fidelity": "This certificate covers one admissible infinite weak-descent execution. It does not refute Theorem 1, whose separate global-Lipschitz premise is absent from this witness.",
+      "source": {
+        "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W62RapidGradient.lean",
+        "sha256": "d6793c78e1f48c5840f80b8919808c20d7870c5d960c27590f91ee28524a72cf"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-05/README.md",
+          "sha256": "cfec6ede8b4a19043b759f69a33900338b95054d80259908c66c9b4169f0a181"
+        },
+        {
+          "path": "lean-verification/2026-12-05/reproduce.ps1",
+          "sha256": "af753278ec38cedb34faae2d4f3f665bbcd40a7e921ab80bfa0401e332526116"
+        },
+        {
+          "path": "lean-verification/2026-12-05/VerificationResults.json",
+          "sha256": "37a3794fc7074b0b2dcee9fd2e4b5ee36938eaefae9ab3909e559431118ab021"
+        },
+        {
+          "path": "lean-verification/2026-12-05/lean-verification-2026-12-05.zip",
+          "sha256": "60f118d4d9a22189b9bf608cecc3a6faa83fe3f19f93c0876b78a9947ec655cd"
+        },
+        {
+          "path": "lean-verification/2026-12-05/FirstWave/LeanVerification.lean",
+          "sha256": "56404939bf9a51d5176dbb093df206fef02e2813424305de32c156676a6825f8"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave.lean",
+          "sha256": "d9d055584be1164a08752f27f6e12885c6c85f8289571bd550d0082fa7f00d4f"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W55ConvexMINLP.lean",
+          "sha256": "2eedf2cbd04527afc9bf1fc060e7b0450f29a726e1eb3e78b8be5bebbf5a5da4"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W57Fairness.lean",
+          "sha256": "1f9582cbabd1a02e765415403cf74b41ec0c6f177ab7a2f434f4238c1310d0bc"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W58Variance.lean",
+          "sha256": "b05ce589fff6b055340649e1c8105858fa65aeedb7012238fceeccadca379887"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W68Transportation.lean",
+          "sha256": "7758fa6aee623d0c738ab20321b24685edc5421a1f2cc55ec2b209b99eb3b0fe"
+        },
+        {
+          "path": "lean-verification/2026-12-05/FirstWave/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-05/FirstWave/lakefile.lean",
+          "sha256": "51f6784a88e26f11b551d088b56fd8232bb8410898524003d289f1b2f33552aa"
+        },
+        {
+          "path": "lean-verification/2026-12-05/FirstWave/lake-manifest.json",
+          "sha256": "56a69a22bdab59105c2a100a8ad49a29bb4c1d6ee3f138fed93fe82cd804259a"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/lakefile.lean",
+          "sha256": "564f8fa93bc979ce126488a1681004033dc69cec89ce38087d723bf907723672"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/lake-manifest.json",
+          "sha256": "498159b48308635e92fba04ca06019d94a7bce66741b5baf538194ebee14d0cd"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-05"
+    }
+  ]
+}

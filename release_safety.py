@@ -60,6 +60,8 @@ SCHOLARLY_REPORT_V2_FIELDS = {"schema", "report_number", "case_id", "case_versio
 CASE_ID_RE = re.compile(r"[A-Z]{2,4}-\d{4}-\d{3}\Z")
 REPORT_NUMBER_RE = re.compile(r"[A-Z]{2,4}-\d{4}-\d{3}(?:-[A-Z0-9]+)*\Z")
 NOTE_PATH_RE = re.compile(r"technical-notes/[a-z0-9]+(?:-[a-z0-9]+)*/v[0-9]+(?:\.[0-9]+)*\.pdf\Z")
+FORMAL_CONTROL_ASSET_RE = re.compile(r"static/lean-verification/(\d{4}-\d{2}-\d{2})/[A-Za-z0-9][A-Za-z0-9._/-]*\Z")
+FORMAL_CONTROL_KEYS = {"claim_id", "role", "label", "assets", "reproduction_event_id"}
 VERSION_RE = re.compile(r"\d+(?:\.\d+)*\Z")
 SNAPSHOT_RE = re.compile(r"content/published/snapshots/[0-9]{4}-[0-9]{2}\.json\Z")
 DATED_DEPLOYMENT_REPORT_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}).*(?:DEPLOYMENT|LIVE_SITE_AUDIT)", re.I)
@@ -883,11 +885,25 @@ def validate_release_control_freshness(control_root: Path, deployed: dict,
              "private release-record changes do not match the public record versions in this push")
 
 
+def formal_control_asset_relative(path: str) -> str | None:
+    if not isinstance(path, str):
+        return None
+    match = FORMAL_CONTROL_ASSET_RE.fullmatch(path)
+    if match is None:
+        return None
+    try:
+        datetime.strptime(match.group(1), "%Y-%m-%d")
+    except ValueError:
+        return None
+    prefix = f"static/lean-verification/{match.group(1)}/"
+    return path[len(prefix):]
+
+
 def validate_release_control_shape(data: dict, record: dict) -> None:
     required = {"control_schema", "public_id", "record_version", "record_sha256", "case_ids", "registry_case_ids",
                 "canonical_snapshot", "canonical_claims", "claim_authorizations", "claim_reviews", "release_checks",
                 "hold_review"}
-    optional = {"outreach_events", "publish_instruction", "held_correction_review"}
+    optional = {"outreach_events", "publish_instruction", "held_correction_review", "formal_checks"}
     _require(isinstance(data, dict) and required <= set(data) and set(data) <= required | optional,
              "private release control has missing or unsupported fields")
     _require(data.get("control_schema") == 1 and data.get("public_id") == record.get("public_id") and
@@ -921,6 +937,29 @@ def validate_release_control_shape(data: dict, record: dict) -> None:
                  len(review["necessary_fields"]) == len(set(review["necessary_fields"])) and
                  isinstance(review.get("rationale"), str) and review["rationale"].strip(),
                  "held_correction_review must bind the exact record and name each necessary public correction field")
+    if "formal_checks" in data:
+        checks = data["formal_checks"]
+        _require(isinstance(checks, list) and checks,
+                 "private formal_checks must be a non-empty list")
+        for item in checks:
+            _require(isinstance(item, dict) and set(item) == FORMAL_CONTROL_KEYS and
+                     (item.get("claim_id") is None or isinstance(item.get("claim_id"), str)) and
+                     item.get("role") in {"counterexample", "supplementary_theorem"} and
+                     isinstance(item.get("label"), str) and item["label"].strip() and
+                     isinstance(item.get("reproduction_event_id"), str) and item["reproduction_event_id"] and
+                     isinstance(item.get("assets"), list) and item["assets"],
+                     "private formal_checks entry has an unsupported or incomplete shape")
+            seen_paths = set()
+            for asset in item["assets"]:
+                _require(isinstance(asset, dict) and set(asset) == {"path", "sha256"} and
+                         isinstance(asset.get("path"), str) and SHA_RE.fullmatch(asset.get("sha256", "")) is not None and
+                         formal_control_asset_relative(asset["path"]) is not None and
+                         asset["path"] not in seen_paths,
+                         "private formal-check asset inventory is malformed")
+                pure = PurePosixPath(asset["path"])
+                _require(asset["path"] == pure.as_posix() and not pure.is_absolute() and ".." not in pure.parts,
+                         "private formal-check asset path is unsafe")
+                seen_paths.add(asset["path"])
 
 
 def latest_event(events: list[dict], subject: str, dimension: str) -> dict | None:
@@ -1296,11 +1335,117 @@ def verify_evidence_artifacts(control_root: Path, registry: dict, expected_ids: 
                  "a cited canonical evidence artifact has no verifiable non-.paper location")
 
 
+def validate_formal_check_release_binding(site_root: Path | None, data: dict, record: dict,
+                                          events: list[dict]) -> None:
+    """Bind optional public Lean panels to exact static bytes and the current reproduction event."""
+    public_checks = record.get("formal_checks")
+    private_checks = data.get("formal_checks")
+    if not public_checks:
+        _require(private_checks in (None, []),
+                 "private release control cites formal checks omitted from the public record")
+        return
+    _require(isinstance(public_checks, list), "public formal_checks must be a list")
+    _require(site_root is not None, "public Lean assets need a site-root validation context")
+    _require(isinstance(private_checks, list) and len(private_checks) == len(public_checks),
+             "private release control must map every public formal check exactly once")
+    claim_map = data.get("canonical_claims", {})
+    public_claim_ids = {claim.get("id") for claim in record.get("claims", [])}
+    seen = set()
+    for check, private in zip(public_checks, private_checks):
+        _require(isinstance(check, dict) and isinstance(private, dict) and
+                 private.get("claim_id") == check.get("claim_id") and
+                 private.get("role") == check.get("role") and
+                 private.get("label") == check.get("label"),
+                 "private formal-check mapping does not match the exact public check identity")
+        if check.get("role") == "counterexample":
+            linked_claim = next((claim for claim in record.get("claims", [])
+                                 if claim.get("id") == check.get("claim_id")), None)
+            _require(linked_claim is not None and
+                     linked_claim.get("result", {}).get("outcome") == "defect_found" and
+                     linked_claim.get("result", {}).get("status") in {"open", "confirmed"},
+                     "counterexample formal check must map to an Open or Confirmed defect claim")
+        else:
+            _require(check.get("role") == "supplementary_theorem" and check.get("claim_id") is None,
+                     "supplementary theorem must stay separate from case claims")
+        key = (check.get("claim_id"), check.get("role"), check.get("label"))
+        _require(key not in seen, "public formal-check identities are duplicated")
+        seen.add(key)
+        reproduction = check.get("reproduction")
+        _require(isinstance(reproduction, list) and reproduction,
+                 "public formal-check reproduction inventory is malformed")
+        public_assets = [check.get("source"), *reproduction]
+        _require(all(isinstance(asset, dict) and set(asset) == {"path", "sha256"} for asset in public_assets),
+                 "public formal-check asset inventory is malformed")
+        expected = {}
+        source_bundle_path = check.get("source", {}).get("path") if isinstance(check.get("source"), dict) else None
+        source_private_path = "static/" + source_bundle_path if isinstance(source_bundle_path, str) else None
+        source_relative = formal_control_asset_relative(source_private_path) if source_private_path else None
+        _require(source_relative is not None,
+                 "public formal-check source is outside the supported dated bundle")
+        source_bundle_prefix = source_private_path[:-len(source_relative)]
+        for asset in public_assets:
+            public_path = asset.get("path")
+            private_path = "static/" + public_path if isinstance(public_path, str) else None
+            relative = formal_control_asset_relative(private_path) if private_path else None
+            _require(relative is not None and private_path.startswith(source_bundle_prefix) and
+                     SHA_RE.fullmatch(asset.get("sha256", "")) is not None,
+                     "public formal-check asset is outside the supported versioned bundle")
+            path = private_path
+            _require(path not in expected, "public formal-check asset inventory contains duplicate paths")
+            expected[path] = asset["sha256"]
+        private_assets = private.get("assets")
+        _require(isinstance(private_assets, list) and
+                 {asset.get("path"): asset.get("sha256") for asset in private_assets if isinstance(asset, dict)} == expected and
+                 len(private_assets) == len(expected),
+                 "private formal-check inventory differs from the exact public assets and hashes")
+        for asset in private_assets:
+            relpath = asset["path"]
+            pure = PurePosixPath(relpath)
+            _require(formal_control_asset_relative(relpath) is not None and relpath == pure.as_posix() and
+                     not pure.is_absolute() and ".." not in pure.parts and "\\" not in relpath,
+                     "private formal-check asset path is unsafe")
+            target = site_root.joinpath(*pure.parts)
+            current = site_root
+            for part in pure.parts:
+                current = current / part
+                _require(not current.is_symlink(), "formal-check static assets cannot use symlinks")
+            try:
+                target.resolve().relative_to(site_root.resolve())
+                actual_hash = sha256(target.read_bytes())
+            except (OSError, ValueError):
+                raise GuardError("a hash-bound formal-check static asset is missing or escapes the site root") from None
+            _require(actual_hash == asset["sha256"],
+                     "formal-check static asset bytes differ from the private release inventory")
+
+        public_claim_id = check.get("claim_id")
+        if check.get("role") == "supplementary_theorem":
+            _require(public_claim_id is None,
+                     "supplementary theorem must remain separate from public case claims")
+            public_claim_id = record.get("primary_claim_id")
+            _require(isinstance(public_claim_id, str) and public_claim_id in public_claim_ids,
+                     "supplementary theorem needs its parent record claim for reproduction-event mapping")
+        canonical = claim_map.get(public_claim_id) if isinstance(claim_map, dict) else None
+        _require(isinstance(canonical, dict) and isinstance(canonical.get("id"), str),
+                 "formal-check claim does not map to a canonical claim")
+        current_event = latest_event(events, canonical["id"], "reproduction")
+        _require(current_event is not None and current_event.get("event") == private.get("reproduction_event_id") and
+                 current_event.get("value", {}).get("result") == "pass",
+                 "formal-check mapping does not identify the current passing canonical reproduction event")
+        source_hash = check["source"]["sha256"]
+        _require("sha256:" + source_hash in current_event.get("evidence", []),
+                 "canonical reproduction event does not cite the exact Lean source hash")
+        results_asset = next((asset for asset in check["reproduction"]
+                              if asset["path"].endswith("/VerificationResults.json")), None)
+        _require(results_asset is not None and "sha256:" + results_asset["sha256"] in current_event.get("evidence", []),
+                 "canonical reproduction event does not cite the linked machine-results JSON hash")
+
+
 def validate_canonical(control_root: Path, data: dict, record: dict,
                        retired_context_claim_ids: set[str] | None = None,
                        prior_status_event_ids: dict[str, str] | None = None,
                        prior_public_correction: dict | None = None,
-                       prior_record_sha256: str | None = None) -> None:
+                       prior_record_sha256: str | None = None,
+                       site_root: Path | None = None) -> None:
     """Bind public claims, their per-claim readiness and exact evidence to current canonical state."""
     snapshot = data.get("canonical_snapshot")
     _require(isinstance(snapshot, dict), "private release record needs a canonical_snapshot")
@@ -1554,6 +1699,7 @@ def validate_canonical(control_root: Path, data: dict, record: dict,
         _require(outreach_events in (None, []), "private release record cites outreach events omitted from the public record")
     validate_public_correction_projection(record, claims, relevant_events, retired_context_claim_ids or set(),
                                            prior_public_correction, prior_record_sha256)
+    validate_formal_check_release_binding(site_root, data, record, relevant_events)
 
 
 def current_hold_notes(control_root: Path, work_ids: list[str]) -> dict[str, str]:
@@ -2423,7 +2569,7 @@ def validate_new_records(repo: Path, base: str, added: list[str], control_root: 
                 if prior_bytes is not None:
                     prior_record_sha256 = sha256(prior_bytes)
         validate_canonical(control_root, data, record, retired_context, prior_status_event_ids,
-                           prior_public_correction, prior_record_sha256)
+                           prior_public_correction, prior_record_sha256, repo)
         current_claim_ids = {claim.get("id") for claim in record.get("claims", [])}
         active_hold = validate_holds(control_root, data, record, current_claim_ids - prior_claim_ids)
         if active_hold and any(claim.get("publication_revision") for claim in record["claims"]):

@@ -240,6 +240,12 @@ li { margin: .25em 0; }
 .technical-note { margin: 1.1rem 0 2rem; }
 .technical-note-meta { font: .84rem var(--sans); color: var(--muted); margin-bottom: .6rem; }
 .pdf-link { display: inline-block; font: 600 .92rem var(--sans); padding: 8px 12px; border: 1px solid var(--accent); border-radius: 3px; }
+.formal-checks { border-top: 2px solid var(--accent); padding-top: .25rem; }
+.formal-checks > p { max-width: 58em; color: var(--ink-2); }
+.formal-check { margin: 1.2rem 0 1.8rem; padding: 1rem 1.1rem .7rem; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper-2); }
+.formal-check h3 { margin-top: 0; }
+.formal-check-meta { font: 600 .76rem var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.formal-check code { word-break: break-all; }
 .resp { margin: .5rem 0 .2rem; padding-left: 14px; border-left: 2px solid var(--rule); font-style: italic; color: var(--ink-2); }
 .resp-src { font: .78rem var(--sans); color: var(--muted); }
 .revision-note, .context-note { margin: .5rem 0; padding: .65rem .8rem; border-left: 3px solid var(--f-unresolved); background: var(--paper-2); color: var(--ink-2); }

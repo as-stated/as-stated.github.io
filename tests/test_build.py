@@ -13,15 +13,17 @@ import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
 import threading
+import zipfile
 from unittest import mock
 import unittest
 import copy
 from html.parser import HTMLParser
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("build", ROOT / "build.py")
@@ -38,7 +40,8 @@ BANNED_OUTPUT = (RETIRED_PREFIX + r"[-_]\d|\b" + RETIRED_PREFIX.lower() + r"\b|[
                  + r"\"sample\": true|sample-banner|the authors have been\s+contacted|release has been signed|authors were notified|"
                  + r"[Cc]ourtesy notice|notified papers|after notification")
 BANNED_TREE = RETIRED_PREFIX + r"-20\d\d|[Ff]ict" + "ional|[Dd]emon" + r"stration|10\.5555|content/sam" + "ple|sample_allowed_" + "signers"
-OLD_BRANDS = re.compile(r"Theorem Audit|Second Referee|Reviewer\s*(#\s*2|2|Two)|TA-20\d\d|SR-20\d\d", re.I)
+# Canonical TA-YYYY-NNN IDs are public; bare legacy TA-YYYY identifiers remain prohibited.
+OLD_BRANDS = re.compile(r"Theorem Audit|Second Referee|Reviewer\s*(#\s*2|2|Two)|TA-20\d\d(?!-\d{3}\b)|SR-20\d\d", re.I)
 
 
 def edit_json(path, fn):
@@ -83,6 +86,201 @@ def parse(path):
     return c
 
 
+class LeanBundlePrivacyTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="as_lean_privacy_"))
+        self.out = self.tmp / "dist"
+        self.bundle = self.out / "static" / "lean-verification" / "2026-12-05"
+        self.bundle.mkdir(parents=True)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def test_lean_source_scans_internal_case_identifiers(self):
+        (self.bundle / "FirstWave").mkdir()
+        (self.bundle / "FirstWave" / "Example.lean").write_text(
+            "/- witness from W-1234.C1 -/\ntheorem safe : True := by trivial\n", encoding="utf-8")
+        problems = build.scan_output(self.out, [])
+        self.assertTrue(any("dated Lean bundle content matches a privacy rule" == item for item in problems))
+        self.assertFalse(any("Example.lean" in item or "W-1234.C1" in item for item in problems))
+
+    def test_zip_readme_uses_private_denylist_and_unrelated_binary_is_ignored(self):
+        bundle = self.bundle / "lean-verification.zip"
+        (self.out / "static" / "unrelated.png").write_bytes(b"SYNTHETIC_ZIP_DENY_TOKEN")
+        with zipfile.ZipFile(bundle, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr("README.md", "SYNTHETIC_ZIP_DENY_TOKEN")
+        problems = build.scan_output(self.out, ["SYNTHETIC_ZIP_DENY_TOKEN"])
+        matches = [item for item in problems if "private-denylist term" in item]
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0], "dated Lean bundle content contains a private-denylist term")
+        self.assertNotIn("README.md", matches[0])
+        self.assertNotIn("SYNTHETIC_ZIP_DENY_TOKEN", matches[0])
+        self.assertFalse(any("unrelated.png" in item for item in problems))
+
+    def test_malformed_dated_bundle_zip_fails_closed(self):
+        (self.bundle / "broken.zip").write_bytes(b"not a zip archive")
+        problems = build.scan_output(self.out, [])
+        self.assertTrue(any(item == "dated Lean ZIP bundle failed structural validation" for item in problems))
+        self.assertFalse(any("broken.zip" in item for item in problems))
+
+    def test_unsafe_zip_member_path_fails_closed(self):
+        with zipfile.ZipFile(self.bundle / "unsafe.zip", "w") as archive:
+            archive.writestr("../README.md", "outside bundle")
+        problems = build.scan_output(self.out, [])
+        self.assertTrue(any(item == "dated Lean ZIP bundle failed structural validation" for item in problems))
+        self.assertFalse(any("unsafe.zip" in item or "README.md" in item for item in problems))
+
+    def test_zip_rejects_windows_path_aliases(self):
+        unsafe_names = ["dir\\README.md", "C:/README.md", "dir/file:stream.md", "CON.txt",
+                        "dir/name./README.md", "dir/name /README.md", "dir/name<.md",
+                        'dir/name".md', "dir/name|.md", "dir/name?.md", "dir/name*.md",
+                        "dir/name\x01.md", "LPT1.txt", "CONIN$.log", "CON .txt"]
+        bundle = self.bundle / "unsafe-name.zip"
+        with zipfile.ZipFile(bundle, "w") as archive:
+            archive.writestr("README.md", "text")
+        with zipfile.ZipFile(bundle) as archive:
+            member = archive.infolist()[0]
+        for name in unsafe_names:
+            with self.subTest(name=name):
+                member.orig_filename = name
+                with mock.patch.object(zipfile.ZipFile, "infolist", return_value=[member]):
+                    problems = build.scan_output(self.out, [])
+                self.assertTrue(any(item == "dated Lean ZIP bundle failed structural validation"
+                                    for item in problems))
+                self.assertFalse(any(name in item for item in problems))
+
+    def test_zip_rejects_nul_from_original_member_name(self):
+        bundle = self.bundle / "nul-name.zip"
+        with zipfile.ZipFile(bundle, "w") as archive:
+            archive.writestr("README.md", "text")
+        with zipfile.ZipFile(bundle) as archive:
+            member = archive.infolist()[0]
+        member.orig_filename = "README.md\x00.alias"
+        with mock.patch.object(zipfile.ZipFile, "infolist", return_value=[member]):
+            problems = build.scan_output(self.out, [])
+        self.assertTrue(any(item == "dated Lean ZIP bundle failed structural validation" for item in problems))
+        self.assertFalse(any("nul-name.zip" in item or "README.md" in item for item in problems))
+
+    def test_zip_rejects_case_insensitive_duplicate_paths(self):
+        with zipfile.ZipFile(self.bundle / "duplicate.zip", "w") as archive:
+            archive.writestr("README.md", "first")
+            archive.writestr("readme.MD", "second")
+        problems = build.scan_output(self.out, [])
+        self.assertTrue(any(item == "dated Lean ZIP bundle failed structural validation" for item in problems))
+        self.assertFalse(any("duplicate.zip" in item or "README.md" in item for item in problems))
+
+    def test_zip_rejects_symlink_and_unsupported_members(self):
+        symlink = zipfile.ZipInfo("link.md")
+        symlink.create_system = 3
+        symlink.external_attr = (stat.S_IFLNK | 0o777) << 16
+        with zipfile.ZipFile(self.bundle / "symlink.zip", "w") as archive:
+            archive.writestr(symlink, "target.md")
+        with zipfile.ZipFile(self.bundle / "unsupported.zip", "w") as archive:
+            archive.writestr("image.png", b"binary")
+        problems = build.scan_output(self.out, [])
+        self.assertEqual(problems.count("dated Lean ZIP bundle failed structural validation"), 2)
+        self.assertFalse(any("symlink.zip" in item or "unsupported.zip" in item for item in problems))
+
+    def test_extensionless_toolchain_and_json_are_strict_scanned(self):
+        (self.bundle / "lean-toolchain").write_text("SYNTHETIC_TOOLCHAIN_DENY_TOKEN", encoding="utf-8")
+        (self.bundle / "VerificationResults.json").write_bytes(b"\xff\xfe")
+        problems = build.scan_output(self.out, ["SYNTHETIC_TOOLCHAIN_DENY_TOKEN"])
+        self.assertTrue(any(item == "dated Lean bundle content contains a private-denylist term" for item in problems))
+        self.assertTrue(any(item == "dated Lean bundle text could not be decoded" for item in problems))
+        self.assertFalse(any("lean-toolchain" in item or "VerificationResults.json" in item or
+                             "SYNTHETIC_TOOLCHAIN_DENY_TOKEN" in item for item in problems))
+
+    def test_zip_toolchain_and_json_are_strict_scanned(self):
+        with zipfile.ZipFile(self.bundle / "strict-text.zip", "w") as archive:
+            archive.writestr("FirstWave/lean-toolchain", "SYNTHETIC_ZIP_TOOLCHAIN_DENY_TOKEN")
+            archive.writestr("VerificationResults.json", b"\xff\xfe")
+        problems = build.scan_output(self.out, ["SYNTHETIC_ZIP_TOOLCHAIN_DENY_TOKEN"])
+        self.assertTrue(any(item == "dated Lean bundle content contains a private-denylist term" for item in problems))
+        self.assertTrue(any(item == "dated Lean ZIP bundle contains undecodable text" for item in problems))
+        self.assertFalse(any("strict-text.zip" in item or "lean-toolchain" in item or
+                             "SYNTHETIC_ZIP_TOOLCHAIN_DENY_TOKEN" in item for item in problems))
+
+    def test_archive_and_member_metadata_are_refused(self):
+        cases = ("archive-comment", "member-comment", "member-extra")
+        for case in cases:
+            with self.subTest(case=case):
+                bundle = self.bundle / f"{case}.zip"
+                info = zipfile.ZipInfo("README.md")
+                if case == "member-comment":
+                    info.comment = b"synthetic comment"
+                elif case == "member-extra":
+                    info.extra = b"\xfe\xca\x01\x00x"
+                with zipfile.ZipFile(bundle, "w") as archive:
+                    if case == "archive-comment":
+                        archive.comment = b"synthetic archive comment"
+                    archive.writestr(info, "ordinary text")
+                problems = build.scan_output(self.out, [])
+                self.assertIn("dated Lean ZIP bundle failed structural validation", problems)
+                self.assertFalse(any(case in item or "README.md" in item for item in problems))
+
+    def test_explicit_zip_directory_entry_is_refused(self):
+        with zipfile.ZipFile(self.bundle / "explicit-dir.zip", "w") as archive:
+            archive.writestr("SYNTHETIC_DIR_DENY_TOKEN/", "")
+        problems = build.scan_output(self.out, ["SYNTHETIC_DIR_DENY_TOKEN"])
+        self.assertIn("dated Lean ZIP bundle failed structural validation", problems)
+        self.assertIn("dated Lean bundle name contains a private-denylist term", problems)
+        self.assertFalse(any("explicit-dir.zip" in item or "SYNTHETIC_DIR_DENY_TOKEN" in item or
+                             "DENY_TOKEN/" in item for item in problems))
+
+    def test_zip_file_ancestor_conflict_is_refused(self):
+        with zipfile.ZipFile(self.bundle / "ancestor.zip", "w") as archive:
+            archive.writestr("README.md", "file")
+            archive.writestr("README.md/sub/Child.lean", "child")
+        problems = build.scan_output(self.out, [])
+        self.assertIn("dated Lean ZIP bundle failed structural validation", problems)
+        self.assertFalse(any("ancestor.zip" in item or "README.md" in item for item in problems))
+
+    def test_denylisted_loose_directory_and_zip_names_are_redacted(self):
+        (self.bundle / "SYNTHETIC_DIR_DENY_TOKEN").mkdir()
+        (self.bundle / "SYNTHETIC_FILE_DENY_TOKEN.md").write_text("clean", encoding="utf-8")
+        with zipfile.ZipFile(self.bundle / "name-test.zip", "w") as archive:
+            archive.writestr("SYNTHETIC_ZIP_NAME_DENY_TOKEN.md", "clean")
+        problems = build.scan_output(
+            self.out, ["SYNTHETIC_DIR_DENY_TOKEN", "SYNTHETIC_FILE_DENY_TOKEN", "SYNTHETIC_ZIP_NAME_DENY_TOKEN"])
+        matches = [item for item in problems if item == "dated Lean bundle name contains a private-denylist term"]
+        self.assertEqual(len(matches), 3)
+        self.assertFalse(any("SYNTHETIC_" in item or "name-test.zip" in item or
+                             "FILE_DENY_TOKEN.md" in item for item in problems))
+
+    def test_windows_path_rules_and_loose_inventory_aliases(self):
+        invalid = ["dir/name\x01.md", "dir/name\x85.md", "dir/name<.md", 'dir/name".md',
+                   "dir/name|.md", "dir/name?.md", "dir/name*.md", "C:/name.md", "name:stream.md",
+                   "CON.txt", "CON .txt", "LPT1.txt", "name.", "name ", "dir\\name.md", "/absolute.md"]
+        for name in invalid:
+            with self.subTest(name=name):
+                self.assertIsNone(build.safe_formal_bundle_relative_path(name))
+        with self.assertRaisesRegex(build.BuildError, "case-aliased"):
+            build.validate_formal_path_inventory([("Readme.md", "file"), ("readme.md", "file")],
+                                                 allow_directories=True)
+        with self.assertRaisesRegex(build.BuildError, "file/ancestor"):
+            build.validate_formal_path_inventory([("README.md", "file"), ("README.md/sub/item.md", "file")],
+                                                 allow_directories=True)
+
+    def test_unsupported_loose_bundle_type_fails_closed(self):
+        (self.bundle / "unknown.bin").write_bytes(b"binary")
+        problems = build.scan_output(self.out, [])
+        self.assertTrue(any(item == "dated Lean bundle contains an unsupported file type" for item in problems))
+        self.assertFalse(any("unknown.bin" in item for item in problems))
+
+    def test_undecodable_bundle_text_fails_closed(self):
+        (self.bundle / "Example.lean").write_bytes(b"\xff\xfe")
+        problems = build.scan_output(self.out, [])
+        self.assertTrue(any(item == "dated Lean bundle text could not be decoded" for item in problems))
+        self.assertFalse(any("Example.lean" in item for item in problems))
+
+    def test_undecodable_zip_text_member_fails_closed(self):
+        with zipfile.ZipFile(self.bundle / "undecodable.zip", "w") as archive:
+            archive.writestr("README.md", b"\xff\xfe")
+        problems = build.scan_output(self.out, [])
+        self.assertTrue(any(item == "dated Lean ZIP bundle contains undecodable text" for item in problems))
+        self.assertFalse(any("undecodable.zip" in item or "README.md" in item for item in problems))
+
+
 class BuildTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -111,6 +309,8 @@ class BuildTests(unittest.TestCase):
         self.assertIn("What was claimed. What was tested. What survived.", home)
 
     def test_no_earlier_brand_names_or_identifiers_in_output(self):
+        self.assertIsNone(OLD_BRANDS.search("TA-2026-020"))
+        self.assertIsNotNone(OLD_BRANDS.search("TA-2026"))
         for f in sorted(p for p in self.out_p.rglob("*") if p.is_file()):
             found = OLD_BRANDS.search(f.read_text(encoding="utf-8", errors="replace"))
             self.assertIsNone(found, f"{self.rel(f, self.out_p)}: {found and found.group(0)}")
@@ -898,6 +1098,195 @@ function load(src, w, h) { return new Promise(res => { const f = document.create
 </script>"""
 
 
+class FormalCheckAssetTests(unittest.TestCase):
+    """The optional formal-check lane is path-bound and hash-bound, outside claim evidence."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="as_formal_assets_"))
+        self.static = self.tmp / "static"
+        self.paths = {
+            "source": "lean-verification/2026-12-05/FirstWave/Counterexample.lean",
+            "readme": "lean-verification/2026-12-05/README.md",
+            "script": "lean-verification/2026-12-05/reproduce.ps1",
+            "results": "lean-verification/2026-12-05/VerificationResults.json",
+            "bundle": "lean-verification/2026-12-05/lean-verification.zip",
+        }
+        self.contents = {
+            "source": b"theorem checked : True := by trivial\n",
+            "readme": b"Pinned reproduction instructions.\n",
+            "script": b"Write-Output 'Reproduce'\n",
+            "bundle": b"versioned bundle bytes",
+        }
+        self.pin_paths = [
+            "FirstWave/lean-toolchain", "FirstWave/lakefile.lean", "FirstWave/lake-manifest.json",
+            "SecondWave/lean-toolchain", "SecondWave/lakefile.lean", "SecondWave/lake-manifest.json",
+        ]
+        self.pin_contents = {path: ("pin " + path + "\n").encode() for path in self.pin_paths}
+        for name, path in self.paths.items():
+            if name == "results":
+                continue
+            target = self.static.joinpath(*PurePosixPath(path).parts)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(self.contents[name])
+        for path, content in self.pin_contents.items():
+            target = self.static.joinpath(*PurePosixPath("lean-verification/2026-12-05/" + path).parts)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
+        self.write_results()
+        self.check = {
+            "claim_id": "c1", "role": "counterexample", "label": "Encoded failure",
+            "statement": "The encoded conclusion fails for the supplied witness.",
+            "fidelity": "The translation was checked against the cited source scope.",
+            "source": self.asset("source"),
+            "reproduction": [self.asset("readme"), self.asset("script"), self.asset("results"), self.asset("bundle"),
+                             *[self.asset_path("lean-verification/2026-12-05/" + path,
+                                              self.pin_contents[path]) for path in self.pin_paths]],
+            "toolchain": "leanprover/lean4:v4.36.0", "mathlib": "v4.36.0",
+            "result": "passed", "checked_on": "2026-12-05",
+        }
+        self.record = {"claims": [{"id": "c1", "result": {"outcome": "defect_found", "status": "open"}}],
+                       "formal_checks": [self.check]}
+        self.refresh_bundle()
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def asset(self, name):
+        return {"path": self.paths[name], "sha256": build.sha256_bytes(self.contents[name])}
+
+    def asset_path(self, path, content):
+        return {"path": path, "sha256": build.sha256_bytes(content)}
+
+    def write_results(self, **updates):
+        source_hash = build.sha256_bytes(self.contents["source"])
+        result = {
+            "schema": 1, "status": "passed", "toolchain": "leanprover/lean4:v4.36.0",
+            "mathlib_tag": "v4.36.0", "mathlib_revision": build.FORMAL_MATHLIB_REVISION,
+            "lean_version": "Lean (version 4.36.0, fixture)", "lake_version": "Lake version 5.0.0 fixture",
+            "checks": [{"label": "fixture", "exit_code": 0}],
+            "source_hashes": [{"path": "FirstWave/Counterexample.lean", "sha256": source_hash}],
+            "pin_hashes": [{"path": path, "sha256": build.sha256_bytes(self.pin_contents[path])}
+                           for path in self.pin_paths],
+            "package_revisions_before": [{"name": "mathlib", "revision": build.FORMAL_MATHLIB_REVISION}],
+            "package_revisions_after": [{"name": "mathlib", "revision": build.FORMAL_MATHLIB_REVISION}],
+        }
+        result.update(updates)
+        result_path = self.static.joinpath(*PurePosixPath(self.paths["results"]).parts)
+        result_path.write_text(json.dumps(result), encoding="utf-8")
+        self.contents["results"] = result_path.read_bytes()
+        if hasattr(self, "check"):
+            for asset in self.check["reproduction"]:
+                if asset["path"] == self.paths["results"]:
+                    asset["sha256"] = build.sha256_bytes(self.contents["results"])
+            self.refresh_bundle()
+
+    def refresh_bundle(self, entries=None):
+        if entries is None:
+            entries = {
+                "FirstWave/Counterexample.lean": self.contents["source"],
+                "README.md": self.contents["readme"],
+                "reproduce.ps1": self.contents["script"],
+                "VerificationResults.json": self.contents["results"],
+                **self.pin_contents,
+            }
+        output = io.BytesIO()
+        with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED) as archive:
+            for path, content in sorted(entries.items()):
+                archive.writestr(path, content)
+        self.contents["bundle"] = output.getvalue()
+        bundle_path = self.static.joinpath(*PurePosixPath(self.paths["bundle"]).parts)
+        bundle_path.write_bytes(self.contents["bundle"])
+        if hasattr(self, "check"):
+            for asset in self.check["reproduction"]:
+                if asset["path"] == self.paths["bundle"]:
+                    asset["sha256"] = build.sha256_bytes(self.contents["bundle"])
+
+    def test_matching_versioned_assets_are_accepted(self):
+        build.validate_formal_checks(self.record, "TA-2026-001", "1.0", self.static)
+
+    def test_changed_asset_hash_is_refused(self):
+        target = self.static.joinpath(*PurePosixPath(self.paths["source"]).parts)
+        target.write_bytes(b"changed source bytes\n")
+        with self.assertRaisesRegex(build.BuildError, "hash does not match"):
+            build.validate_formal_checks(self.record, "TA-2026-001", "1.0", self.static)
+
+    def test_missing_asset_is_refused(self):
+        target = self.static.joinpath(*PurePosixPath(self.paths["source"]).parts)
+        target.unlink()
+        with self.assertRaisesRegex(build.BuildError, "asset is missing"):
+            build.validate_formal_checks(self.record, "TA-2026-001", "1.0", self.static)
+
+    def test_malformed_machine_results_are_refused(self):
+        target = self.static.joinpath(*PurePosixPath(self.paths["results"]).parts)
+        target.write_text("{not JSON", encoding="utf-8")
+        self.check["reproduction"][2]["sha256"] = build.sha256_bytes(target.read_bytes())
+        with self.assertRaisesRegex(build.BuildError, "not valid UTF-8 JSON"):
+            build.validate_formal_checks(self.record, "TA-2026-001", "1.0", self.static)
+
+    def test_nonzero_machine_check_is_refused(self):
+        self.write_results(checks=[{"label": "fixture", "exit_code": 1}])
+        self.check["reproduction"][2]["sha256"] = build.sha256_bytes(self.contents["results"])
+        with self.assertRaisesRegex(build.BuildError, "every linked machine check must have exit code 0"):
+            build.validate_formal_checks(self.record, "TA-2026-001", "1.0", self.static)
+
+    def test_zip_member_hash_mismatch_is_refused(self):
+        with zipfile.ZipFile(self.static.joinpath(*PurePosixPath(self.paths["bundle"]).parts)) as archive:
+            entries = {item.filename: archive.read(item) for item in archive.infolist()}
+        entries["README.md"] = b"different readme bytes\n"
+        self.refresh_bundle(entries)
+        with self.assertRaisesRegex(build.BuildError, "ZIP files and hashes must exactly match"):
+            build.validate_formal_checks(self.record, "TA-2026-001", "1.0", self.static)
+
+    def test_zip_case_alias_is_refused(self):
+        with zipfile.ZipFile(self.static.joinpath(*PurePosixPath(self.paths["bundle"]).parts)) as archive:
+            entries = {item.filename: archive.read(item) for item in archive.infolist()}
+        entries["readme.md"] = b"case alias\n"
+        self.refresh_bundle(entries)
+        with self.assertRaisesRegex(build.BuildError, "duplicate or case-aliased paths"):
+            build.validate_formal_checks(self.record, "TA-2026-001", "1.0", self.static)
+
+    def test_noncanonical_asset_path_alias_is_refused(self):
+        self.check["source"]["path"] = self.paths["source"].replace("FirstWave/", "FirstWave/../FirstWave/")
+        with self.assertRaisesRegex(build.BuildError, "formal-check asset path is not canonical"):
+            build.validate_formal_checks(self.record, "TA-2026-001", "1.0", self.static)
+
+    def test_unsupported_extensionless_asset_is_refused(self):
+        asset = self.check["reproduction"][0]
+        asset["path"] = "lean-verification/2026-12-05/FirstWave/unlisted"
+        with self.assertRaisesRegex(build.BuildError, "unsupported formal-check asset type"):
+            build.validate_formal_checks(self.record, "TA-2026-001", "1.0", self.static)
+
+    def test_resolved_asset_escape_is_refused(self):
+        outside = self.tmp / "outside" / "Counterexample.lean"
+        outside.parent.mkdir(parents=True)
+        outside.write_bytes(self.contents["source"])
+        target = self.static.joinpath(*PurePosixPath(self.paths["source"]).parts)
+        original_resolve = Path.resolve
+
+        def resolve(path, strict=False):
+            if path == target:
+                return outside
+            return original_resolve(path, strict=strict)
+
+        with mock.patch.object(Path, "resolve", resolve):
+            with self.assertRaisesRegex(build.BuildError, "resolves outside the static root"):
+                build.validate_formal_checks(self.record, "TA-2026-001", "1.0", self.static)
+
+    def test_future_dated_bundle_directory_is_accepted(self):
+        old = self.static / "lean-verification/2026-12-05"
+        new = self.static / "lean-verification/2027-01-03"
+        shutil.copytree(old, new)
+        for asset in [self.check["source"], *self.check["reproduction"]]:
+            asset["path"] = asset["path"].replace("lean-verification/2026-12-05/",
+                                                   "lean-verification/2027-01-03/")
+        build.validate_formal_checks(self.record, "TA-2026-001", "1.0", self.static)
+
+    def test_counterexample_check_requires_open_or_confirmed_defect_claim(self):
+        self.record["claims"][0]["result"] = {"outcome": "no_defect_found", "status": "negative_audit"}
+        with self.assertRaisesRegex(build.BuildError, "Open or Confirmed defect claim"):
+            build.validate_formal_checks(self.record, "TA-2026-001", "1.0", self.static)
+
+
 @unittest.skipUnless(find_browser(), "Edge or Chrome is needed for the layout tests")
 class LayoutTests(unittest.TestCase):
     """Layout of a build from generated data, which exercises every component."""
@@ -1084,6 +1473,41 @@ class ProductionTests(unittest.TestCase):
         self.assertEqual(set(self.content.records), {"TA-2026-001", "TA-2026-002", "TA-2026-003", "TA-2026-004", "TA-2026-005", "TA-2026-006", "TA-2026-007", "TA-2026-008", "TA-2026-009", "TA-2026-010", "TA-2026-011", "TA-2026-012", "TA-2026-013", "TA-2026-014", "TA-2026-015", "TA-2026-016", "TA-2026-017", "TA-2026-018", "TA-2026-019", "TA-2026-020", "TA-2026-021", "TA-2026-022", "TA-2026-023", "TA-2026-024", "TA-2026-025", "TA-2026-026", "TA-2026-027", "TA-2026-028", "TA-2026-029", "TA-2026-030", "TA-2026-031", "TA-2026-032", "TA-2026-033"})
         for rid in self.content.records:
             self.assertTrue((self.out / f"data/records/{rid}/v1.0.json").exists())
+
+    def test_optional_lean_checks_are_separate_and_hash_bound(self):
+        ids = ["TA-2026-020", "TA-2026-022", "TA-2026-023", "TA-2026-027", "TA-2026-032", "TA-2026-033"]
+        for rid in ids:
+            versions = self.content.records[rid]
+            old = next(item for item in versions if item["version"] == "1.0")
+            frozen_v11 = next(item for item in versions if item["version"] == "1.1")
+            self.assertEqual(frozen_v11["claims"], old["claims"], rid)
+            self.assertEqual(frozen_v11.get("author_position"), old.get("author_position"), rid)
+            self.assertEqual(frozen_v11["status"], old["status"], rid)
+            self.assertEqual(frozen_v11["evidence"], old["evidence"], rid)
+            self.assertTrue(frozen_v11["formal_checks"], rid)
+            self.assertNotIn("formal_checks", frozen_v11["claims"][0], rid)
+            frozen_json = json.loads((self.out / "data" / "records" / rid / "v1.1.json").read_text(encoding="utf-8"))
+            self.assertEqual(frozen_json, frozen_v11, rid)
+            page = (self.out / "cases" / rid / "v1.1" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("Machine-checked Lean formalization (optional)", page, rid)
+            self.assertIn("does not add confirmation support", page, rid)
+            self.assertIn("Source-to-Lean fidelity", page, rid)
+            self.assertIn("Lean check passed on 2026-12-05", page, rid)
+            self.assertIn("Source-to-Lean translation was reviewed by GPT-6.2 Sol at Medium effort", page, rid)
+            self.assertIn("Build results and axiom output", page, rid)
+        ta032_v11 = next(item for item in self.content.records["TA-2026-032"] if item["version"] == "1.1")
+        ta032_checks = ta032_v11["formal_checks"]
+        self.assertEqual([item["claim_id"] for item in ta032_checks], ["c1", None])
+        self.assertTrue(all(item["claim_id"] != "c2" for item in ta032_checks))
+        ta032_page = (self.out / "cases/TA-2026-032/v1.1/index.html").read_text(encoding="utf-8")
+        self.assertIn("The induced topology uses all positive q; its q=1 balls force every nonempty open set to be the whole space, so it is not Hausdorff.", ta032_page)
+        self.assertIn("For arbitrary real-valued P, the family of sets U satisfying", ta032_page)
+        self.assertNotIn("In the checked witness, the q=1 balls are all X", ta032_page)
+        self.assertIn('href="#c1">case claim c1</a>', ta032_page)
+        ta033_v11 = next(item for item in self.content.records["TA-2026-033"] if item["version"] == "1.1")
+        ta033_checks = ta033_v11["formal_checks"]
+        self.assertEqual([item["role"] for item in ta033_checks], ["counterexample", "supplementary_theorem"])
+        self.assertIsNone(ta033_checks[1]["claim_id"])
 
     def test_navigation_links_cases_reports_and_methods(self):
         nav = re.search(r'<nav class="nav"[^>]*>(.*?)</nav>', (self.out / "index.html").read_text(encoding="utf-8")).group(1)

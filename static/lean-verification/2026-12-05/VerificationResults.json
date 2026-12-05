@@ -1,0 +1,412 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_tag": "v4.36.0",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "started_utc": "2026-12-05T06:40:54.4782976Z",
+  "source_hashes": [
+    {
+      "path": "FirstWave/LeanVerification.lean",
+      "sha256": "56404939bf9a51d5176dbb093df206fef02e2813424305de32c156676a6825f8"
+    },
+    {
+      "path": "SecondWave/SecondWave.lean",
+      "sha256": "d9d055584be1164a08752f27f6e12885c6c85f8289571bd550d0082fa7f00d4f"
+    },
+    {
+      "path": "SecondWave/SecondWave/W55ConvexMINLP.lean",
+      "sha256": "2eedf2cbd04527afc9bf1fc060e7b0450f29a726e1eb3e78b8be5bebbf5a5da4"
+    },
+    {
+      "path": "SecondWave/SecondWave/W57Fairness.lean",
+      "sha256": "1f9582cbabd1a02e765415403cf74b41ec0c6f177ab7a2f434f4238c1310d0bc"
+    },
+    {
+      "path": "SecondWave/SecondWave/W58Variance.lean",
+      "sha256": "b05ce589fff6b055340649e1c8105858fa65aeedb7012238fceeccadca379887"
+    },
+    {
+      "path": "SecondWave/SecondWave/W62RapidGradient.lean",
+      "sha256": "d6793c78e1f48c5840f80b8919808c20d7870c5d960c27590f91ee28524a72cf"
+    },
+    {
+      "path": "SecondWave/SecondWave/W68Transportation.lean",
+      "sha256": "7758fa6aee623d0c738ab20321b24685edc5421a1f2cc55ec2b209b99eb3b0fe"
+    }
+  ],
+  "pin_hashes": [
+    {
+      "path": "FirstWave/lean-toolchain",
+      "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+    },
+    {
+      "path": "FirstWave/lakefile.lean",
+      "sha256": "51f6784a88e26f11b551d088b56fd8232bb8410898524003d289f1b2f33552aa"
+    },
+    {
+      "path": "FirstWave/lake-manifest.json",
+      "sha256": "56a69a22bdab59105c2a100a8ad49a29bb4c1d6ee3f138fed93fe82cd804259a"
+    },
+    {
+      "path": "SecondWave/lean-toolchain",
+      "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+    },
+    {
+      "path": "SecondWave/lakefile.lean",
+      "sha256": "564f8fa93bc979ce126488a1681004033dc69cec89ce38087d723bf907723672"
+    },
+    {
+      "path": "SecondWave/lake-manifest.json",
+      "sha256": "498159b48308635e92fba04ca06019d94a7bce66741b5baf538194ebee14d0cd"
+    }
+  ],
+  "package_revisions_before": [
+    {
+      "name": "mathlib",
+      "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    },
+    {
+      "name": "plausible",
+      "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+    },
+    {
+      "name": "LeanSearchClient",
+      "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+    },
+    {
+      "name": "importGraph",
+      "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+    },
+    {
+      "name": "proofwidgets",
+      "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+    },
+    {
+      "name": "aesop",
+      "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+    },
+    {
+      "name": "Qq",
+      "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+    },
+    {
+      "name": "batteries",
+      "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+    },
+    {
+      "name": "Cli",
+      "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+    }
+  ],
+  "package_revisions_after": [
+    {
+      "name": "mathlib",
+      "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    },
+    {
+      "name": "plausible",
+      "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+    },
+    {
+      "name": "LeanSearchClient",
+      "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+    },
+    {
+      "name": "importGraph",
+      "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+    },
+    {
+      "name": "proofwidgets",
+      "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+    },
+    {
+      "name": "aesop",
+      "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+    },
+    {
+      "name": "Qq",
+      "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+    },
+    {
+      "name": "batteries",
+      "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+    },
+    {
+      "name": "Cli",
+      "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+    }
+  ],
+  "checks": [
+    {
+      "label": "Targeted Mathlib cache",
+      "command": "exe cache get Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Analysis.Calculus.Deriv.Mul Mathlib.Analysis.Calculus.Deriv.Pow Mathlib.Analysis.Convex.Function Mathlib.Analysis.Convex.Topology Mathlib.Analysis.SpecialFunctions.Log.Basic Mathlib.Analysis.SpecialFunctions.Pow.Real Mathlib.Basic.Real.Basic Mathlib.Combinatorics.SimpleGraph.Acyclic Mathlib.Combinatorics.SimpleGraph.Hasse Mathlib.Data.EReal.Basic Mathlib.Data.Fin.Basic Mathlib.Data.Finset.Card Mathlib.Data.Fintype.Fin Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs Mathlib.Tactic.FinCases Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Tactic.Ring Mathlib.Topology.Separation.Hausdorff",
+      "exit_code": 0,
+      "started_utc": "2026-12-05T06:40:55.1757709Z",
+      "finished_utc": "2026-12-05T06:41:18.6695752Z",
+      "elapsed_seconds": 23.494,
+      "axiom_lines": [],
+      "cache_summary": [
+        "No files to download"
+      ]
+    },
+    {
+      "label": "FirstWave pinned Lean version",
+      "command": "env lean --version",
+      "exit_code": 0,
+      "started_utc": "2026-12-05T06:41:18.6847340Z",
+      "finished_utc": "2026-12-05T06:41:20.4868875Z",
+      "elapsed_seconds": 1.802,
+      "axiom_lines": [],
+      "cache_summary": []
+    },
+    {
+      "label": "FirstWave Lake build",
+      "command": "build LeanVerification",
+      "exit_code": 0,
+      "started_utc": "2026-12-05T06:41:20.4899446Z",
+      "finished_utc": "2026-12-05T06:41:23.2489065Z",
+      "elapsed_seconds": 2.759,
+      "axiom_lines": [
+        "info: LeanVerification.lean:220:0: 'AsStatedLeanPilot.add_is_BAction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: LeanVerification.lean:221:0: 'AsStatedLeanPilot.log_is_controlFunction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: LeanVerification.lean:222:0: 'AsStatedLeanPilot.twoPointP_is_generalizedThetaMetric' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: LeanVerification.lean:223:0: 'AsStatedLeanPilot.theorem_3_11_ball_family_is_topology' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: LeanVerification.lean:224:0: 'AsStatedLeanPilot.theorem_3_13_counterexample_not_T2' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "cache_summary": []
+    },
+    {
+      "label": "FirstWave strict LeanVerification.lean",
+      "command": "env lean -DwarningAsError=true -Dlinter.unusedVariables=false -Dlinter.style.haveILetI=false LeanVerification.lean",
+      "exit_code": 0,
+      "started_utc": "2026-12-05T06:41:23.2881698Z",
+      "finished_utc": "2026-12-05T06:41:32.2983491Z",
+      "elapsed_seconds": 9.01,
+      "axiom_lines": [
+        "'AsStatedLeanPilot.add_is_BAction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AsStatedLeanPilot.log_is_controlFunction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AsStatedLeanPilot.twoPointP_is_generalizedThetaMetric' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AsStatedLeanPilot.theorem_3_11_ball_family_is_topology' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AsStatedLeanPilot.theorem_3_13_counterexample_not_T2' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "cache_summary": []
+    },
+    {
+      "label": "SecondWave pinned Lean version",
+      "command": "env lean --version",
+      "exit_code": 0,
+      "started_utc": "2026-12-05T06:41:32.3019163Z",
+      "finished_utc": "2026-12-05T06:41:34.2353907Z",
+      "elapsed_seconds": 1.933,
+      "axiom_lines": [],
+      "cache_summary": []
+    },
+    {
+      "label": "SecondWave Lake build",
+      "command": "build SecondWave",
+      "exit_code": 0,
+      "started_utc": "2026-12-05T06:41:34.2353907Z",
+      "finished_utc": "2026-12-05T06:41:37.3919400Z",
+      "elapsed_seconds": 3.157,
+      "axiom_lines": [
+        "info: SecondWave/W58Variance.lean:97:0: 'AsStatedLean.SecondWave.W58.report_mass_true_input_false' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W58Variance.lean:98:0: 'AsStatedLean.SecondWave.W58.estimator_mean' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W58Variance.lean:99:0: 'AsStatedLean.SecondWave.W58.estimator_variance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W58Variance.lean:100:0: 'AsStatedLean.SecondWave.W58.equation_four_fails_for_fixed_true_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W62RapidGradient.lean:173:0: 'AsStatedLean.SecondWave.W62.true_gradient_is_objective_partial_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W62RapidGradient.lean:174:0: 'AsStatedLean.SecondWave.W62.source_initial_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W62RapidGradient.lean:175:0: 'AsStatedLean.SecondWave.W62.every_iteration_is_an_admissible_algorithm1_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W62RapidGradient.lean:176:0: 'AsStatedLean.SecondWave.W62.initial_not_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W57Fairness.lean:202:0: 'AsStatedLean.SecondWave.W57.actual_maxima' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W57Fairness.lean:203:0: 'AsStatedLean.SecondWave.W57.no_positive_pointwise_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W57Fairness.lean:204:0: 'AsStatedLean.SecondWave.W57.no_positive_bound_on_maxima' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W68Transportation.lean:184:0: 'AsStatedLean.SecondWave.W68.tableau_is_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W68Transportation.lean:185:0: 'AsStatedLean.SecondWave.W68.completed_basis_is_a_spanning_tree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W68Transportation.lean:186:0: 'AsStatedLean.SecondWave.W68.basis_graph_adjacency_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W68Transportation.lean:187:0: 'AsStatedLean.SecondWave.W68.allocation_supported_on_basis' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W68Transportation.lean:188:0: 'AsStatedLean.SecondWave.W68.loop_is_admissible_alternating_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W68Transportation.lean:189:0: 'AsStatedLean.SecondWave.W68.specific_loop_has_exact_minus_positions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W68Transportation.lean:190:0: 'AsStatedLean.SecondWave.W68.proposition5_strict_decrease_fails' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W68Transportation.lean:231:0: 'AsStatedLean.SecondWave.W68Positive.proposition_one_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W68Transportation.lean:269:0: 'AsStatedLean.SecondWave.W68Positive.proposition_one_positive_step_example' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W55ConvexMINLP.lean:196:0: 'W55Skeleton.assumption1_relative_interior' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W55ConvexMINLP.lean:198:0: 'W55Skeleton.all_cuts_nonconvex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W55ConvexMINLP.lean:199:0: 'W55Skeleton.printed_theorem2_hypotheses_hold' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W55ConvexMINLP.lean:200:0: 'W55Skeleton.formulation8FeasibleSet_not_convex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W55ConvexMINLP.lean:201:0: 'W55Skeleton.assumption1_f' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W55ConvexMINLP.lean:202:0: 'W55Skeleton.assumption1_g0' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W55ConvexMINLP.lean:203:0: 'W55Skeleton.assumption1_g1' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: SecondWave/W55ConvexMINLP.lean:204:0: 'W55Skeleton.assumption2_Z_closed' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "cache_summary": []
+    },
+    {
+      "label": "SecondWave strict SecondWave.lean",
+      "command": "env lean -DwarningAsError=true SecondWave.lean",
+      "exit_code": 0,
+      "started_utc": "2026-12-05T06:41:37.3984642Z",
+      "finished_utc": "2026-12-05T06:41:46.5423721Z",
+      "elapsed_seconds": 9.144,
+      "axiom_lines": [],
+      "cache_summary": []
+    },
+    {
+      "label": "SecondWave strict SecondWave/W55ConvexMINLP.lean",
+      "command": "env lean -DwarningAsError=true SecondWave/W55ConvexMINLP.lean",
+      "exit_code": 0,
+      "started_utc": "2026-12-05T06:41:46.5423721Z",
+      "finished_utc": "2026-12-05T06:41:55.4897553Z",
+      "elapsed_seconds": 8.947,
+      "axiom_lines": [
+        "'W55Skeleton.assumption1_relative_interior' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'W55Skeleton.all_cuts_nonconvex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'W55Skeleton.printed_theorem2_hypotheses_hold' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'W55Skeleton.formulation8FeasibleSet_not_convex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'W55Skeleton.assumption1_f' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'W55Skeleton.assumption1_g0' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'W55Skeleton.assumption1_g1' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'W55Skeleton.assumption2_Z_closed' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "cache_summary": []
+    },
+    {
+      "label": "SecondWave strict SecondWave/W57Fairness.lean",
+      "command": "env lean -DwarningAsError=true SecondWave/W57Fairness.lean",
+      "exit_code": 0,
+      "started_utc": "2026-12-05T06:41:55.4912740Z",
+      "finished_utc": "2026-12-05T06:42:03.1285691Z",
+      "elapsed_seconds": 7.637,
+      "axiom_lines": [
+        "'AsStatedLean.SecondWave.W57.actual_maxima' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AsStatedLean.SecondWave.W57.no_positive_pointwise_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AsStatedLean.SecondWave.W57.no_positive_bound_on_maxima' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "cache_summary": []
+    },
+    {
+      "label": "SecondWave strict SecondWave/W58Variance.lean",
+      "command": "env lean -DwarningAsError=true SecondWave/W58Variance.lean",
+      "exit_code": 0,
+      "started_utc": "2026-12-05T06:42:03.1285691Z",
+      "finished_utc": "2026-12-05T06:42:11.6618845Z",
+      "elapsed_seconds": 8.533,
+      "axiom_lines": [
+        "'AsStatedLean.SecondWave.W58.report_mass_true_input_false' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AsStatedLean.SecondWave.W58.estimator_mean' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AsStatedLean.SecondWave.W58.estimator_variance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AsStatedLean.SecondWave.W58.equation_four_fails_for_fixed_true_one' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "cache_summary": []
+    },
+    {
+      "label": "SecondWave strict SecondWave/W62RapidGradient.lean",
+      "command": "env lean -DwarningAsError=true SecondWave/W62RapidGradient.lean",
+      "exit_code": 0,
+      "started_utc": "2026-12-05T06:42:11.6634328Z",
+      "finished_utc": "2026-12-05T06:42:20.6978177Z",
+      "elapsed_seconds": 9.034,
+      "axiom_lines": [
+        "'AsStatedLean.SecondWave.W62.true_gradient_is_objective_partial_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AsStatedLean.SecondWave.W62.source_initial_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AsStatedLean.SecondWave.W62.every_iteration_is_an_admissible_algorithm1_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AsStatedLean.SecondWave.W62.initial_not_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "cache_summary": []
+    },
+    {
+      "label": "SecondWave strict SecondWave/W68Transportation.lean",
+      "command": "env lean -DwarningAsError=true SecondWave/W68Transportation.lean",
+      "exit_code": 0,
+      "started_utc": "2026-12-05T06:42:20.6998357Z",
+      "finished_utc": "2026-12-05T06:42:30.0138769Z",
+      "elapsed_seconds": 9.314,
+      "axiom_lines": [
+        "'AsStatedLean.SecondWave.W68.tableau_is_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AsStatedLean.SecondWave.W68.completed_basis_is_a_spanning_tree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AsStatedLean.SecondWave.W68.basis_graph_adjacency_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AsStatedLean.SecondWave.W68.allocation_supported_on_basis' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AsStatedLean.SecondWave.W68.loop_is_admissible_alternating_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AsStatedLean.SecondWave.W68.specific_loop_has_exact_minus_positions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AsStatedLean.SecondWave.W68.proposition5_strict_decrease_fails' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AsStatedLean.SecondWave.W68Positive.proposition_one_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AsStatedLean.SecondWave.W68Positive.proposition_one_positive_step_example' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "cache_summary": []
+    }
+  ],
+  "axiom_lines": [
+    "info: LeanVerification.lean:220:0: 'AsStatedLeanPilot.add_is_BAction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: LeanVerification.lean:221:0: 'AsStatedLeanPilot.log_is_controlFunction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: LeanVerification.lean:222:0: 'AsStatedLeanPilot.twoPointP_is_generalizedThetaMetric' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: LeanVerification.lean:223:0: 'AsStatedLeanPilot.theorem_3_11_ball_family_is_topology' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: LeanVerification.lean:224:0: 'AsStatedLeanPilot.theorem_3_13_counterexample_not_T2' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLeanPilot.add_is_BAction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLeanPilot.log_is_controlFunction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLeanPilot.twoPointP_is_generalizedThetaMetric' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLeanPilot.theorem_3_11_ball_family_is_topology' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLeanPilot.theorem_3_13_counterexample_not_T2' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W58Variance.lean:97:0: 'AsStatedLean.SecondWave.W58.report_mass_true_input_false' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W58Variance.lean:98:0: 'AsStatedLean.SecondWave.W58.estimator_mean' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W58Variance.lean:99:0: 'AsStatedLean.SecondWave.W58.estimator_variance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W58Variance.lean:100:0: 'AsStatedLean.SecondWave.W58.equation_four_fails_for_fixed_true_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W62RapidGradient.lean:173:0: 'AsStatedLean.SecondWave.W62.true_gradient_is_objective_partial_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W62RapidGradient.lean:174:0: 'AsStatedLean.SecondWave.W62.source_initial_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W62RapidGradient.lean:175:0: 'AsStatedLean.SecondWave.W62.every_iteration_is_an_admissible_algorithm1_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W62RapidGradient.lean:176:0: 'AsStatedLean.SecondWave.W62.initial_not_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W57Fairness.lean:202:0: 'AsStatedLean.SecondWave.W57.actual_maxima' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W57Fairness.lean:203:0: 'AsStatedLean.SecondWave.W57.no_positive_pointwise_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W57Fairness.lean:204:0: 'AsStatedLean.SecondWave.W57.no_positive_bound_on_maxima' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W68Transportation.lean:184:0: 'AsStatedLean.SecondWave.W68.tableau_is_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W68Transportation.lean:185:0: 'AsStatedLean.SecondWave.W68.completed_basis_is_a_spanning_tree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W68Transportation.lean:186:0: 'AsStatedLean.SecondWave.W68.basis_graph_adjacency_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W68Transportation.lean:187:0: 'AsStatedLean.SecondWave.W68.allocation_supported_on_basis' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W68Transportation.lean:188:0: 'AsStatedLean.SecondWave.W68.loop_is_admissible_alternating_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W68Transportation.lean:189:0: 'AsStatedLean.SecondWave.W68.specific_loop_has_exact_minus_positions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W68Transportation.lean:190:0: 'AsStatedLean.SecondWave.W68.proposition5_strict_decrease_fails' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W68Transportation.lean:231:0: 'AsStatedLean.SecondWave.W68Positive.proposition_one_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W68Transportation.lean:269:0: 'AsStatedLean.SecondWave.W68Positive.proposition_one_positive_step_example' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W55ConvexMINLP.lean:196:0: 'W55Skeleton.assumption1_relative_interior' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W55ConvexMINLP.lean:198:0: 'W55Skeleton.all_cuts_nonconvex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W55ConvexMINLP.lean:199:0: 'W55Skeleton.printed_theorem2_hypotheses_hold' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W55ConvexMINLP.lean:200:0: 'W55Skeleton.formulation8FeasibleSet_not_convex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W55ConvexMINLP.lean:201:0: 'W55Skeleton.assumption1_f' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W55ConvexMINLP.lean:202:0: 'W55Skeleton.assumption1_g0' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W55ConvexMINLP.lean:203:0: 'W55Skeleton.assumption1_g1' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: SecondWave/W55ConvexMINLP.lean:204:0: 'W55Skeleton.assumption2_Z_closed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'W55Skeleton.assumption1_relative_interior' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'W55Skeleton.all_cuts_nonconvex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'W55Skeleton.printed_theorem2_hypotheses_hold' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'W55Skeleton.formulation8FeasibleSet_not_convex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'W55Skeleton.assumption1_f' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'W55Skeleton.assumption1_g0' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'W55Skeleton.assumption1_g1' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'W55Skeleton.assumption2_Z_closed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLean.SecondWave.W57.actual_maxima' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLean.SecondWave.W57.no_positive_pointwise_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLean.SecondWave.W57.no_positive_bound_on_maxima' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLean.SecondWave.W58.report_mass_true_input_false' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLean.SecondWave.W58.estimator_mean' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLean.SecondWave.W58.estimator_variance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLean.SecondWave.W58.equation_four_fails_for_fixed_true_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLean.SecondWave.W62.true_gradient_is_objective_partial_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLean.SecondWave.W62.source_initial_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLean.SecondWave.W62.every_iteration_is_an_admissible_algorithm1_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLean.SecondWave.W62.initial_not_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLean.SecondWave.W68.tableau_is_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLean.SecondWave.W68.completed_basis_is_a_spanning_tree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLean.SecondWave.W68.basis_graph_adjacency_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLean.SecondWave.W68.allocation_supported_on_basis' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLean.SecondWave.W68.loop_is_admissible_alternating_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLean.SecondWave.W68.specific_loop_has_exact_minus_positions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLean.SecondWave.W68.proposition5_strict_decrease_fails' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLean.SecondWave.W68Positive.proposition_one_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AsStatedLean.SecondWave.W68Positive.proposition_one_positive_step_example' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "dependency_downloads_observed": false,
+  "elapsed_seconds": 95.539,
+  "error": null,
+  "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lake_version": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+  "finished_utc": "2026-12-05T06:42:30.0174343Z"
+}

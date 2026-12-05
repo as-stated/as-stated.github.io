@@ -1,0 +1,227 @@
+{
+  "public_id": "TA-2026-022",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-05",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "On the Alignment between Fairness and Accuracy: from the Perspective of Adversarial Robustness",
+  "headline": "Open finding: under the universal ordinary-DP reading of Corollary 4.1, unequal label base rates refute its multiplicative comparison with equalized odds.",
+  "work": {
+    "authors": [
+      "Junyi Chai",
+      "Taeuk Jang",
+      "Jing Gao",
+      "Xiaoqian Wang"
+    ],
+    "title": "On the Alignment between Fairness and Accuracy: from the Perspective of Adversarial Robustness",
+    "venue": "Proceedings of the 42nd International Conference on Machine Learning (PMLR)",
+    "year": 2025,
+    "volume": "267",
+    "pages": "7107–7130",
+    "doi": null,
+    "source_url": "https://proceedings.mlr.press/v267/chai25c.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Corollary 4.1 quantitative demographic-parity/equalized-odds comparison",
+      "kind": "corollary",
+      "role": "secondary",
+      "page": "PMLR 267, printed pp. 4 and 14 (pp. 7110 and 7120)",
+      "gist": "Corollary 4.1 states an adversarial quantitative comparison of ordinary demographic-parity and equalized-odds disparities; its constants and dependence are not specified.",
+      "statement": "Under the natural universal reading that a positive multiplicative constant compares the ordinary demographic-parity and equalized-odds objectives for all admitted score configurations, Corollary 4.1 is false when group label base rates differ.",
+      "conditions": [
+        "The paper defines ordinary demographic parity as the absolute gap in groups' overall average scores.",
+        "Equalized odds is the sum of absolute within-label group-score gaps.",
+        "Corollary 4.1 states a multiplicative comparison without an equal-base-rate or balancing condition."
+      ],
+      "quantifiers": "The quantitative comparison is read as applying to all score configurations admitted by the paper; the eight-observation witness has all four cells nonempty and unequal label base rates.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "summary": "Unequal base rates yield ordinary DP equal to 0.5 while EOd is zero, including at the maximum of the stated DP attack under the natural universal reading.",
+        "witness": "Use eight observations with cell counts |S00|=3, |S10|=1, |S01|=1, |S11|=3, and assign score 0 to every Y=0 observation and 1 to every Y=1 observation. Then mu00=mu01=0, mu10=mu11=1, L_EOd=0, and L_DP=|3/4-1/4|=1/2. A smooth classifier with separated feature centers can keep these scores fixed under every allowed perturbation, so maximizing the stated DP objective still gives DP=1/2 and EOd=0.",
+        "argument": "For any positive constant c, the proposed universal inequality L_EOd >= c L_DP would require 0 >= c/2, which is false. All four cells are nonempty, with no threshold ties or zero-radius perturbation. Appendix D's label-balanced contrast remains distinct from the ordinary DP gap defined in Equation (1).",
+        "not_claimed": [
+          "The finding is conditional on the natural universal reading of the unspecified multiplicative constants.",
+          "The label-balanced Appendix D contrast and other paper results are not challenged.",
+          "No separate implication under additional saturation conventions is ruled out."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "State an equal-base-rate or other balancing condition, or formulate the bound for the label-balanced contrast controlled by Appendix D."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Equation (1) and Corollary 4.1, printed p. 4; Appendix D, printed p. 14",
+        "detail": "Equation (1), Corollary 4.1, and Appendix D were checked in the official rendered PMLR Version of Record PDF. The source level is full."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-11-27",
+          "session": "informed",
+          "detail": "A fresh hostile reconstruction checked the decisive witness against the source and recorded its scope and nonclaims."
+        },
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-11-27",
+          "session": "informed",
+          "detail": "An independent senior AI review in a separate read-only session confirmed the narrowly stated finding; this is not human verification."
+        }
+      ],
+      "novelty": "A bounded search found no correction or independent public identification of the precise Corollary 4.1 issue. On printed p. 9 (PMLR p. 7115), the paper separately notes in an accuracy-attack discussion that EOd can be zero while DP remains nonzero because of base-rate disparities; that related observation is not presented there as a correction to Corollary 4.1. OpenReview discussion could not be inspected because its forum endpoint returned an access challenge; unindexed discussion is not excluded."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-11-27",
+      "version": "1.1",
+      "pages": 2,
+      "sha256": "968f8ba74c0bfc808ef267f28d82bf4cb8f92564b075ae99c18a47c3289fed63",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/fairness-accuracy-adversarial-robustness/v1.1.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-27",
+      "type": "audit",
+      "label": "A deep audit identified the scoped issue and preserved a reproducible counterexample."
+    },
+    {
+      "date": "2026-11-27",
+      "type": "source",
+      "label": "The primary source was checked at Equation (1) and Corollary 4.1, printed p. 4; Appendix D, printed p. 14; source level full."
+    },
+    {
+      "date": "2026-11-27",
+      "type": "release",
+      "label": "Prepared as an Open finding with the exact As Stated technical note; no author position or human verification is claimed."
+    },
+    {
+      "date": "2026-11-27",
+      "type": "source",
+      "label": "Printed p. 9 separately notes the base-rate DP/EOd mechanism in an accuracy-attack discussion; the technical note distinguishes it from Corollary 4.1's fairness-attack comparison."
+    },
+    {
+      "date": "2026-12-05",
+      "type": "formal_verification",
+      "label": "Added optional machine-checked Lean formalizations of encoded statements; this separate layer does not change finding status or author position."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-11-27",
+      "change": "Initial Open finding with the exact As Stated technical note; no author agreement or human verification is claimed."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-05",
+      "change": "Added optional, hash-bound Lean formalization and reproduction files. Claim text, evidence, finding status, author position, and source scope are unchanged."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding is Open; no human verification, author agreement, or author position is claimed."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "Corollary 4.1: ordinary adversarial EOd and DP maxima",
+      "statement": "For the eight-observation table with cell counts (3,1,1,3) and the specified perturbation plateaus, the ordinary adversarial EOd maximum is 0 and the ordinary adversarial DP maximum is 1/2.",
+      "fidelity": "The Lean witness uses a clipped-ramp plateau, not the released record’s smooth classifier. The check covers the ordinary maxima only; Appendix D and threshold saturation are outside scope.",
+      "source": {
+        "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W57Fairness.lean",
+        "sha256": "1f9582cbabd1a02e765415403cf74b41ec0c6f177ab7a2f434f4238c1310d0bc"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-05/README.md",
+          "sha256": "cfec6ede8b4a19043b759f69a33900338b95054d80259908c66c9b4169f0a181"
+        },
+        {
+          "path": "lean-verification/2026-12-05/reproduce.ps1",
+          "sha256": "af753278ec38cedb34faae2d4f3f665bbcd40a7e921ab80bfa0401e332526116"
+        },
+        {
+          "path": "lean-verification/2026-12-05/VerificationResults.json",
+          "sha256": "37a3794fc7074b0b2dcee9fd2e4b5ee36938eaefae9ab3909e559431118ab021"
+        },
+        {
+          "path": "lean-verification/2026-12-05/lean-verification-2026-12-05.zip",
+          "sha256": "60f118d4d9a22189b9bf608cecc3a6faa83fe3f19f93c0876b78a9947ec655cd"
+        },
+        {
+          "path": "lean-verification/2026-12-05/FirstWave/LeanVerification.lean",
+          "sha256": "56404939bf9a51d5176dbb093df206fef02e2813424305de32c156676a6825f8"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave.lean",
+          "sha256": "d9d055584be1164a08752f27f6e12885c6c85f8289571bd550d0082fa7f00d4f"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W55ConvexMINLP.lean",
+          "sha256": "2eedf2cbd04527afc9bf1fc060e7b0450f29a726e1eb3e78b8be5bebbf5a5da4"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W58Variance.lean",
+          "sha256": "b05ce589fff6b055340649e1c8105858fa65aeedb7012238fceeccadca379887"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W62RapidGradient.lean",
+          "sha256": "d6793c78e1f48c5840f80b8919808c20d7870c5d960c27590f91ee28524a72cf"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W68Transportation.lean",
+          "sha256": "7758fa6aee623d0c738ab20321b24685edc5421a1f2cc55ec2b209b99eb3b0fe"
+        },
+        {
+          "path": "lean-verification/2026-12-05/FirstWave/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-05/FirstWave/lakefile.lean",
+          "sha256": "51f6784a88e26f11b551d088b56fd8232bb8410898524003d289f1b2f33552aa"
+        },
+        {
+          "path": "lean-verification/2026-12-05/FirstWave/lake-manifest.json",
+          "sha256": "56a69a22bdab59105c2a100a8ad49a29bb4c1d6ee3f138fed93fe82cd804259a"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/lakefile.lean",
+          "sha256": "564f8fa93bc979ce126488a1681004033dc69cec89ce38087d723bf907723672"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/lake-manifest.json",
+          "sha256": "498159b48308635e92fba04ca06019d94a7bce66741b5baf538194ebee14d0cd"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-05"
+    }
+  ]
+}

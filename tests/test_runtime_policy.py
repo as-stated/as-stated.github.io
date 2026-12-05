@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -1585,6 +1585,135 @@ class ReleaseControlTests(unittest.TestCase):
         self.data["record_sha256"] = "b" * 64
         with self.assertRaisesRegex(release_safety.GuardError, "exact record and cases"):
             release_safety.validate_owner_publish_instruction(self.control, self.data, self.record, actual)
+
+
+class FormalCheckReleaseControlTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="as_formal_release_guard_"))
+        self.site = self.tmp / "site"
+        self.site.mkdir()
+        base = "lean-verification/2026-12-05/"
+        self.assets = {
+            base + "FirstWave/LeanVerification.lean": b"theorem source : True := by trivial\n",
+            base + "README.md": b"Reproduce the formal check.\n",
+            base + "reproduce.ps1": b"Write-Output 'check'\n",
+            base + "VerificationResults.json": b"{\"status\":\"passed\"}\n",
+            base + "bundle.zip": b"fixture bundle",
+            base + "FirstWave/lean-toolchain": b"leanprover/lean4:v4.36.0\n",
+        }
+        for rel, content in self.assets.items():
+            path = self.site / "static" / Path(*PurePosixPath(rel).parts)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+        self.public_check = {
+            "claim_id": "c1", "role": "counterexample", "label": "Source claim witness",
+            "source": self.public_asset(base + "FirstWave/LeanVerification.lean"),
+            "reproduction": [self.public_asset(path) for path in list(self.assets)[1:]],
+        }
+        self.record = {"primary_claim_id": "c1", "claims": [{"id": "c1", "result": {
+                           "outcome": "defect_found", "status": "open"}}],
+                       "formal_checks": [self.public_check]}
+        self.control_check = self.private_check(self.public_check, "e-reproduction")
+        self.data = {"canonical_claims": {"c1": {"id": "W-0001.C1"}},
+                     "formal_checks": [self.control_check]}
+        self.reproduction_event = {
+            "event": "e-reproduction", "subject": "W-0001.C1", "dimension": "reproduction",
+            "effective_at": "2026-12-05", "recorded_at": "2026-12-05T12:00:00+11:00",
+            "value": {"result": "pass"},
+            "evidence": ["sha256:" + self.public_check["source"]["sha256"],
+                         "sha256:" + self.asset_hash("lean-verification/2026-12-05/VerificationResults.json")],
+        }
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def public_asset(self, rel):
+        return {"path": rel, "sha256": release_safety.sha256(self.assets[rel])}
+
+    def asset_hash(self, rel):
+        return release_safety.sha256(self.assets[rel])
+
+    def private_check(self, check, event_id):
+        assets = [check["source"], *check["reproduction"]]
+        return {"claim_id": check["claim_id"], "role": check["role"], "label": check["label"],
+                "assets": [{"path": "static/" + item["path"], "sha256": item["sha256"]} for item in assets],
+                "reproduction_event_id": event_id}
+
+    def validate(self, events=None):
+        release_safety.validate_formal_check_release_binding(
+            self.site, self.data, self.record, events or [self.reproduction_event])
+
+    def test_exact_assets_bytes_and_reproduction_event_are_bound(self):
+        self.validate()
+
+    def test_changed_static_asset_bytes_are_refused(self):
+        path = self.site / "static" / Path(*PurePosixPath(self.public_check["source"]["path"]).parts)
+        path.write_bytes(b"changed bytes")
+        with self.assertRaisesRegex(release_safety.GuardError, "bytes differ"):
+            self.validate()
+
+    def test_incomplete_private_inventory_is_refused(self):
+        self.data["formal_checks"][0]["assets"].pop()
+        with self.assertRaisesRegex(release_safety.GuardError, "differs from the exact public assets"):
+            self.validate()
+
+    def test_counterexample_mapping_requires_an_open_or_confirmed_defect(self):
+        self.record["claims"][0]["result"] = {"outcome": "no_defect_found", "status": "negative_audit"}
+        with self.assertRaisesRegex(release_safety.GuardError, "Open or Confirmed defect claim"):
+            self.validate()
+
+    def test_stale_or_wrong_reproduction_event_is_refused(self):
+        self.data["formal_checks"][0]["reproduction_event_id"] = "e-old"
+        with self.assertRaisesRegex(release_safety.GuardError, "current passing canonical reproduction event"):
+            self.validate()
+
+    def test_reproduction_event_must_cite_source_hash(self):
+        self.reproduction_event["evidence"] = []
+        with self.assertRaisesRegex(release_safety.GuardError, "does not cite the exact Lean source hash"):
+            self.validate()
+
+    def test_reproduction_event_must_cite_machine_results_hash(self):
+        self.reproduction_event["evidence"] = ["sha256:" + self.public_check["source"]["sha256"]]
+        with self.assertRaisesRegex(release_safety.GuardError, "does not cite the linked machine-results JSON hash"):
+            self.validate()
+
+    def test_supplementary_theorem_binds_parent_event_without_claim_identity(self):
+        check = dict(self.public_check, claim_id=None, role="supplementary_theorem", label="Separate theorem")
+        self.record["formal_checks"] = [check]
+        self.data["formal_checks"] = [self.private_check(check, "e-reproduction")]
+        self.validate()
+
+    def test_future_dated_bundle_directory_is_accepted(self):
+        old = self.site / "static/lean-verification/2026-12-05"
+        new = self.site / "static/lean-verification/2027-01-03"
+        shutil.copytree(old, new)
+        old_prefix = "lean-verification/2026-12-05/"
+        new_prefix = "lean-verification/2027-01-03/"
+        self.public_check["source"]["path"] = self.public_check["source"]["path"].replace(old_prefix, new_prefix)
+        for asset in self.public_check["reproduction"]:
+            asset["path"] = asset["path"].replace(old_prefix, new_prefix)
+        self.data["formal_checks"] = [self.private_check(self.public_check, "e-reproduction")]
+        self.validate()
+
+    def test_records_without_formal_checks_keep_legacy_control_shape(self):
+        release_safety.validate_formal_check_release_binding(None, {}, {"claims": []}, [])
+
+    def test_formal_control_field_is_optional_and_has_a_narrow_shape(self):
+        record = {"public_id": "TA-TEST-001", "version": "1.0"}
+        data = {
+            "control_schema": 1, "public_id": "TA-TEST-001", "record_version": "1.0",
+            "record_sha256": "a" * 64, "case_ids": [], "registry_case_ids": [],
+            "canonical_snapshot": {"records_json_sha256": "b" * 64, "event_files": [],
+                                   "applied_receipt_id": "CS-TEST", "applied_receipt_sha256": "c" * 64},
+            "canonical_claims": {}, "claim_authorizations": {}, "claim_reviews": {}, "release_checks": {},
+            "hold_review": {"checked_at": "2026-12-05", "inventory": []},
+        }
+        release_safety.validate_release_control_shape(data, record)
+        data["formal_checks"] = [self.control_check]
+        release_safety.validate_release_control_shape(data, record)
+        data["formal_checks"][0]["assets"][0]["path"] = "../outside.lean"
+        with self.assertRaisesRegex(release_safety.GuardError, "private formal-check asset inventory is malformed"):
+            release_safety.validate_release_control_shape(data, record)
 
 
 class GitSafetyTests(unittest.TestCase):
