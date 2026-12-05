@@ -1,3 +1,4 @@
 # LF line endings everywhere. Released content must keep its exact bytes: no conversion at all.
 * text=auto eol=lf
 content/** -text
+static/lean-verification/** -text
