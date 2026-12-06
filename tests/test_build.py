@@ -305,7 +305,7 @@ class BuildTests(unittest.TestCase):
         self.assertTrue(self.content.records)
         home = (self.out / "index.html").read_text(encoding="utf-8")
         self.assertIn("As Stated", home)
-        self.assertIn("Independent scrutiny of published mathematical and theoretical claims.", home)
+        self.assertIn("Independent verification of mathematical research.", home)
         self.assertIn("What was claimed. What was tested. What survived.", home)
 
     def test_no_earlier_brand_names_or_identifiers_in_output(self):
@@ -1512,16 +1512,21 @@ class ProductionTests(unittest.TestCase):
 
     def test_navigation_links_cases_reports_and_methods(self):
         nav = re.search(r'<nav class="nav"[^>]*>(.*?)</nav>', (self.out / "index.html").read_text(encoding="utf-8")).group(1)
-        self.assertEqual(re.findall(r">([^<]+)</a>", nav), ["Cases", "Technical reports", "Methodology", "Definitions", "Benchmark", "Request verification", "About"])
+        self.assertEqual(re.findall(r">([^<]+)</a>", nav), ["Cases", "Technical reports", "Methodology", "Definitions", "Results", "Request verification", "About"])
 
     def test_benchmark_public_scope_and_no_controlled_results(self):
         home = (self.out / "index.html").read_text(encoding="utf-8")
         page = (self.out / "benchmark/index.html").read_text(encoding="utf-8")
         self.assertIn('href="benchmark/"', home)
-        self.assertIn("The controlled evaluation has not yet run", home)
+        self.assertIn("Reproducible mathematical results", home)
+        self.assertNotIn("The controlled evaluation has not yet run", home)
         self.assertEqual(page.count('class="benchmark-scope"'), 8)
         decoded = html_module.unescape(page)
-        self.assertIn("Research programme \u00b7 v0.1 \u00b7 6 December 2026", decoded)
+        self.assertIn("Verification results", decoded)
+        self.assertIn("Mathematical evidence", decoded)
+        self.assertIn("Published claim records", page)
+        self.assertIn("Confirmed findings", page)
+        self.assertIn("12/12", page)
         self.assertIn("q = 1/4 and \u03b5 = log(3), the estimator X = 4Y \u2212 1 takes values \u22121 and 3", decoded)
         self.assertNotIn(" ? ", decoded)
         self.assertNotIn("\ufffd", decoded)
@@ -1529,8 +1534,9 @@ class ProductionTests(unittest.TestCase):
             self.assertIn(f'../cases/{rid}/v{version}/#formal-checks', page)
         self.assertIn("Restricted positive specialization", page)
         self.assertIn("independent human fidelity review is not established", page)
-        self.assertIn("Design calculation only", page)
-        self.assertIn("Not yet run", page)
+        self.assertNotIn("Controlled evaluation", page)
+        self.assertNotIn("false-alarm-precision.svg", page)
+        self.assertIn("The collection comprises selected claims", page)
         self.assertNotIn("TA-2026-028", page)
         for forbidden in ("W-0063", "claims.csv", "source_manifest.json", "73 registered", "492 registry"):
             self.assertNotIn(forbidden, page)
@@ -1550,14 +1556,14 @@ class ProductionTests(unittest.TestCase):
         decoded = html_module.unescape(page)
         self.assertIn("\u22a2 As Stated verification record", decoded)
         self.assertIn("Theorem 3.11 \u00b7 ball-open sets form a topology", decoded)
-        self.assertIn("\u201cLean-checked proof of Theorem 2 (encoding)\u201d", decoded)
+        self.assertIn("Cite the verification record", decoded)
         self.assertNotIn(" ? ", decoded)
         self.assertNotIn("\ufffd", decoded)
         self.assertIn('href="../cases/TA-2026-032/v1.1/#formal-checks"', page)
-        for phrase in ("existing unsolicited audit", "DOI 10.1186/s13660-025-03374-8",
+        for phrase in ("Example from the independent audit programme", "DOI 10.1186/s13660-025-03374-8",
                        "Lean-checked supplementary topology theorem", "record v1.1",
-                       "No automatic acceptance or promised turnaround", "No defect found is not a proof",
-                       "Badges for accepted requests are not yet issued"):
+                       "We consider requests individually", "same",
+                       "Author-requested badges have yet to be issued"):
             self.assertIn(phrase, page)
         self.assertNotIn("<form", page)
         self.assertNotIn("mailto:", page)

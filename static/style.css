@@ -473,3 +473,16 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Times
 .badge-copy { margin: .8rem 0 1.2rem; font: .85rem/1.5 var(--sans); }
 .badge-copy pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; }
 @media (max-width: 480px) { .benchmark-metrics { gap: 8px; } .benchmark-metrics strong { font-size: 1.5rem; } .benchmark-metrics span { font-size: .75rem; } }
+
+/* Published result inventory: counts, with proportional bars for visual comparison. */
+.result-bars { list-style: none; padding: 0; margin: 1.35rem 0; font: .9rem/1.4 var(--sans); }
+.result-bars li { display: grid; grid-template-columns: minmax(9.5rem, 1fr) minmax(3rem, 2fr) 2rem; align-items: center; gap: 12px; padding: .45rem 0; }
+.result-bars strong { text-align: right; font-variant-numeric: tabular-nums; }
+.result-track { height: 9px; display: block; background: var(--paper-3); border-radius: 2px; }
+.result-bar { height: 100%; display: block; border-radius: 2px; background: var(--accent); }
+.result-bar.confirmed { background: var(--accent); }
+.result-bar.open { background: var(--f-assumption); }
+.result-bar.none { background: var(--f-none); }
+.result-bar.unresolved { background: var(--f-unresolved); }
+.result-bar.rejected { background: var(--f-rejected); }
+@media (max-width: 480px) { .result-bars li { grid-template-columns: minmax(7.5rem, 1fr) minmax(2rem, 1fr) 1.5rem; gap: 6px; font-size: .8rem; } }

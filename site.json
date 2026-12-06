@@ -1,6 +1,6 @@
 {
   "name": "As Stated",
-  "descriptor": "Independent scrutiny of published mathematical and theoretical claims.",
+  "descriptor": "Independent verification of mathematical research.",
   "tagline": "What was claimed. What was tested. What survived.",
   "channel": "published",
   "out_dir": "dist",
@@ -13,7 +13,7 @@
   "metrics_version": "1.2",
   "home": {
     "intro": [
-      "As Stated examines published theoretical claims one at a time: theorems, lemmas, propositions, algorithms and constructions in game theory, mechanism design, matching and social choice, statistics and econometrics. Each record gives the exact claim, what was tested, what was found, how the finding was verified and what it does not establish."
+      "As Stated examines theorems, lemmas and mathematical guarantees across game theory, computer science, optimization, statistics and econometrics. It develops counterexamples, checks proofs and publishes the mathematical evidence, including reproducible Lean formalizations for selected results."
     ]
   },
   "pages": {

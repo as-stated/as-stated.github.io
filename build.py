@@ -1893,7 +1893,7 @@ class Site:
 
 
 NAV = [("cases/", "Cases"), ("technical-reports/", "Technical reports"), ("statistics/", "Statistics"), ("methodology/", "Methodology"),
-       ("definitions/", "Definitions"), ("benchmark/", "Benchmark"), ("request-verification/", "Request verification"),
+       ("definitions/", "Definitions"), ("benchmark/", "Results"), ("request-verification/", "Request verification"),
        ("updates/", "Updates"), ("about/", "About")]
 OPTIONAL_PAGES = {"statistics/": "statistics", "updates/": "updates",
                   "benchmark/": "benchmark", "request-verification/": "request_verification"}
@@ -2157,8 +2157,7 @@ def layout(site, page, title, body, active="", description="", indexable=True, c
 <footer class="foot"><div class="wrap foot-in">
   <div class="foot-id"><p class="foot-name"><span class="brand-mark" aria-hidden="true">⊢</span> {E(cfg['name'])}</p>
   <p>{E(cfg['descriptor'])}<br><span class="foot-tag">{E(cfg['tagline'])}</span></p></div>
-  <div><p>Human-led, AI-assisted, independent research by {E(cfg['owner'])}. Independent of the journals and publishers whose work is examined.
-  An author request does not imply endorsement or determine an outcome.</p>
+  <div><p>Independent research led by {E(cfg['owner'])}, combining mathematical reasoning, AI-assisted investigation and formal verification.</p>
   <p><a href="{h('about/')}#disclosure">Disclosure</a> · <a href="{h('methodology/')}#release">How releases are approved</a>{feed_foot} ·
   <a href="{E(cfg['repository_url'])}">Source</a></p></div>
   <div><p class="muted">Text and data CC BY 4.0; code MIT.<br>Methodology v{E(cfg['methodology_version'])}; metrics v{E(cfg['metrics_version'])}.</p></div>
@@ -2177,7 +2176,7 @@ def render_home(site):
     stats_link = f' <a href="{site.href(page, "statistics/")}">Statistics</a>' if page_on(site, "statistics") else ""
     plural = lambda n, w: f"{n} {w}{'s' if n != 1 else ''}"
     if recs:
-        aside = f"""<p class="aside-k">Released so far</p>
+        aside = f"""<p class="aside-k">Published research</p>
     <p class="aside-v"><strong>{k['claims']}</strong> {'claim' if k['claims'] == 1 else 'claims'} in <strong>{k['papers']}</strong> {'paper' if k['papers'] == 1 else 'papers'}</p>
     <ul class="tally">
       <li><span class="fd fd-none"><i class="mk"></i>No defect found</span><span class="n">{k['none']}</span></li>
@@ -2187,11 +2186,10 @@ def render_home(site):
       <li><span class="fd fd-unresolved"><i class="mk"></i>Unresolved</span><span class="n">{k['unresolved']}</span></li>
       <li><span class="fd fd-rejected"><i class="mk"></i>Rejected former finding</span><span class="n">{k['rejected']}</span></li>
     </ul>
-    <p class="aside-note">Papers are chosen deliberately, not sampled at random. These are counts of this programme's work, not error rates.{stats_link}</p>"""
+    <p class="aside-note">Papers are chosen deliberately, not sampled at random.{stats_link}</p>"""
         recent = f"""<div class="sec-head"><h2>Recent case records</h2>
   <a class="more" href="{site.href(page, 'cases/')}">All {plural(k['papers'], 'paper')} and {plural(k['claims'], 'claim')}</a></div>
-  <p class="sec-lede">Each paper is listed with every claim that was investigated in it. A paper can contain a claim that
-  survived and another that did not, so there is no verdict on the paper as a whole.</p>
+  <p class="sec-lede">Each record identifies the claim, the mathematical evidence and the outcome.</p>
   {claim_index(site, page, recs[:4])}"""
     else:
         aside = f"""<p class="aside-k">Case records</p>
@@ -2263,15 +2261,14 @@ def home_benchmark_summary(site, page):
     benchmark_records(site)
     return f"""
 <section class="wrap block benchmark-summary" aria-labelledby="benchmark-summary-heading">
-  <div class="sec-head"><h2 id="benchmark-summary-heading">Benchmark: evidence and reliability</h2>
-    <a class="more" href="{site.href(page, 'benchmark/')}">Explore the benchmark</a></div>
-  <p class="sec-lede">Selected published case records demonstrate that mathematical auditing can yield reproducible formal results. The controlled evaluation has not yet run.</p>
+  <div class="sec-head"><h2 id="benchmark-summary-heading">Reproducible mathematical results</h2>
+    <a class="more" href="{site.href(page, 'benchmark/')}">Explore the results</a></div>
+  <p class="sec-lede">Our public Lean collection contains counterexamples and positive mathematical results. Each is accompanied by source code and a pinned reproduction environment.</p>
   <div class="benchmark-metrics">
     <div><strong>6</strong><span>Counterexample encodings</span></div>
     <div><strong>2</strong><span>Supplementary positive results</span></div>
-    <div><strong>12</strong><span>Lean runner commands passed</span></div>
+    <div><strong>12/12</strong><span>Reproduction checks passed</span></div>
   </div>
-  <p class="note">Retrospective feasibility evidence, 6 December 2026. These are scoped results and reproduction checks, not an accuracy rate. Source-to-formal fidelity is assessed separately.</p>
 </section>"""
 
 
@@ -2287,40 +2284,46 @@ def render_benchmark(site):
                     "Restricted positive specialization" if rid == "TA-2026-033" else "Supplementary positive theorem")
             rows.append(f'<article class="benchmark-scope"><p class="eyebrow">{E(role)}</p>'
                         f'<h3><a href="{E(url)}">{E(check["label"])}</a></h3>'
-                        f'<p>{E(check["statement"])}</p><p class="small"><strong>Fidelity and limits:</strong> {E(check["fidelity"])}</p>'
+                        f'<p>{E(check["statement"])}</p><p class="small"><strong>Scope:</strong> {E(check["fidelity"])}</p>'
                         f'<p class="small muted">{E(rid)} &middot; record v{E(version)} &middot; Lean checked {E(check["checked_on"])}</p></article>')
+    k = counts(site.c.latest_all())
+    outcomes = [("Confirmed findings", k["confirmed"], "confirmed"),
+                ("Open findings", k["open"], "open"),
+                ("No defect found", k["none"], "none"),
+                ("Unresolved", k["unresolved"], "unresolved"),
+                ("Rejected former findings", k["rejected"], "rejected")]
+    bars = "".join(f'<li><span>{E(label)}</span><span class="result-track" aria-hidden="true"><span class="result-bar {kind}" style="width:{100*n/max(1,k["claims"]):.4f}%"></span></span><strong>{n}</strong></li>'
+                   for label, n, kind in outcomes if n)
     body = f"""
-<div class="wrap page-head"><p class="eyebrow">Research programme &middot; v0.1 &middot; 6 December 2026</p>
-  <h1>Benchmark</h1><p class="lede">What can be reproduced, what has been tested, and what remains to be measured.</p>
-  <p class="small muted">A retrospective development snapshot and a prospective evaluation design. Not a controlled performance result.</p></div>
+<div class="wrap page-head"><p class="eyebrow">Mathematical evidence</p>
+  <h1>Verification results</h1><p class="lede">Mathematical claims, counterexamples and proofs, supported by public evidence and reproducible formal checks.</p></div>
 <div class="wrap reading">
-<nav class="toc" aria-label="On this page"><a href="#evidence">Current evidence</a><a href="#example">A concrete example</a>
-<a href="#scope">Formal result scopes</a><a href="#evaluation">Controlled evaluation</a><a href="#limits">Interpretation</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#portfolio">Published research</a><a href="#evidence">Formal verification</a><a href="#example">A concrete result</a>
+<a href="#scope">Formal results</a><a href="#limits">Evidence standard</a></nav>
 <div class="prose">
-<section id="evidence"><h2>Current evidence</h2>
+<section id="portfolio"><h2>Published research</h2>
+  <div class="benchmark-metrics"><div><strong>{k['claims']}</strong><span>Published claim records</span></div>
+  <div><strong>{k['papers']}</strong><span>Papers with published records</span></div><div><strong>{k['confirmed']}</strong><span>Confirmed findings</span></div></div>
+  <ul class="result-bars" aria-label="Current published claim outcomes">{bars}</ul>
+  <p class="small"><a href="{h('cases/')}">Explore the case records</a> &middot; <a href="{h('methodology/')}#standard">Evidence standards</a></p></section>
+<section id="evidence"><h2>Formal verification</h2>
   <div class="benchmark-metrics"><div><strong>6</strong><span>Counterexample encodings</span></div>
-  <div><strong>2</strong><span>Supplementary positive results</span></div><div><strong>12</strong><span>Runner commands passed</span></div></div>
-  <p>The selected public bundle contains six proof modules, six counterexample encodings, one supplementary topology theorem and one restricted transportation specialization. The pinned Lean 4.36.0 bundle was rerun on 6 December 2026: all 12 commands passed in 98.764 seconds using the existing dependency cache.</p>
-  <p>This is warm proof-checking time only, not discovery, formalization, review or end-to-end cost. The original public build results, source, dependencies and runner are linked in the records below. All six underlying counterexample findings were Open in the cited versions.</p>
-  <p>Lean checks the encoded statements. Source-to-Lean fidelity received AI review; independent human fidelity review is not established. Machine checking does not itself change the finding status or establish accuracy on new claims.</p>
+  <div><strong>2</strong><span>Supplementary positive results</span></div><div><strong>12/12</strong><span>Reproduction checks passed</span></div></div>
+  <p>On 6 December 2026, all twelve commands in the pinned Lean 4.36.0 reproduction bundle passed in 98.764 seconds with cached dependencies. The six modules establish six counterexample encodings, a topology construction and a restricted transportation result.</p>
   <p><a href="{h('static/lean-verification/2026-12-05/README.md')}">Reproduction instructions</a> &middot;
   <a href="{h('static/lean-verification/2026-12-05/VerificationResults.json')}">Original public build results</a> &middot;
   <a href="{h('static/lean-verification/2026-12-05/lean-verification-2026-12-05.zip')}">Pinned source bundle</a></p></section>
-<section id="example"><h2>A concrete example</h2>
-  <p>For one fixed true-one input, with p = 1/2, q = 1/4 and &epsilon; = log(3), the estimator X = 4Y &minus; 1 takes values &minus;1 and 3 with equal probability. Its mean is 1 and its conditional variance is 4; the printed equation gives 3.</p>
+<section id="example"><h2>A concrete result: conditional variance</h2>
+  <p>The conditional variance in this example is 4; the published formula gives 3. For one fixed true-one input, with p = 1/2, q = 1/4 and &epsilon; = log(3), the estimator X = 4Y &minus; 1 takes values &minus;1 and 3 with equal probability and has mean 1. The calculation is exact and reproduced in Lean.</p>
   <figure class="benchmark-figure"><a href="{h('static/benchmark/one-bit-counterexample.svg')}"><img src="{h('static/benchmark/one-bit-counterexample.svg')}" alt="Two outcomes minus one and three, each with probability one half; exact variance four versus printed variance three."></a>
-  <figcaption>Exact calculation for Equation (4), limited to the fixed-input variance. The source lock is partial; no failure of the privacy guarantee or whole-paper verdict is claimed. <a href="{h('cases/TA-2026-023/v1.1/')}#formal-checks">Read the versioned record and Lean evidence</a>.</figcaption></figure></section>
-<section id="scope"><h2>Formal result scopes</h2><p>Each entry links to a frozen public record version. Two supplementary results are separate from the six counterexample targets; commands and helper lemmas are not independent claims.</p>
+  <figcaption>Equation (4), fixed-input conditional count variance; partial source lock. <a href="{h('cases/TA-2026-023/v1.1/')}#formal-checks">Read the mathematical evidence and reproduction materials</a>.</figcaption></figure></section>
+<section id="scope"><h2>Formal results</h2><p>Eight results, each linked to its versioned record, precise mathematical scope and reproducible source.</p>
   {''.join(rows)}</section>
-<section id="evaluation"><h2>Controlled evaluation</h2><p class="notice">Not yet run</p>
-  <p>The proposed pilot uses five original/repaired claim pairs, comparing one-pass review with source-first adversarial review under equal resource budgets. Reference labels and source packets must be independently checked before assignments are frozen. The aim is to measure rediscovery of the target defect, repeated allegations after repair, assumption and scope errors, abstention, coverage and resources.</p>
-  <figure class="benchmark-figure"><a href="{h('static/benchmark/false-alarm-precision.svg')}"><img src="{h('static/benchmark/false-alarm-precision.svg')}" alt="Hypothetical upper 95 percent bound after zero false alarms: 45.1 percent for five independent trials and 9.5 percent for thirty."></a>
-  <figcaption>Design calculation only: under independent trials with a common false-alarm probability, zero target-defect false alarms in five trials still permits an upper one-sided 95% bound of 45.1%; thirty permits 9.5%. Neither number is an observed As Stated result.</figcaption></figure></section>
-<section id="limits"><h2>Interpretation</h2><p>The existing cases were deliberately selected, not drawn from a representative sample. Reproducing a selected certificate is not a blind accuracy test. Sensitivity, false-positive rate, general accuracy, error prevalence and cost per valid discovery remain unmeasured. No-defect-found is not proof of correctness.</p>
+<section id="limits"><h2>Evidence standard</h2><p>Lean verifies the encoded statements. Source-to-formal mappings have received AI review; independent human fidelity review is not established. All six counterexample findings are Open in the cited versions. The timed reproduction measures cached proof checking. The collection comprises selected claims, rather than estimates of auditing accuracy, discovery cost or the prevalence of mathematical errors.</p>
 <p><a href="{h('methodology/')}">Read the auditing methodology</a>.</p></section>
 </div></div>"""
-    site.add(page, layout(site, page, "Benchmark", body, "benchmark/",
-                          "Reproducible formal results and proposed controlled evaluation", cls="benchmark"))
+    site.add(page, layout(site, page, "Verification results", body, "benchmark/",
+                          "Published mathematical results and reproducible Lean verification", cls="benchmark"))
 
 
 def render_request_verification(site):
@@ -2336,42 +2339,41 @@ def render_request_verification(site):
                     "DOI 10.1186/s13660-025-03374-8; Lean-checked supplementary topology theorem; "
                     "record v1.1](" + absolute + ")")
         example = f"""
-  <p class="small muted">Illustration using an existing unsolicited audit; not an author-requested verification or an endorsement.</p>
+  <p class="small muted">Example from the independent audit programme.</p>
   <a class="verification-record-badge" href="{E(demo_url)}"><span class="badge-name">&#8866; As Stated verification record</span>
     <span>Theorem 3.11 &middot; ball-open sets form a topology</span>
     <span class="small">Source: Journal of Inequalities and Applications (2025), 112 &middot; DOI 10.1186/s13660-025-03374-8</span>
     <span class="small">Evidence: Lean-checked supplementary topology theorem &middot; record v1.1</span></a>
-  <p class="note">Positive result for the encoded topology construction, separate from the Open counterexample finding in the linked record. Source-to-formal fidelity received AI review; independent human fidelity review is not established. The exact scope and reproduction materials are linked.</p>
+  <p class="note">The linked record contains the supplementary topology proof, its AI-reviewed source mapping and the reproduction materials.</p>
   <details class="badge-copy"><summary>Example portable Markdown citation</summary><pre><code>{E(portable)}</code></pre></details>"""
     body = f"""
-<div class="wrap page-head"><p class="eyebrow">Author-requested verification &middot; pilot</p>
-<h1>Request independent verification</h1><p class="lede">Researchers may approach As Stated to examine a specific mathematical claim in a published paper or public preprint.</p>
-<p>Independent, claim-level scrutiny can complement peer review and reproducibility packages. Positive proofs, supported corrections and unresolved outcomes are all legitimate results.</p></div>
+<div class="wrap page-head"><p class="eyebrow">Independent verification for researchers</p>
+<h1>Request independent verification</h1><p class="lede">Give your mathematical results an independent check. As Stated examines specific claims in published papers and public preprints and develops citable verification records.</p>
+<p>Independent verification complements peer review and reproducibility packages.</p></div>
 <div class="wrap reading">
 <nav class="toc" aria-label="On this page"><a href="#request">What to include</a><a href="#process">How it works</a>
 <a href="#record">Verification record</a><a href="#badge">Linkable record badge</a></nav>
 <div class="prose">
-<section id="request"><h2>What to include</h2><p>Use the existing contact route and identify your message as a request for independent verification.</p>
+<section id="request"><h2>What to include</h2><p>Send us the claim you want examined, with its source and assumptions.</p>
 <ul><li>Public paper or preprint URL (DOI or versioned preprint link) and exact version.</li>
 <li>Specific theorem, lemma, proposition, equation or other mathematical claim, including relevant assumptions and its location.</li>
-<li>Links to any existing public proof, code or formalization that would help the review.</li></ul>
-<p>Please do not send unpublished or confidential files, personal data or allegations through a public channel.</p>
+<li>Links to any existing public proof, code or formalization.</li></ul>
+<p>Use publicly accessible sources for this pilot.</p>
 <p><a class="action-link" href="{h('about/')}#contact">Contact As Stated</a></p></section>
 <section id="process"><h2>How it works</h2>
-<ol class="steps"><li><span class="st-n">1</span><div><strong>Agree the scope</strong><p>Requests are considered individually. Acceptance, scope, publication and disclosure arrangements are agreed before work starts. No automatic acceptance or promised turnaround.</p></div></li>
-<li><span class="st-n">2</span><div><strong>Examine the claim</strong><p>Check the exact source, definitions, hypotheses, quantifiers and conclusion. Use mathematical reasoning and independent checks; formalize where feasible. Evidence standards apply equally to requested and unsolicited audits.</p></div></li>
-<li><span class="st-n">3</span><div><strong>Record the outcome</strong><p>Report the scoped proof, supported correction, no-defect-found assessment or unresolved outcome with its evidence and limits. A request does not determine the conclusion. Publication follows the agreed disclosure arrangements and existing release controls.</p></div></li></ol>
-<p>No whole-paper certification, endorsement, payment arrangement or guarantee of acceptance is implied. Existing independent audits continue under the <a href="{h('methodology/')}#release">ordinary release policy</a>.</p></section>
+<ol class="steps"><li><span class="st-n">1</span><div><strong>Agree the scope</strong><p>We consider requests individually and agree the claim, timing and disclosure arrangements before work begins.</p></div></li>
+<li><span class="st-n">2</span><div><strong>Examine the mathematics</strong><p>We check the exact assumptions, definitions and conclusion, construct proofs or counterexamples, and use Lean where feasible.</p></div></li>
+<li><span class="st-n">3</span><div><strong>Document the result</strong><p>The record presents the proof, counterexample, correction or assessment, with its evidence and reproducibility materials.</p></div></li></ol>
+<p>Requested and unsolicited audits follow the same <a href="{h('methodology/')}">evidence standards</a> and release policy. Each assessment concerns the specified claim and source version.</p></section>
 <section id="record"><h2>What a verification record contains</h2>
-<p>For accepted requests the proposed record identifies the exact claim and source version, assessment date, methods, evidence type, outcome, reviewer type and limitations; includes proof or counterexample where available; and records Lean source and reproduction instructions where available.</p>
-<p>It identifies that the author requested the review. AI-only assessment is distinguished from independent human review. For a machine-checked encoding, the status of source-to-formal fidelity is separately stated. No defect found is not a proof.</p></section>
-<section id="badge"><h2>A linkable verification-record badge</h2>
-<p>The proposed neutral badge points to the exact persistent report version. It displays the claim scope, source version and evidence type; it is not a seal of correctness. A positive statement such as &ldquo;Lean-checked proof of Theorem 2 (encoding)&rdquo; is appropriate only when the linked evidence supports that exact scope. A badge must not be presented as verification of an entire paper.</p>
+<p>A verification record identifies the claim, source version, assessment date, mathematical result and evidence. It documents author-requested status, reviewer type and source-to-formal fidelity, and includes Lean source and reproduction instructions where available.</p></section>
+<section id="badge"><h2>Cite the verification record</h2>
+<p>A linkable badge identifies the assessed claim, its source version and evidence type, and takes readers directly to the mathematical record.</p>
 {example}
-<p>Use a new link for a new assessment version; retain the original link for historical citation and consult the current record for later revisions. Badges for accepted requests are not yet issued.</p></section>
+<p class="note">The badge identifies the assessed claim, rather than certifying an entire paper. Author-requested badges have yet to be issued; a new assessment receives a new versioned link.</p></section>
 </div></div>"""
     site.add(page, layout(site, page, "Request independent verification", body, "request-verification/",
-                          "Proposed author-requested claim-level mathematical verification pilot", cls="request-verification"))
+                          "Independent mathematical verification for researchers", cls="request-verification"))
 
 
 def render_explorer(site):
@@ -2402,7 +2404,7 @@ def render_explorer(site):
   <h1>Cases</h1>
   <p class="lede">Every investigated claim, grouped by paper, most recently updated first. {k['claims']} claims in
   {k['papers']} papers.</p>
-  <p class="small muted">Validated Open positives use the standing release rule after the full review; new Confirmed and negative records retain case-specific authorization. Candidates still under review and rejected candidates {counted}.</p>
+  <p class="small muted">Browse by finding, status, claim type or field. <a href="{site.href(page, 'methodology/')}">Read the evidence and publication standards.</a></p>
 </div>
 <div class="wrap">
 <form class="filters" id="filters" hidden>
@@ -3424,18 +3426,12 @@ def render_about(site):
 <a href="#contact">Contact</a><a href="#licence">Licence and citation</a></nav>
 <div class="prose">
 {f'<p class="callout">{E(status)}</p>' if status else ''}
-<section id="purpose"><h2>Purpose</h2><p>{E(cfg['name'])} investigates whether published theoretical claims follow from
-their stated assumptions. Sometimes a claim is false as stated; sometimes a proof has a gap or an assumption is missing and
-a repair exists; often the claim survives serious attempts to break it. All of these are recorded, claim by claim. Proofs
-are hard, and correcting them is part of scholarship. A record is not a verdict on the people who wrote the paper.</p></section>
+<section id="purpose"><h2>Purpose</h2><p>{E(cfg['name'])} investigates whether mathematical claims follow from their stated assumptions.
+The project develops counterexamples, examines proofs, identifies repairs and publishes the supporting mathematical evidence.
+Its unit of investigation is the individual claim.</p></section>
 <section id="who"><h2>Who</h2><p>{E(cfg['owner'])}. {cfg['owner_bio']}</p></section>
-<section id="disclosure"><h2>Disclosure</h2><p><strong>Human-led, AI-assisted, independent research.</strong> AI models
-are used for discovery and for separate hostile rechecks. Each finding is checked against the published version of the source before
-publication, and the researcher makes
-every editorial decision. {E(cfg['name'])} is independent personal research. It is not conducted on behalf of any employer
-and is not affiliated with or endorsed by the journals or publishers whose work is examined.
-Author-requested reviews, where accepted, are identified as such and do not imply endorsement or determine the outcome.
-Records are current assessments, not final authority.</p></section>
+<section id="disclosure"><h2>Disclosure</h2><p><strong>Human-led, AI-assisted, independent research.</strong> AI models support discovery, mathematical reasoning and separate adversarial checks. The researcher makes editorial decisions; each record documents its source review and evidence.</p>
+<p>{E(cfg['name'])} is personal research, independent of employers, journals and publishers. Author-requested reviews are identified and assessed under the same evidence standards; requests do not imply endorsement or determine the outcome.</p></section>
 <section id="contact"><h2>Contact</h2><p>{cfg['contact_html']}</p></section>
 <section id="licence"><h2>Licence, citation and source</h2><p>Text and data: CC BY 4.0. Code: MIT. Each record shows how
 to cite it. Cite the project as: {E(cfg['owner'])}. <em>{E(cfg['name'])}: {E(cfg['descriptor'].rstrip('.').lower())}</em>.
