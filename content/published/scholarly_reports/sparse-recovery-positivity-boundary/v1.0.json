@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-035",
+  "case_id": "TA-2026-035",
+  "case_version": "1.0",
+  "note_path": "technical-notes/sparse-recovery-positivity-boundary/v1.0.pdf",
+  "title": "Strict positivity is not preserved for unrestricted trust radii",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-06",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "1f5ec25ffdf73f753997aa15254bb61573e58388f8c41f6e2ab619db18f5f708"
+}

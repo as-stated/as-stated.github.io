@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: adaptive-consensus-zero-estimate
+version: 1.0
+sha256: 53312a86f721af5b21cf25914549fcf462a3fe1b4f6469da13d7ee657fd7abb9

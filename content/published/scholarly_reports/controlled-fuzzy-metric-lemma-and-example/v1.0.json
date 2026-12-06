@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-038",
+  "case_id": "TA-2026-038",
+  "case_version": "1.0",
+  "note_path": "technical-notes/controlled-fuzzy-metric-lemma-and-example/v1.0.pdf",
+  "title": "A missing axiom and a failed fixed-point example",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-06",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "f123badba27c36d6c51d0370b15e333343e67914eb790615e959f3a506106e55"
+}

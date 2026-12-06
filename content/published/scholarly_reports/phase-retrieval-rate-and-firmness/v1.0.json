@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-034",
+  "case_id": "TA-2026-034",
+  "case_version": "1.0",
+  "note_path": "technical-notes/phase-retrieval-rate-and-firmness/v1.0.pdf",
+  "title": "Two PGUN theory claims fail as printed",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-06",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "62d19402ad8afec3f0aaf9de3ffa449f7f2e7ca4c0f9a058917a8e2d99fdcef2"
+}

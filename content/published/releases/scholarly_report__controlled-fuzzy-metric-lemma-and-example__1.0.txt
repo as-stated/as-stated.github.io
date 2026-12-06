@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: controlled-fuzzy-metric-lemma-and-example
+version: 1.0
+sha256: 649641e04e7ad3721b80b70fdb30ad760f862e15ef1e4be91310c8aad532b522
