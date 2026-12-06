@@ -1365,6 +1365,7 @@ class LayoutTests(unittest.TestCase):
 class ProductionLayoutTests(LayoutTests):
     """Layout of the production build (published channel, optional pages off)."""
     PAGES = ['', 'cases/', 'cases/TA-2026-001/', 'cases/TA-2026-002/', 'cases/TA-2026-003/', 'cases/TA-2026-004/', 'cases/TA-2026-005/', 'cases/TA-2026-006/', 'cases/TA-2026-007/', 'cases/TA-2026-008/', 'cases/TA-2026-010/', 'cases/TA-2026-012/', 'cases/TA-2026-013/', 'cases/TA-2026-014/', 'cases/TA-2026-015/', 'cases/TA-2026-016/', 'cases/TA-2026-017/', 'cases/TA-2026-018/', 'cases/TA-2026-019/', 'cases/TA-2026-020/', 'cases/TA-2026-021/', 'cases/TA-2026-022/', 'cases/TA-2026-023/', 'cases/TA-2026-024/', 'cases/TA-2026-025/', 'cases/TA-2026-026/', 'cases/TA-2026-027/', 'cases/TA-2026-028/', 'methodology/', 'definitions/', 'about/', 'technical-reports/', 'technical-notes/tecp-candidate-pooling/', 'technical-notes/tecp-candidate-pooling/v1.0.html', '404.html', 'technical-notes/scop-lower-fcr-bound/', 'technical-notes/scop-lower-fcr-bound/v2.0.html', 'technical-notes/pathwise-best-response-spaces/', 'technical-notes/pathwise-best-response-spaces/v1.0.html']
+    PAGES += ["benchmark/", "request-verification/"]
     PAGES += [f'technical-notes/{slug}/v{edition}.html' for slug, edition in (
         ('agentmixer', '1.1'), ('imperfect-synthetic-controls', '1.1'), ('paths-to-equilibrium', '1.1'),
         ('principal-strata-mediation', '1.1'), ('randomization-confidence-intervals', '1.1'),
@@ -1511,7 +1512,55 @@ class ProductionTests(unittest.TestCase):
 
     def test_navigation_links_cases_reports_and_methods(self):
         nav = re.search(r'<nav class="nav"[^>]*>(.*?)</nav>', (self.out / "index.html").read_text(encoding="utf-8")).group(1)
-        self.assertEqual(re.findall(r">([^<]+)</a>", nav), ["Cases", "Technical reports", "Methodology", "Definitions", "About"])
+        self.assertEqual(re.findall(r">([^<]+)</a>", nav), ["Cases", "Technical reports", "Methodology", "Definitions", "Benchmark", "Request verification", "About"])
+
+    def test_benchmark_public_scope_and_no_controlled_results(self):
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        page = (self.out / "benchmark/index.html").read_text(encoding="utf-8")
+        self.assertIn('href="benchmark/"', home)
+        self.assertIn("The controlled evaluation has not yet run", home)
+        self.assertEqual(page.count('class="benchmark-scope"'), 8)
+        decoded = html_module.unescape(page)
+        self.assertIn("Research programme \u00b7 v0.1 \u00b7 6 December 2026", decoded)
+        self.assertIn("q = 1/4 and \u03b5 = log(3), the estimator X = 4Y \u2212 1 takes values \u22121 and 3", decoded)
+        self.assertNotIn(" ? ", decoded)
+        self.assertNotIn("\ufffd", decoded)
+        for rid, version in build.BENCHMARK_RELEASES:
+            self.assertIn(f'../cases/{rid}/v{version}/#formal-checks', page)
+        self.assertIn("Restricted positive specialization", page)
+        self.assertIn("independent human fidelity review is not established", page)
+        self.assertIn("Design calculation only", page)
+        self.assertIn("Not yet run", page)
+        self.assertNotIn("TA-2026-028", page)
+        for forbidden in ("W-0063", "claims.csv", "source_manifest.json", "73 registered", "492 registry"):
+            self.assertNotIn(forbidden, page)
+        assets = self.out / "static/benchmark"
+        self.assertEqual({p.name for p in assets.iterdir()},
+                         {"one-bit-counterexample.svg", "false-alarm-precision.svg"})
+        for asset in assets.glob("*.svg"):
+            raw = asset.read_text(encoding="utf-8")
+            self.assertNotRegex(raw, r'W-\d{4}|<script|<foreignObject|(?:href|src)="https?://')
+            self.assertIn("As Stated benchmark v0.1", raw)
+
+    def test_request_verification_and_versioned_badge(self):
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        page = (self.out / "request-verification/index.html").read_text(encoding="utf-8")
+        self.assertIn('href="request-verification/"', home)
+        self.assertIn('href="../about/#contact"', page)
+        decoded = html_module.unescape(page)
+        self.assertIn("\u22a2 As Stated verification record", decoded)
+        self.assertIn("Theorem 3.11 \u00b7 ball-open sets form a topology", decoded)
+        self.assertIn("\u201cLean-checked proof of Theorem 2 (encoding)\u201d", decoded)
+        self.assertNotIn(" ? ", decoded)
+        self.assertNotIn("\ufffd", decoded)
+        self.assertIn('href="../cases/TA-2026-032/v1.1/#formal-checks"', page)
+        for phrase in ("existing unsolicited audit", "DOI 10.1186/s13660-025-03374-8",
+                       "Lean-checked supplementary topology theorem", "record v1.1",
+                       "No automatic acceptance or promised turnaround", "No defect found is not a proof",
+                       "Badges for accepted requests are not yet issued"):
+            self.assertIn(phrase, page)
+        self.assertNotIn("<form", page)
+        self.assertNotIn("mailto:", page)
 
     def test_statistics_and_updates_are_not_built_or_linked(self):
         for path in ["statistics/index.html", "updates/index.html", "feed.xml"]:
@@ -1538,7 +1587,16 @@ class ProductionTests(unittest.TestCase):
         for rid in self.content.records:
             self.assertRegex(rid, r"^TA-\d{4}-\d{3}$")
         ignored = {".git", "_site", "dist", "__pycache__"}
-        for path in ROOT.rglob("*"):
+        # The public tree is every tracked file (even if ignored) and every
+        # nonignored addition. Local-only research tools are excluded by Git.
+        if (ROOT / ".git").exists():
+            files = subprocess.check_output(
+                ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                cwd=ROOT).decode("utf-8").split("\0")
+            candidates = [ROOT / name for name in files if name]
+        else:
+            candidates = ROOT.rglob("*")
+        for path in candidates:
             if path.is_file() and not ignored & set(path.relative_to(ROOT).parts):
                 self.assertNotRegex(path.read_text(encoding="utf-8", errors="replace"), BANNED_TREE, str(path))
 

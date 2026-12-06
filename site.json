@@ -18,6 +18,8 @@
   },
   "pages": {
     "statistics": false,
-    "updates": false
+    "updates": false,
+    "benchmark": true,
+    "request_verification": true
   }
 }

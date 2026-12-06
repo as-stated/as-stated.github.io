@@ -83,6 +83,14 @@ Pull requests run the tests and build but never deploy.
   off until enough real records are released for the counts to be useful.
 - `"updates": true` builds a project-wide updates log and Atom feed. Case-specific revisions, author responses and
   corrections live in each case's history instead.
+- `"benchmark": true` builds a dated, public-only benchmark summary and page using frozen published record versions.
+  Its reproduction counts are not controlled accuracy measurements. Only public-safe figures belong in the site.
+- `"request_verification": true` enables the claim-level author-request pilot and its neutral version-linked badge concept.
+  It uses the existing contact route; it does not accept submissions or issue certificates automatically.
+
+For an offline review build, run `python build.py build --out _site` and open `_site/index.html`.
+Do not include private research tooling, data or previews in a public commit.
+
 
 ## Test data
 

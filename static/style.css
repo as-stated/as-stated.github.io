@@ -451,3 +451,25 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Times
   padding: .35rem;
   border-radius: .15rem;
 }
+
+/* Benchmark and author-request pilot: reuse the scholarly palette and type. */
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 1.4rem; }
+.action-link { display: inline-block; font: 600 .9rem/1.5 var(--sans); border: 1px solid var(--accent); border-radius: 3px; padding: 8px 14px; text-decoration: none; }
+.action-link:hover { background: var(--accent-wash); }
+.primary-action { background: var(--accent); color: var(--paper); }
+.primary-action:hover { background: var(--accent-2); color: var(--paper); }
+.benchmark-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 1rem 0; }
+.benchmark-metrics > div { border: 1px solid var(--rule); border-top: 2px solid var(--accent); padding: 12px; min-width: 0; background: var(--paper-2); border-radius: 3px; }
+.benchmark-metrics strong { display: block; font: 600 1.8rem/1.2 var(--display); font-variant-numeric: tabular-nums; }
+.benchmark-metrics span { display: block; font: .82rem/1.4 var(--sans); color: var(--ink-2); margin-top: .25rem; }
+.benchmark-scope { border-top: 1px solid var(--rule); padding: 1rem 0 .4rem; }
+.benchmark-scope h3 { margin: 0 0 .5rem; font-size: 1.08rem; }
+.benchmark-figure { margin: 1.2rem 0; }
+.benchmark-figure img { display: block; width: 100%; height: auto; background: #fbfaf7; border: 1px solid var(--rule); }
+.benchmark-figure figcaption { font: .82rem/1.5 var(--sans); color: var(--muted); margin-top: .5rem; }
+.verification-record-badge { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .25rem; max-width: 100%; border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 3px; padding: 12px 16px; background: var(--paper-2); color: var(--ink); font: .9rem/1.5 var(--sans); text-decoration: none; overflow-wrap: anywhere; }
+.verification-record-badge:hover { border-color: var(--accent); }
+.badge-name { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.badge-copy { margin: .8rem 0 1.2rem; font: .85rem/1.5 var(--sans); }
+.badge-copy pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; }
+@media (max-width: 480px) { .benchmark-metrics { gap: 8px; } .benchmark-metrics strong { font-size: 1.5rem; } .benchmark-metrics span { font-size: .75rem; } }
