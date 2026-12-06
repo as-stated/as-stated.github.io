@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-034",
+  "case_id": "TA-2026-034",
+  "case_version": "1.2",
+  "note_path": "technical-notes/phase-retrieval-rate-and-firmness/v1.2.pdf",
+  "title": "A noisy target and an averaged map violate two claims",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.2",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "13caca9fb60101c6aa1d4f27df1b84203e5c26b0a2a02d7a9e8339ccb14e7497",
+  "supersedes_note_version": "1.1",
+  "supersedes_report_edition": "1.1"
+}

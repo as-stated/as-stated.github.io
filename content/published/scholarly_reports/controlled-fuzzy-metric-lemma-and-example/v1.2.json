@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-038",
+  "case_id": "TA-2026-038",
+  "case_version": "1.2",
+  "note_path": "technical-notes/controlled-fuzzy-metric-lemma-and-example/v1.2.pdf",
+  "title": "A missing tail axiom in Lemma 3.6 and a failure of Example 3.8",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.2",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "11e03a6b055a400d0ff1a001e0e7ad0b6be2b67940c0da3428a11f0a26721c79",
+  "supersedes_note_version": "1.1",
+  "supersedes_report_edition": "1.1"
+}

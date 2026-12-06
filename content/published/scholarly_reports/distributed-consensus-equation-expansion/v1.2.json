@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-036",
+  "case_id": "TA-2026-036",
+  "case_version": "1.2",
+  "note_path": "technical-notes/distributed-consensus-equation-expansion/v1.2.pdf",
+  "title": "Leader pinning is missing from the component equations",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.2",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "bf7cce0b49209f6e0fa651f468033c48ac5922a63084938f437b398166f31da4",
+  "supersedes_note_version": "1.1",
+  "supersedes_report_edition": "1.1"
+}

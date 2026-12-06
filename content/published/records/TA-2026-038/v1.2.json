@@ -1,0 +1,211 @@
+{
+  "public_id": "TA-2026-038",
+  "version": "1.2",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "On new controlled fuzzy metric space and related fixed point results",
+  "headline": "Open findings: Lemma 3.6 uses an unstated tail axiom; Example 3.8 violates its own hypotheses.",
+  "work": {
+    "authors": [
+      "Zainab Bibi",
+      "Umar Ishtiaq",
+      "Tayyab Kamran",
+      "Mohammad Akram",
+      "Ioan-Lucian Popa"
+    ],
+    "title": "On new controlled fuzzy metric space and related fixed point results",
+    "venue": "Journal of Inequalities and Applications",
+    "year": 2025,
+    "volume": "2025",
+    "pages": "138",
+    "doi": "10.1186/s13660-025-03370-y",
+    "source_url": "https://link.springer.com/article/10.1186/s13660-025-03370-y"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 3.6: the printed contraction condition yields the fixed-point conclusion",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "8–9; Definition 3.1, 6",
+      "gist": "Under Definition 3.1 and the controlled-contraction assumptions, Lemma 3.6 concludes that the constructed limit point is a fixed point.",
+      "statement": "Under Definition 3.1 and the controlled-contraction assumptions, Lemma 3.6 concludes the constructed limit point is a fixed point.",
+      "conditions": [
+        "The space satisfies Definition 3.1.",
+        "The controlled-contraction and completeness assumptions hold.",
+        "Definition 3.1 does not impose the limit-at-infinity axiom used in the proof."
+      ],
+      "quantifiers": "The lemma is asserted for every complete controlled fuzzy metric space and mapping satisfying its hypotheses.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "summary": "The proof uses the limit \\(P(e,r,t/k^n)\\to1\\), which Definition 3.1 does not require; adding the tail axiom repairs this step.",
+        "witness": "Let \\(I=\\{0,1\\}\\), use the min t-norm, set \\(P(e,r,0)=0\\), and for \\(t>0\\) set \\(P=1\\) on the diagonal and \\(1/2\\) off it. Set \\(\\varphi=2,\\xi=1\\) at \\((0,0,0)\\), and \\(\\varphi=1,\\xi=2\\) otherwise.",
+        "argument": "The controls cross and meet the required codomain. Positive-time separation, symmetry and left continuity hold. For the controlled triangle inequality, if \\(e=s\\) the left side is \\(1\\); if \\(e\\ne s\\), one factor on the right is off-diagonal, so the minimum is at most \\(1/2\\), equal to the left side. The two-point space is complete. For \\(e\\ne r\\), \\(P(e,r,t)=P(e,r,t/k)=1/2\\) for all \\(t>0\\) and \\(0<k<1\\), but \\(e\\ne r\\). The proof needs the missing limit \\(P(e,r,s)\\to1\\) as \\(s\\to\\infty\\).",
+        "not_claimed": [
+          "Theorem 3.7 separately includes the tail condition and is not refuted.",
+          "No result beyond Lemma 3.6 under Definition 3.1 is challenged."
+        ],
+        "repair": "repair_checked",
+        "repair_note": "Add the pairwise tail axiom \\(\\lim_{s\\to\\infty}P(e,r,s)=1\\) and recheck downstream results that use it. Theorem 3.7 states that condition separately and is not refuted."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "8–9; Definition 3.1, 6",
+        "detail": "The publisher Version-of-Record page and publisher-hosted PDF text view (or PMC Version of Record) were checked at the cited passages. The source PDF binary was not retained locally because direct retrieval returned an institutional access/identity page; supplementary files were not separately reviewed."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-06",
+          "session": "informed",
+          "detail": "A separate GPT-6.2 Sol review at High effort rechecked the exact witness, assumptions, argument, repair and scope against the locked publisher Version of Record. This is AI review; no human verification is claimed."
+        }
+      ],
+      "novelty": "As of 6 December 2026, bounded publisher, DOI/title, Crossref and Scite checks found no correction notice or separate public report of these lemma/example checks. Private or unindexed reports are not excluded."
+    },
+    {
+      "id": "c2",
+      "label": "Example 3.8 satisfies its claimed controlled-metric hypotheses",
+      "kind": "construction",
+      "role": "auxiliary",
+      "page": "11; Theorem 3.7, 8–10",
+      "gist": "Example 3.8 presents its finite-space data as satisfying Theorem 3.7's hypotheses.",
+      "statement": "Example 3.8 presents its finite-space data as satisfying Theorem 3.7’s hypotheses, with the stated controls and metric codomain.",
+      "conditions": [
+        "\\(I=\\{0,1,5\\}\\) and \\(P(e,r,t)=\\exp(-(e-r)^2/t)\\) for \\(t>0\\).",
+        "The printed control functions and map \\(L\\) are used.",
+        "The codomain and contraction conditions hold as claimed."
+      ],
+      "quantifiers": "The single construction is asserted to be a valid instance of the stated hypotheses.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "summary": "The example violates its own codomain and contraction hypotheses; the local replacement with L=1, xi=max(1,xi), and P(e,r,0)=0 passes the checked conditions.",
+        "witness": "Example 3.8 uses \\(I=\\{0,1,5\\}\\), \\(P(e,r,t)=\\exp(-(e-r)^2/t)\\), \\(\\varphi=e+r+s+1\\), \\(\\xi=e^2+r^2+s^2-1\\), and \\(L(0)=0,\\ L(1)=1,\\ L(5)=0\\).",
+        "argument": "Both \\(0\\) and \\(1\\) are fixed points, and \\(\\xi(0,0,0)=-1\\notin[1,\\infty)\\), outside the required range. At \\((e,r)=(0,1)\\), the claimed contraction inequality requires \\(\\exp(-1/t)\\ge\\exp(-k/t)\\), which is false for \\(0<k<1\\) and \\(t>0\\). The example therefore fails its own stated hypotheses; this does not refute Theorem 3.7. A local replacement is \\(L\\equiv1\\), \\(\\xi'=\\max(1,\\xi)\\), with \\(P(e,r,0)=0\\); weighted Cauchy verifies the triangle inequality.",
+        "not_claimed": [
+          "Example 3.8 fails its own stated hypotheses; this does not refute Theorem 3.7.",
+          "The local replacement repairs the example, not the theorem."
+        ],
+        "repair": "repair_checked",
+        "repair_note": "Repair the example locally by replacing \\(L\\) with the constant map \\(1\\), enforcing \\(\\xi\\ge1\\) with \\(\\xi'=\\max(1,\\xi)\\), and defining \\(P(e,r,0)=0\\). This repair is for the example only."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "11; Theorem 3.7, 8–10",
+        "detail": "The publisher Version-of-Record page and publisher-hosted PDF text view (or PMC Version of Record) were checked at the cited passages. The source PDF binary was not retained locally because direct retrieval returned an institutional access/identity page; supplementary files were not separately reviewed."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-06",
+          "session": "informed",
+          "detail": "A separate GPT-6.2 Sol review at High effort rechecked the exact witness, assumptions, argument, repair and scope against the locked publisher Version of Record. This is AI review; no human verification is claimed."
+        }
+      ],
+      "novelty": "As of 6 December 2026, bounded publisher, DOI/title, Crossref and Scite checks found no correction notice or separate public report of these lemma/example checks. Private or unindexed reports are not excluded."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-06",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "f123badba27c36d6c51d0370b15e333343e67914eb790615e959f3a506106e55",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/controlled-fuzzy-metric-lemma-and-example/v1.0.pdf"
+    },
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.1",
+      "pages": 1,
+      "sha256": "0e7d87312e56e9f526cc41071a3433b201ad414cab7e0b964be63c175f088c97",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/controlled-fuzzy-metric-lemma-and-example/v1.1.pdf"
+    },
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.2",
+      "pages": 1,
+      "sha256": "11e03a6b055a400d0ff1a001e0e7ad0b6be2b67940c0da3428a11f0a26721c79",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/controlled-fuzzy-metric-lemma-and-example/v1.2.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-06",
+      "type": "source",
+      "label": "Publisher Version of Record checked at the cited text passages; local PDF and supplementary-material limits are stated in the source check."
+    },
+    {
+      "date": "2026-12-06",
+      "type": "audit",
+      "label": "Exact witnesses and stated assumptions were reproduced and checked."
+    },
+    {
+      "date": "2026-12-06",
+      "type": "audit",
+      "label": "Separate GPT-6.2 Sol review at High effort rechecked the mathematical findings and scope."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open findings; no author or human verification is claimed."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Editorially revised technical note issued as v1.1; findings, status and scope are unchanged."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Editorial and scientific-fidelity corrections issued in technical note v1.2; finding, claim text, status and scope are unchanged."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open findings with the scoped technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-07",
+      "change": "Editorial revision of the technical note; findings, claim text, status and scope are unchanged."
+    },
+    {
+      "version": "1.2",
+      "date": "2026-12-07",
+      "change": "Corrected the technical note after independent editorial review; findings, claims, scientific status, scope and collective authorship are unchanged. Earlier published editions remain preserved."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI systems assisted with the discovery, mathematical analysis and exact reproduction. A separate GPT-6.2 Sol review at High effort checked the witnesses and scope. The findings remain Open and unconfirmed; no author or human verification is claimed."
+  }
+}

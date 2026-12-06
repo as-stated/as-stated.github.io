@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: distributed-consensus-equation-expansion
+version: 1.2
+sha256: 98007a5893d3e54e34eb478c86a862beadd5ec7e82664b3010c3309e9c62e77b
