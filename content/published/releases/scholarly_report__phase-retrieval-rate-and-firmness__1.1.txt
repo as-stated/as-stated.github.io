@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: phase-retrieval-rate-and-firmness
+version: 1.1
+sha256: 1d4cc2d6e4d4584ede228744772bf98511eaa29ca5c6a2a3dc3def6dca113750

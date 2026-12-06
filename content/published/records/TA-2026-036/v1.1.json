@@ -1,0 +1,145 @@
+{
+  "public_id": "TA-2026-036",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Consensus control and performance recovery of heterogeneous second-order multi-agent systems via two-time-scale separation approach",
+  "headline": "Open finding: equations (22)–(24) omit leader pinning and admit a stationary non-consensus trajectory under the printed assumptions.",
+  "work": {
+    "authors": [
+      "Sina Mohammadalizadeh",
+      "Mohammad Mehdi Arefi",
+      "Alireza Khayatian"
+    ],
+    "title": "Consensus control and performance recovery of heterogeneous second-order multi-agent systems via two-time-scale separation approach",
+    "venue": "Scientific Reports",
+    "year": 2026,
+    "volume": "16",
+    "pages": "9702",
+    "doi": "10.1038/s41598-026-37308-1",
+    "source_url": "https://www.nature.com/articles/s41598-026-37308-1"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 1: distributed controller achieves consensus under Assumptions 1–5",
+      "kind": "theorem",
+      "role": "main",
+      "page": "4–6",
+      "gist": "Theorem 1 claims the distributed equations \\((22)\\)–\\((24)\\) implement the consensus guarantee under Assumptions 1–5 for sufficiently small \\(\\epsilon\\).",
+      "statement": "Theorem 1 claims printed distributed equations (22)–(24) implement the consensus guarantee under Assumptions 1–5 for sufficiently small epsilon.",
+      "conditions": [
+        "The printed graph, gain and follower assumptions hold.",
+        "The leader-pinning matrix \\(B\\) is included.",
+        "The small-\\(\\epsilon\\) condition holds."
+      ],
+      "quantifiers": "Every admissible system satisfying Assumptions 1–5 is asserted to achieve the theorem’s consensus tolerance.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "A positive-definite Lyapunov certificate satisfies small-epsilon conditions while the component expansion omits pinning.",
+        "witness": "Take two scalar double-integrator followers, no follower links (\\(A=D=0\\)), and pin both to a stationary leader with \\(B=I_2\\). Set gains \\(k_{1i}=k_{2i}=1\\), \\(x_1=x_2=1\\), \\(v_1=v_2=0\\), and the printed estimator and auxiliary states to zero.",
+        "argument": "Here \\(L+B=I_2\\). A positive-definite matrix \\(P\\), with \\(P_{11}=3/2\\), \\(P_{12}=P_{21}=1/2\\), and \\(P_{22}=1\\), satisfies \\(A_n^{T}P+PA_n=-I\\), so the printed small-\\(\\epsilon\\) assumptions hold. Equation (22) gives \\(\\alpha_1=\\alpha_2=-1\\); the componentwise equation (24) then gives \\(u_1=u_2=0\\) because only follower differences remain. Equation (23) keeps the estimator at zero. The algebraic solution is unique, and \\(x_1(t)=x_2(t)=1,\\ v_1(t)=v_2(t)=0\\) is stationary for every \\(\\epsilon>0\\). The consensus error remains \\(1\\). The omitted terms are \\(b_i u_i\\) and \\(b_i\\alpha_i\\).",
+        "not_claimed": [
+          "The finding is limited to VOR component equations (22)–(24), not the earlier vector equations (20)–(21).",
+          "A corrected controller, its well-posedness and empirical behavior are not established."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Restore the leader-pinning terms in equations (23)–(24), then state or prove well-posedness of the simultaneous neighbor equations. The result is limited to VOR equations (22)–(24), not the earlier vector controller."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "4–6",
+        "detail": "The publisher Version-of-Record page and publisher-hosted PDF text view (or PMC Version of Record) were checked at the cited passages. The source PDF binary was not retained locally because direct retrieval returned an institutional access/identity page; supplementary files were not separately reviewed."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-06",
+          "session": "informed",
+          "detail": "A separate GPT-6.2 Sol review at High effort rechecked the exact witness, assumptions, argument, repair and scope against the locked publisher Version of Record. This is AI review; no human verification is claimed."
+        }
+      ],
+      "novelty": "As of 6 December 2026, bounded publisher, DOI/title, Crossref and Scite searches found no correction notice or separate public report of this equation-expansion counterexample. Private or unindexed reports are not excluded."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-06",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "ce4ebb0d60523b8542ef88f927558fbae501da07d1337d080aa42ff771389db7",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/distributed-consensus-equation-expansion/v1.0.pdf"
+    },
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.1",
+      "pages": 1,
+      "sha256": "ca5a4e7f9471a1fa050e3b221ac8fc96fec69bead59c7d934b0a6debcd5db1c0",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/distributed-consensus-equation-expansion/v1.1.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-06",
+      "type": "source",
+      "label": "Publisher Version of Record checked at the cited text passages; local PDF and supplementary-material limits are stated in the source check."
+    },
+    {
+      "date": "2026-12-06",
+      "type": "audit",
+      "label": "Exact witnesses and stated assumptions were reproduced and checked."
+    },
+    {
+      "date": "2026-12-06",
+      "type": "audit",
+      "label": "Separate GPT-6.2 Sol review at High effort rechecked the mathematical findings and scope."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open findings; no author or human verification is claimed."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Editorially revised technical note issued as v1.1; findings, status and scope are unchanged."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open findings with the scoped technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-07",
+      "change": "Editorial revision of the technical note; findings, claim text, status and scope are unchanged."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI systems assisted with the discovery, mathematical analysis and exact reproduction. A separate GPT-6.2 Sol review at High effort checked the witnesses and scope. The findings remain Open and unconfirmed; no author or human verification is claimed."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-038",
+  "case_id": "TA-2026-038",
+  "case_version": "1.1",
+  "note_path": "technical-notes/controlled-fuzzy-metric-lemma-and-example/v1.1.pdf",
+  "title": "A fixed-point lemma needs a tail axiom, and its example fails",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.1",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "0e7d87312e56e9f526cc41071a3433b201ad414cab7e0b964be63c175f088c97",
+  "supersedes_note_version": "1.0",
+  "supersedes_report_edition": "1.0"
+}

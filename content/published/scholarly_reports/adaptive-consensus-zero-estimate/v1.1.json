@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-037",
+  "case_id": "TA-2026-037",
+  "case_version": "1.1",
+  "note_path": "technical-notes/adaptive-consensus-zero-estimate/v1.1.pdf",
+  "title": "A zero adaptive estimate freezes disagreement",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.1",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "139f007451f8de3d9116500e84ee1cdb1d786e5b32b7f9bbe454b3dc5963a0e3",
+  "supersedes_note_version": "1.0",
+  "supersedes_report_edition": "1.0"
+}

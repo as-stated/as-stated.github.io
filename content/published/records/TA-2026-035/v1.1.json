@@ -1,0 +1,152 @@
+{
+  "public_id": "TA-2026-035",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "A Unified Feasible SQP Framework for sparse and non-negative sparse recovery",
+  "headline": "Open finding: the unrestricted trust radius can send a feasible SQP step to the boundary; strict positivity needs a radius cap or a boundary rule.",
+  "work": {
+    "authors": [
+      "Mohammad Saeid Alamdari",
+      "Masoud Fatemi"
+    ],
+    "title": "A Unified Feasible SQP Framework for sparse and non-negative sparse recovery",
+    "venue": "Journal on Advances in Signal Processing",
+    "year": 2026,
+    "volume": null,
+    "pages": "13",
+    "doi": "10.1186/s13634-025-01285-w",
+    "source_url": "https://link.springer.com/article/10.1186/s13634-025-01285-w"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Ellipsoidal trust-region step preserves strict positivity",
+      "kind": "proposition",
+      "role": "main",
+      "page": "4 and 7",
+      "gist": "The framework claims that its non-negativity and ellipsoidal trust-region constraints preserve \\(x+d>0\\) for every positive radius \\(\\beta\\).",
+      "statement": "The framework claims its non-negativity and ellipsoidal trust-region constraints preserve x+d>0 for every positive radius beta.",
+      "conditions": [
+        "The starting point \\(x\\) is strictly positive.",
+        "The linearized equality and non-negativity constraints hold.",
+        "The step satisfies \\(\\|X^{-1}d\\|_2\\le\\beta\\).",
+        "The assertion imposes no upper cap on \\(\\beta\\)."
+      ],
+      "quantifiers": "Every feasible SQP step under every beta > 0 is asserted to remain strictly positive.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "summary": "The reduced objective is strictly increasing on \\([-1,1]\\); its unique minimizer reaches the boundary with full-row-rank equality constraints and positive-definite Hessian.",
+        "witness": "Take \\(A=[1,-1]\\), \\(y=0\\), \\(x=(1,1)\\), \\(\\sigma=2\\), and \\(\\beta=\\sqrt2\\). The equality linearization gives \\(d=(t,t)\\); the inequalities and trust region give \\(t\\in[-1,1]\\). The reduced objective is \\(q(t)=E(t+t^2/4)\\), where \\(E=\\exp(-1/4)\\) and \\(q'(t)=E(1+t/2)>0\\). Its unique minimizer is \\(t=-1\\), so \\(x+d=(0,0)\\).",
+        "argument": "This is the actual unique minimizer of the printed reduced QP from a strictly positive feasible start. The equality Jacobian has full row rank, the Hessian is positive definite, all linearized constraints hold, and the step meets the stated trust-radius bound. A stronger three-variable witness reaches \\((1/2,0,1/2)\\) strictly inside the trust radius while satisfying MFCQ at the boundary point. Thus adding MFCQ alone does not repair the positivity guarantee.",
+        "not_claimed": [
+          "The separate finite-penalty existence lemma is not refuted.",
+          "Numerical recovery performance and general SQP convergence are not assessed."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Require \\(\\beta<1\\) for accepted full steps, or use a fraction-to-the-boundary rule. The separate finite-penalty existence lemma is not refuted; numerical recovery performance is not assessed."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "4 and 7",
+        "detail": "The publisher Version-of-Record page and publisher-hosted PDF text view (or PMC Version of Record) were checked at the cited passages. The source PDF binary was not retained locally because direct retrieval returned an institutional access/identity page; supplementary files were not separately reviewed."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-06",
+          "session": "informed",
+          "detail": "A separate GPT-6.2 Sol review at High effort rechecked the exact witness, assumptions, argument, repair and scope against the locked publisher Version of Record. This is AI review; no human verification is claimed."
+        }
+      ],
+      "novelty": "As of 6 December 2026, bounded publisher, DOI/title, Crossref and Scite searches found no correction notice or separate public report of this positivity counterexample. The same-author predecessor, DOI 10.1007/s11075-025-02127-4, supplies a beta<1 rescue condition; it is not a correction to the 2026 paper."
+    }
+  ],
+  "correction": null,
+  "related": [
+    {
+      "type": "related_work",
+      "citation": "M. S. Alamdari, M. Fatemi and A. Ghaffari, Non-negative sparse signal recovery with a feasible based sequential quadratic programming, Numerical Algorithms 102 (2026), 199–219.",
+      "doi": "10.1007/s11075-025-02127-4",
+      "note": "The predecessor explicitly uses 0 < beta < 1 in Appendix A, which supplies a positivity rescue condition; it is not a correction to the 2026 paper."
+    }
+  ],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-06",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "1f5ec25ffdf73f753997aa15254bb61573e58388f8c41f6e2ab619db18f5f708",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/sparse-recovery-positivity-boundary/v1.0.pdf"
+    },
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.1",
+      "pages": 1,
+      "sha256": "bb2aeb03c746de7d9db3dbd5fd2c0fe3715fdfc55b7c94f64169219ec333587c",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/sparse-recovery-positivity-boundary/v1.1.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-06",
+      "type": "source",
+      "label": "Publisher Version of Record checked at the cited text passages; local PDF and supplementary-material limits are stated in the source check."
+    },
+    {
+      "date": "2026-12-06",
+      "type": "audit",
+      "label": "Exact witnesses and stated assumptions were reproduced and checked."
+    },
+    {
+      "date": "2026-12-06",
+      "type": "audit",
+      "label": "Separate GPT-6.2 Sol review at High effort rechecked the mathematical findings and scope."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open findings; no author or human verification is claimed."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Editorially revised technical note issued as v1.1; findings, status and scope are unchanged."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open findings with the scoped technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-07",
+      "change": "Editorial revision of the technical note; findings, claim text, status and scope are unchanged."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI systems assisted with the discovery, mathematical analysis and exact reproduction. A separate GPT-6.2 Sol review at High effort checked the witnesses and scope. The findings remain Open and unconfirmed; no author or human verification is claimed."
+  }
+}

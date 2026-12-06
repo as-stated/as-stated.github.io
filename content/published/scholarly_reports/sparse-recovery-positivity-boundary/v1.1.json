@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-035",
+  "case_id": "TA-2026-035",
+  "case_version": "1.1",
+  "note_path": "technical-notes/sparse-recovery-positivity-boundary/v1.1.pdf",
+  "title": "The SQP trust region can reach the boundary",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.1",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "bb2aeb03c746de7d9db3dbd5fd2c0fe3715fdfc55b7c94f64169219ec333587c",
+  "supersedes_note_version": "1.0",
+  "supersedes_report_edition": "1.0"
+}
