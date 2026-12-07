@@ -1,0 +1,281 @@
+{
+  "public_id": "TA-2026-054",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-08",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Analysis of Predator–Prey Model With Inclusion of Temperature Variability in Prey Refugees",
+  "headline": "The corrected positive equilibrium can be locally unstable",
+  "work": {
+    "authors": [
+      "Negeri Negese Wayesa",
+      "Legesse Lemecha Obsu",
+      "Mohammed Yiha Dawed"
+    ],
+    "title": "Analysis of Predator–Prey Model With Inclusion of Temperature Variability in Prey Refugees",
+    "venue": "Journal of Applied Mathematics",
+    "year": 2024,
+    "volume": "2024",
+    "pages": "5138320",
+    "doi": "10.1155/2024/5138320",
+    "source_url": "https://onlinelibrary.wiley.com/doi/10.1155/2024/5138320"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2: stability of the positive equilibrium",
+      "kind": "theorem",
+      "role": "main",
+      "page": "4–5, 7",
+      "gist": "A positive equilibrium satisfies the existence conditions and has an unstable eigenpair.",
+      "statement": "The positive equilibrium of the reduced autonomous system is globally asymptotically stable as stated.",
+      "conditions": [
+        "Strictly positive parameters obeying the source’s reduced-system equilibrium existence constraints."
+      ],
+      "quantifiers": "All positive equilibria under the stated existence conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "A positive equilibrium satisfies the existence conditions and has an unstable eigenpair.",
+        "witness": "At the admissible equilibrium (1/10,6/5,1/25), the complex eigenpair has positive real part 3/20. An admissible family preserves positive trace at fixed positive temperature rates.",
+        "argument": "The corrected equilibrium is \\((1/10,6/5,1/25)\\) for the parameters in the note. Its characteristic polynomial factors as \\((\\lambda+7/5)(\\lambda^2-3\\lambda/10+2/5)\\). The conjugate-pair real part is \\(3/20\\).",
+        "not_claimed": [
+          "The claim concerns the reduced autonomous system. The time-varying temperature model lies outside this finding."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "A corrected stability theorem needs a local stability condition and a separate global argument."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "4–5, 7",
+        "detail": "The full published article was read at the audited passages. The publisher PDF was unavailable for local archiving."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    },
+    {
+      "id": "c2",
+      "label": "Section 3.2: positive equilibrium formula",
+      "kind": "construction",
+      "role": "secondary",
+      "page": "4–5",
+      "gist": "The printed discriminant gives candidate values with nonzero derivative.",
+      "statement": "The displayed formula for the second component gives an equilibrium of the reduced system.",
+      "conditions": [
+        "A positive equilibrium satisfying the reduced-system balances."
+      ],
+      "quantifiers": "The positive root at any admissible positive equilibrium.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "summary": "The printed discriminant gives candidate values with nonzero derivative.",
+        "witness": "The printed minus-sign discriminant yields values 2/5 and 3/5 with derivative 12/25. The correct sign gives 6/5 and zero derivative.",
+        "argument": "The steady-state condition is \\(an^2-an-\\gamma p_*=0\\), with discriminant \\(a^2+4a\\gamma p_*\\). The printed discriminant gives \\(2/5\\) and \\(3/5\\) for the chosen parameters. Both leave derivative \\(12/25\\).",
+        "not_claimed": [
+          "The growth coefficient itself agrees with the printed equation. The positive-root sign is the audited difference."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Use the positive discriminant term forced by the steady-state equation."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "4–5",
+        "detail": "The full published article was read at the audited passages. The publisher PDF was unavailable for local archiving."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "9004811f4ab03310024bd6f8be920ef401c3e6f5e5712065a8dd6f8dffefc4b0",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/equilibrium-and-instability-in-wayesa-et-al/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    },
+    {
+      "date": "2026-12-08",
+      "type": "audit",
+      "label": "The linked Lean source passed the pinned build and strict proof checks."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-08",
+      "change": "Added Lean verification evidence for the checked mathematical statement."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c2",
+      "role": "counterexample",
+      "label": "The printed roots fail the equilibrium balance",
+      "statement": "Both roots of the printed discriminant have positive second-coordinate derivative at an admissible positive candidate.",
+      "fidelity": "The check covers the reduced autonomous equations and the printed algebraic formula.",
+      "source": {
+        "path": "lean-verification/2026-12-08/Campaign/EquilibriumRoot.lean",
+        "sha256": "39285e4a8a9ebba215328d71552baed1817e4f9e8d8ae0ddb47de86312ee4e3c"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-08/Campaign/AveragedReflection.lean",
+          "sha256": "40193e8b1ab38f6db8841f3fab3a1be7f90d2476b9b98bfdc18221e222946734"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/BoundaryEquilibrium.lean",
+          "sha256": "4b8629a4803e3ccb9c7319f376ceb927785258660f0d3b4ad3e7d3688f2156b2"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/CalibrationThresholds.lean",
+          "sha256": "740b907ec53dd1aa5fa4a51c8f99b651aca70d8dcb9b924c44b59bbb8976fb79"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/ControlledMetricExample.lean",
+          "sha256": "e8cce30ee3da0ba86c9bab24f5dff9ba106ab70d8de08732d54314e1be5fc57c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/CooperativeAverage.lean",
+          "sha256": "74f609567927a07ef5d84bc617918a3a7ebfafd3e4c9d4072539e1c24d756063"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/CopulaInversion.lean",
+          "sha256": "d27ab85f8cc9fca10380154119e7860605ba05aae2abfed9c7e66df41e2bf271"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/DirectedLimits.lean",
+          "sha256": "382c419612290cc853e9cae10ca3e3124f3589c5b69e699b30c7d2e3ed48bf27"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/GradientStopping.lean",
+          "sha256": "5f912a889005c851d2f7676ac6161b4f7e030d669a04e7f51b509931c2b4e508"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/OneBasedIndexing.lean",
+          "sha256": "9eb7b25ea701f72f15e35df6615167f72a9fcc9b2fb37d7c997f8a7de0ce9527"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/Pilot.lean",
+          "sha256": "e53d76fde14512ab915c26bccf7c4b3ac774aa68314b3bd125555478368edb8e"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/PrefixMaximum.lean",
+          "sha256": "29869efdd78b3a78465179e603b065573ea73be68db8edf20cc26249ce25934e"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/RepeatedStopping.lean",
+          "sha256": "c68f5ab66e8f1f2f03491233bd3b1fa1f32e4d4e4d9e97bcd98747b9670a06f8"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/RoutePotential.lean",
+          "sha256": "25b9eee12abb1d1e4eead2da312dcd0311e75bf3507956b48a91dd525ffea094"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/SatisficingPaths.lean",
+          "sha256": "1a516ea3983b75e1e440e9b145a6a2d1e8e43069fe4b38235023c450dcb83919"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/TrustRegionBoundary.lean",
+          "sha256": "7eacdba35614a31302188ab4dce7542ae9c81f486ab86767bd643e356592e727"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign.lean",
+          "sha256": "95dc8547470813aff255deea2694c3d35f04068e9433a9244e6b6a1f94bd58c0"
+        },
+        {
+          "path": "lean-verification/2026-12-08/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-08/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-08/lean-verification-2026-12-08.zip",
+          "sha256": "1680ce50316ab6691e337645e53daa5a258c8b4d9768d91415fc62832a6ec37e"
+        },
+        {
+          "path": "lean-verification/2026-12-08/README.md",
+          "sha256": "1c9e138ee8c4eee533fd4fe0f588f2436ede81f86dc336f591649ca705f8bf65"
+        },
+        {
+          "path": "lean-verification/2026-12-08/reproduce.ps1",
+          "sha256": "0a999c6cd99d0b1442c639a7d88a18683a82df8c9167a6b905502e1ef7590995"
+        },
+        {
+          "path": "lean-verification/2026-12-08/VerificationResults.json",
+          "sha256": "9be3c2d5601c837519f711f94647021ea6c6ff51165791f8bf51b73a5c5f95cc"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-08"
+    }
+  ]
+}

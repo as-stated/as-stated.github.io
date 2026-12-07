@@ -1,0 +1,326 @@
+{
+    "status":  "passed",
+    "toolchain":  "leanprover/lean4:v4.36.0",
+    "mathlib_tag":  "v4.36.0",
+    "mathlib_revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "started_utc":  "2026-12-07T21:51:46.1818628Z",
+    "source_hashes":  [
+                          {
+                              "path":  "Campaign/AveragedReflection.lean",
+                              "sha256":  "40193e8b1ab38f6db8841f3fab3a1be7f90d2476b9b98bfdc18221e222946734"
+                          },
+                          {
+                              "path":  "Campaign/BoundaryEquilibrium.lean",
+                              "sha256":  "4b8629a4803e3ccb9c7319f376ceb927785258660f0d3b4ad3e7d3688f2156b2"
+                          },
+                          {
+                              "path":  "Campaign/CalibrationThresholds.lean",
+                              "sha256":  "740b907ec53dd1aa5fa4a51c8f99b651aca70d8dcb9b924c44b59bbb8976fb79"
+                          },
+                          {
+                              "path":  "Campaign/ControlledMetricExample.lean",
+                              "sha256":  "e8cce30ee3da0ba86c9bab24f5dff9ba106ab70d8de08732d54314e1be5fc57c"
+                          },
+                          {
+                              "path":  "Campaign/CooperativeAverage.lean",
+                              "sha256":  "74f609567927a07ef5d84bc617918a3a7ebfafd3e4c9d4072539e1c24d756063"
+                          },
+                          {
+                              "path":  "Campaign/CopulaInversion.lean",
+                              "sha256":  "d27ab85f8cc9fca10380154119e7860605ba05aae2abfed9c7e66df41e2bf271"
+                          },
+                          {
+                              "path":  "Campaign/DirectedLimits.lean",
+                              "sha256":  "382c419612290cc853e9cae10ca3e3124f3589c5b69e699b30c7d2e3ed48bf27"
+                          },
+                          {
+                              "path":  "Campaign/EquilibriumRoot.lean",
+                              "sha256":  "39285e4a8a9ebba215328d71552baed1817e4f9e8d8ae0ddb47de86312ee4e3c"
+                          },
+                          {
+                              "path":  "Campaign/GradientStopping.lean",
+                              "sha256":  "5f912a889005c851d2f7676ac6161b4f7e030d669a04e7f51b509931c2b4e508"
+                          },
+                          {
+                              "path":  "Campaign/OneBasedIndexing.lean",
+                              "sha256":  "9eb7b25ea701f72f15e35df6615167f72a9fcc9b2fb37d7c997f8a7de0ce9527"
+                          },
+                          {
+                              "path":  "Campaign/Pilot.lean",
+                              "sha256":  "e53d76fde14512ab915c26bccf7c4b3ac774aa68314b3bd125555478368edb8e"
+                          },
+                          {
+                              "path":  "Campaign/PrefixMaximum.lean",
+                              "sha256":  "29869efdd78b3a78465179e603b065573ea73be68db8edf20cc26249ce25934e"
+                          },
+                          {
+                              "path":  "Campaign/RepeatedStopping.lean",
+                              "sha256":  "c68f5ab66e8f1f2f03491233bd3b1fa1f32e4d4e4d9e97bcd98747b9670a06f8"
+                          },
+                          {
+                              "path":  "Campaign/RoutePotential.lean",
+                              "sha256":  "25b9eee12abb1d1e4eead2da312dcd0311e75bf3507956b48a91dd525ffea094"
+                          },
+                          {
+                              "path":  "Campaign/SatisficingPaths.lean",
+                              "sha256":  "1a516ea3983b75e1e440e9b145a6a2d1e8e43069fe4b38235023c450dcb83919"
+                          },
+                          {
+                              "path":  "Campaign/TrustRegionBoundary.lean",
+                              "sha256":  "7eacdba35614a31302188ab4dce7542ae9c81f486ab86767bd643e356592e727"
+                          },
+                          {
+                              "path":  "Campaign.lean",
+                              "sha256":  "95dc8547470813aff255deea2694c3d35f04068e9433a9244e6b6a1f94bd58c0"
+                          }
+                      ],
+    "pin_hashes":  [
+                       {
+                           "path":  "lean-toolchain",
+                           "sha256":  "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+                       },
+                       {
+                           "path":  "lakefile.lean",
+                           "sha256":  "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+                       },
+                       {
+                           "path":  "lake-manifest.json",
+                           "sha256":  "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+                       }
+                   ],
+    "package_revisions_before":  [
+                                     {
+                                         "revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+                                         "name":  "mathlib"
+                                     },
+                                     {
+                                         "revision":  "054b228ce0ac61d767c6e71ba73a24728f191b72",
+                                         "name":  "plausible"
+                                     },
+                                     {
+                                         "revision":  "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+                                         "name":  "LeanSearchClient"
+                                     },
+                                     {
+                                         "revision":  "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+                                         "name":  "importGraph"
+                                     },
+                                     {
+                                         "revision":  "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+                                         "name":  "proofwidgets"
+                                     },
+                                     {
+                                         "revision":  "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+                                         "name":  "aesop"
+                                     },
+                                     {
+                                         "revision":  "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+                                         "name":  "Qq"
+                                     },
+                                     {
+                                         "revision":  "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+                                         "name":  "batteries"
+                                     },
+                                     {
+                                         "revision":  "50810f72af7618bee62fe9800dc26e806c188703",
+                                         "name":  "Cli"
+                                     }
+                                 ],
+    "package_revisions_after":  [
+                                    {
+                                        "revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+                                        "name":  "mathlib"
+                                    },
+                                    {
+                                        "revision":  "054b228ce0ac61d767c6e71ba73a24728f191b72",
+                                        "name":  "plausible"
+                                    },
+                                    {
+                                        "revision":  "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+                                        "name":  "LeanSearchClient"
+                                    },
+                                    {
+                                        "revision":  "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+                                        "name":  "importGraph"
+                                    },
+                                    {
+                                        "revision":  "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+                                        "name":  "proofwidgets"
+                                    },
+                                    {
+                                        "revision":  "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+                                        "name":  "aesop"
+                                    },
+                                    {
+                                        "revision":  "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+                                        "name":  "Qq"
+                                    },
+                                    {
+                                        "revision":  "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+                                        "name":  "batteries"
+                                    },
+                                    {
+                                        "revision":  "50810f72af7618bee62fe9800dc26e806c188703",
+                                        "name":  "Cli"
+                                    }
+                                ],
+    "reused_pinned_cache":  true,
+    "checks":  [
+                   {
+                       "command":  "lake env lean --version",
+                       "exit_code":  0,
+                       "elapsed_seconds":  2.958,
+                       "output":  "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+                   },
+                   {
+                       "command":  "lake --version",
+                       "exit_code":  0,
+                       "elapsed_seconds":  0.087,
+                       "output":  "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)"
+                   },
+                   {
+                       "command":  "lake build",
+                       "exit_code":  0,
+                       "elapsed_seconds":  29.136,
+                       "output":  "⚠ [3980/4012] Built Campaign.Pilot (12s)\nwarning: Campaign\\Pilot.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\Pilot.lean: imports `Mathlib.Topology.Separation.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\Pilot.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\Pilot.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/Pilot.lean:134:0: \u0027AsStatedLeanPilot.log_tail_iff\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/Pilot.lean:135:0: \u0027AsStatedLeanPilot.theorem_3_11_ball_family_is_topology\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/Pilot.lean:136:0: \u0027AsStatedLeanPilot.add_is_BAction\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/Pilot.lean:137:0: \u0027AsStatedLeanPilot.log_is_controlFunction\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [3981/4012] Ran Campaign.Pilot:irArts\nwarning: Campaign\\Pilot.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\Pilot.lean: imports `Mathlib.Topology.Separation.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\Pilot.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\Pilot.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [3982/4012] Built Campaign.TrustRegionBoundary (12s)\nwarning: Campaign\\TrustRegionBoundary.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\TrustRegionBoundary.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\TrustRegionBoundary.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\TrustRegionBoundary.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\TrustRegionBoundary.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/TrustRegionBoundary.lean:37:0: \u0027TrustRegionBoundary.admissible_full_step_has_boundary_minimizer\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n⚠ [3983/4012] Ran Campaign.TrustRegionBoundary:irArts\nwarning: Campaign\\TrustRegionBoundary.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\TrustRegionBoundary.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\TrustRegionBoundary.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\TrustRegionBoundary.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\TrustRegionBoundary.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [3984/4012] Built Campaign.AveragedReflection (12s)\nwarning: Campaign\\AveragedReflection.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\AveragedReflection.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\AveragedReflection.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\AveragedReflection.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\AveragedReflection.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/AveragedReflection.lean:36:0: \u0027AveragedReflection.nonexpansive_reflection_fails_firm_nonexpansiveness\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n⚠ [3985/4012] Ran Campaign.AveragedReflection:irArts\nwarning: Campaign\\AveragedReflection.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\AveragedReflection.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\AveragedReflection.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\AveragedReflection.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\AveragedReflection.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [3986/4012] Built Campaign.GradientStopping (12s)\nwarning: Campaign\\GradientStopping.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\GradientStopping.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\GradientStopping.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\GradientStopping.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\GradientStopping.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/GradientStopping.lean:39:0: \u0027GradientStopping.identity_column_initialization_stops_at_nonminimizer\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n⚠ [3987/4012] Ran Campaign.GradientStopping:irArts\nwarning: Campaign\\GradientStopping.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\GradientStopping.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\GradientStopping.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\GradientStopping.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\GradientStopping.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [3988/4012] Built Campaign.ControlledMetricExample (12s)\nwarning: Campaign\\ControlledMetricExample.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ControlledMetricExample.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ControlledMetricExample.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ControlledMetricExample.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ControlledMetricExample.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/ControlledMetricExample.lean:33:0: \u0027ControlledMetricExample.example_fails_codomain_and_contraction\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n⚠ [3989/4012] Ran Campaign.ControlledMetricExample:irArts\nwarning: Campaign\\ControlledMetricExample.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ControlledMetricExample.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ControlledMetricExample.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ControlledMetricExample.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ControlledMetricExample.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [3990/4012] Built Campaign.RepeatedStopping (13s)\nwarning: Campaign\\RepeatedStopping.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\RepeatedStopping.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\RepeatedStopping.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\RepeatedStopping.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\RepeatedStopping.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/RepeatedStopping.lean:47:0: \u0027RepeatedStopping.per_call_budget_undercharges_stopping_law\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/RepeatedStopping.lean:48:0: \u0027RepeatedStopping.admissible_constant_continue_has_no_output\u0027 does not depend on any axioms\n⚠ [3991/4012] Ran Campaign.RepeatedStopping:irArts\nwarning: Campaign\\RepeatedStopping.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\RepeatedStopping.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\RepeatedStopping.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\RepeatedStopping.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\RepeatedStopping.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [3992/4012] Built Campaign.CalibrationThresholds (13s)\nwarning: Campaign\\CalibrationThresholds.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CalibrationThresholds.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CalibrationThresholds.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CalibrationThresholds.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CalibrationThresholds.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/CalibrationThresholds.lean:64:0: \u0027CalibrationThresholds.finite_table_reverses_threshold_comparison\u0027 depends on axioms: [propext]\ninfo: Campaign/CalibrationThresholds.lean:65:0: \u0027CalibrationThresholds.one_observation_equality_has_no_real_solution\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Campaign/CalibrationThresholds.lean:70:0: \u0027CalibrationThresholds.prescribed_grid_winner_reverses_both_noisy_orderings\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n⚠ [3993/4012] Ran Campaign.CalibrationThresholds:irArts\nwarning: Campaign\\CalibrationThresholds.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CalibrationThresholds.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CalibrationThresholds.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CalibrationThresholds.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CalibrationThresholds.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [3994/4012] Built Campaign.CooperativeAverage (13s)\nwarning: Campaign\\CooperativeAverage.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CooperativeAverage.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CooperativeAverage.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CooperativeAverage.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CooperativeAverage.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/CooperativeAverage.lean:34:0: \u0027CooperativeAverage.equal_weight_update_exits_cooperative_interval\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n⚠ [3995/4012] Ran Campaign.CooperativeAverage:irArts\nwarning: Campaign\\CooperativeAverage.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CooperativeAverage.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CooperativeAverage.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CooperativeAverage.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CooperativeAverage.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [3996/4012] Built Campaign.CopulaInversion (13s)\nwarning: Campaign\\CopulaInversion.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CopulaInversion.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CopulaInversion.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CopulaInversion.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CopulaInversion.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/CopulaInversion.lean:56:0: \u0027CopulaInversion.cdf_monotone\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/CopulaInversion.lean:57:0: \u0027CopulaInversion.discrete_marginal_breaks_copula_inversion\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [3997/4012] Ran Campaign.CopulaInversion:irArts\nwarning: Campaign\\CopulaInversion.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CopulaInversion.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CopulaInversion.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CopulaInversion.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CopulaInversion.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [3998/4012] Built Campaign.OneBasedIndexing (13s)\nwarning: Campaign\\OneBasedIndexing.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\OneBasedIndexing.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\OneBasedIndexing.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\OneBasedIndexing.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\OneBasedIndexing.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/OneBasedIndexing.lean:26:0: \u0027OneBasedIndexing.printed_branch_is_not_total\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [3999/4012] Ran Campaign.OneBasedIndexing:irArts\nwarning: Campaign\\OneBasedIndexing.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\OneBasedIndexing.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\OneBasedIndexing.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\OneBasedIndexing.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\OneBasedIndexing.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [4000/4012] Built Campaign.SatisficingPaths (13s)\nwarning: Campaign\\SatisficingPaths.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\SatisficingPaths.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\SatisficingPaths.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\SatisficingPaths.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\SatisficingPaths.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/SatisficingPaths.lean:62:0: \u0027SatisficingPaths.two_player_game_needs_three_profiles\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [4001/4012] Ran Campaign.SatisficingPaths:irArts\nwarning: Campaign\\SatisficingPaths.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\SatisficingPaths.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\SatisficingPaths.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\SatisficingPaths.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\SatisficingPaths.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [4002/4012] Built Campaign.PrefixMaximum (13s)\nwarning: Campaign\\PrefixMaximum.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PrefixMaximum.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PrefixMaximum.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PrefixMaximum.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PrefixMaximum.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/PrefixMaximum.lean:67:0: \u0027PrefixMaximum.positive_orbit\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/PrefixMaximum.lean:68:0: \u0027PrefixMaximum.scalar_prefix_violates_loss_bound\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [4003/4012] Ran Campaign.PrefixMaximum:irArts\nwarning: Campaign\\PrefixMaximum.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PrefixMaximum.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PrefixMaximum.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PrefixMaximum.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PrefixMaximum.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [4004/4012] Built Campaign.EquilibriumRoot (15s)\nwarning: Campaign\\EquilibriumRoot.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\EquilibriumRoot.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\EquilibriumRoot.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\EquilibriumRoot.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\EquilibriumRoot.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/EquilibriumRoot.lean:33:0: \u0027EquilibriumRoot.printed_roots_fail_equilibrium_balance\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [4005/4012] Ran Campaign.EquilibriumRoot:irArts\nwarning: Campaign\\EquilibriumRoot.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\EquilibriumRoot.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\EquilibriumRoot.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\EquilibriumRoot.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\EquilibriumRoot.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [4006/4012] Built Campaign.RoutePotential (15s)\nwarning: Campaign\\RoutePotential.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\RoutePotential.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\RoutePotential.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\RoutePotential.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\RoutePotential.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/RoutePotential.lean:53:0: \u0027RoutePotential.unilateral_change_disagrees_with_printed_potential\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n⚠ [4007/4012] Ran Campaign.RoutePotential:irArts\nwarning: Campaign\\RoutePotential.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\RoutePotential.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\RoutePotential.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\RoutePotential.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\RoutePotential.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [4008/4012] Built Campaign.DirectedLimits (7.5s)\nwarning: Campaign\\DirectedLimits.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\DirectedLimits.lean: imports `Mathlib.Analysis.SpecificLimits.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\DirectedLimits.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\DirectedLimits.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/DirectedLimits.lean:109:0: \u0027DirectedLimits.arc_nonnegative\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/DirectedLimits.lean:110:0: \u0027DirectedLimits.arc_of_not_short\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/DirectedLimits.lean:111:0: \u0027DirectedLimits.arc_positive\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/DirectedLimits.lean:112:0: \u0027DirectedLimits.arc_at_most_one\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/DirectedLimits.lean:113:0: \u0027DirectedLimits.triangle\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/DirectedLimits.lean:114:0: \u0027DirectedLimits.admissible\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/DirectedLimits.lean:115:0: \u0027DirectedLimits.both_limits_and_not_cauchy\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [4009/4012] Ran Campaign.DirectedLimits:irArts\nwarning: Campaign\\DirectedLimits.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\DirectedLimits.lean: imports `Mathlib.Analysis.SpecificLimits.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\DirectedLimits.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\DirectedLimits.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n✔ [4010/4012] Built Campaign (6.1s)\nBuild completed successfully (4012 jobs)."
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/AveragedReflection.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  8.771,
+                       "output":  "\u0027AveragedReflection.nonexpansive_reflection_fails_firm_nonexpansiveness\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/BoundaryEquilibrium.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  8.001,
+                       "output":  "\u0027BoundaryEquilibrium.full_nonnegative_domain_contains_a_distinct_stationary_state\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/CalibrationThresholds.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  8.254,
+                       "output":  "\u0027CalibrationThresholds.finite_table_reverses_threshold_comparison\u0027 depends on axioms: [propext]\n\u0027CalibrationThresholds.one_observation_equality_has_no_real_solution\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\u0027CalibrationThresholds.prescribed_grid_winner_reverses_both_noisy_orderings\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/ControlledMetricExample.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  8.345,
+                       "output":  "\u0027ControlledMetricExample.example_fails_codomain_and_contraction\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/CooperativeAverage.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  8.273,
+                       "output":  "\u0027CooperativeAverage.equal_weight_update_exits_cooperative_interval\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/CopulaInversion.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  9.13,
+                       "output":  "\u0027CopulaInversion.cdf_monotone\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027CopulaInversion.discrete_marginal_breaks_copula_inversion\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/DirectedLimits.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  8.68,
+                       "output":  "\u0027DirectedLimits.arc_nonnegative\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027DirectedLimits.arc_of_not_short\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027DirectedLimits.arc_positive\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027DirectedLimits.arc_at_most_one\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027DirectedLimits.triangle\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027DirectedLimits.admissible\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027DirectedLimits.both_limits_and_not_cauchy\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/EquilibriumRoot.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  8.916,
+                       "output":  "\u0027EquilibriumRoot.printed_roots_fail_equilibrium_balance\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/GradientStopping.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  10.465,
+                       "output":  "\u0027GradientStopping.identity_column_initialization_stops_at_nonminimizer\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/OneBasedIndexing.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  8.718,
+                       "output":  "\u0027OneBasedIndexing.printed_branch_is_not_total\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/Pilot.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  8.301,
+                       "output":  "\u0027AsStatedLeanPilot.log_tail_iff\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027AsStatedLeanPilot.theorem_3_11_ball_family_is_topology\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027AsStatedLeanPilot.add_is_BAction\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027AsStatedLeanPilot.log_is_controlFunction\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/PrefixMaximum.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  8.811,
+                       "output":  "\u0027PrefixMaximum.positive_orbit\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027PrefixMaximum.scalar_prefix_violates_loss_bound\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/RepeatedStopping.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  8.414,
+                       "output":  "\u0027RepeatedStopping.per_call_budget_undercharges_stopping_law\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027RepeatedStopping.admissible_constant_continue_has_no_output\u0027 does not depend on any axioms"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/RoutePotential.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  10.089,
+                       "output":  "\u0027RoutePotential.unilateral_change_disagrees_with_printed_potential\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/SatisficingPaths.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  8.617,
+                       "output":  "\u0027SatisficingPaths.two_player_game_needs_three_profiles\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/TrustRegionBoundary.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  8.498,
+                       "output":  "\u0027TrustRegionBoundary.admissible_full_step_has_boundary_minimizer\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  7.78,
+                       "output":  ""
+                   }
+               ],
+    "axiom_lines":  [
+                        "\u0027AveragedReflection.nonexpansive_reflection_fails_firm_nonexpansiveness\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027BoundaryEquilibrium.full_nonnegative_domain_contains_a_distinct_stationary_state\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027CalibrationThresholds.finite_table_reverses_threshold_comparison\u0027 depends on axioms: [propext]",
+                        "\u0027CalibrationThresholds.one_observation_equality_has_no_real_solution\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027CalibrationThresholds.prescribed_grid_winner_reverses_both_noisy_orderings\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ControlledMetricExample.example_fails_codomain_and_contraction\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027CooperativeAverage.equal_weight_update_exits_cooperative_interval\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027CopulaInversion.cdf_monotone\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027CopulaInversion.discrete_marginal_breaks_copula_inversion\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027DirectedLimits.arc_nonnegative\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027DirectedLimits.arc_of_not_short\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027DirectedLimits.arc_positive\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027DirectedLimits.arc_at_most_one\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027DirectedLimits.triangle\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027DirectedLimits.admissible\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027DirectedLimits.both_limits_and_not_cauchy\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027EquilibriumRoot.printed_roots_fail_equilibrium_balance\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027GradientStopping.identity_column_initialization_stops_at_nonminimizer\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027OneBasedIndexing.printed_branch_is_not_total\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027AsStatedLeanPilot.log_tail_iff\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027AsStatedLeanPilot.theorem_3_11_ball_family_is_topology\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027AsStatedLeanPilot.add_is_BAction\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027AsStatedLeanPilot.log_is_controlFunction\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027PrefixMaximum.positive_orbit\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027PrefixMaximum.scalar_prefix_violates_loss_bound\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027RepeatedStopping.per_call_budget_undercharges_stopping_law\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027RepeatedStopping.admissible_constant_continue_has_no_output\u0027 does not depend on any axioms",
+                        "\u0027RoutePotential.unilateral_change_disagrees_with_printed_potential\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027SatisficingPaths.two_player_game_needs_three_profiles\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027TrustRegionBoundary.admissible_full_step_has_boundary_minimizer\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                    ],
+    "lean_version":  "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "lake_version":  "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+    "elapsed_seconds":  181.574,
+    "finished_utc":  "2026-12-07T21:54:47.7458897Z"
+}

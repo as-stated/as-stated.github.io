@@ -1,0 +1,457 @@
+{
+  "public_id": "TA-2026-032",
+  "version": "1.2",
+  "schema": 3,
+  "released": "2026-12-08",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Generalized theta-parametric metric spaces: fixed point theorems and application to fractional economic growth model via fractional differential approach",
+  "headline": "Open findings: the printed axioms admit a non-Hausdorff topology and a convergent non-Cauchy sequence with two limits.",
+  "work": {
+    "authors": [
+      "Abhishikta Das",
+      "Hemanta Kalita",
+      "Mohammad Sajid",
+      "T. Bag"
+    ],
+    "title": "Generalized theta-parametric metric spaces: fixed point theorems and application to fractional economic growth model via fractional differential approach",
+    "venue": "Journal of Inequalities and Applications",
+    "year": 2025,
+    "volume": "2025",
+    "pages": "112",
+    "doi": "10.1186/s13660-025-03374-8"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3.13: Hausdorffness of the induced topology",
+      "kind": "theorem",
+      "role": "main",
+      "page": "Definition 3.1, p. 7; Definition 3.10, p. 12; Theorems 3.11 and 3.13, p. 13",
+      "gist": "Theorem 3.13 asserts that the topology induced by the printed generalized theta-parametric metric axioms is Hausdorff.",
+      "statement": "Theorem 3.13 asserts that the topology induced by the printed generalized theta-parametric metric axioms is Hausdorff.",
+      "conditions": [
+        "Definition 3.1 does not assume symmetry.",
+        "The axioms permit P_theta(x,y,p)=d(x,y), theta(u,v)=u+v, f(t)=log(t), alpha=0 when d is a positive directed triangle function."
+      ],
+      "quantifiers": "The Hausdorff conclusion is asserted for every space satisfying the printed axioms.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "A directed triangle construction satisfying the printed axioms yields a non-Hausdorff induced topology.",
+        "witness": "Let X={a,b,z_n:n>=1}; set d(a,z_n)=d(b,z_n)=1/n and every other ordered pair of distinct points to 1, with d(x,x)=0. Set P_theta(x,y,p)=d(x,y), theta(u,v)=u+v, f(t)=log(t), alpha=0.",
+        "argument": "The directed distance satisfies the triangle inequality and the construction meets the printed axioms. Every pair of neighborhoods of a and b shares z_n for sufficiently large n, so a and b have no disjoint neighborhoods. This contradicts Theorem 3.13’s Hausdorff conclusion.",
+        "not_claimed": [
+          "Symmetry alone does not repair the topology claim; the note gives a separate symmetric example.",
+          "Later fixed-point results and the fractional-growth application are not assessed."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Add and prove sufficient axioms for Hausdorffness; symmetry alone does not repair the claim. No general repair is established."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Definition 3.1, p. 7; Definition 3.10, p. 12; Theorems 3.11 and 3.13, p. 13",
+        "detail": "The locked publisher Version of Record was checked visually at the cited passages, including the statement, definitions, assumptions and decisive steps."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-04",
+          "session": "informed",
+          "detail": "A separate GPT-6.2 Sol review at Medium effort and an independent informed mathematical check confirmed this scoped finding against the locked publisher Version of Record. No human verification is claimed."
+        }
+      ],
+      "novelty": "Publisher correction/erratum notices and Crossref update-to/relation records were checked on 4 December 2026; none was found. Bounded exact-title and issue-specific searches found no separate prior refutation; a third-party review comment about balls not being open does not report these counterexamples. Private or unindexed reports are not excluded."
+    },
+    {
+      "id": "c2",
+      "label": "Proposition 3.19: uniqueness of limits and convergent sequences are Cauchy",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "Definition 3.1, p. 7; Definition 3.17 and Proposition 3.19, pp. 15-16",
+      "gist": "Proposition 3.19 asserts uniqueness of limits and that every convergent sequence is Cauchy.",
+      "statement": "Proposition 3.19 asserts uniqueness of limits and that every convergent sequence is Cauchy.",
+      "conditions": [
+        "Definition 3.1 does not assume symmetry.",
+        "The directed construction uses P_theta(x,y,p)=d(x,y), theta(u,v)=u+v, f(t)=log(t), alpha=0."
+      ],
+      "quantifiers": "Every convergent sequence is asserted to have a unique limit and to be Cauchy.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "summary": "Under the same printed axioms a sequence can have two distinct limits and fail to be Cauchy.",
+        "witness": "Reverse the short arrows: set d(z_n,a)=d(z_n,b)=1/n and every other ordered pair of distinct points to 1, with d(x,x)=0. Use P_theta=d, theta(u,v)=u+v, f(t)=log(t), alpha=0.",
+        "argument": "For every p>0, P_theta(z_n,a,p)=P_theta(z_n,b,p)=1/n, so z_n converges to both a and b. For n!=m, P_theta(z_n,z_m,p)=1, so the sequence is not Cauchy. This refutes both conclusions of Proposition 3.19.",
+        "not_claimed": [
+          "Theorem 3.13 and both conclusions of Proposition 3.19 are assessed separately.",
+          "Later fixed-point results and the fractional-growth application are not assessed."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Add and prove sufficient axioms for Hausdorffness; symmetry alone does not repair the claim. No general repair is established."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Definition 3.1, p. 7; Definition 3.17 and Proposition 3.19, pp. 15-16",
+        "detail": "The locked publisher Version of Record was checked visually at the cited passages, including the statement, definitions, assumptions and decisive steps."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-04",
+          "session": "informed",
+          "detail": "A separate GPT-6.2 Sol review at Medium effort and an independent informed mathematical check confirmed this scoped finding against the locked publisher Version of Record. No human verification is claimed."
+        }
+      ],
+      "novelty": "Publisher correction/erratum notices and Crossref update-to/relation records were checked on 4 December 2026; none was found. Bounded exact-title and issue-specific searches found no separate prior refutation; a third-party review comment about balls not being open does not report these counterexamples. Private or unindexed reports are not excluded."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-04",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "9c7a08db4ba4e4b3a46557a3618b9ea91ba4aca679c2c74cc37b96d05f9b1af2",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/theta-parametric-topology-sequences/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-05",
+      "type": "audit",
+      "label": "A separate GPT-6.2 Sol review at Medium effort rechecked the source, witness and stated scope."
+    },
+    {
+      "date": "2026-12-04",
+      "type": "source",
+      "label": "The publisher Version of Record was checked at the cited locations."
+    },
+    {
+      "date": "2026-12-05",
+      "type": "release",
+      "label": "Initial Open finding; no author or human confirmation claimed."
+    },
+    {
+      "date": "2026-12-05",
+      "type": "formal_verification",
+      "label": "Added optional machine-checked Lean formalizations of encoded statements; this separate layer does not change finding status or author position."
+    },
+    {
+      "date": "2026-12-08",
+      "type": "audit",
+      "label": "The linked Lean source passed the pinned build and strict proof checks."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-05",
+      "change": "Initial Open finding with the scoped technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-05",
+      "change": "Added optional, hash-bound Lean formalization and reproduction files. Claim text, evidence, finding status, author position, and source scope are unchanged."
+    },
+    {
+      "version": "1.2",
+      "date": "2026-12-08",
+      "change": "Added Lean verification evidence for the checked mathematical statement."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI systems assisted with discovery, mathematical analysis and a separate GPT-6.2 Sol review at Medium effort. No human or author verification is claimed."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "Theorem 3.13: symmetric two-point counterexample",
+      "statement": "The induced topology uses all positive q; its q=1 balls force every nonempty open set to be the whole space, so it is not Hausdorff.",
+      "fidelity": "The Lean witness is symmetric and differs from the public note’s displayed infinite directed witness. Only claim c1 is checked; claim c2 and Proposition 3.19 are unchecked.",
+      "source": {
+        "path": "lean-verification/2026-12-05/FirstWave/LeanVerification.lean",
+        "sha256": "56404939bf9a51d5176dbb093df206fef02e2813424305de32c156676a6825f8"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-05/README.md",
+          "sha256": "cfec6ede8b4a19043b759f69a33900338b95054d80259908c66c9b4169f0a181"
+        },
+        {
+          "path": "lean-verification/2026-12-05/reproduce.ps1",
+          "sha256": "af753278ec38cedb34faae2d4f3f665bbcd40a7e921ab80bfa0401e332526116"
+        },
+        {
+          "path": "lean-verification/2026-12-05/VerificationResults.json",
+          "sha256": "37a3794fc7074b0b2dcee9fd2e4b5ee36938eaefae9ab3909e559431118ab021"
+        },
+        {
+          "path": "lean-verification/2026-12-05/lean-verification-2026-12-05.zip",
+          "sha256": "60f118d4d9a22189b9bf608cecc3a6faa83fe3f19f93c0876b78a9947ec655cd"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave.lean",
+          "sha256": "d9d055584be1164a08752f27f6e12885c6c85f8289571bd550d0082fa7f00d4f"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W55ConvexMINLP.lean",
+          "sha256": "2eedf2cbd04527afc9bf1fc060e7b0450f29a726e1eb3e78b8be5bebbf5a5da4"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W57Fairness.lean",
+          "sha256": "1f9582cbabd1a02e765415403cf74b41ec0c6f177ab7a2f434f4238c1310d0bc"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W58Variance.lean",
+          "sha256": "b05ce589fff6b055340649e1c8105858fa65aeedb7012238fceeccadca379887"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W62RapidGradient.lean",
+          "sha256": "d6793c78e1f48c5840f80b8919808c20d7870c5d960c27590f91ee28524a72cf"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W68Transportation.lean",
+          "sha256": "7758fa6aee623d0c738ab20321b24685edc5421a1f2cc55ec2b209b99eb3b0fe"
+        },
+        {
+          "path": "lean-verification/2026-12-05/FirstWave/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-05/FirstWave/lakefile.lean",
+          "sha256": "51f6784a88e26f11b551d088b56fd8232bb8410898524003d289f1b2f33552aa"
+        },
+        {
+          "path": "lean-verification/2026-12-05/FirstWave/lake-manifest.json",
+          "sha256": "56a69a22bdab59105c2a100a8ad49a29bb4c1d6ee3f138fed93fe82cd804259a"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/lakefile.lean",
+          "sha256": "564f8fa93bc979ce126488a1681004033dc69cec89ce38087d723bf907723672"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/lake-manifest.json",
+          "sha256": "498159b48308635e92fba04ca06019d94a7bce66741b5baf538194ebee14d0cd"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "claim_id": null,
+      "role": "supplementary_theorem",
+      "label": "Theorem 3.11: ball-open sets form a topology",
+      "statement": "For arbitrary real-valued P, the family of sets U satisfying ∀x∈U, ∀q>0, ∃r>0, B(x,r,q)⊆U forms a topology.",
+      "fidelity": "This is the generic topology construction for all positive q, supplementary to claim c1 and separate from the case counterexample.",
+      "source": {
+        "path": "lean-verification/2026-12-05/FirstWave/LeanVerification.lean",
+        "sha256": "56404939bf9a51d5176dbb093df206fef02e2813424305de32c156676a6825f8"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-05/README.md",
+          "sha256": "cfec6ede8b4a19043b759f69a33900338b95054d80259908c66c9b4169f0a181"
+        },
+        {
+          "path": "lean-verification/2026-12-05/reproduce.ps1",
+          "sha256": "af753278ec38cedb34faae2d4f3f665bbcd40a7e921ab80bfa0401e332526116"
+        },
+        {
+          "path": "lean-verification/2026-12-05/VerificationResults.json",
+          "sha256": "37a3794fc7074b0b2dcee9fd2e4b5ee36938eaefae9ab3909e559431118ab021"
+        },
+        {
+          "path": "lean-verification/2026-12-05/lean-verification-2026-12-05.zip",
+          "sha256": "60f118d4d9a22189b9bf608cecc3a6faa83fe3f19f93c0876b78a9947ec655cd"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave.lean",
+          "sha256": "d9d055584be1164a08752f27f6e12885c6c85f8289571bd550d0082fa7f00d4f"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W55ConvexMINLP.lean",
+          "sha256": "2eedf2cbd04527afc9bf1fc060e7b0450f29a726e1eb3e78b8be5bebbf5a5da4"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W57Fairness.lean",
+          "sha256": "1f9582cbabd1a02e765415403cf74b41ec0c6f177ab7a2f434f4238c1310d0bc"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W58Variance.lean",
+          "sha256": "b05ce589fff6b055340649e1c8105858fa65aeedb7012238fceeccadca379887"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W62RapidGradient.lean",
+          "sha256": "d6793c78e1f48c5840f80b8919808c20d7870c5d960c27590f91ee28524a72cf"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/SecondWave/W68Transportation.lean",
+          "sha256": "7758fa6aee623d0c738ab20321b24685edc5421a1f2cc55ec2b209b99eb3b0fe"
+        },
+        {
+          "path": "lean-verification/2026-12-05/FirstWave/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-05/FirstWave/lakefile.lean",
+          "sha256": "51f6784a88e26f11b551d088b56fd8232bb8410898524003d289f1b2f33552aa"
+        },
+        {
+          "path": "lean-verification/2026-12-05/FirstWave/lake-manifest.json",
+          "sha256": "56a69a22bdab59105c2a100a8ad49a29bb4c1d6ee3f138fed93fe82cd804259a"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/lakefile.lean",
+          "sha256": "564f8fa93bc979ce126488a1681004033dc69cec89ce38087d723bf907723672"
+        },
+        {
+          "path": "lean-verification/2026-12-05/SecondWave/lake-manifest.json",
+          "sha256": "498159b48308635e92fba04ca06019d94a7bce66741b5baf538194ebee14d0cd"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "claim_id": "c2",
+      "role": "counterexample",
+      "label": "A convergent sequence can have two limits and fail to be Cauchy",
+      "statement": "The directed distance satisfies the printed axioms. One sequence converges to two distinct points and is not Cauchy in the printed sense.",
+      "fidelity": "The parameter-independent distance uses short arcs from sequence points to the two limits. The proof uses the source’s order of arguments.",
+      "source": {
+        "path": "lean-verification/2026-12-08/Campaign/DirectedLimits.lean",
+        "sha256": "382c419612290cc853e9cae10ca3e3124f3589c5b69e699b30c7d2e3ed48bf27"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-08/Campaign/AveragedReflection.lean",
+          "sha256": "40193e8b1ab38f6db8841f3fab3a1be7f90d2476b9b98bfdc18221e222946734"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/BoundaryEquilibrium.lean",
+          "sha256": "4b8629a4803e3ccb9c7319f376ceb927785258660f0d3b4ad3e7d3688f2156b2"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/CalibrationThresholds.lean",
+          "sha256": "740b907ec53dd1aa5fa4a51c8f99b651aca70d8dcb9b924c44b59bbb8976fb79"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/ControlledMetricExample.lean",
+          "sha256": "e8cce30ee3da0ba86c9bab24f5dff9ba106ab70d8de08732d54314e1be5fc57c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/CooperativeAverage.lean",
+          "sha256": "74f609567927a07ef5d84bc617918a3a7ebfafd3e4c9d4072539e1c24d756063"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/CopulaInversion.lean",
+          "sha256": "d27ab85f8cc9fca10380154119e7860605ba05aae2abfed9c7e66df41e2bf271"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/EquilibriumRoot.lean",
+          "sha256": "39285e4a8a9ebba215328d71552baed1817e4f9e8d8ae0ddb47de86312ee4e3c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/GradientStopping.lean",
+          "sha256": "5f912a889005c851d2f7676ac6161b4f7e030d669a04e7f51b509931c2b4e508"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/OneBasedIndexing.lean",
+          "sha256": "9eb7b25ea701f72f15e35df6615167f72a9fcc9b2fb37d7c997f8a7de0ce9527"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/Pilot.lean",
+          "sha256": "e53d76fde14512ab915c26bccf7c4b3ac774aa68314b3bd125555478368edb8e"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/PrefixMaximum.lean",
+          "sha256": "29869efdd78b3a78465179e603b065573ea73be68db8edf20cc26249ce25934e"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/RepeatedStopping.lean",
+          "sha256": "c68f5ab66e8f1f2f03491233bd3b1fa1f32e4d4e4d9e97bcd98747b9670a06f8"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/RoutePotential.lean",
+          "sha256": "25b9eee12abb1d1e4eead2da312dcd0311e75bf3507956b48a91dd525ffea094"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/SatisficingPaths.lean",
+          "sha256": "1a516ea3983b75e1e440e9b145a6a2d1e8e43069fe4b38235023c450dcb83919"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/TrustRegionBoundary.lean",
+          "sha256": "7eacdba35614a31302188ab4dce7542ae9c81f486ab86767bd643e356592e727"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign.lean",
+          "sha256": "95dc8547470813aff255deea2694c3d35f04068e9433a9244e6b6a1f94bd58c0"
+        },
+        {
+          "path": "lean-verification/2026-12-08/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-08/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-08/lean-verification-2026-12-08.zip",
+          "sha256": "1680ce50316ab6691e337645e53daa5a258c8b4d9768d91415fc62832a6ec37e"
+        },
+        {
+          "path": "lean-verification/2026-12-08/README.md",
+          "sha256": "1c9e138ee8c4eee533fd4fe0f588f2436ede81f86dc336f591649ca705f8bf65"
+        },
+        {
+          "path": "lean-verification/2026-12-08/reproduce.ps1",
+          "sha256": "0a999c6cd99d0b1442c639a7d88a18683a82df8c9167a6b905502e1ef7590995"
+        },
+        {
+          "path": "lean-verification/2026-12-08/VerificationResults.json",
+          "sha256": "9be3c2d5601c837519f711f94647021ea6c6ff51165791f8bf51b73a5c5f95cc"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-08"
+    }
+  ]
+}

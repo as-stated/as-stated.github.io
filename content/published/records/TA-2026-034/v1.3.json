@@ -1,0 +1,328 @@
+{
+  "public_id": "TA-2026-034",
+  "version": "1.3",
+  "schema": 3,
+  "released": "2026-12-08",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "On solving phase retrieval problems via neural networks: a unified framework with provable guarantees",
+  "headline": "Open findings: under the allowed noisy model, Theorem 4.2's zero-error bound fails; Lemma 4.1's firmness claim also fails when the averaging weight exceeds one half.",
+  "work": {
+    "authors": [
+      "Yang Liu"
+    ],
+    "title": "On solving phase retrieval problems via neural networks: a unified framework with provable guarantees",
+    "venue": "Journal on Advances in Signal Processing",
+    "year": 2026,
+    "volume": null,
+    "pages": "15",
+    "doi": "10.1186/s13634-025-01278-9",
+    "source_url": "https://link.springer.com/article/10.1186/s13634-025-01278-9"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 4.2: convergence rate to the ground truth",
+      "kind": "theorem",
+      "role": "main",
+      "page": "8; proof of Eq. (4.7), 9",
+      "gist": "Under its printed local regularity, noisy-measurement, proximal-map and layer-step assumptions, Theorem 4.2 claims a geometric error bound to the ground truth.",
+      "statement": "Under its printed local regularity, noisy-measurement, proximal-map and layer-step assumptions, Theorem 4.2 claims a geometric error bound to the ground truth.",
+      "conditions": [
+        "The measurement model permits a nonzero residual at the ground truth.",
+        "The local smoothness and strong-convexity conditions hold.",
+        "Each convex proximal layer contracts distance to the ground truth by the stated factor.",
+        "The displayed rate condition gives \\(\\gamma<1\\)."
+      ],
+      "quantifiers": "For every model and layer sequence satisfying the printed assumptions, the bound is asserted at every iterate from the allowed initialization.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "The exact noisy orbit stays in the local ball and contradicts the zero-initial-error bound.",
+        "witness": "Take the one-measurement model \\(A=1\\), \\(x^*=1\\), \\(\\eta=-1/10\\), \\(b=9/10\\), step \\(\\alpha=1/2\\), and proximal map \\(P(v)=(v+1)/2\\). From \\(z^{(0)}=1\\), the exact orbit is \\(z^{(k)}=29/30+(1/30)4^{-k}\\). Thus \\(z^{(1)}=39/40\\ne x^*\\), although the claimed bound has zero right side.",
+        "argument": "On \\(B(1,1/20)\\), \\(f(z)=\\frac{1}{2}(|z|-9/10)^2\\) has radial Hessian eigenvalue \\(1\\) and tangential eigenvalue \\(1-(9/10)/|z|\\ge1/19>1/20\\), so \\(L=1\\) and \\(\\mu=1/20\\) are valid. The affine map \\(P\\) is a convex proximal map and contracts distance to \\(x^*\\) by \\(1/2\\). The printed rate is \\(\\gamma=\\sqrt{6/5}/2<1\\). The recurrence follows from the printed gradient step and layer. Every iterate stays in the local ball. Equation (4.7) omits the nonzero target gradient, which is \\(1/10\\) here.",
+        "not_claimed": [
+          "The reported experiments and trained-network behavior are not assessed.",
+          "The witness uses the paper's permitted noisy model; no conclusion is claimed for a noiseless or phase-fixed reformulation."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Retain the target-gradient forcing term and state a geometric transient to a noise floor under a uniform contraction and invariant local region. Exact convergence requires a common fixed point of the full layer maps or exact stationarity at the phase-fixed target."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "8; proof of Eq. (4.7), 9",
+        "detail": "The publisher Version-of-Record page and publisher-hosted PDF text view (or PMC Version of Record) were checked at the cited passages. The source PDF binary was not retained locally because direct retrieval returned an institutional access/identity page; supplementary files were not separately reviewed."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-06",
+          "session": "informed",
+          "detail": "A separate GPT-6.2 Sol review at High effort rechecked the exact witness, assumptions, argument, repair and scope against the locked publisher Version of Record. This is AI review; no human verification is claimed."
+        }
+      ],
+      "novelty": "As of 6 December 2026, bounded publisher, DOI/title, Crossref and Scite searches found no correction notice or separate public report of these exact counterexamples. Private or unindexed reports are not excluded."
+    },
+    {
+      "id": "c2",
+      "label": "Lemma 4.1: the averaged operator is firmly non-expansive",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "7",
+      "gist": "For \\(P=(1-\\rho)I+\\rho N\\) with non-expansive \\(N\\), Lemma 4.1 claims firm non-expansiveness for the full stated \\(\\rho\\) range.",
+      "statement": "For \\(P=(1-\\rho)I+\\rho N\\) with non-expansive \\(N\\), Lemma 4.1 claims firm non-expansiveness for the full stated \\(\\rho\\) range.",
+      "conditions": [
+        "\\(N\\) is non-expansive.",
+        "The stated interval is \\(0<\\rho<1\\)."
+      ],
+      "quantifiers": "The implication is asserted for every such \\(N\\) and every parameter in the stated interval.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "summary": "The firm inequality fails exactly; the universal implication needs \\(\\rho\\le1/2\\) or a separate firmness assumption.",
+        "witness": "Let \\(N=-I\\) and \\(\\rho=3/4\\), so \\(P=(1-\\rho)I+\\rho N=-I/2\\). For \\(\\mathcal M=\\{0\\}\\), \\(P\\) halves distance to \\(\\mathcal M\\). At \\(u=1\\) and \\(v=0\\), the firm inequality would require \\(1/4\\le-1/2\\).",
+        "argument": "\\(N\\) is non-expansive, \\(\\rho\\) lies in the stated interval \\((0,1)\\), and the distance-to-manifold contraction premise holds. Yet \\(|P(u)-P(v)|^2=1/4\\) while \\(\\langle P(u)-P(v),u-v\\rangle=-1/2\\), contradicting firm non-expansiveness.",
+        "not_claimed": [
+          "The witness does not show that any particular trained denoiser fails firm non-expansiveness.",
+          "Other projection and proximal properties are not assessed."
+        ],
+        "repair": "repair_checked",
+        "repair_note": "For this averaged representation, \\(\\rho\\le1/2\\) makes \\(2P-I\\) non-expansive and yields firmness. Alternatively, state firmness as a separate hypothesis. The witness does not establish a failure of any particular trained denoiser."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "7",
+        "detail": "The publisher Version-of-Record page and publisher-hosted PDF text view (or PMC Version of Record) were checked at the cited passages. The source PDF binary was not retained locally because direct retrieval returned an institutional access/identity page; supplementary files were not separately reviewed."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-06",
+          "session": "informed",
+          "detail": "A separate GPT-6.2 Sol review at High effort rechecked the exact witness, assumptions, argument, repair and scope against the locked publisher Version of Record. This is AI review; no human verification is claimed."
+        }
+      ],
+      "novelty": "As of 6 December 2026, bounded publisher, DOI/title, Crossref and Scite searches found no correction notice or separate public report of these exact counterexamples. Private or unindexed reports are not excluded."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-06",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "62d19402ad8afec3f0aaf9de3ffa449f7f2e7ca4c0f9a058917a8e2d99fdcef2",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/phase-retrieval-rate-and-firmness/v1.0.pdf"
+    },
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.1",
+      "pages": 1,
+      "sha256": "b1b64fcce450626eff8e57f4b84589581dd803b0ab0313c6ad584aa3cdda3eff",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/phase-retrieval-rate-and-firmness/v1.1.pdf"
+    },
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.2",
+      "pages": 1,
+      "sha256": "13caca9fb60101c6aa1d4f27df1b84203e5c26b0a2a02d7a9e8339ccb14e7497",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/phase-retrieval-rate-and-firmness/v1.2.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-06",
+      "type": "source",
+      "label": "Publisher Version of Record checked at the cited text passages; local PDF and supplementary-material limits are stated in the source check."
+    },
+    {
+      "date": "2026-12-06",
+      "type": "audit",
+      "label": "Exact witnesses and stated assumptions were reproduced and checked."
+    },
+    {
+      "date": "2026-12-06",
+      "type": "audit",
+      "label": "Separate GPT-6.2 Sol review at High effort rechecked the mathematical findings and scope."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open findings; no author or human verification is claimed."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Editorially revised technical note issued as v1.1; findings, status and scope are unchanged."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Editorial and scientific-fidelity corrections issued in technical note v1.2; finding, claim text, status and scope are unchanged."
+    },
+    {
+      "date": "2026-12-08",
+      "type": "audit",
+      "label": "The linked Lean source passed the pinned build and strict proof checks."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open findings with the scoped technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-07",
+      "change": "Editorial revision of the technical note; findings, claim text, status and scope are unchanged."
+    },
+    {
+      "version": "1.2",
+      "date": "2026-12-07",
+      "change": "Corrected the technical note after independent editorial review; findings, claims, scientific status, scope and collective authorship are unchanged. Earlier published editions remain preserved."
+    },
+    {
+      "version": "1.3",
+      "date": "2026-12-08",
+      "change": "Added Lean verification evidence for the checked mathematical statement."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI systems assisted with the discovery, mathematical analysis and exact reproduction. A separate GPT-6.2 Sol review at High effort checked the witnesses and scope. The findings remain Open and unconfirmed; no author or human verification is claimed."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c2",
+      "role": "counterexample",
+      "label": "An averaged reflection need not be firmly nonexpansive",
+      "statement": "The reflection is nonexpansive. Its average at weight 3/4 halves the distance to zero and violates the firm nonexpansiveness inequality.",
+      "fidelity": "The real-line witness embeds in the complex signal space by reflection. The scope is the averaged-operator assertion.",
+      "source": {
+        "path": "lean-verification/2026-12-08/Campaign/AveragedReflection.lean",
+        "sha256": "40193e8b1ab38f6db8841f3fab3a1be7f90d2476b9b98bfdc18221e222946734"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-08/Campaign/BoundaryEquilibrium.lean",
+          "sha256": "4b8629a4803e3ccb9c7319f376ceb927785258660f0d3b4ad3e7d3688f2156b2"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/CalibrationThresholds.lean",
+          "sha256": "740b907ec53dd1aa5fa4a51c8f99b651aca70d8dcb9b924c44b59bbb8976fb79"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/ControlledMetricExample.lean",
+          "sha256": "e8cce30ee3da0ba86c9bab24f5dff9ba106ab70d8de08732d54314e1be5fc57c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/CooperativeAverage.lean",
+          "sha256": "74f609567927a07ef5d84bc617918a3a7ebfafd3e4c9d4072539e1c24d756063"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/CopulaInversion.lean",
+          "sha256": "d27ab85f8cc9fca10380154119e7860605ba05aae2abfed9c7e66df41e2bf271"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/DirectedLimits.lean",
+          "sha256": "382c419612290cc853e9cae10ca3e3124f3589c5b69e699b30c7d2e3ed48bf27"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/EquilibriumRoot.lean",
+          "sha256": "39285e4a8a9ebba215328d71552baed1817e4f9e8d8ae0ddb47de86312ee4e3c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/GradientStopping.lean",
+          "sha256": "5f912a889005c851d2f7676ac6161b4f7e030d669a04e7f51b509931c2b4e508"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/OneBasedIndexing.lean",
+          "sha256": "9eb7b25ea701f72f15e35df6615167f72a9fcc9b2fb37d7c997f8a7de0ce9527"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/Pilot.lean",
+          "sha256": "e53d76fde14512ab915c26bccf7c4b3ac774aa68314b3bd125555478368edb8e"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/PrefixMaximum.lean",
+          "sha256": "29869efdd78b3a78465179e603b065573ea73be68db8edf20cc26249ce25934e"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/RepeatedStopping.lean",
+          "sha256": "c68f5ab66e8f1f2f03491233bd3b1fa1f32e4d4e4d9e97bcd98747b9670a06f8"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/RoutePotential.lean",
+          "sha256": "25b9eee12abb1d1e4eead2da312dcd0311e75bf3507956b48a91dd525ffea094"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/SatisficingPaths.lean",
+          "sha256": "1a516ea3983b75e1e440e9b145a6a2d1e8e43069fe4b38235023c450dcb83919"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/TrustRegionBoundary.lean",
+          "sha256": "7eacdba35614a31302188ab4dce7542ae9c81f486ab86767bd643e356592e727"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign.lean",
+          "sha256": "95dc8547470813aff255deea2694c3d35f04068e9433a9244e6b6a1f94bd58c0"
+        },
+        {
+          "path": "lean-verification/2026-12-08/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-08/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-08/lean-verification-2026-12-08.zip",
+          "sha256": "1680ce50316ab6691e337645e53daa5a258c8b4d9768d91415fc62832a6ec37e"
+        },
+        {
+          "path": "lean-verification/2026-12-08/README.md",
+          "sha256": "1c9e138ee8c4eee533fd4fe0f588f2436ede81f86dc336f591649ca705f8bf65"
+        },
+        {
+          "path": "lean-verification/2026-12-08/reproduce.ps1",
+          "sha256": "0a999c6cd99d0b1442c639a7d88a18683a82df8c9167a6b905502e1ef7590995"
+        },
+        {
+          "path": "lean-verification/2026-12-08/VerificationResults.json",
+          "sha256": "9be3c2d5601c837519f711f94647021ea6c6ff51165791f8bf51b73a5c5f95cc"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-08"
+    }
+  ]
+}

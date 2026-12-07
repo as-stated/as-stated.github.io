@@ -1,0 +1,392 @@
+{
+  "public_id": "TA-2026-048",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-08",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Conformal Prediction of Classifiers with Many Classes based on Noisy Labels",
+  "headline": "Open finding: a finite score table reverses the threshold comparison, and an exact calibration equality can have no solution.",
+  "work": {
+    "authors": [
+      "Coby Penso",
+      "Jacob Goldberger",
+      "Ethan Fetaya"
+    ],
+    "title": "Conformal Prediction of Classifiers with Many Classes based on Noisy Labels",
+    "venue": "Proceedings of Machine Learning Research",
+    "year": 2025,
+    "volume": "266",
+    "pages": "82–95",
+    "doi": null,
+    "source_url": "https://proceedings.mlr.press/v266/penso25a.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3 and equation (11): threshold comparison",
+      "kind": "theorem",
+      "role": "main",
+      "page": "2–5 of the proceedings PDF",
+      "gist": "The NACP threshold is at most the noisy threshold if and only if the random-label empirical CDF at the noisy threshold is at most the target coverage.",
+      "statement": "The NACP threshold is at most the noisy threshold if and only if the random-label empirical CDF at the noisy threshold is at most the target coverage.",
+      "conditions": [
+        "Uniform label noise, with scores from the paper’s HPS construction.",
+        "The exact NACP equality is evaluated using inclusive score counts."
+      ],
+      "quantifiers": "The comparison is stated for the calibration thresholds.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "The required ordering fails under both noisy comparator ranks.",
+        "witness": "A tie-free 8×3 HPS table gives noisy thresholds 0.650 and 0.660 under the lower median and finite-sample conformal rank. Every equality solution is at least 0.682.",
+        "argument": "At the two noisy thresholds the random-label CDF is strictly below one-half. The exact clean-estimate equation holds only on [0.682,0.688).",
+        "not_claimed": [
+          "This comparison does not resolve experimental coverage or the exact constants of the published coverage theorem."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "For first crossing, the condition is sufficient when the noisy empirical CDF reaches the target. The paper’s biconditional for the equality step needs revision."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "2–5 of the proceedings PDF",
+        "detail": "Official PMLR proceedings PDF, pp. 2–6 in the PDF pagination. The HPS definition, inclusion convention, comparator and printed algorithm were checked."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    },
+    {
+      "id": "c2",
+      "label": "Algorithm 1: exact calibration equality",
+      "kind": "algorithm",
+      "role": "secondary",
+      "page": "4–6 of the proceedings PDF",
+      "gist": "The search grid is instructed to find a threshold at which the estimated clean-label CDF equals the target coverage.",
+      "statement": "The search grid is instructed to find a threshold at which the estimated clean-label CDF equals the target coverage.",
+      "conditions": [
+        "Uniform label noise, with a finite calibration set and inclusive scores.",
+        "The algorithm’s grid search is required to return exact equality."
+      ],
+      "quantifiers": "The equality is a prescribed step in the printed algorithm.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "The equality can be unattainable on any grid.",
+        "witness": "With one calibration row, scores 1/4 and 3/4, noise rate and target coverage both 1/2, the estimate takes only 0, 3/2 and 1.",
+        "argument": "The finite set of step-function values excludes the target one-half.",
+        "not_claimed": [
+          "The prose first-crossing rule and the coverage of a repaired implementation are distinct from the printed equality step."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Search for the first upward crossing at a noisy-score breakpoint. Such a crossing exists because the estimate is at least one at the largest noisy score."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "4–6 of the proceedings PDF",
+        "detail": "Official PMLR proceedings PDF, pp. 2–6 in the PDF pagination. The HPS definition, inclusion convention, comparator and printed algorithm were checked."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "9ad057e7dfef5169efa7c7d3fc001744cab05bd09fbbc29ca9899a4b3c2c9b3b",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/noise-aware-conformal-thresholds/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    },
+    {
+      "date": "2026-12-08",
+      "type": "audit",
+      "label": "The linked Lean source passed the pinned build and strict proof checks."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-08",
+      "change": "Added Lean verification evidence for the checked mathematical statement."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "The printed threshold comparison can be reversed",
+      "statement": "An eight-row score table yields a unique equality winner on the prescribed breakpoint grid above both noisy thresholds. The random-label empirical distribution is below one half at both noisy thresholds.",
+      "fidelity": "The certificate checks the displayed finite grid instance with inclusive score counts.",
+      "source": {
+        "path": "lean-verification/2026-12-08/Campaign/CalibrationThresholds.lean",
+        "sha256": "740b907ec53dd1aa5fa4a51c8f99b651aca70d8dcb9b924c44b59bbb8976fb79"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-08/Campaign/AveragedReflection.lean",
+          "sha256": "40193e8b1ab38f6db8841f3fab3a1be7f90d2476b9b98bfdc18221e222946734"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/BoundaryEquilibrium.lean",
+          "sha256": "4b8629a4803e3ccb9c7319f376ceb927785258660f0d3b4ad3e7d3688f2156b2"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/ControlledMetricExample.lean",
+          "sha256": "e8cce30ee3da0ba86c9bab24f5dff9ba106ab70d8de08732d54314e1be5fc57c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/CooperativeAverage.lean",
+          "sha256": "74f609567927a07ef5d84bc617918a3a7ebfafd3e4c9d4072539e1c24d756063"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/CopulaInversion.lean",
+          "sha256": "d27ab85f8cc9fca10380154119e7860605ba05aae2abfed9c7e66df41e2bf271"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/DirectedLimits.lean",
+          "sha256": "382c419612290cc853e9cae10ca3e3124f3589c5b69e699b30c7d2e3ed48bf27"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/EquilibriumRoot.lean",
+          "sha256": "39285e4a8a9ebba215328d71552baed1817e4f9e8d8ae0ddb47de86312ee4e3c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/GradientStopping.lean",
+          "sha256": "5f912a889005c851d2f7676ac6161b4f7e030d669a04e7f51b509931c2b4e508"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/OneBasedIndexing.lean",
+          "sha256": "9eb7b25ea701f72f15e35df6615167f72a9fcc9b2fb37d7c997f8a7de0ce9527"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/Pilot.lean",
+          "sha256": "e53d76fde14512ab915c26bccf7c4b3ac774aa68314b3bd125555478368edb8e"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/PrefixMaximum.lean",
+          "sha256": "29869efdd78b3a78465179e603b065573ea73be68db8edf20cc26249ce25934e"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/RepeatedStopping.lean",
+          "sha256": "c68f5ab66e8f1f2f03491233bd3b1fa1f32e4d4e4d9e97bcd98747b9670a06f8"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/RoutePotential.lean",
+          "sha256": "25b9eee12abb1d1e4eead2da312dcd0311e75bf3507956b48a91dd525ffea094"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/SatisficingPaths.lean",
+          "sha256": "1a516ea3983b75e1e440e9b145a6a2d1e8e43069fe4b38235023c450dcb83919"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/TrustRegionBoundary.lean",
+          "sha256": "7eacdba35614a31302188ab4dce7542ae9c81f486ab86767bd643e356592e727"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign.lean",
+          "sha256": "95dc8547470813aff255deea2694c3d35f04068e9433a9244e6b6a1f94bd58c0"
+        },
+        {
+          "path": "lean-verification/2026-12-08/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-08/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-08/lean-verification-2026-12-08.zip",
+          "sha256": "1680ce50316ab6691e337645e53daa5a258c8b4d9768d91415fc62832a6ec37e"
+        },
+        {
+          "path": "lean-verification/2026-12-08/README.md",
+          "sha256": "1c9e138ee8c4eee533fd4fe0f588f2436ede81f86dc336f591649ca705f8bf65"
+        },
+        {
+          "path": "lean-verification/2026-12-08/reproduce.ps1",
+          "sha256": "0a999c6cd99d0b1442c639a7d88a18683a82df8c9167a6b905502e1ef7590995"
+        },
+        {
+          "path": "lean-verification/2026-12-08/VerificationResults.json",
+          "sha256": "9be3c2d5601c837519f711f94647021ea6c6ff51165791f8bf51b73a5c5f95cc"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "claim_id": "c2",
+      "role": "counterexample",
+      "label": "The calibration equality can be unattainable",
+      "statement": "With one calibration row and two classes, the estimated distribution never equals the target one half at any real threshold.",
+      "fidelity": "The certificate uses the printed inclusive counts and an admissible two-class score row.",
+      "source": {
+        "path": "lean-verification/2026-12-08/Campaign/CalibrationThresholds.lean",
+        "sha256": "740b907ec53dd1aa5fa4a51c8f99b651aca70d8dcb9b924c44b59bbb8976fb79"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-08/Campaign/AveragedReflection.lean",
+          "sha256": "40193e8b1ab38f6db8841f3fab3a1be7f90d2476b9b98bfdc18221e222946734"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/BoundaryEquilibrium.lean",
+          "sha256": "4b8629a4803e3ccb9c7319f376ceb927785258660f0d3b4ad3e7d3688f2156b2"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/ControlledMetricExample.lean",
+          "sha256": "e8cce30ee3da0ba86c9bab24f5dff9ba106ab70d8de08732d54314e1be5fc57c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/CooperativeAverage.lean",
+          "sha256": "74f609567927a07ef5d84bc617918a3a7ebfafd3e4c9d4072539e1c24d756063"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/CopulaInversion.lean",
+          "sha256": "d27ab85f8cc9fca10380154119e7860605ba05aae2abfed9c7e66df41e2bf271"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/DirectedLimits.lean",
+          "sha256": "382c419612290cc853e9cae10ca3e3124f3589c5b69e699b30c7d2e3ed48bf27"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/EquilibriumRoot.lean",
+          "sha256": "39285e4a8a9ebba215328d71552baed1817e4f9e8d8ae0ddb47de86312ee4e3c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/GradientStopping.lean",
+          "sha256": "5f912a889005c851d2f7676ac6161b4f7e030d669a04e7f51b509931c2b4e508"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/OneBasedIndexing.lean",
+          "sha256": "9eb7b25ea701f72f15e35df6615167f72a9fcc9b2fb37d7c997f8a7de0ce9527"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/Pilot.lean",
+          "sha256": "e53d76fde14512ab915c26bccf7c4b3ac774aa68314b3bd125555478368edb8e"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/PrefixMaximum.lean",
+          "sha256": "29869efdd78b3a78465179e603b065573ea73be68db8edf20cc26249ce25934e"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/RepeatedStopping.lean",
+          "sha256": "c68f5ab66e8f1f2f03491233bd3b1fa1f32e4d4e4d9e97bcd98747b9670a06f8"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/RoutePotential.lean",
+          "sha256": "25b9eee12abb1d1e4eead2da312dcd0311e75bf3507956b48a91dd525ffea094"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/SatisficingPaths.lean",
+          "sha256": "1a516ea3983b75e1e440e9b145a6a2d1e8e43069fe4b38235023c450dcb83919"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign/TrustRegionBoundary.lean",
+          "sha256": "7eacdba35614a31302188ab4dce7542ae9c81f486ab86767bd643e356592e727"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Campaign.lean",
+          "sha256": "95dc8547470813aff255deea2694c3d35f04068e9433a9244e6b6a1f94bd58c0"
+        },
+        {
+          "path": "lean-verification/2026-12-08/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-08/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-08/lean-verification-2026-12-08.zip",
+          "sha256": "1680ce50316ab6691e337645e53daa5a258c8b4d9768d91415fc62832a6ec37e"
+        },
+        {
+          "path": "lean-verification/2026-12-08/README.md",
+          "sha256": "1c9e138ee8c4eee533fd4fe0f588f2436ede81f86dc336f591649ca705f8bf65"
+        },
+        {
+          "path": "lean-verification/2026-12-08/reproduce.ps1",
+          "sha256": "0a999c6cd99d0b1442c639a7d88a18683a82df8c9167a6b905502e1ef7590995"
+        },
+        {
+          "path": "lean-verification/2026-12-08/VerificationResults.json",
+          "sha256": "9be3c2d5601c837519f711f94647021ea6c6ff51165791f8bf51b73a5c5f95cc"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-08"
+    }
+  ]
+}

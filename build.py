@@ -2230,8 +2230,24 @@ def render_home(site):
 
 # Public benchmark v0.1: frozen released records only. Never load private benchmark files.
 BENCHMARK_RELEASES = (
-    ("TA-2026-020", "1.1"), ("TA-2026-022", "1.1"), ("TA-2026-023", "1.1"),
-    ("TA-2026-027", "1.1"), ("TA-2026-032", "1.1"), ("TA-2026-033", "1.1"),
+    ("TA-2026-020", "1.1"),
+    ("TA-2026-022", "1.1"),
+    ("TA-2026-023", "1.1"),
+    ("TA-2026-026", "1.1"),
+    ("TA-2026-027", "1.1"),
+    ("TA-2026-032", "1.2"),
+    ("TA-2026-033", "1.1"),
+    ("TA-2026-034", "1.3"),
+    ("TA-2026-035", "1.2"),
+    ("TA-2026-038", "1.3"),
+    ("TA-2026-042", "1.1"),
+    ("TA-2026-047", "1.1"),
+    ("TA-2026-048", "1.1"),
+    ("TA-2026-053", "1.1"),
+    ("TA-2026-054", "1.1"),
+    ("TA-2026-055", "1.1"),
+    ("TA-2026-056", "1.1"),
+    ("TA-2026-057", "1.1"),
 )
 
 
@@ -2241,7 +2257,7 @@ def benchmark_records(site):
         rec = next((r for r in site.c.records.get(rid, []) if r["version"] == version), None)
         _require(rec is not None, f"benchmark: missing released record {rid} v{version}")
         records.append(rec)
-    _require(sum(c["role"] == "counterexample" for r in records for c in r.get("formal_checks", [])) == 6,
+    _require(sum(c["role"] == "counterexample" for r in records for c in r.get("formal_checks", [])) == 21,
              "benchmark: unexpected counterexample scope count")
     _require(sum(c["role"] == "supplementary_theorem" for r in records for c in r.get("formal_checks", [])) == 2,
              "benchmark: unexpected supplementary scope count")
@@ -2267,9 +2283,9 @@ def home_benchmark_summary(site, page):
     <a class="more" href="{site.href(page, 'benchmark/')}">Explore the results</a></div>
   <p class="sec-lede">Our public Lean collection contains counterexamples and positive mathematical results. Each is accompanied by source code and a pinned reproduction environment.</p>
   <div class="benchmark-metrics">
-    <div><strong>6</strong><span>Counterexample encodings</span></div>
+    <div><strong>21</strong><span>Counterexample encodings</span></div>
     <div><strong>2</strong><span>Supplementary positive results</span></div>
-    <div><strong>12/12</strong><span>Reproduction checks passed</span></div>
+    <div><strong>20/20</strong><span>Latest bundle checks passed</span></div>
   </div>
 </section>"""
 
@@ -2309,19 +2325,22 @@ def render_benchmark(site):
   <ul class="result-bars" aria-label="Current published claim outcomes">{bars}</ul>
   <p class="small"><a href="{h('cases/')}">Explore the case records</a> &middot; <a href="{h('methodology/')}#standard">Evidence standards</a></p></section>
 <section id="evidence"><h2>Formal verification</h2>
-  <div class="benchmark-metrics"><div><strong>6</strong><span>Counterexample encodings</span></div>
-  <div><strong>2</strong><span>Supplementary positive results</span></div><div><strong>12/12</strong><span>Reproduction checks passed</span></div></div>
-  <p>On 6 December 2026, all twelve commands in the pinned Lean 4.36.0 reproduction bundle passed in 98.764 seconds with cached dependencies. The six modules establish six counterexample encodings, a topology construction and a restricted transportation result.</p>
-  <p><a href="{h('static/lean-verification/2026-12-05/README.md')}">Reproduction instructions</a> &middot;
+  <div class="benchmark-metrics"><div><strong>21</strong><span>Counterexample encodings</span></div>
+  <div><strong>2</strong><span>Supplementary positive results</span></div><div><strong>20/20</strong><span>Latest bundle checks passed</span></div></div>
+  <p>On 8 December 2026, all 20 commands in the pinned Lean 4.36.0 bundle passed in 181.574 seconds with cached dependencies. The original bundle’s separate warm recheck passed 12/12 commands on 6 December.</p>
+  <p><a href="{h('static/lean-verification/2026-12-08/README.md')}">December 8 reproduction instructions</a> &middot;
+  <a href="{h('static/lean-verification/2026-12-08/VerificationResults.json')}">Build results</a> &middot;
+  <a href="{h('static/lean-verification/2026-12-08/lean-verification-2026-12-08.zip')}">Pinned source bundle</a></p>
+  <p><a href="{h('static/lean-verification/2026-12-05/README.md')}">December 5 reproduction instructions</a> &middot;
   <a href="{h('static/lean-verification/2026-12-05/VerificationResults.json')}">Original public build results</a> &middot;
   <a href="{h('static/lean-verification/2026-12-05/lean-verification-2026-12-05.zip')}">Pinned source bundle</a></p></section>
 <section id="example"><h2>A concrete result: conditional variance</h2>
   <p>The conditional variance in this example is 4; the published formula gives 3. For one fixed true-one input, with p = 1/2, q = 1/4 and &epsilon; = log(3), the estimator X = 4Y &minus; 1 takes values &minus;1 and 3 with equal probability and has mean 1. The calculation is exact and reproduced in Lean.</p>
   <figure class="benchmark-figure"><a href="{h('static/benchmark/one-bit-counterexample.svg')}"><img src="{h('static/benchmark/one-bit-counterexample.svg')}" alt="Two outcomes minus one and three, each with probability one half; exact variance four versus printed variance three."></a>
   <figcaption>Equation (4), fixed-input conditional count variance; partial source lock. <a href="{h('cases/TA-2026-023/v1.1/')}#formal-checks">Read the mathematical evidence and reproduction materials</a>.</figcaption></figure></section>
-<section id="scope"><h2>Formal results</h2><p>Eight results, each linked to its versioned record, precise mathematical scope and reproducible source.</p>
+<section id="scope"><h2>Formal results</h2><p>Each result links to its versioned case record, mathematical scope and reproducible source.</p>
   {''.join(rows)}</section>
-<section id="limits"><h2>Evidence standard</h2><p>Lean verifies the encoded statements. Source-to-formal mappings have received AI review; independent human fidelity review is not established. All six counterexample findings are Open in the cited versions. The timed reproduction measures cached proof checking. The collection comprises selected claims, rather than estimates of auditing accuracy, discovery cost or the prevalence of mathematical errors.</p>
+<section id="limits"><h2>Evidence standard</h2><p>Lean verifies the encoded statements. Source-to-formal mappings have received AI review; independent human fidelity review is not established. The timed reproduction measures cached proof checking. The collection comprises selected claims, rather than estimates of auditing accuracy, discovery cost or the prevalence of mathematical errors.</p>
 <p><a href="{h('methodology/')}">Read the auditing methodology</a>.</p></section>
 </div></div>"""
     site.add(page, layout(site, page, "Verification results", body, "benchmark/",
@@ -2613,10 +2632,7 @@ def render_formal_checks(site, page, rec):
 </article>''')
     return ('''<section class="after formal-checks" id="formal-checks">
 <h2>Machine-checked Lean formalization (optional)</h2>
-  <p>Source-to-Lean translation was reviewed by GPT-6.2 Sol at Medium effort (AI-only; no human verification).
-This auxiliary check proves the encoded Lean statement with the pinned toolchain. It is separate from claim evidence,
-does not add confirmation support, and does not change the case status or author position. Translation fidelity is reviewed
-separately and scoped below.</p>''' + "\n".join(cards) + "</section>")
+  <p>Lean checks the encoded statement with the pinned toolchain. The scope below records the separate AI review of the translation from the published mathematics. Confirmation requires separately recorded human mathematical verification.</p>''' + "\n".join(cards) + "</section>")
 
 
 def render_record(site, rec, frozen=False):
