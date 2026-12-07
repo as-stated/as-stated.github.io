@@ -2233,16 +2233,24 @@ BENCHMARK_RELEASES = (
     ("TA-2026-020", "1.1"),
     ("TA-2026-022", "1.1"),
     ("TA-2026-023", "1.1"),
+    ("TA-2026-025", "1.1"),
     ("TA-2026-026", "1.1"),
     ("TA-2026-027", "1.1"),
+    ("TA-2026-031", "1.1"),
     ("TA-2026-032", "1.2"),
     ("TA-2026-033", "1.1"),
     ("TA-2026-034", "1.3"),
     ("TA-2026-035", "1.2"),
-    ("TA-2026-038", "1.3"),
+    ("TA-2026-037", "1.2"),
+    ("TA-2026-038", "1.4"),
+    ("TA-2026-039", "1.1"),
     ("TA-2026-042", "1.1"),
+    ("TA-2026-043", "1.1"),
+    ("TA-2026-046", "1.1"),
     ("TA-2026-047", "1.1"),
     ("TA-2026-048", "1.1"),
+    ("TA-2026-049", "1.1"),
+    ("TA-2026-051", "1.1"),
     ("TA-2026-053", "1.1"),
     ("TA-2026-054", "1.1"),
     ("TA-2026-055", "1.1"),
@@ -2257,7 +2265,7 @@ def benchmark_records(site):
         rec = next((r for r in site.c.records.get(rid, []) if r["version"] == version), None)
         _require(rec is not None, f"benchmark: missing released record {rid} v{version}")
         records.append(rec)
-    _require(sum(c["role"] == "counterexample" for r in records for c in r.get("formal_checks", [])) == 21,
+    _require(sum(c["role"] == "counterexample" for r in records for c in r.get("formal_checks", [])) == 33,
              "benchmark: unexpected counterexample scope count")
     _require(sum(c["role"] == "supplementary_theorem" for r in records for c in r.get("formal_checks", [])) == 2,
              "benchmark: unexpected supplementary scope count")
@@ -2283,9 +2291,9 @@ def home_benchmark_summary(site, page):
     <a class="more" href="{site.href(page, 'benchmark/')}">Explore the results</a></div>
   <p class="sec-lede">Our public Lean collection contains counterexamples and positive mathematical results. Each is accompanied by source code and a pinned reproduction environment.</p>
   <div class="benchmark-metrics">
-    <div><strong>21</strong><span>Counterexample encodings</span></div>
+    <div><strong>33</strong><span>Counterexample encodings</span></div>
     <div><strong>2</strong><span>Supplementary positive results</span></div>
-    <div><strong>20/20</strong><span>Latest bundle checks passed</span></div>
+    <div><strong>36/36</strong><span>December 8 bundle checks passed</span></div>
   </div>
 </section>"""
 
@@ -2325,12 +2333,15 @@ def render_benchmark(site):
   <ul class="result-bars" aria-label="Current published claim outcomes">{bars}</ul>
   <p class="small"><a href="{h('cases/')}">Explore the case records</a> &middot; <a href="{h('methodology/')}#standard">Evidence standards</a></p></section>
 <section id="evidence"><h2>Formal verification</h2>
-  <div class="benchmark-metrics"><div><strong>21</strong><span>Counterexample encodings</span></div>
-  <div><strong>2</strong><span>Supplementary positive results</span></div><div><strong>20/20</strong><span>Latest bundle checks passed</span></div></div>
-  <p>On 8 December 2026, all 20 commands in the pinned Lean 4.36.0 bundle passed in 181.574 seconds with cached dependencies. The original bundle’s separate warm recheck passed 12/12 commands on 6 December.</p>
+  <div class="benchmark-metrics"><div><strong>33</strong><span>Counterexample encodings</span></div>
+  <div><strong>2</strong><span>Supplementary positive results</span></div><div><strong>36/36</strong><span>December 8 bundle checks passed</span></div></div>
+  <p>On 8 December 2026, the two pinned Lean 4.36.0 bundles passed all 36 commands with cached dependencies. The main bundle ran in 181.574 seconds and the supplement ran in 152.027 seconds. The 5 December bundle passed 12/12 commands in a separate warm recheck.</p>
   <p><a href="{h('static/lean-verification/2026-12-08/README.md')}">December 8 reproduction instructions</a> &middot;
   <a href="{h('static/lean-verification/2026-12-08/VerificationResults.json')}">Build results</a> &middot;
   <a href="{h('static/lean-verification/2026-12-08/lean-verification-2026-12-08.zip')}">Pinned source bundle</a></p>
+  <p><a href="{h('static/lean-verification/2026-12-08/Supplement/README.md')}">Supplement reproduction instructions</a> &middot;
+  <a href="{h('static/lean-verification/2026-12-08/Supplement/VerificationResults.json')}">Supplement build results</a> &middot;
+  <a href="{h('static/lean-verification/2026-12-08/Supplement/lean-verification-2026-12-08-supplement.zip')}">Pinned supplement source bundle</a></p>
   <p><a href="{h('static/lean-verification/2026-12-05/README.md')}">December 5 reproduction instructions</a> &middot;
   <a href="{h('static/lean-verification/2026-12-05/VerificationResults.json')}">Original public build results</a> &middot;
   <a href="{h('static/lean-verification/2026-12-05/lean-verification-2026-12-05.zip')}">Pinned source bundle</a></p></section>

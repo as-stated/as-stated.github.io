@@ -1,0 +1,267 @@
+{
+  "public_id": "TA-2026-049",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-08",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Handling Delayed Feedback in Distributed Online Optimization: A Projection-Free Approach",
+  "headline": "Open finding: one missing gradient breaks the sampled-action bound, and a four-round loss pattern breaks the pathwise regret bound in the supplement.",
+  "work": {
+    "authors": [
+      "Tuan-Anh Nguyen",
+      "Nguyen Kim Thang",
+      "Denis Trystram"
+    ],
+    "title": "Handling Delayed Feedback in Distributed Online Optimization: A Projection-Free Approach",
+    "venue": "Machine Learning and Knowledge Discovery in Databases. Research Track, LNCS",
+    "year": 2024,
+    "volume": "14941",
+    "pages": "197–211",
+    "doi": "10.1007/978-3-031-70341-6_12",
+    "source_url": "https://link.springer.com/chapter/10.1007/978-3-031-70341-6_12"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Supplement Lemma 2: delayed sampled-action stability",
+      "kind": "lemma",
+      "role": "main",
+      "page": "213–214 of the publisher supplement",
+      "gist": "The Euclidean distance between delayed and full-history sampled FTPL actions is at most the perturbation scale times diameter, gradient bound and missing-gradient count.",
+      "statement": "The Euclidean distance between delayed and full-history sampled FTPL actions is at most the perturbation scale times diameter, gradient bound and missing-gradient count.",
+      "conditions": [
+        "Uniform cube perturbations and a feasible bounded convex domain.",
+        "Gradients are norm bounded and feedback arriving in a round is processed after its current query."
+      ],
+      "quantifiers": "The statement is printed without a probability or expectation qualifier.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "summary": "One missing gradient can move a sampled action across the decision set.",
+        "witness": "With one missing gradient on [-1,1], the actions differ by 2 with probability 1/√5. The claimed upper bound is 2/√5.",
+        "argument": "The proof substitutes mean actions for random outputs. A two-dimensional segment shows the same constant can also fail for the mean difference.",
+        "not_claimed": [
+          "The source claim is the exact one printed in the publisher supplement. The distributed regret rate needs a separate analysis."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "A total-variation calculation gives a conditional mean bound with a factor √m."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "213–214 of the publisher supplement",
+        "detail": "The publisher’s official electronic supplement, pp. 213–218, supplies both exact statements and proofs. The conference preprint cross-checks sampling and algorithm timing. The separate typeset main chapter was unavailable."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A separate GPT-6.2 Sol Extra High review checked the official supplement, exact witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    },
+    {
+      "id": "c2",
+      "label": "Supplement Theorem 1, equation (13): centralized pathwise regret",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "215–218 of the publisher supplement",
+      "gist": "Under the printed tuning, centralized regret obeys equation (13) without a probability or expectation qualifier.",
+      "statement": "Under the printed tuning, centralized regret obeys equation (13) without a probability or expectation qualifier.",
+      "conditions": [
+        "The stated bounded-gradient and smoothness conditions, fixed delays, and uniform cube FTPL perturbations.",
+        "The tested interpretations use one reused draw or fresh independent draws."
+      ],
+      "quantifiers": "The exact inequality is tested as a pathwise guarantee.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "The centralized bound fails on an oblivious one-dimensional loss sequence.",
+        "witness": "A scalar four-round block repeated 16,384 times gives delayed regret (2+2/64)·16,384 on a positive-probability event. The printed bound is smaller even with the stated numerical full-history oracle estimate.",
+        "argument": "Every stage plays the same endpoint in each round on the witness event. The loss slopes sum to zero and full-history regret is known exactly on that event.",
+        "not_claimed": [
+          "The result tests the pathwise bound in the publisher supplement. The expectation guarantee in the note uses explicit information and sampling assumptions."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "An expected centralized regret proof uses conditional means and explicit cube-translation stability. The note gives constants and states the information conditions."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "215–218 of the publisher supplement",
+        "detail": "The publisher’s official electronic supplement, pp. 213–218, supplies both exact statements and proofs. The conference preprint cross-checks sampling and algorithm timing. The separate typeset main chapter was unavailable."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A separate GPT-6.2 Sol Extra High review checked the official supplement, exact witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "a14e3b5e5aef25b67d41d703270fcb3dcf5b140301ab53458552a49552dfc1e7",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/sampled-ftpl-stability-under-delay/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Official publisher supplement checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    },
+    {
+      "date": "2026-12-08",
+      "type": "audit",
+      "label": "The linked Lean source passed the pinned build and strict proof checks."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-08",
+      "change": "Added Lean verification evidence for the checked mathematical statement."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "One missing gradient can separate sampled actions by the diameter",
+      "statement": "Throughout a positive-length perturbation interval, the two linear minimizers are opposite endpoints and their distance exceeds the printed bound.",
+      "fidelity": "The check covers the supplement’s sampled actions with the exact scalar tuning.",
+      "source": {
+        "path": "lean-verification/2026-12-08/Supplement/Campaign/DelayedSample.lean",
+        "sha256": "7726d335ba21529bf69469c66401f85e0aa4b8de9143364d7dc827491af41096"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BinaryCodeLengths.lean",
+          "sha256": "b5ae1f2c8d3f34c18561e8a2ea45e86c6b647b6e3f94714b84c379a6ce7745e5"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BlockRankLoss.lean",
+          "sha256": "bf62de9fcfce17c27d9360374df1dc0c432ae1ba589d3b7d67d59c4f4995a373"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BoundarySolution.lean",
+          "sha256": "6bf28263ca98e65ae47c401147553b93eab5aaecf81a09a21c273ebbc97914cc"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/InvariantBoundary.lean",
+          "sha256": "6606b1c70a6dc5d68cae9e67986475b2c83da97180003716689d95fac5608b47"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/InverseImages.lean",
+          "sha256": "1311103a53e13a2fc5a57968c820abd06db2aff0fb696b2423aca01796d15d66"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/MissingTailAxiom.lean",
+          "sha256": "e663aeaaf53a0c7c963d1345bf954115aaa4063d30c96662377fd26acabd2d08"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/NullTargetCell.lean",
+          "sha256": "21bf14dfcaaff64514d596c9f7c0c5b54d5b9f838e9fc631d536e76b6e6373c1"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/StationarySupport.lean",
+          "sha256": "b302c1aef8e8c68614097f53016e647ad1c7b2c2b0fd85a42a699be19934d0c7"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/SubgradientTie.lean",
+          "sha256": "5bd7a087d49e6606dd651b73a245cc988bc2a8318e2b649150e290c7bbf2fc61"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/ThresholdUpdateLoop.lean",
+          "sha256": "220e58325cd5b091a33e1a038716e39981ce7b287c3a4ebf1f831e678a453b2b"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/ZeroEstimate.lean",
+          "sha256": "e252d8298c26e1db207befcf2f9ecc1ba8cd51f02f9b40f9791cde716f51f2e4"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign.lean",
+          "sha256": "35d923350523a1e079399bde382892601a4b7a30e693fa4f07bdaa83a519e155"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lean-verification-2026-12-08-supplement.zip",
+          "sha256": "527506b6b78586ef1ff21a8e86f763deadad68677132251d2f6f975953e4bc8d"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/README.md",
+          "sha256": "6e29b69b79d0ffce6e216da18a785bcebeb9fff6497058246c27f331a7142ecd"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/reproduce.ps1",
+          "sha256": "5b0a2969c17393e0fa13fa405c9e458b7d950bcdc5558f360c797eb3d772f091"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/VerificationResults.json",
+          "sha256": "99a1edf50fedaee00f79a5a151d7241d68bb2fdbeaf59718eff34d5106690289"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-08"
+    }
+  ]
+}

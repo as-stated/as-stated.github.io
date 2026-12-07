@@ -1,0 +1,630 @@
+{
+  "public_id": "TA-2026-039",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-08",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "A Coding-Theoretic Carnot Cycle: Extremal D-ary Huffman Bounds, the Sagawa–Ueda Identity, and a Closed-Form Efficiency",
+  "headline": "Open finding: the proposed hot isotherm connects endpoints with different optimal Huffman mean lengths.",
+  "work": {
+    "authors": [
+      "Pablo Garcia Tello"
+    ],
+    "title": "A Coding-Theoretic Carnot Cycle: Extremal D-ary Huffman Bounds, the Sagawa–Ueda Identity, and a Closed-Form Efficiency",
+    "venue": "Journal of Statistical Physics",
+    "year": 2026,
+    "volume": "193",
+    "pages": "165",
+    "doi": "10.1007/s10955-026-03726-8",
+    "source_url": "https://link.springer.com/article/10.1007/s10955-026-03726-8"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "§4.1: hot isothermal path",
+      "kind": "construction",
+      "role": "main",
+      "page": "10–11; Theorem 1, p. 14",
+      "gist": "The prescribed path connects the uniform and quasi-uniform sources while optimal Huffman mean length remains equal to the hot temperature.",
+      "statement": "The prescribed path connects the uniform and quasi-uniform sources while optimal Huffman mean length remains equal to the hot temperature.",
+      "conditions": [
+        "Temperature is optimal mean codeword length under (H2)–(H3).",
+        "The article allows binary coding on three hot symbols and sufficiently small positive rare mass."
+      ],
+      "quantifiers": "The hot leg is asserted for the allowed source alphabets and small positive rare mass.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "The two endpoints have different coding temperatures.",
+        "witness": "Binary code lengths (1,2,2) give means 5/3 and 1+epsilon at the prescribed endpoints.",
+        "argument": "A fixed value of the optimal mean length must agree with both endpoint values. The endpoint gap tends to 2/3 in the witness.",
+        "not_claimed": [
+          "A different temperature definition or a changed cycle could require a new heat and work analysis."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Choose endpoints from one level set of optimal mean length, or derive the work and heat balances for a variable-temperature path."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "10–11; Theorem 1, p. 14",
+        "detail": "The exact statements, assumptions and decisive passages were compared with the publisher PDF text. The source check records partial rendered-page coverage."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 1(ii), Lemma 4 and Remark 12: normalized hot exponent",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "14, 17–19; equations (39), (44) and (46)",
+      "gist": "The matched hot code is asserted to supply a normalized fluctuation identity and thereby certify reversibility for the hot leg.",
+      "statement": "The matched hot code is asserted to supply a normalized fluctuation identity and thereby certify reversibility for the hot leg.",
+      "conditions": [
+        "Equation (44) specifies the negative length sum divided by the hot temperature.",
+        "The allowed D-adic hot case includes four uniform binary symbols."
+      ],
+      "quantifiers": "The printed claim applies to the isothermal leg of the specified cycle.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "proof_invalid_statement_open",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "summary": "The intensive rescaling leaves the hot exponential moment unchanged.",
+        "witness": "All four words have length 2; Y = -n and the unshifted exponential moment is exp(n) even after rescaling to Y/n.",
+        "argument": "Dividing the exponent by the block length and then multiplying it inside the exponential leaves the moment equal to exp(n). The compensating factor instead shifts the exponent.",
+        "not_claimed": [
+          "Lemma 4 already identifies the raw mismatch. The local correction concerns the failed normalization and the reversibility certificate; the Sagawa–Ueda theorem itself is outside scope."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Derive a changed free-energy term or revised fluctuation exponent before using the normalized identity to establish reversibility."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "14, 17–19; equations (39), (44) and (46)",
+        "detail": "The exact statements, assumptions and decisive passages were compared with the publisher PDF text. The source check records partial rendered-page coverage."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    },
+    {
+      "id": "c3",
+      "label": "Lemma 2 and Remark 4: finite cold temperature",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "8–9; equations (18)–(19), (65)–(66), p. 23",
+      "gist": "The finite cold mean is obtained by using the optimum standalone residual Huffman code length as the full length of a rare codeword.",
+      "statement": "The finite cold mean is obtained by using the optimum standalone residual Huffman code length as the full length of a rare codeword.",
+      "conditions": [
+        "N>D with quasi-uniform source and optimal D-ary Huffman coding.",
+        "Binary three-symbol alphabets and rare mass 1/4 are allowed."
+      ],
+      "quantifiers": "The formula is asserted for quasi-uniform sources approaching the cold infimum.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "summary": "The finite cold correction omits the rare symbols' common binary prefix.",
+        "witness": "The complete optimal code (0,10,11) has mean 5/4 while the printed formulas give 1. The correct residual rooted forest uses up to D-1 first digits.",
+        "argument": "Huffman optimality follows from merging the two rare weights before the dominant symbol. The omitted root prefix accounts for the discrepancy.",
+        "not_claimed": [
+          "The cold infimum survives; correcting the ratio of temperatures does not realize it as an efficiency."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Minimize the average suffix length with Kraft budget D−1 after reserving the dominant symbol’s first digit."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "8–9; equations (18)–(19), (65)–(66), p. 23",
+        "detail": "The exact statements, assumptions and decisive passages were compared with the publisher PDF text. The source check records partial rendered-page coverage."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    },
+    {
+      "id": "c4",
+      "label": "Definition 4 and Lemma 1: uniqueness of uniform maximizer",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "5 and 7; equation (15) and following clause",
+      "gist": "The uniform source is asserted to be the unique maximizer of the optimal mean Huffman length.",
+      "statement": "The uniform source is asserted to be the unique maximizer of the optimal mean Huffman length.",
+      "conditions": [
+        "Positive ordered probability weights and an optimal Huffman code.",
+        "Four symbols with a binary code are allowed."
+      ],
+      "quantifiers": "Equality at the maximum is claimed only for the uniform source.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "summary": "Distinct positive distributions attain the same maximum average code length.",
+        "witness": "Weights (34,26,21,19)/100 produce merge weights 40/100, 60/100 and 1 and attain the global maximum 2.",
+        "argument": "A binary length-two code bounds the optimum from above for every four-symbol source. The nonuniform distribution attains that bound with no ties.",
+        "not_claimed": [
+          "Uniform still attains the maximum, and the assertion concerns code lengths rather than entropy."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "State that the uniform source is a maximizer. A permutation-average argument establishes attainment without uniqueness."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "5 and 7; equation (15) and following clause",
+        "detail": "The exact statements, assumptions and decisive passages were compared with the publisher PDF text. The source check records partial rendered-page coverage."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "21651c907bcb3357125faca2a4f13b8335f1d310bd9d44cacacd35084b9f0fdc",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/huffman-carnot-cycle/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    },
+    {
+      "date": "2026-12-08",
+      "type": "audit",
+      "label": "The linked Lean source passed the pinned build and strict proof checks."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-08",
+      "change": "Added Lean verification evidence for the checked mathematical statement."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "The hot endpoints have unequal optimal code lengths",
+      "statement": "For the three-symbol binary instance the uniform optimum is five thirds and the quasi-uniform optimum is five quarters.",
+      "fidelity": "Exact minimization uses the binary Kraft constraint.",
+      "source": {
+        "path": "lean-verification/2026-12-08/Supplement/Campaign/BinaryCodeLengths.lean",
+        "sha256": "b5ae1f2c8d3f34c18561e8a2ea45e86c6b647b6e3f94714b84c379a6ce7745e5"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BlockRankLoss.lean",
+          "sha256": "bf62de9fcfce17c27d9360374df1dc0c432ae1ba589d3b7d67d59c4f4995a373"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BoundarySolution.lean",
+          "sha256": "6bf28263ca98e65ae47c401147553b93eab5aaecf81a09a21c273ebbc97914cc"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/DelayedSample.lean",
+          "sha256": "7726d335ba21529bf69469c66401f85e0aa4b8de9143364d7dc827491af41096"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/InvariantBoundary.lean",
+          "sha256": "6606b1c70a6dc5d68cae9e67986475b2c83da97180003716689d95fac5608b47"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/InverseImages.lean",
+          "sha256": "1311103a53e13a2fc5a57968c820abd06db2aff0fb696b2423aca01796d15d66"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/MissingTailAxiom.lean",
+          "sha256": "e663aeaaf53a0c7c963d1345bf954115aaa4063d30c96662377fd26acabd2d08"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/NullTargetCell.lean",
+          "sha256": "21bf14dfcaaff64514d596c9f7c0c5b54d5b9f838e9fc631d536e76b6e6373c1"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/StationarySupport.lean",
+          "sha256": "b302c1aef8e8c68614097f53016e647ad1c7b2c2b0fd85a42a699be19934d0c7"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/SubgradientTie.lean",
+          "sha256": "5bd7a087d49e6606dd651b73a245cc988bc2a8318e2b649150e290c7bbf2fc61"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/ThresholdUpdateLoop.lean",
+          "sha256": "220e58325cd5b091a33e1a038716e39981ce7b287c3a4ebf1f831e678a453b2b"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/ZeroEstimate.lean",
+          "sha256": "e252d8298c26e1db207befcf2f9ecc1ba8cd51f02f9b40f9791cde716f51f2e4"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign.lean",
+          "sha256": "35d923350523a1e079399bde382892601a4b7a30e693fa4f07bdaa83a519e155"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lean-verification-2026-12-08-supplement.zip",
+          "sha256": "527506b6b78586ef1ff21a8e86f763deadad68677132251d2f6f975953e4bc8d"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/README.md",
+          "sha256": "6e29b69b79d0ffce6e216da18a785bcebeb9fff6497058246c27f331a7142ecd"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/reproduce.ps1",
+          "sha256": "5b0a2969c17393e0fa13fa405c9e458b7d950bcdc5558f360c797eb3d772f091"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/VerificationResults.json",
+          "sha256": "99a1edf50fedaee00f79a5a151d7241d68bb2fdbeaf59718eff34d5106690289"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "claim_id": "c2",
+      "role": "counterexample",
+      "label": "Block normalization keeps the exponential moment above one",
+      "statement": "The matched four-symbol binary code has constant optimal length two. The encoded block exponent gives moment exp(n), including after the printed normalization, for every positive block length.",
+      "fidelity": "The certificate checks the matched uniform code and the moment for every normalized finite block law.",
+      "source": {
+        "path": "lean-verification/2026-12-08/Supplement/Campaign/BinaryCodeLengths.lean",
+        "sha256": "b5ae1f2c8d3f34c18561e8a2ea45e86c6b647b6e3f94714b84c379a6ce7745e5"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BlockRankLoss.lean",
+          "sha256": "bf62de9fcfce17c27d9360374df1dc0c432ae1ba589d3b7d67d59c4f4995a373"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BoundarySolution.lean",
+          "sha256": "6bf28263ca98e65ae47c401147553b93eab5aaecf81a09a21c273ebbc97914cc"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/DelayedSample.lean",
+          "sha256": "7726d335ba21529bf69469c66401f85e0aa4b8de9143364d7dc827491af41096"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/InvariantBoundary.lean",
+          "sha256": "6606b1c70a6dc5d68cae9e67986475b2c83da97180003716689d95fac5608b47"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/InverseImages.lean",
+          "sha256": "1311103a53e13a2fc5a57968c820abd06db2aff0fb696b2423aca01796d15d66"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/MissingTailAxiom.lean",
+          "sha256": "e663aeaaf53a0c7c963d1345bf954115aaa4063d30c96662377fd26acabd2d08"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/NullTargetCell.lean",
+          "sha256": "21bf14dfcaaff64514d596c9f7c0c5b54d5b9f838e9fc631d536e76b6e6373c1"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/StationarySupport.lean",
+          "sha256": "b302c1aef8e8c68614097f53016e647ad1c7b2c2b0fd85a42a699be19934d0c7"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/SubgradientTie.lean",
+          "sha256": "5bd7a087d49e6606dd651b73a245cc988bc2a8318e2b649150e290c7bbf2fc61"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/ThresholdUpdateLoop.lean",
+          "sha256": "220e58325cd5b091a33e1a038716e39981ce7b287c3a4ebf1f831e678a453b2b"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/ZeroEstimate.lean",
+          "sha256": "e252d8298c26e1db207befcf2f9ecc1ba8cd51f02f9b40f9791cde716f51f2e4"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign.lean",
+          "sha256": "35d923350523a1e079399bde382892601a4b7a30e693fa4f07bdaa83a519e155"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lean-verification-2026-12-08-supplement.zip",
+          "sha256": "527506b6b78586ef1ff21a8e86f763deadad68677132251d2f6f975953e4bc8d"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/README.md",
+          "sha256": "6e29b69b79d0ffce6e216da18a785bcebeb9fff6497058246c27f331a7142ecd"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/reproduce.ps1",
+          "sha256": "5b0a2969c17393e0fa13fa405c9e458b7d950bcdc5558f360c797eb3d772f091"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/VerificationResults.json",
+          "sha256": "99a1edf50fedaee00f79a5a151d7241d68bb2fdbeaf59718eff34d5106690289"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "claim_id": "c3",
+      "role": "counterexample",
+      "label": "The cold length formula omits a first digit",
+      "statement": "For the specified three-symbol cold source, the optimal mean length is five quarters and the printed suffix substitution gives one.",
+      "fidelity": "The finite-temperature example uses the binary Kraft constraint.",
+      "source": {
+        "path": "lean-verification/2026-12-08/Supplement/Campaign/BinaryCodeLengths.lean",
+        "sha256": "b5ae1f2c8d3f34c18561e8a2ea45e86c6b647b6e3f94714b84c379a6ce7745e5"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BlockRankLoss.lean",
+          "sha256": "bf62de9fcfce17c27d9360374df1dc0c432ae1ba589d3b7d67d59c4f4995a373"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BoundarySolution.lean",
+          "sha256": "6bf28263ca98e65ae47c401147553b93eab5aaecf81a09a21c273ebbc97914cc"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/DelayedSample.lean",
+          "sha256": "7726d335ba21529bf69469c66401f85e0aa4b8de9143364d7dc827491af41096"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/InvariantBoundary.lean",
+          "sha256": "6606b1c70a6dc5d68cae9e67986475b2c83da97180003716689d95fac5608b47"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/InverseImages.lean",
+          "sha256": "1311103a53e13a2fc5a57968c820abd06db2aff0fb696b2423aca01796d15d66"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/MissingTailAxiom.lean",
+          "sha256": "e663aeaaf53a0c7c963d1345bf954115aaa4063d30c96662377fd26acabd2d08"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/NullTargetCell.lean",
+          "sha256": "21bf14dfcaaff64514d596c9f7c0c5b54d5b9f838e9fc631d536e76b6e6373c1"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/StationarySupport.lean",
+          "sha256": "b302c1aef8e8c68614097f53016e647ad1c7b2c2b0fd85a42a699be19934d0c7"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/SubgradientTie.lean",
+          "sha256": "5bd7a087d49e6606dd651b73a245cc988bc2a8318e2b649150e290c7bbf2fc61"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/ThresholdUpdateLoop.lean",
+          "sha256": "220e58325cd5b091a33e1a038716e39981ce7b287c3a4ebf1f831e678a453b2b"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/ZeroEstimate.lean",
+          "sha256": "e252d8298c26e1db207befcf2f9ecc1ba8cd51f02f9b40f9791cde716f51f2e4"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign.lean",
+          "sha256": "35d923350523a1e079399bde382892601a4b7a30e693fa4f07bdaa83a519e155"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lean-verification-2026-12-08-supplement.zip",
+          "sha256": "527506b6b78586ef1ff21a8e86f763deadad68677132251d2f6f975953e4bc8d"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/README.md",
+          "sha256": "6e29b69b79d0ffce6e216da18a785bcebeb9fff6497058246c27f331a7142ecd"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/reproduce.ps1",
+          "sha256": "5b0a2969c17393e0fa13fa405c9e458b7d950bcdc5558f360c797eb3d772f091"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/VerificationResults.json",
+          "sha256": "99a1edf50fedaee00f79a5a151d7241d68bb2fdbeaf59718eff34d5106690289"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "claim_id": "c4",
+      "role": "counterexample",
+      "label": "A nonuniform source also maximizes optimal code length",
+      "statement": "Four unequal positive weights attain optimal binary mean length two, and the fixed-length code bounds the optimum by two for any four-symbol source.",
+      "fidelity": "The certificate uses exact lower bounds over all admissible Kraft lengths.",
+      "source": {
+        "path": "lean-verification/2026-12-08/Supplement/Campaign/BinaryCodeLengths.lean",
+        "sha256": "b5ae1f2c8d3f34c18561e8a2ea45e86c6b647b6e3f94714b84c379a6ce7745e5"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BlockRankLoss.lean",
+          "sha256": "bf62de9fcfce17c27d9360374df1dc0c432ae1ba589d3b7d67d59c4f4995a373"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BoundarySolution.lean",
+          "sha256": "6bf28263ca98e65ae47c401147553b93eab5aaecf81a09a21c273ebbc97914cc"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/DelayedSample.lean",
+          "sha256": "7726d335ba21529bf69469c66401f85e0aa4b8de9143364d7dc827491af41096"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/InvariantBoundary.lean",
+          "sha256": "6606b1c70a6dc5d68cae9e67986475b2c83da97180003716689d95fac5608b47"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/InverseImages.lean",
+          "sha256": "1311103a53e13a2fc5a57968c820abd06db2aff0fb696b2423aca01796d15d66"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/MissingTailAxiom.lean",
+          "sha256": "e663aeaaf53a0c7c963d1345bf954115aaa4063d30c96662377fd26acabd2d08"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/NullTargetCell.lean",
+          "sha256": "21bf14dfcaaff64514d596c9f7c0c5b54d5b9f838e9fc631d536e76b6e6373c1"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/StationarySupport.lean",
+          "sha256": "b302c1aef8e8c68614097f53016e647ad1c7b2c2b0fd85a42a699be19934d0c7"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/SubgradientTie.lean",
+          "sha256": "5bd7a087d49e6606dd651b73a245cc988bc2a8318e2b649150e290c7bbf2fc61"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/ThresholdUpdateLoop.lean",
+          "sha256": "220e58325cd5b091a33e1a038716e39981ce7b287c3a4ebf1f831e678a453b2b"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/ZeroEstimate.lean",
+          "sha256": "e252d8298c26e1db207befcf2f9ecc1ba8cd51f02f9b40f9791cde716f51f2e4"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign.lean",
+          "sha256": "35d923350523a1e079399bde382892601a4b7a30e693fa4f07bdaa83a519e155"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lean-verification-2026-12-08-supplement.zip",
+          "sha256": "527506b6b78586ef1ff21a8e86f763deadad68677132251d2f6f975953e4bc8d"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/README.md",
+          "sha256": "6e29b69b79d0ffce6e216da18a785bcebeb9fff6497058246c27f331a7142ecd"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/reproduce.ps1",
+          "sha256": "5b0a2969c17393e0fa13fa405c9e458b7d950bcdc5558f360c797eb3d772f091"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/VerificationResults.json",
+          "sha256": "99a1edf50fedaee00f79a5a151d7241d68bb2fdbeaf59718eff34d5106690289"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-08"
+    }
+  ]
+}

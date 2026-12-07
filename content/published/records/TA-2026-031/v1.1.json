@@ -1,0 +1,225 @@
+{
+  "public_id": "TA-2026-031",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-08",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Analysis and optimal control strategies of epidemic models with nonlinear incidence rates",
+  "headline": "Open finding: an invariant disease-free state in Ω prevents the claimed global attraction to an endemic equilibrium.",
+  "work": {
+    "authors": [
+      "Canglang Chen",
+      "Zhongyi Xiang"
+    ],
+    "title": "Analysis and optimal control strategies of epidemic models with nonlinear incidence rates",
+    "venue": "Advances in Continuous and Discrete Models",
+    "year": 2025,
+    "volume": "2025",
+    "pages": "92",
+    "doi": "10.1186/s13662-025-03950-8"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 4: global asymptotic stability of the endemic equilibrium for R_0 > 1",
+      "kind": "theorem",
+      "role": "main",
+      "page": "Theorem 4, p. 15; R_0 and Omega, pp. 7-8; model, p. 5",
+      "gist": "Theorem 4 asserts global asymptotic stability of the endemic equilibrium on Omega whenever R_0 > 1.",
+      "statement": "Theorem 4 asserts global asymptotic stability of the endemic equilibrium on Omega whenever R_0 > 1.",
+      "conditions": [
+        "R_0 > 1.",
+        "The printed feasible region Omega includes disease-free states.",
+        "The infection-free face is invariant."
+      ],
+      "quantifiers": "Every initial state in the printed feasible region Omega is covered by the global asymptotic stability claim when R_0 > 1.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "With R0=2, the feasible region includes an invariant disease-free equilibrium distinct from an endemic equilibrium, so global attraction on Ω fails.",
+        "witness": "Set d=2 and beta=40, with every other parameter in model (1) equal to 1. Then R0=2. The disease-free equilibrium lies in Ω because its total population is Λ/mu=1. For the same parameters the equilibrium equations also have a distinct endemic equilibrium in Ω.",
+        "argument": "On the infection-free face E=Q=I=0, infection remains zero. The disease-free equilibrium is therefore a constant trajectory and cannot converge to a distinct endemic equilibrium. Since it is included in the claimed domain Ω, the unrestricted global-attraction statement fails.",
+        "not_claimed": [
+          "No refutation for initial states with strictly positive infection is claimed.",
+          "The separate Lyapunov derivative algebra issue is not needed for this counterexample.",
+          "Other results and the optimal-control analysis are outside scope."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Qualify the attraction domain to exclude the infection-free invariant face or prove a corrected full-domain claim; no result for strictly positive-infection initial states is established."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Theorem 4, p. 15; R_0 and Omega, pp. 7-8; model, p. 5",
+        "detail": "The locked publisher Version of Record was checked visually at the cited passages, including the statement, definitions, assumptions and decisive steps."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-04",
+          "session": "informed",
+          "detail": "A separate GPT-6.2 Sol review at Medium effort and an independent informed mathematical check confirmed this scoped finding against the locked publisher Version of Record. No human verification is claimed."
+        }
+      ],
+      "novelty": "Publisher correction/erratum notices and Crossref update-to/relation records were checked on 4 December 2026; none was found. Bounded exact-title and issue-specific searches found no separate prior refutation. Private or unindexed reports are not excluded."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-04",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "209bd8f1e4c0b1ea2c59900d211d8c18be8e868b1258ebc4aa219236130acc70",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/h5n1-endemic-global-stability/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-05",
+      "type": "audit",
+      "label": "A separate GPT-6.2 Sol review at Medium effort rechecked the source, witness and stated scope."
+    },
+    {
+      "date": "2026-12-04",
+      "type": "source",
+      "label": "The publisher Version of Record was checked at the cited locations."
+    },
+    {
+      "date": "2026-12-05",
+      "type": "release",
+      "label": "Initial Open finding; no author or human confirmation claimed."
+    },
+    {
+      "date": "2026-12-08",
+      "type": "audit",
+      "label": "The linked Lean source passed the pinned build and strict proof checks."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-05",
+      "change": "Initial Open finding with the scoped technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-08",
+      "change": "Added Lean verification evidence for the checked mathematical statement."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI systems assisted with discovery, mathematical analysis and a separate GPT-6.2 Sol review at Medium effort. No human or author verification is claimed."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "The printed domain contains two distinct equilibria above the threshold",
+      "statement": "The specified parameters admit a disease-free equilibrium and a separate positive endemic equilibrium in the full feasible region.",
+      "fidelity": "The certificate checks the substituted equations and an intermediate-value existence argument for the positive equilibrium.",
+      "source": {
+        "path": "lean-verification/2026-12-08/Supplement/Campaign/InvariantBoundary.lean",
+        "sha256": "6606b1c70a6dc5d68cae9e67986475b2c83da97180003716689d95fac5608b47"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BinaryCodeLengths.lean",
+          "sha256": "b5ae1f2c8d3f34c18561e8a2ea45e86c6b647b6e3f94714b84c379a6ce7745e5"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BlockRankLoss.lean",
+          "sha256": "bf62de9fcfce17c27d9360374df1dc0c432ae1ba589d3b7d67d59c4f4995a373"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BoundarySolution.lean",
+          "sha256": "6bf28263ca98e65ae47c401147553b93eab5aaecf81a09a21c273ebbc97914cc"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/DelayedSample.lean",
+          "sha256": "7726d335ba21529bf69469c66401f85e0aa4b8de9143364d7dc827491af41096"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/InverseImages.lean",
+          "sha256": "1311103a53e13a2fc5a57968c820abd06db2aff0fb696b2423aca01796d15d66"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/MissingTailAxiom.lean",
+          "sha256": "e663aeaaf53a0c7c963d1345bf954115aaa4063d30c96662377fd26acabd2d08"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/NullTargetCell.lean",
+          "sha256": "21bf14dfcaaff64514d596c9f7c0c5b54d5b9f838e9fc631d536e76b6e6373c1"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/StationarySupport.lean",
+          "sha256": "b302c1aef8e8c68614097f53016e647ad1c7b2c2b0fd85a42a699be19934d0c7"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/SubgradientTie.lean",
+          "sha256": "5bd7a087d49e6606dd651b73a245cc988bc2a8318e2b649150e290c7bbf2fc61"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/ThresholdUpdateLoop.lean",
+          "sha256": "220e58325cd5b091a33e1a038716e39981ce7b287c3a4ebf1f831e678a453b2b"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/ZeroEstimate.lean",
+          "sha256": "e252d8298c26e1db207befcf2f9ecc1ba8cd51f02f9b40f9791cde716f51f2e4"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign.lean",
+          "sha256": "35d923350523a1e079399bde382892601a4b7a30e693fa4f07bdaa83a519e155"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lean-verification-2026-12-08-supplement.zip",
+          "sha256": "527506b6b78586ef1ff21a8e86f763deadad68677132251d2f6f975953e4bc8d"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/README.md",
+          "sha256": "6e29b69b79d0ffce6e216da18a785bcebeb9fff6497058246c27f331a7142ecd"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/reproduce.ps1",
+          "sha256": "5b0a2969c17393e0fa13fa405c9e458b7d950bcdc5558f360c797eb3d772f091"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/VerificationResults.json",
+          "sha256": "99a1edf50fedaee00f79a5a151d7241d68bb2fdbeaf59718eff34d5106690289"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-08"
+    }
+  ]
+}

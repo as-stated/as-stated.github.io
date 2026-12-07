@@ -1,0 +1,223 @@
+{
+  "public_id": "TA-2026-043",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-08",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Partial identification of individual-level parameters using aggregate data in a nonparametric model",
+  "headline": "Open finding: the printed optimization returns [0,1] for a conditional mean whose sharp set over laws where it exists is {0}.",
+  "work": {
+    "authors": [
+      "Sarah Moon"
+    ],
+    "title": "Partial identification of individual-level parameters using aggregate data in a nonparametric model",
+    "venue": "Econometric Reviews",
+    "year": 2026,
+    "volume": "45",
+    "pages": "681–702",
+    "doi": "10.1080/07474938.2025.2604682",
+    "source_url": "https://www.tandfonline.com/doi/full/10.1080/07474938.2025.2604682"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 1 and equation (11): sharpness at positive target denominators",
+      "kind": "proposition",
+      "role": "main",
+      "page": "682, 684–685 and 699",
+      "gist": "Under Assumption 1 the optimization over nonnegative compatible tables is the sharp identified set for a fixed linear combination of conditional means.",
+      "statement": "Under Assumption 1 the optimization over nonnegative compatible tables is the sharp identified set for a fixed linear combination of conditional means.",
+      "conditions": [
+        "Bounded outcome, finite groups and finite covariate state space.",
+        "Observed group shares, group means, and within-group coordinate marginals.",
+        "The chosen target is the ordinary scalar conditional mean in cell (1,1), on laws where it exists."
+      ],
+      "quantifiers": "The claimed sharpness covers all compatible aggregate observations and fixed coefficients.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "The program can admit spurious values through a zero denominator.",
+        "witness": "With two equal groups, group 1 mean zero and two fair covariate margins, and group 2 mean 1/2 with first covariate always zero, the scalar set is {0}. A compatible table in the program makes cell (1,1) null and returns [0,1].",
+        "argument": "The target cell can occur only in a group whose outcome is almost surely zero. A second table matches the aggregates without that cell, leaving the program’s same-cell mean free.",
+        "not_claimed": [
+          "The published program has a sharp version-augmented interpretation. Other restrictions, simulations and coverage claims are outside scope."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Require positive denominators for all cells with nonzero target weight, or explicitly define the target to range over null-cell versions."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "682, 684–685 and 699",
+        "detail": "The exact publisher passages could be checked via publisher indexes, but complete VOR PDF bytes were unavailable; source lock is partial."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "ca3976b1587f09357ee7a06c815e81306eaf016a3b950b367050b1af9b2427ad",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/null-cells-in-aggregate-identification/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    },
+    {
+      "date": "2026-12-08",
+      "type": "audit",
+      "label": "The linked Lean source passed the pinned build and strict proof checks."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-08",
+      "change": "Added Lean verification evidence for the checked mathematical statement."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "A null target cell can enlarge the optimization result",
+      "statement": "The printed pooled equations allow any reported target value in the unit interval at a null cell. Every compatible positive-mass target has mean zero.",
+      "fidelity": "The certificate checks all four pooled equations for the two specified group tables.",
+      "source": {
+        "path": "lean-verification/2026-12-08/Supplement/Campaign/NullTargetCell.lean",
+        "sha256": "21bf14dfcaaff64514d596c9f7c0c5b54d5b9f838e9fc631d536e76b6e6373c1"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BinaryCodeLengths.lean",
+          "sha256": "b5ae1f2c8d3f34c18561e8a2ea45e86c6b647b6e3f94714b84c379a6ce7745e5"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BlockRankLoss.lean",
+          "sha256": "bf62de9fcfce17c27d9360374df1dc0c432ae1ba589d3b7d67d59c4f4995a373"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BoundarySolution.lean",
+          "sha256": "6bf28263ca98e65ae47c401147553b93eab5aaecf81a09a21c273ebbc97914cc"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/DelayedSample.lean",
+          "sha256": "7726d335ba21529bf69469c66401f85e0aa4b8de9143364d7dc827491af41096"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/InvariantBoundary.lean",
+          "sha256": "6606b1c70a6dc5d68cae9e67986475b2c83da97180003716689d95fac5608b47"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/InverseImages.lean",
+          "sha256": "1311103a53e13a2fc5a57968c820abd06db2aff0fb696b2423aca01796d15d66"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/MissingTailAxiom.lean",
+          "sha256": "e663aeaaf53a0c7c963d1345bf954115aaa4063d30c96662377fd26acabd2d08"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/StationarySupport.lean",
+          "sha256": "b302c1aef8e8c68614097f53016e647ad1c7b2c2b0fd85a42a699be19934d0c7"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/SubgradientTie.lean",
+          "sha256": "5bd7a087d49e6606dd651b73a245cc988bc2a8318e2b649150e290c7bbf2fc61"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/ThresholdUpdateLoop.lean",
+          "sha256": "220e58325cd5b091a33e1a038716e39981ce7b287c3a4ebf1f831e678a453b2b"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/ZeroEstimate.lean",
+          "sha256": "e252d8298c26e1db207befcf2f9ecc1ba8cd51f02f9b40f9791cde716f51f2e4"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign.lean",
+          "sha256": "35d923350523a1e079399bde382892601a4b7a30e693fa4f07bdaa83a519e155"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lean-verification-2026-12-08-supplement.zip",
+          "sha256": "527506b6b78586ef1ff21a8e86f763deadad68677132251d2f6f975953e4bc8d"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/README.md",
+          "sha256": "6e29b69b79d0ffce6e216da18a785bcebeb9fff6497058246c27f331a7142ecd"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/reproduce.ps1",
+          "sha256": "5b0a2969c17393e0fa13fa405c9e458b7d950bcdc5558f360c797eb3d772f091"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/VerificationResults.json",
+          "sha256": "99a1edf50fedaee00f79a5a151d7241d68bb2fdbeaf59718eff34d5106690289"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-08"
+    }
+  ]
+}

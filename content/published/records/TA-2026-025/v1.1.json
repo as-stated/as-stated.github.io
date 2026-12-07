@@ -1,0 +1,228 @@
+{
+  "public_id": "TA-2026-025",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-08",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Online Conformal Prediction via Online Optimization",
+  "headline": "Open clarification: the adversarial coverage bound needs the intended tie-selection rule.",
+  "work": {
+    "authors": [
+      "Felipe Areces",
+      "Christopher Mohri",
+      "Tatsunori Hashimoto",
+      "John Duchi"
+    ],
+    "title": "Online Conformal Prediction via Online Optimization",
+    "venue": "Proceedings of the 42nd International Conference on Machine Learning (PMLR)",
+    "year": 2025,
+    "volume": "267",
+    "pages": "1604–1649",
+    "doi": null,
+    "source_url": "https://proceedings.mlr.press/v267/areces25a.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Algorithm 1 / Theorem 4.1: tie selection",
+      "kind": "theorem",
+      "role": "main",
+      "page": "Error definition p. 2; Algorithm 1 and Example 3.1 p. 3; Theorem 4.1 p. 4; Appendix C.1 pp. 18–19",
+      "gist": "Under the natural set-valued subgradient reading of Algorithm 1, the unqualified bound in Theorem 4.1 permits executions violating the bound. The proof and implementation use a more specific rule.",
+      "statement": "Under the natural set-valued subgradient reading of Algorithm 1, the unqualified bound in Theorem 4.1 permits executions violating the bound. The proof and implementation use a more specific rule.",
+      "conditions": [
+        "Bounded scores and bounded non-bias predictor component.",
+        "Nonincreasing positive learning rates and permitted bias initialization.",
+        "Algorithm 1 permits a subgradient; no tie endpoint is specified in the box."
+      ],
+      "quantifiers": "The printed bound is asserted for Algorithm 1; the witness targets the reading allowing arbitrary members of the subdifferential at equality.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "summary": "Zero tie subgradients keep every threshold at zero and give deviation 1/2 rather than the bound 4/9 at T=9.",
+        "witness": "Take scalar q=c, Θ=R, c1=0, all scores zero, α=1/2, m=1, η=1, Ks=0, Kq=1; choose the subgradient 0 at every tie.",
+        "argument": "All iterates remain zero, so the strict error indicator is always zero. The left side is 1/2 and the right side is 4/9. The proof instead telescopes the strict-error recurrence, requiring the upper-endpoint subgradient α at a tie. Section 7 and public code already implement that recurrence.",
+        "not_claimed": [
+          "This is a clarification of the printed pseudocode, not a claim that the authors' implementation fails.",
+          "The proof's intended scalar recurrence is not refuted.",
+          "No other stochastic result or empirical conclusion is challenged."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Specify the strict-error-compatible tie endpoint explicitly in the pseudocode."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "Error definition p. 2; Algorithm 1 and Example 3.1 p. 3; Theorem 4.1 p. 4; Appendix C.1 pp. 18–19",
+        "detail": "Published PDF retained; decisive pages visually checked, some supporting passages checked through extraction."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-11-30",
+          "session": "informed",
+          "detail": "A separate informed AI session reconstructed the mathematical witness against the retained published source. No human verification is claimed."
+        }
+      ],
+      "novelty": "No separate correction of the precise issue surfaced in bounded title, correction/erratum and issue searches on 30 November 2026. Private or unindexed discussion is not excluded. The proof and public implementation already disclose the intended tie choice; this note clarifies the printed pseudocode."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-11-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "1873abe03369515abc004ec376d569989c19c803a626f815e7f5d8ee71480427",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/online-conformal-tie-selection/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-30",
+      "type": "audit",
+      "label": "A separate informed AI session reconstructed the scoped issue."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "source",
+      "label": "The published PDF was checked at the cited locations."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "release",
+      "label": "Initial Open finding; no author or human confirmation claimed."
+    },
+    {
+      "date": "2026-12-08",
+      "type": "audit",
+      "label": "The linked Lean source passed the pinned build and strict proof checks."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-11-30",
+      "change": "Initial Open finding with the scoped technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-08",
+      "change": "Added Lean verification evidence for the checked mathematical statement."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI systems contributed to discovery and a separate informed mathematical reconstruction. No human or author verification is claimed."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "A permitted tie subgradient can violate the printed calibration bound",
+      "statement": "Choosing zero at every tied score fixes the thresholds and gives zero strict errors. At nine rounds the empirical deviation is one half and the printed upper bound is four ninths.",
+      "fidelity": "The result uses the literal set-valued subgradient rule in the algorithm box.",
+      "source": {
+        "path": "lean-verification/2026-12-08/Supplement/Campaign/SubgradientTie.lean",
+        "sha256": "5bd7a087d49e6606dd651b73a245cc988bc2a8318e2b649150e290c7bbf2fc61"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BinaryCodeLengths.lean",
+          "sha256": "b5ae1f2c8d3f34c18561e8a2ea45e86c6b647b6e3f94714b84c379a6ce7745e5"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BlockRankLoss.lean",
+          "sha256": "bf62de9fcfce17c27d9360374df1dc0c432ae1ba589d3b7d67d59c4f4995a373"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BoundarySolution.lean",
+          "sha256": "6bf28263ca98e65ae47c401147553b93eab5aaecf81a09a21c273ebbc97914cc"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/DelayedSample.lean",
+          "sha256": "7726d335ba21529bf69469c66401f85e0aa4b8de9143364d7dc827491af41096"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/InvariantBoundary.lean",
+          "sha256": "6606b1c70a6dc5d68cae9e67986475b2c83da97180003716689d95fac5608b47"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/InverseImages.lean",
+          "sha256": "1311103a53e13a2fc5a57968c820abd06db2aff0fb696b2423aca01796d15d66"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/MissingTailAxiom.lean",
+          "sha256": "e663aeaaf53a0c7c963d1345bf954115aaa4063d30c96662377fd26acabd2d08"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/NullTargetCell.lean",
+          "sha256": "21bf14dfcaaff64514d596c9f7c0c5b54d5b9f838e9fc631d536e76b6e6373c1"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/StationarySupport.lean",
+          "sha256": "b302c1aef8e8c68614097f53016e647ad1c7b2c2b0fd85a42a699be19934d0c7"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/ThresholdUpdateLoop.lean",
+          "sha256": "220e58325cd5b091a33e1a038716e39981ce7b287c3a4ebf1f831e678a453b2b"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/ZeroEstimate.lean",
+          "sha256": "e252d8298c26e1db207befcf2f9ecc1ba8cd51f02f9b40f9791cde716f51f2e4"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign.lean",
+          "sha256": "35d923350523a1e079399bde382892601a4b7a30e693fa4f07bdaa83a519e155"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lean-verification-2026-12-08-supplement.zip",
+          "sha256": "527506b6b78586ef1ff21a8e86f763deadad68677132251d2f6f975953e4bc8d"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/README.md",
+          "sha256": "6e29b69b79d0ffce6e216da18a785bcebeb9fff6497058246c27f331a7142ecd"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/reproduce.ps1",
+          "sha256": "5b0a2969c17393e0fa13fa405c9e458b7d950bcdc5558f360c797eb3d772f091"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/VerificationResults.json",
+          "sha256": "99a1edf50fedaee00f79a5a151d7241d68bb2fdbeaf59718eff34d5106690289"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-08"
+    }
+  ]
+}

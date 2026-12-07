@@ -1,0 +1,254 @@
+{
+  "public_id": "TA-2026-037",
+  "version": "1.2",
+  "schema": 3,
+  "released": "2026-12-08",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Model-free adaptive consensus design for a class of unknown heterogeneous nonlinear multi-agent systems with packet dropouts",
+  "headline": "Open finding: Theorem 1 permits a zero initial estimate that freezes disagreement despite any controller gain above its threshold.",
+  "work": {
+    "authors": [
+      "Ye Ren",
+      "Shida Liu",
+      "Deli Li",
+      "Dongxu Zhang",
+      "Ting Lei",
+      "Li Wang"
+    ],
+    "title": "Model-free adaptive consensus design for a class of unknown heterogeneous nonlinear multi-agent systems with packet dropouts",
+    "venue": "Scientific Reports",
+    "year": 2024,
+    "volume": "14",
+    "pages": "23093",
+    "doi": "10.1038/s41598-024-73959-8",
+    "source_url": "https://www.nature.com/articles/s41598-024-73959-8"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 1: output consensus with sufficiently large controller gains",
+      "kind": "theorem",
+      "role": "main",
+      "page": "4–6",
+      "gist": "Under its plant, graph, parameter and estimate assumptions, Theorem 1 asserts that output differences converge to zero when each controller gain exceeds its stated threshold.",
+      "statement": "Under the plant, graph, parameter and estimate assumptions, Theorem 1 asserts output differences converge to zero when controller gains exceed stated finite thresholds.",
+      "conditions": [
+        "The generalized-Lipschitz and PPD assumptions hold.",
+        "The graph and packet-dropout assumptions hold.",
+        "Theorem-permitted initialization includes a zero estimate.",
+        "Each \\(\\lambda_i\\) exceeds the stated threshold."
+      ],
+      "quantifiers": "Every permitted initialization, packet history and admitted controller gain is asserted to yield output consensus.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "The update and reset equations keep estimate and controller gain at zero for every admitted lambda_i and packet history.",
+        "witness": "For two agents take \\(y_i(k+1)=u_i(k)\\), a fixed bidirectional possible graph, \\(y(0)=u(-1)=u(0)=(0,1)^T\\), and estimated PPDs \\(\\widehat\\phi_i(0)=0\\). The true PPD is \\(\\phi_i(k)=1\\), and the printed theorem does not exclude this estimate initialization.",
+        "argument": "Set maximum in-degree \\(1\\), \\(\\rho_i=1/2\\), and \\(\\eta_i=\\mu_i=1\\); choose each \\(\\lambda_i\\) above the theorem's finite threshold. Equation (9) multiplies disagreement by the zero estimate, so \\(u(1)=u(0)\\). Then \\(\\Delta u(0)=0\\) keeps the estimate at zero in equation (7), and equation (8) resets it to zero. Inductively \\(y(k)=u(k)=(0,1)^T\\) and \\(|y_1(k)-y_2(k)|=1\\) for all \\(k\\), for every admitted \\(\\lambda_i\\) and packet history. A nonlinear heterogeneous variant also satisfies the stated slope bounds.",
+        "not_claimed": [
+          "Positive-estimate-seed experiments are not assessed.",
+          "The linear witness does not claim that every plant fails; the nonlinear variant is a separate check."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Require the initial and reset estimates to have the true PPD sign and magnitude above a positive lower bound, preserve a uniform signed lower bound in the proof, and reconcile the printed timing with the appendix recursion. Positive-seed experiments are not assessed."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "4–6",
+        "detail": "The publisher Version-of-Record page and publisher-hosted PDF text view (or PMC Version of Record) were checked at the cited passages. The source PDF binary was not retained locally because direct retrieval returned an institutional access/identity page; supplementary files were not separately reviewed."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-06",
+          "session": "informed",
+          "detail": "A separate GPT-6.2 Sol review at High effort rechecked the exact witness, assumptions, argument, repair and scope against the locked publisher Version of Record. This is AI review; no human verification is claimed."
+        }
+      ],
+      "novelty": "As of 6 December 2026, bounded publisher, DOI/title, Crossref and Scite searches found no correction notice or separate public report of this zero-estimate counterexample. Private or unindexed reports are not excluded."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-06",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "42bc52784284e2bc87ecec7b1f3eb3d8e87328e324839bee6dea48ca7b82c86a",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/adaptive-consensus-zero-estimate/v1.0.pdf"
+    },
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.1",
+      "pages": 1,
+      "sha256": "139f007451f8de3d9116500e84ee1cdb1d786e5b32b7f9bbe454b3dc5963a0e3",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/adaptive-consensus-zero-estimate/v1.1.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-06",
+      "type": "source",
+      "label": "Publisher Version of Record checked at the cited text passages; local PDF and supplementary-material limits are stated in the source check."
+    },
+    {
+      "date": "2026-12-06",
+      "type": "audit",
+      "label": "Exact witnesses and stated assumptions were reproduced and checked."
+    },
+    {
+      "date": "2026-12-06",
+      "type": "audit",
+      "label": "Separate GPT-6.2 Sol review at High effort rechecked the mathematical findings and scope."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open findings; no author or human verification is claimed."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Editorially revised technical note issued as v1.1; findings, status and scope are unchanged."
+    },
+    {
+      "date": "2026-12-08",
+      "type": "audit",
+      "label": "The linked Lean source passed the pinned build and strict proof checks."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open findings with the scoped technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-07",
+      "change": "Editorial revision of the technical note; findings, claim text, status and scope are unchanged."
+    },
+    {
+      "version": "1.2",
+      "date": "2026-12-08",
+      "change": "Added Lean verification evidence for the checked mathematical statement."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI systems assisted with the discovery, mathematical analysis and exact reproduction. A separate GPT-6.2 Sol review at High effort checked the witnesses and scope. The findings remain Open and unconfirmed; no author or human verification is claimed."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "A zero initial estimate can freeze disagreement",
+      "statement": "For the identity plants and zero estimate, the estimate and output remain fixed for any admissible controller gains and any disagreement sequence.",
+      "fidelity": "The encoded recurrence uses the reset condition and the printed multiplicative use of the estimate.",
+      "source": {
+        "path": "lean-verification/2026-12-08/Supplement/Campaign/ZeroEstimate.lean",
+        "sha256": "e252d8298c26e1db207befcf2f9ecc1ba8cd51f02f9b40f9791cde716f51f2e4"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BinaryCodeLengths.lean",
+          "sha256": "b5ae1f2c8d3f34c18561e8a2ea45e86c6b647b6e3f94714b84c379a6ce7745e5"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BlockRankLoss.lean",
+          "sha256": "bf62de9fcfce17c27d9360374df1dc0c432ae1ba589d3b7d67d59c4f4995a373"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/BoundarySolution.lean",
+          "sha256": "6bf28263ca98e65ae47c401147553b93eab5aaecf81a09a21c273ebbc97914cc"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/DelayedSample.lean",
+          "sha256": "7726d335ba21529bf69469c66401f85e0aa4b8de9143364d7dc827491af41096"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/InvariantBoundary.lean",
+          "sha256": "6606b1c70a6dc5d68cae9e67986475b2c83da97180003716689d95fac5608b47"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/InverseImages.lean",
+          "sha256": "1311103a53e13a2fc5a57968c820abd06db2aff0fb696b2423aca01796d15d66"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/MissingTailAxiom.lean",
+          "sha256": "e663aeaaf53a0c7c963d1345bf954115aaa4063d30c96662377fd26acabd2d08"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/NullTargetCell.lean",
+          "sha256": "21bf14dfcaaff64514d596c9f7c0c5b54d5b9f838e9fc631d536e76b6e6373c1"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/StationarySupport.lean",
+          "sha256": "b302c1aef8e8c68614097f53016e647ad1c7b2c2b0fd85a42a699be19934d0c7"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/SubgradientTie.lean",
+          "sha256": "5bd7a087d49e6606dd651b73a245cc988bc2a8318e2b649150e290c7bbf2fc61"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign/ThresholdUpdateLoop.lean",
+          "sha256": "220e58325cd5b091a33e1a038716e39981ce7b287c3a4ebf1f831e678a453b2b"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/Campaign.lean",
+          "sha256": "35d923350523a1e079399bde382892601a4b7a30e693fa4f07bdaa83a519e155"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/lean-verification-2026-12-08-supplement.zip",
+          "sha256": "527506b6b78586ef1ff21a8e86f763deadad68677132251d2f6f975953e4bc8d"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/README.md",
+          "sha256": "6e29b69b79d0ffce6e216da18a785bcebeb9fff6497058246c27f331a7142ecd"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/reproduce.ps1",
+          "sha256": "5b0a2969c17393e0fa13fa405c9e458b7d950bcdc5558f360c797eb3d772f091"
+        },
+        {
+          "path": "lean-verification/2026-12-08/Supplement/VerificationResults.json",
+          "sha256": "99a1edf50fedaee00f79a5a151d7241d68bb2fdbeaf59718eff34d5106690289"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-08"
+    }
+  ]
+}
