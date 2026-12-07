@@ -486,3 +486,10 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Times
 .result-bar.unresolved { background: var(--f-unresolved); }
 .result-bar.rejected { background: var(--f-rejected); }
 @media (max-width: 480px) { .result-bars li { grid-template-columns: minmax(7.5rem, 1fr) minmax(2rem, 1fr) 1.5rem; gap: 6px; font-size: .8rem; } }
+
+/* Directory of independent research initiatives. */
+.related-project-list { list-style: none; padding: 0; margin: 0; }
+.related-project-list li { margin: 0; padding: .9rem 0; border-bottom: 1px solid var(--rule-2); }
+.related-project-list li:last-child { border-bottom: 0; }
+.related-project-list h3 { font-size: 1.05rem; margin: 0 0 .25rem; }
+.related-project-list p { margin: 0; color: var(--ink-2); }

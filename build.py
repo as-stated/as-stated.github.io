@@ -1893,9 +1893,9 @@ class Site:
             self.indexable_pages.add(path)
 
 
-NAV = [("cases/", "Cases"), ("technical-reports/", "Technical reports"), ("statistics/", "Statistics"), ("methodology/", "Methodology"),
-       ("definitions/", "Definitions"), ("benchmark/", "Results"), ("request-verification/", "Request verification"),
-       ("updates/", "Updates"), ("about/", "About")]
+NAV = [("cases/", "Cases"), ("technical-reports/", "Technical reports"), ("statistics/", "Statistics"),
+       ("benchmark/", "Results"), ("methodology/", "Methodology"), ("request-verification/", "Request verification"),
+       ("related-projects/", "Related projects"), ("updates/", "Updates"), ("about/", "About")]
 OPTIONAL_PAGES = {"statistics/": "statistics", "updates/": "updates",
                   "benchmark/": "benchmark", "request-verification/": "request_verification"}
 
@@ -2222,6 +2222,11 @@ def render_home(site):
   <div><h2>Reading a finding</h2><ul class="legend">{legend_html()}</ul></div>
   <div><h2>How a claim is examined</h2><ol class="steps">{steps}</ol>
   <p><a href="{site.href(page, 'methodology/')}">Methodology and the Open and Confirmed statuses</a></p></div>
+</section>
+<section class="wrap block" aria-labelledby="related-home-heading">
+  <div class="sec-head"><h2 id="related-home-heading">Related research initiatives</h2>
+    <a class="more" href="{site.href(page, 'related-projects/')}">Explore related projects</a></div>
+  <p class="sec-lede">Other projects advancing scientific verification, formal mathematics and AI-assisted research.</p>
 </section>
 """
     site.add(page, layout(site, page, cfg["name"], body, "", cfg["descriptor"], cls="home"))
@@ -3212,7 +3217,8 @@ def render_methodology(site):
            ("release", "How releases are approved"), ("not", "What we do not do"), ("changes", "Changes")]
     body = f"""
 <div class="wrap page-head"><p class="eyebrow">Methodology version {E(site.cfg['methodology_version'])}</p><h1>Methodology</h1>
-<p class="lede">How a published claim becomes a case record, and what each part of a record means.</p></div>
+<p class="lede">How a published claim becomes a case record, and what each part of a record means.</p>
+<p><a href="{site.href(page, 'definitions/')}">Definitions and metrics</a></p></div>
 <div class="wrap reading">
 <nav class="toc" aria-label="On this page">{''.join(f'<a href="#{a}">{E(b)}</a>' for a, b in toc)}</nav>
 <div class="prose">
@@ -3444,6 +3450,53 @@ consent. Allegations about papers not on this site should not be sent through pu
             f"<updated>{E(site.c.updates.get('updated', items[0]['date'] if items else '2026-01-01'))}T00:00:00Z</updated>"
             f"<author><name>{E(site.cfg['owner'])}</name></author>{entries}</feed>\n")
     site.add("feed.xml", feed)
+
+
+# Independent initiatives; use their own public pages as the directory sources.
+RELATED_PROJECTS = (
+    ("blueprints", "Scientific blueprints", (
+        ("Blueprint", "https://github.com/jiaqima/blueprint",
+         "Jiaqi Ma's tool for representing research arguments as graphs of claims, assumptions, definitions and evidence."),
+    )),
+    ("formal-mathematics", "Formal mathematics and statistics", (
+        ("Hansen Books Lean", "https://github.com/djachoc/hansen-books-lean",
+         "David T. Jacho-Ch\u00e1vez's structured records, Lean proofs and dependency graphs for the 2021 public drafts of Bruce Hansen's probability, statistics and econometrics textbooks."),
+        ("Stat-Lean", "https://statlean.github.io/website/",
+         "A Lean library of statistical theory, with source statements, corresponding formal hypotheses and proof-dependency graphs."),
+        ("CausalSmith", "https://github.com/Jiyuan-Tan/CausalSmith",
+         "A formal library for causal inference and an AI research pipeline that develops and machine-checks new theorems."),
+    )),
+    ("verification", "Verification and research integrity", (
+        ("Palomar", "https://palomar-registry.org/",
+         "A public registry of Lean-checked results, recording precise formal statements, source versions, dependencies and verification reports."),
+        ("qed.bot", "https://qed.bot/",
+         "A register of AI contributions to mathematics, with records of attribution, evidence, machine checks and formal-statement fidelity."),
+        ("Refine", "https://www.refine.ink/",
+         "AI-assisted manuscript review focused on mathematical reasoning, factual discrepancies and other substantive errors."),
+    )),
+)
+
+
+def render_related_projects(site):
+    page = "related-projects/index.html"
+    toc = "".join(f'<a href="#{E(key)}">{E(label)}</a>' for key, label, _ in RELATED_PROJECTS)
+    sections = []
+    for key, label, projects in RELATED_PROJECTS:
+        entries = "".join(
+            f'<li><h3><a href="{E(url)}">{E(name)}</a></h3><p>{E(description)}</p></li>'
+            for name, url, description in projects
+        )
+        sections.append(f'<section id="{E(key)}"><h2>{E(label)}</h2><ul class="related-project-list">{entries}</ul></section>')
+    body = f"""
+<div class="wrap page-head"><h1>Related projects</h1>
+<p class="lede">A curated directory of work advancing scientific verification, formal mathematics and AI-assisted research.</p>
+<p class="small muted">These are independent initiatives; inclusion does not imply affiliation or endorsement.</p></div>
+<div class="wrap reading"><nav class="toc" aria-label="On this page">{toc}</nav>
+<div class="prose">{''.join(sections)}</div></div>
+"""
+    site.add(page, layout(site, page, "Related projects", body, "related-projects/",
+                          "Projects in scientific verification, formal mathematics and AI-assisted research",
+                          cls="related-projects"))
 
 
 def render_about(site):
@@ -3905,6 +3958,7 @@ def build(channel=None, out=None, pretty=False, denylist_file=None, root=ROOT, c
         render_statistics(site)
     render_methodology(site)
     render_definitions(site)
+    render_related_projects(site)
     if page_on(site, "updates"):
         render_updates(site)
     render_about(site)

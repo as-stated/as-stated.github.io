@@ -75,6 +75,10 @@ are opened directly from disk. `python build.py check` verifies releases and sta
 
 Pull requests run the tests and build but never deploy.
 
+## Related projects
+
+The public directory is maintained in the RELATED_PROJECTS collection in build.py. Check each description and link against the project's public sources; keep descriptions concise and distinguish independent initiatives from actual affiliations. Definitions retains its original route and is linked from Methodology.
+
 ## Optional pages
 
 `site.json` → `pages` switches on pages that are kept but not shown:

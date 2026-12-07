@@ -323,7 +323,7 @@ class BuildTests(unittest.TestCase):
 
     def test_expected_pages_exist(self):
         for p in ["index.html", "cases/index.html", "statistics/index.html", "statistics/2000-03/index.html",
-                  "methodology/index.html", "definitions/index.html", "updates/index.html", "about/index.html",
+                  "methodology/index.html", "definitions/index.html", "related-projects/index.html", "updates/index.html", "about/index.html",
                   "404.html", "feed.xml", "cases/TEST-2000-001/index.html", "cases/TEST-2000-002/v1.0/index.html",
                   "data/records/TEST-2000-002/v1.2.json", "data/snapshots/2000-06.json", "robots.txt",
                   "sitemap.xml", ".nojekyll", "static/style.css", "static/app.js", "static/favicon.svg"]:
@@ -1019,7 +1019,7 @@ def find_browser():
 
 
 LAYOUT_PAGES = ["", "cases/", "cases/TEST-2000-001/", "cases/TEST-2000-002/v1.0/", "cases/TEST-2000-007/",
-                "statistics/", "statistics/2000-03/", "methodology/", "definitions/", "updates/", "about/", "404.html"]
+                "statistics/", "statistics/2000-03/", "methodology/", "definitions/", "related-projects/", "updates/", "about/", "404.html"]
 WIDTHS = [360, 390, 768, 1280, 1360]
 
 # Loads every page in same-origin iframes at fixed widths and reports horizontal overflow, whether the
@@ -1365,7 +1365,7 @@ class LayoutTests(unittest.TestCase):
 class ProductionLayoutTests(LayoutTests):
     """Layout of the production build (published channel, optional pages off)."""
     PAGES = ['', 'cases/', 'cases/TA-2026-001/', 'cases/TA-2026-002/', 'cases/TA-2026-003/', 'cases/TA-2026-004/', 'cases/TA-2026-005/', 'cases/TA-2026-006/', 'cases/TA-2026-007/', 'cases/TA-2026-008/', 'cases/TA-2026-010/', 'cases/TA-2026-012/', 'cases/TA-2026-013/', 'cases/TA-2026-014/', 'cases/TA-2026-015/', 'cases/TA-2026-016/', 'cases/TA-2026-017/', 'cases/TA-2026-018/', 'cases/TA-2026-019/', 'cases/TA-2026-020/', 'cases/TA-2026-021/', 'cases/TA-2026-022/', 'cases/TA-2026-023/', 'cases/TA-2026-024/', 'cases/TA-2026-025/', 'cases/TA-2026-026/', 'cases/TA-2026-027/', 'cases/TA-2026-028/', 'methodology/', 'definitions/', 'about/', 'technical-reports/', 'technical-notes/tecp-candidate-pooling/', 'technical-notes/tecp-candidate-pooling/v1.0.html', '404.html', 'technical-notes/scop-lower-fcr-bound/', 'technical-notes/scop-lower-fcr-bound/v2.0.html', 'technical-notes/pathwise-best-response-spaces/', 'technical-notes/pathwise-best-response-spaces/v1.0.html']
-    PAGES += ["benchmark/", "request-verification/"]
+    PAGES += ["benchmark/", "request-verification/", "related-projects/"]
     PAGES += [f'technical-notes/{slug}/v{edition}.html' for slug, edition in (
         ('agentmixer', '1.1'), ('imperfect-synthetic-controls', '1.1'), ('paths-to-equilibrium', '1.1'),
         ('principal-strata-mediation', '1.1'), ('randomization-confidence-intervals', '1.1'),
@@ -1512,7 +1512,31 @@ class ProductionTests(unittest.TestCase):
 
     def test_navigation_links_cases_reports_and_methods(self):
         nav = re.search(r'<nav class="nav"[^>]*>(.*?)</nav>', (self.out / "index.html").read_text(encoding="utf-8")).group(1)
-        self.assertEqual(re.findall(r">([^<]+)</a>", nav), ["Cases", "Technical reports", "Methodology", "Definitions", "Results", "Request verification", "About"])
+        self.assertEqual(re.findall(r">([^<]+)</a>", nav), ["Cases", "Technical reports", "Results", "Methodology", "Request verification", "Related projects", "About"])
+
+    def test_related_projects_directory_and_navigation(self):
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        method = (self.out / "methodology/index.html").read_text(encoding="utf-8")
+        directory = (self.out / "related-projects/index.html").read_text(encoding="utf-8")
+        hero = home.split('<section class="hero">', 1)[1].split("</section>", 1)[0]
+        self.assertNotIn('href="related-projects/"', hero)
+        self.assertIn('href="related-projects/">Explore related projects</a>', home)
+        self.assertIn('href="../definitions/">Definitions and metrics</a>', method)
+        self.assertIn('<h1>Related projects</h1>', directory)
+        self.assertIn('href="../related-projects/" aria-current="page">Related projects</a>', directory)
+        self.assertIn("independent initiatives", directory)
+        for url in ("https://github.com/jiaqima/blueprint",
+                    "https://github.com/djachoc/hansen-books-lean",
+                    "https://statlean.github.io/website/",
+                    "https://github.com/Jiyuan-Tan/CausalSmith",
+                    "https://palomar-registry.org/",
+                    "https://qed.bot/",
+                    "https://www.refine.ink/"):
+            self.assertEqual(directory.count(f'href="{url}"'), 1, url)
+        self.assertIn("2021 public drafts", directory)
+        self.assertIn("Jacho-Ch\u00e1vez", html_module.unescape(directory))
+        self.assertNotIn("\ufffd", directory)
+        self.assertNotIn(" ? ", directory)
 
     def test_benchmark_public_scope_and_no_controlled_results(self):
         home = (self.out / "index.html").read_text(encoding="utf-8")
