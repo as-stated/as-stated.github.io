@@ -1,0 +1,132 @@
+{
+  "public_id": "TA-2026-047",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Phasebook: a survey of selected open problems in phase retrieval",
+  "headline": "Open finding: a convergent scalar example violates the running-maximum bound in equation (4).",
+  "work": {
+    "authors": [
+      "Marc Allain",
+      "Selin Aslan",
+      "Wim Coene",
+      "Sjoerd Dirksen",
+      "Jonathan Dong",
+      "Julien Flamant",
+      "Mark Iwen",
+      "Felix Krahmer",
+      "Tristan van Leeuwen",
+      "Oleh Melnyk",
+      "Andreas Menzel",
+      "Allard P. Mosk",
+      "Viktor Nikitin",
+      "Palina Salanevich",
+      "Gerlind Plonka",
+      "Matthias Wellershoff"
+    ],
+    "title": "Phasebook: a survey of selected open problems in phase retrieval",
+    "venue": "Sampling Theory, Signal Processing, and Data Analysis",
+    "year": 2025,
+    "volume": "23",
+    "pages": "23",
+    "doi": "10.1007/s43670-025-00117-0",
+    "source_url": "https://link.springer.com/article/10.1007/s43670-025-00117-0"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Equation (4): maximum gradient over the prefix",
+      "kind": "proposition",
+      "role": "main",
+      "page": "8–9",
+      "gist": "The displayed upper bound for the maximum gradient norm is the square root of the initial loss gap, divided by the operator norm and the square root of the iteration count.",
+      "statement": "The displayed upper bound for the maximum gradient norm is the square root of the initial loss gap, divided by the operator norm and the square root of the iteration count.",
+      "conditions": [
+        "A is nonzero, its norm is spectral, and the discussion allows arbitrary initialization.",
+        "The prefix starts at the first post-initialization iterate."
+      ],
+      "quantifiers": "The asserted bound applies to each finite iteration horizon and is accompanied by gradient convergence.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "exposition",
+        "depth": "deep_audit",
+        "summary": "The bound fails on a scalar orbit whose gradient tends to zero.",
+        "witness": "For A=[1], y=1 and step size 1, f⁰=4 gives f¹=15/4. Its gradient exceeds 1/5, the printed upper bound at T=25.",
+        "argument": "The maximum contains the first post-initialization gradient for every horizon. Its nonzero value cannot remain below the decreasing bound.",
+        "not_claimed": [
+          "Signal recovery and the survey’s question about object complexity are outside the finding."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "The cited amplitude loss admits a minimum-over-prefix bound with a factor of the spectral norm, using step size equal to its inverse square."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "8–9",
+        "detail": "Springer Version of Record, §3.3, rendered pp. 8–9, and the measurement convention in §2.1. arXiv v1 agrees at the target."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "7e110616714ced19ca6931e859d290b813d0558a976498c0a4cab9e9b4f7f1d0",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/phasebook-best-iterate-bound/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  }
+}

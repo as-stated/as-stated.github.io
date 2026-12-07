@@ -1,0 +1,162 @@
+{
+  "public_id": "TA-2026-048",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Conformal Prediction of Classifiers with Many Classes based on Noisy Labels",
+  "headline": "Open finding: a finite score table reverses the threshold comparison, and an exact calibration equality can have no solution.",
+  "work": {
+    "authors": [
+      "Coby Penso",
+      "Jacob Goldberger",
+      "Ethan Fetaya"
+    ],
+    "title": "Conformal Prediction of Classifiers with Many Classes based on Noisy Labels",
+    "venue": "Proceedings of Machine Learning Research",
+    "year": 2025,
+    "volume": "266",
+    "pages": "82–95",
+    "doi": null,
+    "source_url": "https://proceedings.mlr.press/v266/penso25a.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3 and equation (11): threshold comparison",
+      "kind": "theorem",
+      "role": "main",
+      "page": "2–5 of the proceedings PDF",
+      "gist": "The NACP threshold is at most the noisy threshold if and only if the random-label empirical CDF at the noisy threshold is at most the target coverage.",
+      "statement": "The NACP threshold is at most the noisy threshold if and only if the random-label empirical CDF at the noisy threshold is at most the target coverage.",
+      "conditions": [
+        "Uniform label noise, with scores from the paper’s HPS construction.",
+        "The exact NACP equality is evaluated using inclusive score counts."
+      ],
+      "quantifiers": "The comparison is stated for the calibration thresholds.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "The required ordering fails under both noisy comparator ranks.",
+        "witness": "A tie-free 8×3 HPS table gives noisy thresholds 0.650 and 0.660 under the lower median and finite-sample conformal rank. Every equality solution is at least 0.682.",
+        "argument": "At the two noisy thresholds the random-label CDF is strictly below one-half. The exact clean-estimate equation holds only on [0.682,0.688).",
+        "not_claimed": [
+          "This comparison does not resolve experimental coverage or the exact constants of the published coverage theorem."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "For first crossing, the condition is sufficient when the noisy empirical CDF reaches the target. The paper’s biconditional for the equality step needs revision."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "2–5 of the proceedings PDF",
+        "detail": "Official PMLR proceedings PDF, pp. 2–6 in the PDF pagination. The HPS definition, inclusion convention, comparator and printed algorithm were checked."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    },
+    {
+      "id": "c2",
+      "label": "Algorithm 1: exact calibration equality",
+      "kind": "algorithm",
+      "role": "secondary",
+      "page": "4–6 of the proceedings PDF",
+      "gist": "The search grid is instructed to find a threshold at which the estimated clean-label CDF equals the target coverage.",
+      "statement": "The search grid is instructed to find a threshold at which the estimated clean-label CDF equals the target coverage.",
+      "conditions": [
+        "Uniform label noise, with a finite calibration set and inclusive scores.",
+        "The algorithm’s grid search is required to return exact equality."
+      ],
+      "quantifiers": "The equality is a prescribed step in the printed algorithm.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "The equality can be unattainable on any grid.",
+        "witness": "With one calibration row, scores 1/4 and 3/4, noise rate and target coverage both 1/2, the estimate takes only 0, 3/2 and 1.",
+        "argument": "The finite set of step-function values excludes the target one-half.",
+        "not_claimed": [
+          "The prose first-crossing rule and the coverage of a repaired implementation are distinct from the printed equality step."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Search for the first upward crossing at a noisy-score breakpoint. Such a crossing exists because the estimate is at least one at the largest noisy score."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "4–6 of the proceedings PDF",
+        "detail": "Official PMLR proceedings PDF, pp. 2–6 in the PDF pagination. The HPS definition, inclusion convention, comparator and printed algorithm were checked."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "9ad057e7dfef5169efa7c7d3fc001744cab05bd09fbbc29ca9899a4b3c2c9b3b",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/noise-aware-conformal-thresholds/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  }
+}

@@ -87,6 +87,7 @@ AFFECTS = {
     "secondary_result": "Secondary result",
     "application_or_example": "Application or example",
     "lemma_or_proof_step": "Lemma or proof step",
+    "exposition": "Exposition",
 }
 VOR_LEVELS = {
     "full": "Full: every decisive element checked on rendered pages of the published version",

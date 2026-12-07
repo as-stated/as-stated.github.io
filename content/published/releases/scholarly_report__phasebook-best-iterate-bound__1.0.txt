@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: phasebook-best-iterate-bound
+version: 1.0
+sha256: e0f031fea7329c75b16f0cf95aca52de78b959db1b57a5b9d0bcc7580173ce3b

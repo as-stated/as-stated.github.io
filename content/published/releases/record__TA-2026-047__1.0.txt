@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: record
+id: TA-2026-047
+version: 1.0
+sha256: 98a336271f714dbda0c522b1364e3554e0aee578a896e106990a269791536db9

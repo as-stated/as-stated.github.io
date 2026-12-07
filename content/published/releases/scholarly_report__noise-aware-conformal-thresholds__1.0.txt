@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: noise-aware-conformal-thresholds
+version: 1.0
+sha256: 53f63d5604d290433cbce9f792da84f5b908219338084c939785fbdc8498ddc9

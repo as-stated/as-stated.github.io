@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-048",
+  "case_id": "TA-2026-048",
+  "case_version": "1.0",
+  "note_path": "technical-notes/noise-aware-conformal-thresholds/v1.0.pdf",
+  "title": "Threshold comparison and exact equality in noise-aware conformal prediction",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "9ad057e7dfef5169efa7c7d3fc001744cab05bd09fbbc29ca9899a4b3c2c9b3b"
+}

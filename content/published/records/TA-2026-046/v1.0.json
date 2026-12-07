@@ -1,0 +1,117 @@
+{
+  "public_id": "TA-2026-046",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "A block quaternion GMRES method and its convergence analysis",
+  "headline": "Open finding: algorithm 1 can divide by zero at initialization or during partial breakdown.",
+  "work": {
+    "authors": [
+      "Sinem Şimşek"
+    ],
+    "title": "A block quaternion GMRES method and its convergence analysis",
+    "venue": "Calcolo",
+    "year": 2024,
+    "volume": "61",
+    "pages": "33",
+    "doi": "10.1007/s10092-024-00576-2",
+    "source_url": "https://link.springer.com/article/10.1007/s10092-024-00576-2"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Algorithm 1, lines 2 and 9: fixed-width orthogonalization",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "6–8",
+      "gist": "The block Arnoldi algorithm constructs full-width orthonormal bases by Gram–Schmidt at initialization and after projection.",
+      "statement": "The block Arnoldi algorithm constructs full-width orthonormal bases by Gram–Schmidt at initialization and after projection.",
+      "conditions": [
+        "Nonsingular non-Hermitian quaternion matrix, with a given block of right-hand sides and an initial guess.",
+        "The orthogonalization formulas normalize all block columns."
+      ],
+      "quantifiers": "The stated input data do not ensure full rank for either block to be normalized.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "The prescribed normalization has a zero denominator for admissible inputs.",
+        "witness": "A 2-column residual is [e₁,e₁] even with independent right-hand sides. With a full-rank start, a projected block can instead be [e₃,0].",
+        "argument": "The exact matrices in the note are nonsingular non-Hermitian rank-one updates of the identity. In each witness a Gram–Schmidt step attempts to divide the zero vector by its norm.",
+        "not_claimed": [
+          "The second example violates the zero-intersection premise in the conditional full-width derivation. The underlying GMRES minimization lies outside the finding."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Retain the actual rank at each factorization and solve the resulting variable-width reduced least-squares problem."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "6–8",
+        "detail": "Springer Version of Record, §§3.1–3.2, rendered pp. 6–8. The proposed full-width derivation and both Gram–Schmidt calls were checked."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "d9c9b9ba2210d1f14291bf955834c1efbb2a14d0a3ec28f1f155ae322c523a03",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/rank-loss-in-block-quaternion-arnoldi/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  }
+}

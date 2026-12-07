@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-049",
+  "case_id": "TA-2026-049",
+  "case_version": "1.0",
+  "note_path": "technical-notes/sampled-ftpl-stability-under-delay/v1.0.pdf",
+  "title": "Sampled FTPL stability under delayed feedback",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "a14e3b5e5aef25b67d41d703270fcb3dcf5b140301ab53458552a49552dfc1e7"
+}

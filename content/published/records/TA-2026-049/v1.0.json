@@ -1,0 +1,162 @@
+{
+  "public_id": "TA-2026-049",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Handling Delayed Feedback in Distributed Online Optimization: A Projection-Free Approach",
+  "headline": "Open finding: one missing gradient breaks the sampled-action bound, and a four-round loss pattern breaks the pathwise regret bound in the supplement.",
+  "work": {
+    "authors": [
+      "Tuan-Anh Nguyen",
+      "Nguyen Kim Thang",
+      "Denis Trystram"
+    ],
+    "title": "Handling Delayed Feedback in Distributed Online Optimization: A Projection-Free Approach",
+    "venue": "Machine Learning and Knowledge Discovery in Databases. Research Track, LNCS",
+    "year": 2024,
+    "volume": "14941",
+    "pages": "197–211",
+    "doi": "10.1007/978-3-031-70341-6_12",
+    "source_url": "https://link.springer.com/chapter/10.1007/978-3-031-70341-6_12"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Supplement Lemma 2: delayed sampled-action stability",
+      "kind": "lemma",
+      "role": "main",
+      "page": "213–214 of the publisher supplement",
+      "gist": "The Euclidean distance between delayed and full-history sampled FTPL actions is at most the perturbation scale times diameter, gradient bound and missing-gradient count.",
+      "statement": "The Euclidean distance between delayed and full-history sampled FTPL actions is at most the perturbation scale times diameter, gradient bound and missing-gradient count.",
+      "conditions": [
+        "Uniform cube perturbations and a feasible bounded convex domain.",
+        "Gradients are norm bounded and feedback arriving in a round is processed after its current query."
+      ],
+      "quantifiers": "The statement is printed without a probability or expectation qualifier.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "summary": "One missing gradient can move a sampled action across the decision set.",
+        "witness": "With one missing gradient on [-1,1], the actions differ by 2 with probability 1/√5. The claimed upper bound is 2/√5.",
+        "argument": "The proof substitutes mean actions for random outputs. A two-dimensional segment shows the same constant can also fail for the mean difference.",
+        "not_claimed": [
+          "The source claim is the exact one printed in the publisher supplement. The distributed regret rate needs a separate analysis."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "A total-variation calculation gives a conditional mean bound with a factor √m."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "213–214 of the publisher supplement",
+        "detail": "The publisher’s official electronic supplement, pp. 213–218, supplies both exact statements and proofs. The conference preprint cross-checks sampling and algorithm timing. The separate typeset main chapter was unavailable."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A separate GPT-6.2 Sol Extra High review checked the official supplement, exact witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    },
+    {
+      "id": "c2",
+      "label": "Supplement Theorem 1, equation (13): centralized pathwise regret",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "215–218 of the publisher supplement",
+      "gist": "Under the printed tuning, centralized regret obeys equation (13) without a probability or expectation qualifier.",
+      "statement": "Under the printed tuning, centralized regret obeys equation (13) without a probability or expectation qualifier.",
+      "conditions": [
+        "The stated bounded-gradient and smoothness conditions, fixed delays, and uniform cube FTPL perturbations.",
+        "The tested interpretations use one reused draw or fresh independent draws."
+      ],
+      "quantifiers": "The exact inequality is tested as a pathwise guarantee.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "The centralized bound fails on an oblivious one-dimensional loss sequence.",
+        "witness": "A scalar four-round block repeated 16,384 times gives delayed regret (2+2/64)·16,384 on a positive-probability event. The printed bound is smaller even with the stated numerical full-history oracle estimate.",
+        "argument": "Every stage plays the same endpoint in each round on the witness event. The loss slopes sum to zero and full-history regret is known exactly on that event.",
+        "not_claimed": [
+          "The result tests the pathwise bound in the publisher supplement. The expectation guarantee in the note uses explicit information and sampling assumptions."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "An expected centralized regret proof uses conditional means and explicit cube-translation stability. The note gives constants and states the information conditions."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "215–218 of the publisher supplement",
+        "detail": "The publisher’s official electronic supplement, pp. 213–218, supplies both exact statements and proofs. The conference preprint cross-checks sampling and algorithm timing. The separate typeset main chapter was unavailable."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A separate GPT-6.2 Sol Extra High review checked the official supplement, exact witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "a14e3b5e5aef25b67d41d703270fcb3dcf5b140301ab53458552a49552dfc1e7",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/sampled-ftpl-stability-under-delay/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Official publisher supplement checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  }
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: rank-loss-in-block-quaternion-arnoldi
+version: 1.0
+sha256: d993306db7745296b861441f6d46e0e2ba2165a5976953dbf5d6564f3820530d

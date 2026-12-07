@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-046",
+  "case_id": "TA-2026-046",
+  "case_version": "1.0",
+  "note_path": "technical-notes/rank-loss-in-block-quaternion-arnoldi/v1.0.pdf",
+  "title": "Rank loss in the block quaternion Arnoldi procedure",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "d9c9b9ba2210d1f14291bf955834c1efbb2a14d0a3ec28f1f155ae322c523a03"
+}

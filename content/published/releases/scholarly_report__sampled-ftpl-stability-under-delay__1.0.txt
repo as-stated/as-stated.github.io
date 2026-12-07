@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: sampled-ftpl-stability-under-delay
+version: 1.0
+sha256: 8b8ebbad73e827cee5a2ff26cff522f5b18b8d5f8ece4abf59a04c60b6f6fc05

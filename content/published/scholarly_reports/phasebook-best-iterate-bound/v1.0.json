@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-047",
+  "case_id": "TA-2026-047",
+  "case_version": "1.0",
+  "note_path": "technical-notes/phasebook-best-iterate-bound/v1.0.pdf",
+  "title": "A best-iterate bound for the amplitude loss in Phasebook",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "7e110616714ced19ca6931e859d290b813d0558a976498c0a4cab9e9b4f7f1d0"
+}
