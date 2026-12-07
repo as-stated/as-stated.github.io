@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: potential-and-logarithmic-cooling-in-traffic-assignment
+version: 1.0
+sha256: 7b7b98d04afd2ed28e14df64c4393a8e4dcc9b7b3200226316fd68e05da0cb5e

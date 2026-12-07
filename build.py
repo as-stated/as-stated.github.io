@@ -1912,7 +1912,8 @@ TRACK_SHORT = {"game_theory": "Game theory", "mechanism_design": "Mechanism desi
                "econometrics": "Econometrics", "operations_research": "Operations research",
                "theoretical_computer_science": "Theoretical computer science"}
 CLAIM_KINDS = {"theorem": "Theorem", "proposition": "Proposition", "lemma": "Lemma", "corollary": "Corollary",
-               "remark": "Remark", "algorithm": "Algorithm", "construction": "Construction", "application": "Application"}
+               "remark": "Remark", "algorithm": "Algorithm", "definition": "Definition",
+               "construction": "Construction", "application": "Application"}
 ROLES = {"main": "main result", "supporting": "supporting result", "secondary": "secondary result",
          "auxiliary": "auxiliary result", "application": "application", "repair": "corrected version"}
 FAMILIES = [

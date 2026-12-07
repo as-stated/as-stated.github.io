@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: lyapunov-derivative-in-yoda-et-al
+version: 1.0
+sha256: b2b51e1a46ce64681341a25f168999e20df6e66e9517485d59c924dbda2ba811

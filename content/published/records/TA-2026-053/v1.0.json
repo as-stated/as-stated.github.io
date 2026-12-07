@@ -1,0 +1,160 @@
+{
+  "public_id": "TA-2026-053",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Accuracy-First Rényi Differential Privacy and Post-Processing Immunity",
+  "headline": "Repeated checks on the validation split can exceed the reported privacy budget",
+  "work": {
+    "authors": [
+      "Ossi Räisä",
+      "Antti Koskela",
+      "Antti Honkela"
+    ],
+    "title": "Accuracy-First Rényi Differential Privacy and Post-Processing Immunity",
+    "venue": "Proceedings of the 43rd International Conference on Machine Learning, PMLR",
+    "year": 2026,
+    "volume": "306",
+    "pages": "103146–103178",
+    "doi": null,
+    "source_url": "https://proceedings.mlr.press/v306/raisa26a.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 4.6",
+      "kind": "theorem",
+      "role": "main",
+      "page": "5–7, 21–22",
+      "gist": "Repeated validation checks can use more privacy budget than the reported maximum.",
+      "statement": "Algorithm 1 satisfies ex-post RDP at the maximum of the training cost sum and one stopping-rule cost.",
+      "conditions": [
+        "A data-independent disjoint split, conditional RDP base releases and a per-call RDP stopping rule."
+      ],
+      "quantifiers": "All finite horizons with the stated private stopping rule.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "Repeated validation checks can use more privacy budget than the reported maximum.",
+        "witness": "With zero-cost training and certain halt by stage three, single-call moments are at most 3/2 but the charged order-two ex-post moment is 13/9, above one.",
+        "argument": "Two independent nontrivial stopping decisions each have order-two likelihood-ratio moment \\(3/2\\). With zero-cost base releases and a guaranteed final halt, the stopping-time distributions give ex-post moment \\(13/9\\) after charging \\(\\log(3/2)\\), above the required bound of one.",
+        "not_claimed": [
+          "The target is Theorem 4.6 and its accounting formula. Some applications use separate budget allocation across checks."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Charge for the joint validation process or valid composed conditional stopping costs."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5–7, 21–22",
+        "detail": "The published ICML proceedings agree with the arXiv revision on the theorem, algorithm and appendix proof."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope. A separate GPT-6.2 Sol Extra High check also tested this claim."
+        }
+      ],
+      "novelty": "Pith previously discussed the same repeated-stopping defect and a geometric-stopping witness. This finite rational witness forces final termination."
+    },
+    {
+      "id": "c2",
+      "label": "Algorithm 1: output when the loop never halts",
+      "kind": "algorithm",
+      "role": "secondary",
+      "page": "7, 21",
+      "gist": "An admissible decision rule can leave Algorithm 1 without an output.",
+      "statement": "Algorithm 1 produces the declared tuple for an admissible stopping rule.",
+      "conditions": [
+        "A positive finite horizon, admissible base mechanisms and stopping rule, with no terminal halt assumption in the signature."
+      ],
+      "quantifiers": "All admissible inputs, including rules that continue at the final iteration.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "summary": "An admissible decision rule can leave Algorithm 1 without an output.",
+        "witness": "At a one-stage horizon, a constant base release and a zero-cost rule that always continues reach the end of the loop without executing a return.",
+        "argument": "At \\(K=1\\) the base release can be constant and the stopping decision can always continue. The only return is in the halt branch. Appendix C.3's padded procedure returns on this path, so it differs from Algorithm 1 as printed.",
+        "not_claimed": [
+          "This is the printed totality claim, independent of the per-call privacy accounting failure."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Define a terminal return or ensure a final halt, then account for any released data."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "7, 21",
+        "detail": "The published ICML proceedings agree with the arXiv revision on the theorem, algorithm and appendix proof."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "64e49bfb03285e30a48a93f0329d564b50a6094a23477bfe47c6de3df2f56e19",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/repeated-stopping-in-ex-post-renyi-privacy/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  }
+}

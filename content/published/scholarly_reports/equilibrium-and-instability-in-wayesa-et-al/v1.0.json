@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-054",
+  "case_id": "TA-2026-054",
+  "case_version": "1.0",
+  "note_path": "technical-notes/equilibrium-and-instability-in-wayesa-et-al/v1.0.pdf",
+  "title": "An equilibrium formula and local instability in Wayesa et al.'s reduced model",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "9004811f4ab03310024bd6f8be920ef401c3e6f5e5712065a8dd6f8dffefc4b0"
+}

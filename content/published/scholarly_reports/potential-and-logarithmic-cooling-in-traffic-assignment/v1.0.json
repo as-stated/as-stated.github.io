@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-056",
+  "case_id": "TA-2026-056",
+  "case_version": "1.0",
+  "note_path": "technical-notes/potential-and-logarithmic-cooling-in-traffic-assignment/v1.0.pdf",
+  "title": "Potential differences and trapping under logarithmic cooling in traffic assignment",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "5c67422b340630c5b7f40bee984ad7d5e1bdb391cf33dd98f5ae13d82f8423cf"
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: indexing-and-normalization-in-gao-et-al
+version: 1.0
+sha256: 019b6426412ffd90fc941f66b6c87d533e1e567d6aa8b179e8c7ca39d50db4c8

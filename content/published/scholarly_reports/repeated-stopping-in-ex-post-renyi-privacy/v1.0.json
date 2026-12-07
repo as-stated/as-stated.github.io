@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-053",
+  "case_id": "TA-2026-053",
+  "case_version": "1.0",
+  "note_path": "technical-notes/repeated-stopping-in-ex-post-renyi-privacy/v1.0.pdf",
+  "title": "Repeated stopping decisions in ex-post Rényi differential privacy",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "64e49bfb03285e30a48a93f0329d564b50a6094a23477bfe47c6de3df2f56e19"
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: weighted-kl-and-reward-bound-in-average-reward-learning
+version: 1.0
+sha256: 763301e790a663c0219a9e7c78c10bba1600c305d27d1fc3b8ae85c367c7aade

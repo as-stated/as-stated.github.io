@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-058",
+  "case_id": "TA-2026-058",
+  "case_version": "1.0",
+  "note_path": "technical-notes/weighted-kl-and-reward-bound-in-average-reward-learning/v1.0.pdf",
+  "title": "Weighted KL drift and the reward bound in Patel et al.",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "a9ebb146a70f535a232ff544188b3facf9cb3663b6d08ff2fd15e4ff992a626c"
+}

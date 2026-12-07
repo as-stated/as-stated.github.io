@@ -1424,15 +1424,15 @@ class ProductionLayoutTests(LayoutTests):
         self.assertTrue(f["formVisible"])
         self.assertFalse(f["moreOpen"], "secondary filters should start collapsed on a phone")
         self.assertEqual(f["filter"], "construction")
-        self.assertEqual(f["shown"], 11)
+        self.assertEqual(f["shown"], 12)
 
     def test_new_track_filters_return_their_claim_counts(self):
         self.assertIsNotNone(self.results, self.raw)
         by_track = {x["trackFilter"]: x for x in self.results if "trackFilter" in x}
-        self.assertEqual(by_track["operations_research"]["shown"], 13)
-        self.assertEqual(by_track["operations_research"]["count"], "13 of 66 claims, in 11 papers")
-        self.assertEqual(by_track["theoretical_computer_science"]["shown"], 13)
-        self.assertEqual(by_track["theoretical_computer_science"]["count"], "13 of 66 claims, in 7 papers")
+        self.assertEqual(by_track["operations_research"]["shown"], 17)
+        self.assertEqual(by_track["operations_research"]["count"], "17 of 78 claims, in 14 papers")
+        self.assertEqual(by_track["theoretical_computer_science"]["shown"], 16)
+        self.assertEqual(by_track["theoretical_computer_science"]["count"], "16 of 78 claims, in 10 papers")
 
     def test_scholarly_abstract_and_full_text_precede_citation_panel_on_phone(self):
         self.assertIsNotNone(self.results, self.raw)
@@ -1471,7 +1471,7 @@ class ProductionTests(unittest.TestCase):
 
     def test_builds_from_the_published_channel_only(self):
         self.assertEqual(self.content.channel, "published")
-        self.assertEqual(set(self.content.records), {"TA-2026-001", "TA-2026-002", "TA-2026-003", "TA-2026-004", "TA-2026-005", "TA-2026-006", "TA-2026-007", "TA-2026-008", "TA-2026-009", "TA-2026-010", "TA-2026-011", "TA-2026-012", "TA-2026-013", "TA-2026-014", "TA-2026-015", "TA-2026-016", "TA-2026-017", "TA-2026-018", "TA-2026-019", "TA-2026-020", "TA-2026-021", "TA-2026-022", "TA-2026-023", "TA-2026-024", "TA-2026-025", "TA-2026-026", "TA-2026-027", "TA-2026-028", "TA-2026-029", "TA-2026-030", "TA-2026-031", "TA-2026-032", "TA-2026-033", "TA-2026-034", "TA-2026-035", "TA-2026-036", "TA-2026-037", "TA-2026-038", "TA-2026-039", "TA-2026-040", "TA-2026-041", "TA-2026-042", "TA-2026-043", "TA-2026-044", "TA-2026-045", "TA-2026-046", "TA-2026-047", "TA-2026-048", "TA-2026-049"})
+        self.assertEqual(set(self.content.records), {f"TA-2026-{i:03}" for i in range(1, 59)})
         for rid in self.content.records:
             self.assertTrue((self.out / f"data/records/{rid}/v1.0.json").exists())
 

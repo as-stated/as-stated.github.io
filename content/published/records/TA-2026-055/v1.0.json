@@ -1,0 +1,119 @@
+{
+  "public_id": "TA-2026-055",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "The selection of critical set for network attack targets: from the perspective of attacker",
+  "headline": "Equation (2) can refer to undefined array positions",
+  "work": {
+    "authors": [
+      "Wei Gao",
+      "Carlo Cattani",
+      "Haci Mehmet Baskonus",
+      "Hainan Zhang"
+    ],
+    "title": "The selection of critical set for network attack targets: from the perspective of attacker",
+    "venue": "Applied Network Science",
+    "year": 2026,
+    "volume": "11",
+    "pages": "19",
+    "doi": "10.1007/s41109-025-00772-1",
+    "source_url": "https://link.springer.com/article/10.1007/s41109-025-00772-1"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Equation (2): second-branch indexing",
+      "kind": "definition",
+      "role": "main",
+      "page": "7–8",
+      "gist": "A permitted branch attempts to read two positions outside the displayed input domain.",
+      "statement": "The display assigns each output coordinate for the stated one-based input domain.",
+      "conditions": [
+        "The array uses positions 1 through its length and the reported branch is allowed for a split strictly inside the array."
+      ],
+      "quantifiers": "Every index in the declared range, in either branch.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "definition_defect",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "summary": "A permitted branch attempts to read two positions outside the displayed input domain.",
+        "witness": "At length four and split two, the second branch requests input positions zero and minus one.",
+        "argument": "At \\(l=4\\) and \\(r=2\\), the branch asks for source index \\(r-j+1\\) at \\(j=3,4\\). The results are \\(0\\) and \\(-1\\), even though the display uses indices \\(1,\\ldots,l\\). The note separately explains a validity condition for normalization of signed scores.",
+        "not_claimed": [
+          "The indexing defect is in the printed equation. The separate signed-score calculation is conditional. No conclusion about code or empirical performance is established."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "The displayed branch needs indices within the declared one-based domain; the article’s figure indicates the intended operation."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "7–8",
+        "detail": "The decisive equations and assumptions were checked against the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "ac45ed5fb595638523fc781837e7cb3f280c7bafa20ddc6fca3af70ba6e71f17",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/indexing-and-normalization-in-gao-et-al/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-052",
+  "case_id": "TA-2026-052",
+  "case_version": "1.0",
+  "note_path": "technical-notes/lyapunov-derivative-in-yoda-et-al/v1.0.pdf",
+  "title": "A positive Lyapunov derivative in Yoda et al.'s proof",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "b3ccc12f455d1613659913c46a0fd2236f573db65b1a7a812649a02d82656e82"
+}

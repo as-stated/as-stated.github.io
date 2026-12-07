@@ -1,0 +1,119 @@
+{
+  "public_id": "TA-2026-052",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Mathematical analysis and optimal control of Dengue fever epidemic model",
+  "headline": "The proposed Lyapunov function can increase at positive states",
+  "work": {
+    "authors": [
+      "Yacouba Yoda",
+      "Harouna Ouedraogo",
+      "Dramane Ouedraogo",
+      "Aboudramane Guiro"
+    ],
+    "title": "Mathematical analysis and optimal control of Dengue fever epidemic model",
+    "venue": "Advances in Continuous and Discrete Models",
+    "year": 2024,
+    "volume": "2024",
+    "pages": "11",
+    "doi": "10.1186/s13662-024-03805-8",
+    "source_url": "https://link.springer.com/article/10.1186/s13662-024-03805-8"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 4.2 proof: positivity and derivative",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "4–5, 12–13, 16",
+      "gist": "The proposed function can vanish away from the endemic equilibrium and increase along the dynamics.",
+      "statement": "The proof asserts that the displayed function is positive away from the endemic equilibrium and has nonpositive derivative along system (3).",
+      "conditions": [
+        "Positive initial coordinates, an endemic equilibrium and the parameters of system (3), including positive loss from the human total."
+      ],
+      "quantifiers": "All strictly positive nonequilibrium states for positivity, and all admissible trajectories for nonincrease.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "proof_invalid_statement_open",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "summary": "The proposed function can vanish away from the endemic equilibrium and increase along the dynamics.",
+        "witness": "Transferring mass between two positive coordinates leaves the totals and V unchanged. A related perturbation inside the feasible cap has a strictly positive derivative because the printed proof omits a human population loss term.",
+        "argument": "The function depends only on two population totals. A transfer between positive coordinates can preserve both totals. The actual human balance has a loss term absent from the proof. A related positive perturbation makes \\(\\dot V>0\\) without exceeding the feasible cap.",
+        "not_claimed": [
+          "The two proof assertions fail. Endemic global stability for strictly positive initial states remains unresolved."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Use the exact balance and a composition-sensitive Lyapunov or alternative stability argument."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "4–5, 12–13, 16",
+        "detail": "The decisive equations and assumptions were checked against the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "b3ccc12f455d1613659913c46a0fd2236f573db65b1a7a812649a02d82656e82",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/lyapunov-derivative-in-yoda-et-al/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  }
+}

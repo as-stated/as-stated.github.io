@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: equilibrium-and-instability-in-wayesa-et-al
+version: 1.0
+sha256: 65c3e8a74fe5a6240bcccb1e9198ebf1144acc5b5c3bd48937d6803dc4163685

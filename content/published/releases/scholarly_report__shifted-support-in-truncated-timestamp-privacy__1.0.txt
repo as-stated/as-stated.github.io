@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: shifted-support-in-truncated-timestamp-privacy
+version: 1.0
+sha256: 7a2c939bb8263b755efcf90f99baecfc1d18618719794ec3c0b194f7313da4a0

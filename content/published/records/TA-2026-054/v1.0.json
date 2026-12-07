@@ -1,0 +1,160 @@
+{
+  "public_id": "TA-2026-054",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Analysis of Predator–Prey Model With Inclusion of Temperature Variability in Prey Refugees",
+  "headline": "The corrected positive equilibrium can be locally unstable",
+  "work": {
+    "authors": [
+      "Negeri Negese Wayesa",
+      "Legesse Lemecha Obsu",
+      "Mohammed Yiha Dawed"
+    ],
+    "title": "Analysis of Predator–Prey Model With Inclusion of Temperature Variability in Prey Refugees",
+    "venue": "Journal of Applied Mathematics",
+    "year": 2024,
+    "volume": "2024",
+    "pages": "5138320",
+    "doi": "10.1155/2024/5138320",
+    "source_url": "https://onlinelibrary.wiley.com/doi/10.1155/2024/5138320"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2: stability of the positive equilibrium",
+      "kind": "theorem",
+      "role": "main",
+      "page": "4–5, 7",
+      "gist": "A positive equilibrium satisfies the existence conditions and has an unstable eigenpair.",
+      "statement": "The positive equilibrium of the reduced autonomous system is globally asymptotically stable as stated.",
+      "conditions": [
+        "Strictly positive parameters obeying the source’s reduced-system equilibrium existence constraints."
+      ],
+      "quantifiers": "All positive equilibria under the stated existence conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "A positive equilibrium satisfies the existence conditions and has an unstable eigenpair.",
+        "witness": "At the admissible equilibrium (1/10,6/5,1/25), the complex eigenpair has positive real part 3/20. An admissible family preserves positive trace at fixed positive temperature rates.",
+        "argument": "The corrected equilibrium is \\((1/10,6/5,1/25)\\) for the parameters in the note. Its characteristic polynomial factors as \\((\\lambda+7/5)(\\lambda^2-3\\lambda/10+2/5)\\). The conjugate-pair real part is \\(3/20\\).",
+        "not_claimed": [
+          "The claim concerns the reduced autonomous system. The time-varying temperature model lies outside this finding."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "A corrected stability theorem needs a local stability condition and a separate global argument."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "4–5, 7",
+        "detail": "The full published article was read at the audited passages. The publisher PDF was unavailable for local archiving."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    },
+    {
+      "id": "c2",
+      "label": "Section 3.2: positive equilibrium formula",
+      "kind": "construction",
+      "role": "secondary",
+      "page": "4–5",
+      "gist": "The printed discriminant gives candidate values with nonzero derivative.",
+      "statement": "The displayed formula for the second component gives an equilibrium of the reduced system.",
+      "conditions": [
+        "A positive equilibrium satisfying the reduced-system balances."
+      ],
+      "quantifiers": "The positive root at any admissible positive equilibrium.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "summary": "The printed discriminant gives candidate values with nonzero derivative.",
+        "witness": "The printed minus-sign discriminant yields values 2/5 and 3/5 with derivative 12/25. The correct sign gives 6/5 and zero derivative.",
+        "argument": "The steady-state condition is \\(an^2-an-\\gamma p_*=0\\), with discriminant \\(a^2+4a\\gamma p_*\\). The printed discriminant gives \\(2/5\\) and \\(3/5\\) for the chosen parameters. Both leave derivative \\(12/25\\).",
+        "not_claimed": [
+          "The growth coefficient itself agrees with the printed equation. The positive-root sign is the audited difference."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Use the positive discriminant term forced by the steady-state equation."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "4–5",
+        "detail": "The full published article was read at the audited passages. The publisher PDF was unavailable for local archiving."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "9004811f4ab03310024bd6f8be920ef401c3e6f5e5712065a8dd6f8dffefc4b0",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/equilibrium-and-instability-in-wayesa-et-al/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  }
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: cooperative-interval-in-wang-and-zhang
+version: 1.0
+sha256: 5f8d5fd1919e34628dbeaaf6427e8eb292b584745a51563654ee3f22e527af8f

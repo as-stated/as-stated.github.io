@@ -1,0 +1,121 @@
+{
+  "public_id": "TA-2026-050",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Differentially Private Timestamps Publishing in Trajectory",
+  "headline": "Truncation can give neighboring timestamps different output supports",
+  "work": {
+    "authors": [
+      "Liang Yan",
+      "Hao Wang",
+      "Zhaokun Wang",
+      "Tingting Wu",
+      "Wandi Fu",
+      "Xu Zhang"
+    ],
+    "title": "Differentially Private Timestamps Publishing in Trajectory",
+    "venue": "Electronics",
+    "year": 2023,
+    "volume": "12",
+    "pages": "361",
+    "doi": "10.3390/electronics12020361",
+    "source_url": "https://www.mdpi.com/2079-9292/12/2/361"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 1; Definition 6 and Algorithm 2",
+      "kind": "theorem",
+      "role": "main",
+      "page": "10–12",
+      "gist": "An output event has positive probability at one neighboring input and zero at the other.",
+      "statement": "The truncated additive timestamp mechanism satisfies pure differential privacy at the stated finite budget.",
+      "conditions": [
+        "Neighboring equal-length datasets differ in the timestamp to be protected; noise has the fixed finite support in Definition 6."
+      ],
+      "quantifiers": "All neighboring timestamp datasets under the additive release.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "An output event has positive probability at one neighboring input and zero at the other.",
+        "witness": "For two neighboring timestamps apart by a positive shift smaller than the truncation radius, a translated boundary interval has positive probability for one law and zero for the other, including at k=1.",
+        "argument": "For timestamps \\(t\\) and \\(t+h\\) with \\(0<h<\\alpha\\), take \\(A=(t-\\alpha,t+h-\\alpha)\\). The first release places positive mass on \\(A\\). The second could reach \\(A\\) only with noise less than \\(-\\alpha\\), outside the support.",
+        "not_claimed": [
+          "The witness concerns Algorithm 2 as printed. Separate time anonymization, utility measurements and a common output clipping rule lie outside this finding."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Use a separate approximate-DP bound for the nonoverlap mass or post-process a separately calibrated pure-private mechanism."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "10–12",
+        "detail": "The decisive equations and assumptions were checked against the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "The generic support obstruction was already accounted for in Geng et al. (2020). The bounded search found no matching correction for this mechanism."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "a1bebe2fe86dcfdb404b87207394e94892428d372da157403439473e73dca6cc",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/shifted-support-in-truncated-timestamp-privacy/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-051",
+  "case_id": "TA-2026-051",
+  "case_version": "1.0",
+  "note_path": "technical-notes/boundary-equilibrium-in-liu-and-zhou/v1.0.pdf",
+  "title": "The boundary equilibrium in Liu and Zhou's Theorem 7",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "d0eb1f2388a37eeca55eae6d1ab221d58e17cca5ef28d565bd27a1f3c7f0eb04"
+}

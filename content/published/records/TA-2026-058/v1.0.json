@@ -1,0 +1,122 @@
+{
+  "public_id": "TA-2026-058",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Towards Global Optimality for Practical Average Reward Reinforcement Learning without Mixing Time Oracles",
+  "headline": "The weighted KL estimate fails while the reward bound follows directly",
+  "work": {
+    "authors": [
+      "Bhrij Patel",
+      "Wesley A. Suttle",
+      "Alec Koppel",
+      "Vaneet Aggarwal",
+      "Brian M. Sadler",
+      "Dinesh Manocha",
+      "Amrit Singh Bedi"
+    ],
+    "title": "Towards Global Optimality for Practical Average Reward Reinforcement Learning without Mixing Time Oracles",
+    "venue": "Proceedings of the 41st International Conference on Machine Learning, PMLR",
+    "year": 2024,
+    "volume": "235",
+    "pages": "39889–39907",
+    "doi": null,
+    "source_url": "https://proceedings.mlr.press/v235/patel24b.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Equations (33) and (57): weighted KL drift",
+      "kind": "lemma",
+      "role": "main",
+      "page": "7, 13",
+      "gist": "A positive-probability history violates the weighted KL bound. The reward bound survives.",
+      "statement": "The weighted KL drift is bounded above by the last inverse step size times the initial divergence, after normalizing by the horizon.",
+      "conditions": [
+        "The prescribed MAC/AdaGrad update, the stated full Euclidean policy class and Assumptions 1–4."
+      ],
+      "quantifiers": "The bound is used for the weighted drift along the prescribed updates.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "proof_gap_repairable",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "summary": "A positive-probability history violates the weighted KL bound. The reward bound survives.",
+        "witness": "A positive-probability two-update MAC trajectory starts at zero target KL and has strictly positive weighted drift. The first inequality in the proof also fails in expectation.",
+        "argument": "The intermediate KL term from summation by parts has nonnegative weight. A two-step MAC history starts with \\(K_1=0\\) and has strictly positive weighted drift. Separately, the transfer and Fisher assumptions bound the reward gap by the approximation floor plus a gradient-norm term. Global smoothness lets that term vanish along a minimizing sequence.",
+        "not_claimed": [
+          "The reward-gap conclusion of Theorem 1 follows directly under the printed full-class quantifier. The invalid bound supplies neither a theorem counterexample nor a conclusion about empirical behavior."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Use summation by parts for the KL drift. The stated reward bound follows independently from the transferable approximation floor and global smoothness."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "7, 13",
+        "detail": "Both disputed equations were checked on the rendered proceedings pages. The policy and update assumptions were checked against the proceedings text."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope. A separate GPT-6.2 Astra High check also tested this claim."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "a9ebb146a70f535a232ff544188b3facf9cb3663b6d08ff2fd15e4ff992a626c",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/weighted-kl-and-reward-bound-in-average-reward-learning/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  }
+}

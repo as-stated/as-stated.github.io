@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: boundary-equilibrium-in-liu-and-zhou
+version: 1.0
+sha256: 43a3bdee12b40da618104f78f1bf754f6b6d8b75f715f9a1f7a48e30da97bd61

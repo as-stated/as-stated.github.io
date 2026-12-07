@@ -1,0 +1,117 @@
+{
+  "public_id": "TA-2026-051",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Analysis of global stability of an epidemic model with asymptomatic infected persons",
+  "headline": "The printed domain contains a stationary boundary equilibrium",
+  "work": {
+    "authors": [
+      "Zhigang Liu",
+      "Tiejun Zhou"
+    ],
+    "title": "Analysis of global stability of an epidemic model with asymptomatic infected persons",
+    "venue": "Advances in Continuous and Discrete Models",
+    "year": 2025,
+    "volume": "2025",
+    "pages": "85",
+    "doi": "10.1186/s13662-025-03945-5",
+    "source_url": "https://link.springer.com/article/10.1186/s13662-025-03945-5"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 7",
+      "kind": "theorem",
+      "role": "main",
+      "page": "3, 11–13",
+      "gist": "The disease-free equilibrium stays fixed in the stated domain even above the threshold.",
+      "statement": "The endemic equilibrium is globally asymptotically stable for R₀>1 on the nonnegative domain used in the proof.",
+      "conditions": [
+        "Positive rates and nonnegative initial coordinates for system (4), with R₀>1."
+      ],
+      "quantifiers": "All initial states in the nonnegative proof domain when the threshold exceeds one.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "The disease-free equilibrium stays fixed in the stated domain even above the threshold.",
+        "witness": "At R₀=29/18 the trajectory from (1,0,0,0) is stationary and distinct from the positive equilibrium (18/29,11/87,11/261,11/174).",
+        "argument": "Set the inflow, removal and progression parameters specified in the note to one and choose \\((\\beta_1,\\beta_2,\\beta_3)=(4,1,1)\\). The printed formula gives \\(R_0=29/18\\). Initial data at \\(P_0=(1,0,0,0)\\) are stationary, while each infected coordinate of \\(P^*\\) is positive.",
+        "not_claimed": [
+          "The counterexample concerns the full printed domain. The entropy argument can establish attraction off the infection-free face."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Exclude the invariant infection-free face and use the corrected entropy derivative and invariant-set calculation."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "3, 11–13",
+        "detail": "The theorem and proof were verified in the journal PDF. The initial-condition display was checked in the extracted text."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "d0eb1f2388a37eeca55eae6d1ab221d58e17cca5ef28d565bd27a1f3c7f0eb04",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/boundary-equilibrium-in-liu-and-zhou/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  }
+}

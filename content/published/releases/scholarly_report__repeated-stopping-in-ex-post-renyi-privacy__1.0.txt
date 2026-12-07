@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: repeated-stopping-in-ex-post-renyi-privacy
+version: 1.0
+sha256: 13fd7534974ac0b554b401fdd60b0f0d6baa24b4e76897b875fdc3e897d8a85f

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-055",
+  "case_id": "TA-2026-055",
+  "case_version": "1.0",
+  "note_path": "technical-notes/indexing-and-normalization-in-gao-et-al/v1.0.pdf",
+  "title": "Indexing and signed normalization in two formulas of Gao et al.",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "ac45ed5fb595638523fc781837e7cb3f280c7bafa20ddc6fca3af70ba6e71f17"
+}

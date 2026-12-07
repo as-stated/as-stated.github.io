@@ -1,0 +1,162 @@
+{
+  "public_id": "TA-2026-056",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "game_theory",
+  "title": "Game-Theoretic Multi-Agent Dynamic Traffic Assignment Using Congestion-Aware Adaptive Learning",
+  "headline": "A two-driver example defeats the proposed potential and convergence claim",
+  "work": {
+    "authors": [
+      "Dandan Wu",
+      "Shiru Qu",
+      "Xu He",
+      "Hongming Xu",
+      "Ji Li"
+    ],
+    "title": "Game-Theoretic Multi-Agent Dynamic Traffic Assignment Using Congestion-Aware Adaptive Learning",
+    "venue": "IET Intelligent Transport Systems",
+    "year": 2026,
+    "volume": "20",
+    "pages": "e70242",
+    "doi": "10.1049/itr2.70242",
+    "source_url": "https://doi.org/10.1049/itr2.70242"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Equations (14)–(17): exact potential",
+      "kind": "proposition",
+      "role": "main",
+      "page": "4–5",
+      "gist": "The proposed potential difference includes a change in the other driver's congestion costs.",
+      "statement": "The function in Equation (15) exactly tracks every unilateral change in utility.",
+      "conditions": [
+        "Atomic unit flows, finite route menus, BPR costs, feasible capacities and the paper’s utility and route bonus."
+      ],
+      "quantifiers": "Every feasible unilateral deviation.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "The proposed potential difference includes a change in the other driver's congestion costs.",
+        "witness": "In a two-driver instance, one unilateral deviation changes the driver’s utility by −2448/16000 and the stated potential by −6363/16000.",
+        "argument": "For the unilateral move \\(AA\\) to \\(BA\\), the utility change is \\(-2448/16000\\). The change in the proposed potential is \\(-6363/16000\\). The printed identity omits the other driver's contribution to the aggregate.",
+        "not_claimed": [
+          "This is the theoretical utility and potential. The separately conditional static welfare claim is outside scope."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Use the resource-wise Rosenthal congestion potential for the corresponding atomic unit-flow game."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "4–5",
+        "detail": "The journal PDF was checked at the utility, potential, and theoretical update equations."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    },
+    {
+      "id": "c2",
+      "label": "Section 3.3: convergence with logarithmic cooling",
+      "kind": "theorem",
+      "role": "main",
+      "page": "7–8",
+      "gist": "Under the printed schedule the process can stay forever at a suboptimal strict equilibrium.",
+      "statement": "The lazy logit process specified by Section 3.3 converges in probability to the maximizers under Equations (40)–(41).",
+      "conditions": [
+        "The asynchronous one-driver kernel, fixed finite menus, admissible schedules and bounded utilities."
+      ],
+      "quantifiers": "The stated class of cooling and update schedules on a fixed product of route menus.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "Under the printed schedule the process can stay forever at a suboptimal strict equilibrium.",
+        "witness": "From the strict suboptimal profile, the escape probability at step t is 1/[t log(t+2)(t+3)]. Its finite sum gives positive probability of never reaching the unique optimum, even with the exact potential.",
+        "argument": "For the two-driver witness the calendar-time escape probabilities are \\(q_t=1/[t\\log(t+2)(t+3)]\\). Their sum is finite, and the probability of staying at \\(AA\\) forever is at least \\(\\exp[-11/(9\\log 3)]\\). Both potential functions uniquely maximize at \\(BB\\).",
+        "not_claimed": [
+          "The result concerns the specified theoretical kernel. Algorithm 1 and the empirical protocol have separate dynamics."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "A valid schedule needs sufficient exploration across positive barriers and an argument for that schedule."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "7–8",
+        "detail": "The journal PDF was checked at the utility, potential, and theoretical update equations."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope. A separate GPT-6.2 Sol Extra High check also tested this claim."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "5c67422b340630c5b7f40bee984ad7d5e1bdb391cf33dd98f5ae13d82f8423cf",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/potential-and-logarithmic-cooling-in-traffic-assignment/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  }
+}

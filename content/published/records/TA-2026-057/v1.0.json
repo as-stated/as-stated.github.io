@@ -1,0 +1,117 @@
+{
+  "public_id": "TA-2026-057",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Asymptotic consensus of hybrid multi-agent systems considering network attacks",
+  "headline": "The discrete average can leave the cooperative interval",
+  "work": {
+    "authors": [
+      "Dongwei Wang",
+      "Ying Zhang"
+    ],
+    "title": "Asymptotic consensus of hybrid multi-agent systems considering network attacks",
+    "venue": "Scientific Reports",
+    "year": 2025,
+    "volume": "15",
+    "pages": "31067",
+    "doi": "10.1038/s41598-025-17025-x",
+    "source_url": "https://www.nature.com/articles/s41598-025-17025-x"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 1: discrete cooperative-interval invariance",
+      "kind": "theorem",
+      "role": "main",
+      "page": "5–6",
+      "gist": "A retained datum can put the mathematical average outside the cooperative interval.",
+      "statement": "Each cooperative discrete update remains in the interval of current cooperative states.",
+      "conditions": [
+        "The scalar hybrid setup, positive center threshold and equal permitted weights from Note 1."
+      ],
+      "quantifiers": "Every cooperative discrete state at its next update.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "summary": "A retained datum can put the mathematical average outside the cooperative interval.",
+        "witness": "A mathematical one-step example with zero cooperative states has a permitted average outside the singleton cooperative interval.",
+        "argument": "The positive arithmetic-center threshold can retain a value outside the singleton cooperative interval. An equal-weight average of the retained values and the receiver can therefore leave that interval. Convexity of the update alone establishes membership only in the hull of retained data.",
+        "not_claimed": [
+          "The finding concerns the discrete statement alone. The continuous assertion and Theorem 2 remain outside its scope."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "A hull-validity proof must establish a convex combination of cooperative states, beyond convexity in retained data."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5–6",
+        "detail": "The decisive equations and assumptions were checked against the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "ae815d21819b0aa85dd3aa91ecc890635956e7931bffda76317c109faf77a1b4",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/cooperative-interval-in-wang-and-zhang/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  }
+}

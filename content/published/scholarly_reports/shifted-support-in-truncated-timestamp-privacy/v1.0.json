@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-050",
+  "case_id": "TA-2026-050",
+  "case_version": "1.0",
+  "note_path": "technical-notes/shifted-support-in-truncated-timestamp-privacy/v1.0.pdf",
+  "title": "Shifted support in truncated-Laplace timestamp privacy",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "a1bebe2fe86dcfdb404b87207394e94892428d372da157403439473e73dca6cc"
+}

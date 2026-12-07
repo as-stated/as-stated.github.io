@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-057",
+  "case_id": "TA-2026-057",
+  "case_version": "1.0",
+  "note_path": "technical-notes/cooperative-interval-in-wang-and-zhang/v1.0.pdf",
+  "title": "Failure of cooperative-interval invariance in the discrete update of Wang and Zhang",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "ae815d21819b0aa85dd3aa91ecc890635956e7931bffda76317c109faf77a1b4"
+}
