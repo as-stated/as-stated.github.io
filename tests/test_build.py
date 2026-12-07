@@ -1520,7 +1520,7 @@ class ProductionTests(unittest.TestCase):
         self.assertIn('href="benchmark/"', home)
         self.assertIn("Reproducible mathematical results", home)
         self.assertNotIn("The controlled evaluation has not yet run", home)
-        self.assertEqual(page.count('class="benchmark-scope"'), 35)
+        self.assertEqual(page.count('class="benchmark-scope"'), 39)
         decoded = html_module.unescape(page)
         self.assertIn("Verification results", decoded)
         self.assertIn("Mathematical evidence", decoded)

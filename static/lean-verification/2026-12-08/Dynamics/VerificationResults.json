@@ -1,0 +1,215 @@
+{
+    "status":  "passed",
+    "toolchain":  "leanprover/lean4:v4.36.0",
+    "mathlib_tag":  "v4.36.0",
+    "mathlib_revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "started_utc":  "2026-12-07T22:33:45.9610438Z",
+    "source_hashes":  [
+                          {
+                              "path":  "Dynamics/Campaign/CompleteDiscreteShift.lean",
+                              "sha256":  "41a94e154917789b9697459da909e48fd541a10e21c7307635798a30ed5e5f2b"
+                          },
+                          {
+                              "path":  "Dynamics/Campaign/DelayedRegretBlocks.lean",
+                              "sha256":  "fcfef368a717c969042348e6b738d45fd75cf0ce6839cebc6ed8ad5655a5e705"
+                          },
+                          {
+                              "path":  "Dynamics/Campaign/LogitTrap.lean",
+                              "sha256":  "f599df6596cb02963c4455f1d418d41e73b171939e7a32082beb77b680af8b7c"
+                          },
+                          {
+                              "path":  "Dynamics/Campaign/NoisyStationaryOrbit.lean",
+                              "sha256":  "5ebe752ce3c8de1e970e0a0e1fe173cee27d20313e83411faa1e0e5ea5c5204c"
+                          },
+                          {
+                              "path":  "Dynamics/Campaign/PinnedFollowers.lean",
+                              "sha256":  "e5b10550b432e3de350554368c2b7695b620876262daf743ef9a7375fc885a0a"
+                          },
+                          {
+                              "path":  "Dynamics/Campaign.lean",
+                              "sha256":  "9685f0842556385ca2bd37e73de3a94881f3db93366beeab897d11bca7e301c9"
+                          }
+                      ],
+    "pin_hashes":  [
+                       {
+                           "path":  "Dynamics/lean-toolchain",
+                           "sha256":  "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+                       },
+                       {
+                           "path":  "Dynamics/lakefile.lean",
+                           "sha256":  "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+                       },
+                       {
+                           "path":  "Dynamics/lake-manifest.json",
+                           "sha256":  "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+                       }
+                   ],
+    "package_revisions_before":  [
+                                     {
+                                         "revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+                                         "name":  "mathlib"
+                                     },
+                                     {
+                                         "revision":  "054b228ce0ac61d767c6e71ba73a24728f191b72",
+                                         "name":  "plausible"
+                                     },
+                                     {
+                                         "revision":  "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+                                         "name":  "LeanSearchClient"
+                                     },
+                                     {
+                                         "revision":  "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+                                         "name":  "importGraph"
+                                     },
+                                     {
+                                         "revision":  "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+                                         "name":  "proofwidgets"
+                                     },
+                                     {
+                                         "revision":  "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+                                         "name":  "aesop"
+                                     },
+                                     {
+                                         "revision":  "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+                                         "name":  "Qq"
+                                     },
+                                     {
+                                         "revision":  "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+                                         "name":  "batteries"
+                                     },
+                                     {
+                                         "revision":  "50810f72af7618bee62fe9800dc26e806c188703",
+                                         "name":  "Cli"
+                                     }
+                                 ],
+    "package_revisions_after":  [
+                                    {
+                                        "revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+                                        "name":  "mathlib"
+                                    },
+                                    {
+                                        "revision":  "054b228ce0ac61d767c6e71ba73a24728f191b72",
+                                        "name":  "plausible"
+                                    },
+                                    {
+                                        "revision":  "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+                                        "name":  "LeanSearchClient"
+                                    },
+                                    {
+                                        "revision":  "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+                                        "name":  "importGraph"
+                                    },
+                                    {
+                                        "revision":  "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+                                        "name":  "proofwidgets"
+                                    },
+                                    {
+                                        "revision":  "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+                                        "name":  "aesop"
+                                    },
+                                    {
+                                        "revision":  "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+                                        "name":  "Qq"
+                                    },
+                                    {
+                                        "revision":  "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+                                        "name":  "batteries"
+                                    },
+                                    {
+                                        "revision":  "50810f72af7618bee62fe9800dc26e806c188703",
+                                        "name":  "Cli"
+                                    }
+                                ],
+    "reused_pinned_cache":  true,
+    "checks":  [
+                   {
+                       "command":  "lake env lean --version",
+                       "exit_code":  0,
+                       "elapsed_seconds":  3.089,
+                       "output":  "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+                   },
+                   {
+                       "command":  "lake --version",
+                       "exit_code":  0,
+                       "elapsed_seconds":  0.095,
+                       "output":  "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)"
+                   },
+                   {
+                       "command":  "lake build",
+                       "exit_code":  0,
+                       "elapsed_seconds":  32.122,
+                       "output":  "⚠ [4186/4198] Built Campaign.PinnedFollowers (9.4s)\nwarning: Campaign\\PinnedFollowers.lean: imports `Mathlib.Analysis.Calculus.Deriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PinnedFollowers.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PinnedFollowers.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PinnedFollowers.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/PinnedFollowers.lean:75:0: \u0027PinnedFollowers.printed_difference_controller_allows_static_nonconsensus\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Campaign/PinnedFollowers.lean:77:0: \u0027PinnedFollowers.printed_subproblem_stays_defined_with_constant_values\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Campaign/PinnedFollowers.lean:79:0: \u0027PinnedFollowers.two_pinned_followers_are_stationary_and_distinct_from_leader\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n⚠ [4187/4198] Ran Campaign.PinnedFollowers:irArts\nwarning: Campaign\\PinnedFollowers.lean: imports `Mathlib.Analysis.Calculus.Deriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PinnedFollowers.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PinnedFollowers.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PinnedFollowers.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [4188/4198] Built Campaign.DelayedRegretBlocks (9.8s)\nwarning: Campaign\\DelayedRegretBlocks.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\DelayedRegretBlocks.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\DelayedRegretBlocks.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/DelayedRegretBlocks.lean:81:0: \u0027DelayedRegretBlocks.four_round_noise_interval_produces_pathwise_violation\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Campaign/DelayedRegretBlocks.lean:83:0: \u0027DelayedRegretBlocks.trace_and_positive_probabilities_for_repeated_blocks\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Campaign/DelayedRegretBlocks.lean:85:0: \u0027DelayedRegretBlocks.repeated_blocks_clear_feedback_and_scale_exact_losses\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n⚠ [4189/4198] Ran Campaign.DelayedRegretBlocks:irArts\nwarning: Campaign\\DelayedRegretBlocks.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\DelayedRegretBlocks.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\DelayedRegretBlocks.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [4190/4198] Built Campaign.NoisyStationaryOrbit (9.9s)\nwarning: Campaign\\NoisyStationaryOrbit.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\NoisyStationaryOrbit.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\NoisyStationaryOrbit.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\NoisyStationaryOrbit.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/NoisyStationaryOrbit.lean:108:0: \u0027NoisyStationaryOrbit.scalar_noisy_orbit_stays_below_case_one_cutoff\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Campaign/NoisyStationaryOrbit.lean:110:0: \u0027NoisyStationaryOrbit.arbitrarily_small_nonzero_noise_witness\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Campaign/NoisyStationaryOrbit.lean:112:0: \u0027NoisyStationaryOrbit.actual_scalar_gradient_at_truth\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/NoisyStationaryOrbit.lean:113:0: \u0027NoisyStationaryOrbit.nonlinear_iterations_can_stay_in_case_two\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n⚠ [4191/4198] Ran Campaign.NoisyStationaryOrbit:irArts\nwarning: Campaign\\NoisyStationaryOrbit.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\NoisyStationaryOrbit.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\NoisyStationaryOrbit.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\NoisyStationaryOrbit.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [4192/4198] Built Campaign.CompleteDiscreteShift (21s)\nwarning: Campaign\\CompleteDiscreteShift.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CompleteDiscreteShift.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CompleteDiscreteShift.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/CompleteDiscreteShift.lean:206:0: \u0027CompleteDiscreteShift.distance_self\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/CompleteDiscreteShift.lean:207:0: \u0027CompleteDiscreteShift.gap\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/CompleteDiscreteShift.lean:208:0: \u0027CompleteDiscreteShift.triangle\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/CompleteDiscreteShift.lean:209:0: \u0027CompleteDiscreteShift.amplitude_bounds\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/CompleteDiscreteShift.lean:210:0: \u0027CompleteDiscreteShift.distance_bounded\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/CompleteDiscreteShift.lean:211:0: \u0027CompleteDiscreteShift.shift_strict\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/CompleteDiscreteShift.lean:212:0: \u0027CompleteDiscreteShift.complete_bounded_strictly_nonexpansive_shift_has_no_fixed_point\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Campaign/CompleteDiscreteShift.lean:214:0: \u0027CompleteDiscreteShift.extendedGap\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/CompleteDiscreteShift.lean:215:0: \u0027CompleteDiscreteShift.extendedStrict\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/CompleteDiscreteShift.lean:216:0: \u0027CompleteDiscreteShift.fixed_point_does_not_restore_attraction\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Campaign/CompleteDiscreteShift.lean:218:0: \u0027CompleteDiscreteShift.extended_is_bounded_complete_metric_data\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n⚠ [4193/4198] Ran Campaign.CompleteDiscreteShift:irArts\nwarning: Campaign\\CompleteDiscreteShift.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CompleteDiscreteShift.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\CompleteDiscreteShift.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [4194/4198] Built Campaign.LogitTrap (21s)\nwarning: Campaign\\LogitTrap.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\LogitTrap.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\LogitTrap.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/LogitTrap.lean:51:0: \u0027CoolingGame.unilateral_change_disagrees_with_printed_potential\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Campaign/LogitTrap.lean:166:0: \u0027LogitTrap.logarithm_bound\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/LogitTrap.lean:167:0: \u0027LogitTrap.escape_bound\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/LogitTrap.lean:168:0: \u0027LogitTrap.tail_bound\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/LogitTrap.lean:169:0: \u0027LogitTrap.printed_escape_schedule_leaves_uniformly_positive_survival\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Campaign/LogitTrap.lean:172:0: \u0027LogitTrap.suboptimal_trap_both_exits_have_same_cost\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/LogitTrap.lean:173:0: \u0027LogitTrap.calendar_time_logit_escape_matches_survival\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/LogitTrap.lean:175:0: \u0027LogitTrap.checked_maxima_and_cooling_depth\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [4195/4198] Ran Campaign.LogitTrap:irArts\nwarning: Campaign\\LogitTrap.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\LogitTrap.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\LogitTrap.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n✔ [4196/4198] Built Campaign (7.5s)\nBuild completed successfully (4198 jobs)."
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/CompleteDiscreteShift.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  10.927,
+                       "output":  "\u0027CompleteDiscreteShift.distance_self\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027CompleteDiscreteShift.gap\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027CompleteDiscreteShift.triangle\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027CompleteDiscreteShift.amplitude_bounds\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027CompleteDiscreteShift.distance_bounded\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027CompleteDiscreteShift.shift_strict\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027CompleteDiscreteShift.complete_bounded_strictly_nonexpansive_shift_has_no_fixed_point\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\u0027CompleteDiscreteShift.extendedGap\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027CompleteDiscreteShift.extendedStrict\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027CompleteDiscreteShift.fixed_point_does_not_restore_attraction\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\u0027CompleteDiscreteShift.extended_is_bounded_complete_metric_data\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/DelayedRegretBlocks.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  10.493,
+                       "output":  "\u0027DelayedRegretBlocks.four_round_noise_interval_produces_pathwise_violation\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\u0027DelayedRegretBlocks.trace_and_positive_probabilities_for_repeated_blocks\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\u0027DelayedRegretBlocks.repeated_blocks_clear_feedback_and_scale_exact_losses\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/LogitTrap.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  22.236,
+                       "output":  "\u0027CoolingGame.unilateral_change_disagrees_with_printed_potential\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\u0027LogitTrap.logarithm_bound\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027LogitTrap.escape_bound\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027LogitTrap.tail_bound\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027LogitTrap.printed_escape_schedule_leaves_uniformly_positive_survival\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\u0027LogitTrap.suboptimal_trap_both_exits_have_same_cost\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027LogitTrap.calendar_time_logit_escape_matches_survival\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027LogitTrap.checked_maxima_and_cooling_depth\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/NoisyStationaryOrbit.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  10.249,
+                       "output":  "\u0027NoisyStationaryOrbit.scalar_noisy_orbit_stays_below_case_one_cutoff\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\u0027NoisyStationaryOrbit.arbitrarily_small_nonzero_noise_witness\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\u0027NoisyStationaryOrbit.actual_scalar_gradient_at_truth\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027NoisyStationaryOrbit.nonlinear_iterations_can_stay_in_case_two\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/PinnedFollowers.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  9.743,
+                       "output":  "\u0027PinnedFollowers.printed_difference_controller_allows_static_nonconsensus\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\u0027PinnedFollowers.printed_subproblem_stays_defined_with_constant_values\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\u0027PinnedFollowers.two_pinned_followers_are_stationary_and_distinct_from_leader\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  9.156,
+                       "output":  ""
+                   }
+               ],
+    "axiom_lines":  [
+                        "\u0027CompleteDiscreteShift.distance_self\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027CompleteDiscreteShift.gap\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027CompleteDiscreteShift.triangle\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027CompleteDiscreteShift.amplitude_bounds\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027CompleteDiscreteShift.distance_bounded\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027CompleteDiscreteShift.shift_strict\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027CompleteDiscreteShift.complete_bounded_strictly_nonexpansive_shift_has_no_fixed_point\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027CompleteDiscreteShift.extendedGap\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027CompleteDiscreteShift.extendedStrict\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027CompleteDiscreteShift.fixed_point_does_not_restore_attraction\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027CompleteDiscreteShift.extended_is_bounded_complete_metric_data\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027DelayedRegretBlocks.four_round_noise_interval_produces_pathwise_violation\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027DelayedRegretBlocks.trace_and_positive_probabilities_for_repeated_blocks\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027DelayedRegretBlocks.repeated_blocks_clear_feedback_and_scale_exact_losses\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027CoolingGame.unilateral_change_disagrees_with_printed_potential\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027LogitTrap.logarithm_bound\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027LogitTrap.escape_bound\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027LogitTrap.tail_bound\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027LogitTrap.printed_escape_schedule_leaves_uniformly_positive_survival\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027LogitTrap.suboptimal_trap_both_exits_have_same_cost\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027LogitTrap.calendar_time_logit_escape_matches_survival\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027LogitTrap.checked_maxima_and_cooling_depth\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027NoisyStationaryOrbit.scalar_noisy_orbit_stays_below_case_one_cutoff\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027NoisyStationaryOrbit.arbitrarily_small_nonzero_noise_witness\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027NoisyStationaryOrbit.actual_scalar_gradient_at_truth\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027NoisyStationaryOrbit.nonlinear_iterations_can_stay_in_case_two\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027PinnedFollowers.printed_difference_controller_allows_static_nonconsensus\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027PinnedFollowers.printed_subproblem_stays_defined_with_constant_values\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027PinnedFollowers.two_pinned_followers_are_stationary_and_distinct_from_leader\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                    ],
+    "lean_version":  "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "lake_version":  "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+    "elapsed_seconds":  109.601,
+    "finished_utc":  "2026-12-07T22:35:35.5536224Z"
+}
