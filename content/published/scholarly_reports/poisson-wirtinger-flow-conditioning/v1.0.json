@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-044",
+  "case_id": "TA-2026-044",
+  "case_version": "1.0",
+  "note_path": "technical-notes/poisson-wirtinger-flow-conditioning/v1.0.pdf",
+  "title": "Conditioning and local stability in Poisson Wirtinger flow",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "a08e4dfc1631d69fad91b1c04f79543e7fdd3f1cfaa246dd85b619f6cc4e5766"
+}

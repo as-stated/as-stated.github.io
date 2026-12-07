@@ -1,0 +1,164 @@
+{
+  "public_id": "TA-2026-044",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Convergence analysis of Wirtinger Flow for Poisson phase retrieval",
+  "headline": "Open finding: the measurement floor changes a key Gaussian comparison, and the noisy iterates need not make the asserted case transition.",
+  "work": {
+    "authors": [
+      "Bing Gao",
+      "Ran Gu",
+      "Shigui Ma"
+    ],
+    "title": "Convergence analysis of Wirtinger Flow for Poisson phase retrieval",
+    "venue": "Journal of Industrial and Management Optimization",
+    "year": 2025,
+    "volume": "21",
+    "pages": "4985–5009",
+    "doi": "10.3934/jimo.2025082",
+    "source_url": "https://www.aimsciences.org/article/doi/10.3934/jimo.2025082?viewType=HTML"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2.1 setup and Appendix A equation (14): probability under the floor",
+      "kind": "theorem",
+      "role": "main",
+      "page": "Section 2, Appendix A equation (14), and Appendix B Lemma B.1",
+      "gist": "The proof uses Gaussian comparisons for a design whose setup imposes a common positive lower bound on every signal-direction projection.",
+      "statement": "The proof uses Gaussian comparisons for a design whose setup imposes a common positive lower bound on every signal-direction projection.",
+      "conditions": [
+        "Independent circular Gaussian sensing and nonzero fixed signal.",
+        "A positive common floor in Section 2.",
+        "The stated probability has no explicit conditioning qualifier."
+      ],
+      "quantifiers": "The comparison is used in the high-probability analysis for m at least a constant times n.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "proof_invalid_statement_open",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "summary": "Conditioning on the floor invalidates the unconditional comparison used in the proof.",
+        "witness": "The floor has probability exp(-m Cx^2/v), and conditioning changes the Eq. (14) comparison from 1/2 to 1-(1/2)exp(-Cx^2/v).",
+        "argument": "The fixed floor truncates the signal projection, while orthogonal projections retain their unconditional law. The comparison used in the curvature calculation therefore has a different value.",
+        "not_claimed": [
+          "No counterexample to noiseless contraction is claimed. The proof requires clarification of the law or estimates valid for the truncated law."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Specify unconditional sensing without a fixed floor for the noiseless statement, or prove the required bound under the truncated sensing law."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "Section 2, Appendix A equation (14), and Appendix B Lemma B.1",
+        "detail": "The complete official AIMS HTML payload is retained. The publisher PDF route returned HTTP 404; source lock is partial."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 2.2 proof: eventual transition from Case 2",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "Section 2.2, Case 2 of the proof",
+      "gist": "The proof says the iteration eventually reaches Case 1 after the distance lies below the noise-dependent threshold.",
+      "statement": "The proof says the iteration eventually reaches Case 1 after the distance lies below the noise-dependent threshold.",
+      "conditions": [
+        "The additive noise may depend on the sensing design and may be arbitrarily small.",
+        "Initialization at the true signal is allowed.",
+        "Take m at least 2n and positive proportional backgrounds."
+      ],
+      "quantifiers": "The proof asserts eventual transition for the stated noisy iteration.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "proof_gap_repairable",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "summary": "Case 2 can persist indefinitely even for nonzero admissible noise.",
+        "witness": "The gradient map at x sends real measurement noise into a real hyperplane of dimension at most 2n-1. A nonzero kernel perturbation makes x stationary, below the positive threshold forever.",
+        "argument": "A nonzero sufficiently small real noise vector can lie in the kernel of the gradient map at the true signal, which gives a stationary trajectory below the Case 1 cutoff.",
+        "not_claimed": [
+          "The trajectory satisfies the stated stability bound. A uniform perturbed-contraction proof gives the deterministic form of the estimate."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Use the uniform contraction and gradient-perturbation bounds in a direct recursion. This yields a noise floor without an eventual case transition."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "Section 2.2, Case 2 of the proof",
+        "detail": "The complete official AIMS HTML payload is retained. The publisher PDF route returned HTTP 404; source lock is partial."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "a08e4dfc1631d69fad91b1c04f79543e7fdd3f1cfaa246dd85b619f6cc4e5766",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/poisson-wirtinger-flow-conditioning/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  }
+}

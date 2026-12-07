@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-042",
+  "case_id": "TA-2026-042",
+  "case_version": "1.0",
+  "note_path": "technical-notes/copula-inversion-and-milp-reformulation/v1.0.pdf",
+  "title": "Copula inversion and a mixed-integer reformulation with discrete marginals",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "e968d2829fde695207324d0df0c271dec00eb569779b97b9f92bb20b17dde2f5"
+}

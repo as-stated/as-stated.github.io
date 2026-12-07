@@ -1,0 +1,162 @@
+{
+  "public_id": "TA-2026-042",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Distributionally Robust Portfolio Optimization under Marginal and Copula Ambiguity",
+  "headline": "Open finding: the printed mixed-integer reformulation raises a three-scenario optimum from 5/6 to 1. A Bernoulli example also limits the copula inversion identity.",
+  "work": {
+    "authors": [
+      "Zhengyang Fan",
+      "Ran Ji",
+      "Miguel A. Lejeune"
+    ],
+    "title": "Distributionally Robust Portfolio Optimization under Marginal and Copula Ambiguity",
+    "venue": "Journal of Optimization Theory and Applications",
+    "year": 2024,
+    "volume": "203",
+    "pages": "2870–2907",
+    "doi": "10.1007/s10957-024-02550-y",
+    "source_url": "https://link.springer.com/article/10.1007/s10957-024-02550-y"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Corollary 1, equation (5): all-argument copula inversion",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "2877, Section 2.2",
+      "gist": "The representing copula is recovered at all arguments by evaluating the joint CDF at marginal quasi-inverses.",
+      "statement": "The representing copula is recovered at all arguments by evaluating the joint CDF at marginal quasi-inverses.",
+      "conditions": [
+        "CDFs may be discontinuous.",
+        "The example uses an actual Sklar copula of the joint law."
+      ],
+      "quantifiers": "The equation is asserted throughout the unit cube.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "summary": "The generalized inverse changes the probability level at a marginal jump.",
+        "witness": "For equal Bernoulli coordinates, the representing copula at (1/4,1/4) is 1/4 but the inverse-image joint CDF is 1/2.",
+        "argument": "The same Bernoulli marginal appears twice. The two generalized inverse values are zero, so the joint CDF there is one half while the representing copula at the original arguments is one quarter.",
+        "not_claimed": [
+          "The forward Sklar representation and attained-range inversion survive; the counterexample does not compute a portfolio error."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Restrict the inverse identity to attained marginal levels, or require continuous marginals when recovering the entire copula."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "2877, Section 2.2",
+        "detail": "Relevant statement, definitions and decisive passages checked on rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    },
+    {
+      "id": "c2",
+      "label": "Proposition 4 and Theorem 4: exact MILP reformulation",
+      "kind": "theorem",
+      "role": "main",
+      "page": "2882–2883, 2887–2889; equations (26)–(33) and (43)–(53)",
+      "gist": "The displayed copy-and-selector constraints yield an exact mixed-integer reformulation of the separation subproblem.",
+      "statement": "The displayed copy-and-selector constraints yield an exact mixed-integer reformulation of the separation subproblem.",
+      "conditions": [
+        "Finite scenarios with admissible positive marginal and copula radii.",
+        "Zero-cost entries and zero candidate mass are permitted by the stated constraints."
+      ],
+      "quantifiers": "The equivalence is asserted for the finite-scenario distribution separation problem.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "The MILP permits positive transport in a zero-cost entry of an inactive copy.",
+        "witness": "Two-coordinate three-scenario instance with nominal weights 1/3, marginal radii 1/3, and copula radius 1/9 gives SP-AB optimum 5/6 but MILP optimum 1. Inactive copies carry flow at zero cost.",
+        "argument": "The true copula budget bounds the smaller of the two off-diagonal flows into scenario 2. A zero selector in the MILP still permits flow in an entry with zero cost.",
+        "not_claimed": [
+          "The defect concerns the printed reformulation. The benchmark solver constraints were unverified and the alternative heuristic is outside this finding."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Bound every nonnegative copy flow by the nominal row mass times its selector. Then the active copy alone carries the transport."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "2882–2883, 2887–2889; equations (26)–(33) and (43)–(53)",
+        "detail": "Relevant statement, definitions and decisive passages checked on rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh GPT-6.2 Sol Medium review isolated the discrepancy, and a separate GPT-6.2 Sol Extra High review independently checked the exact source and objective values."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "e968d2829fde695207324d0df0c271dec00eb569779b97b9f92bb20b17dde2f5",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/copula-inversion-and-milp-reformulation/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    }
+  ],
+  "primary_claim_id": "c2",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  }
+}

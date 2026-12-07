@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-043",
+  "case_id": "TA-2026-043",
+  "case_version": "1.0",
+  "note_path": "technical-notes/null-cells-in-aggregate-identification/v1.0.pdf",
+  "title": "Null cells in sharp bounds from aggregate data",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "ca3976b1587f09357ee7a06c815e81306eaf016a3b950b367050b1af9b2427ad"
+}

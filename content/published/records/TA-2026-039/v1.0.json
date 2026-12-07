@@ -1,0 +1,246 @@
+{
+  "public_id": "TA-2026-039",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "A Coding-Theoretic Carnot Cycle: Extremal D-ary Huffman Bounds, the Sagawa–Ueda Identity, and a Closed-Form Efficiency",
+  "headline": "Open finding: the proposed hot isotherm connects endpoints with different optimal Huffman mean lengths.",
+  "work": {
+    "authors": [
+      "Pablo Garcia Tello"
+    ],
+    "title": "A Coding-Theoretic Carnot Cycle: Extremal D-ary Huffman Bounds, the Sagawa–Ueda Identity, and a Closed-Form Efficiency",
+    "venue": "Journal of Statistical Physics",
+    "year": 2026,
+    "volume": "193",
+    "pages": "165",
+    "doi": "10.1007/s10955-026-03726-8",
+    "source_url": "https://link.springer.com/article/10.1007/s10955-026-03726-8"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "§4.1: hot isothermal path",
+      "kind": "construction",
+      "role": "main",
+      "page": "10–11; Theorem 1, p. 14",
+      "gist": "The prescribed path connects the uniform and quasi-uniform sources while optimal Huffman mean length remains equal to the hot temperature.",
+      "statement": "The prescribed path connects the uniform and quasi-uniform sources while optimal Huffman mean length remains equal to the hot temperature.",
+      "conditions": [
+        "Temperature is optimal mean codeword length under (H2)–(H3).",
+        "The article allows binary coding on three hot symbols and sufficiently small positive rare mass."
+      ],
+      "quantifiers": "The hot leg is asserted for the allowed source alphabets and small positive rare mass.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "The two endpoints have different coding temperatures.",
+        "witness": "Binary code lengths (1,2,2) give means 5/3 and 1+epsilon at the prescribed endpoints.",
+        "argument": "A fixed value of the optimal mean length must agree with both endpoint values. The endpoint gap tends to 2/3 in the witness.",
+        "not_claimed": [
+          "A different temperature definition or a changed cycle could require a new heat and work analysis."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Choose endpoints from one level set of optimal mean length, or derive the work and heat balances for a variable-temperature path."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "10–11; Theorem 1, p. 14",
+        "detail": "The exact statements, assumptions and decisive passages were compared with the publisher PDF text. The source check records partial rendered-page coverage."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 1(ii), Lemma 4 and Remark 12: normalized hot exponent",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "14, 17–19; equations (39), (44) and (46)",
+      "gist": "The matched hot code is asserted to supply a normalized fluctuation identity and thereby certify reversibility for the hot leg.",
+      "statement": "The matched hot code is asserted to supply a normalized fluctuation identity and thereby certify reversibility for the hot leg.",
+      "conditions": [
+        "Equation (44) specifies the negative length sum divided by the hot temperature.",
+        "The allowed D-adic hot case includes four uniform binary symbols."
+      ],
+      "quantifiers": "The printed claim applies to the isothermal leg of the specified cycle.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "proof_invalid_statement_open",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "summary": "The intensive rescaling leaves the hot exponential moment unchanged.",
+        "witness": "All four words have length 2; Y = -n and the unshifted exponential moment is exp(n) even after rescaling to Y/n.",
+        "argument": "Dividing the exponent by the block length and then multiplying it inside the exponential leaves the moment equal to exp(n). The compensating factor instead shifts the exponent.",
+        "not_claimed": [
+          "Lemma 4 already identifies the raw mismatch. The local correction concerns the failed normalization and the reversibility certificate; the Sagawa–Ueda theorem itself is outside scope."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Derive a changed free-energy term or revised fluctuation exponent before using the normalized identity to establish reversibility."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "14, 17–19; equations (39), (44) and (46)",
+        "detail": "The exact statements, assumptions and decisive passages were compared with the publisher PDF text. The source check records partial rendered-page coverage."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    },
+    {
+      "id": "c3",
+      "label": "Lemma 2 and Remark 4: finite cold temperature",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "8–9; equations (18)–(19), (65)–(66), p. 23",
+      "gist": "The finite cold mean is obtained by using the optimum standalone residual Huffman code length as the full length of a rare codeword.",
+      "statement": "The finite cold mean is obtained by using the optimum standalone residual Huffman code length as the full length of a rare codeword.",
+      "conditions": [
+        "N>D with quasi-uniform source and optimal D-ary Huffman coding.",
+        "Binary three-symbol alphabets and rare mass 1/4 are allowed."
+      ],
+      "quantifiers": "The formula is asserted for quasi-uniform sources approaching the cold infimum.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "summary": "The finite cold correction omits the rare symbols' common binary prefix.",
+        "witness": "The complete optimal code (0,10,11) has mean 5/4 while the printed formulas give 1. The correct residual rooted forest uses up to D-1 first digits.",
+        "argument": "Huffman optimality follows from merging the two rare weights before the dominant symbol. The omitted root prefix accounts for the discrepancy.",
+        "not_claimed": [
+          "The cold infimum survives; correcting the ratio of temperatures does not realize it as an efficiency."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Minimize the average suffix length with Kraft budget D−1 after reserving the dominant symbol’s first digit."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "8–9; equations (18)–(19), (65)–(66), p. 23",
+        "detail": "The exact statements, assumptions and decisive passages were compared with the publisher PDF text. The source check records partial rendered-page coverage."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    },
+    {
+      "id": "c4",
+      "label": "Definition 4 and Lemma 1: uniqueness of uniform maximizer",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "5 and 7; equation (15) and following clause",
+      "gist": "The uniform source is asserted to be the unique maximizer of the optimal mean Huffman length.",
+      "statement": "The uniform source is asserted to be the unique maximizer of the optimal mean Huffman length.",
+      "conditions": [
+        "Positive ordered probability weights and an optimal Huffman code.",
+        "Four symbols with a binary code are allowed."
+      ],
+      "quantifiers": "Equality at the maximum is claimed only for the uniform source.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "summary": "Distinct positive distributions attain the same maximum average code length.",
+        "witness": "Weights (34,26,21,19)/100 produce merge weights 40/100, 60/100 and 1 and attain the global maximum 2.",
+        "argument": "A binary length-two code bounds the optimum from above for every four-symbol source. The nonuniform distribution attains that bound with no ties.",
+        "not_claimed": [
+          "Uniform still attains the maximum, and the assertion concerns code lengths rather than entropy."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "State that the uniform source is a maximizer. A permutation-average argument establishes attainment without uniqueness."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "5 and 7; equation (15) and following clause",
+        "detail": "The exact statements, assumptions and decisive passages were compared with the publisher PDF text. The source check records partial rendered-page coverage."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "21651c907bcb3357125faca2a4f13b8335f1d310bd9d44cacacd35084b9f0fdc",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/huffman-carnot-cycle/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  }
+}

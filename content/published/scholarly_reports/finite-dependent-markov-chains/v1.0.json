@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-040",
+  "case_id": "TA-2026-040",
+  "case_version": "1.0",
+  "note_path": "technical-notes/finite-dependent-markov-chains/v1.0.pdf",
+  "title": "Covariance, variance degeneracy, and support in finite-dependent Markov chains",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "c006f700d0869ed0f542844acff2e13632f26d674e89f8f887c594ba6ba70b12"
+}

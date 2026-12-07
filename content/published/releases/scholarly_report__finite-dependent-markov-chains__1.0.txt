@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: finite-dependent-markov-chains
+version: 1.0
+sha256: b0da5cbdec06bee5e9794ec6b9e018032e18e26b3f151adb5f99231d0c24d839

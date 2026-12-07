@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: orthogonal-cone-contraction-fixed-points
+version: 1.0
+sha256: dd130c3e980a0ca96116ca0b0cfc4366c124f35a64b158c7d2af2f7d6b29fb16

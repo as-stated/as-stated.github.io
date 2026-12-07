@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: null-cells-in-aggregate-identification
+version: 1.0
+sha256: 58381680de3a89431198cf8f60bf35307d8021251fda95928d6bff000d7d68d9

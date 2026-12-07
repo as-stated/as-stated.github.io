@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-039",
+  "case_id": "TA-2026-039",
+  "case_version": "1.0",
+  "note_path": "technical-notes/huffman-carnot-cycle/v1.0.pdf",
+  "title": "The hot isotherm and cold correction in a Huffman coding cycle",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "21651c907bcb3357125faca2a4f13b8335f1d310bd9d44cacacd35084b9f0fdc"
+}

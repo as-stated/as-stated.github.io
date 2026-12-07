@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-041",
+  "case_id": "TA-2026-041",
+  "case_version": "1.0",
+  "note_path": "technical-notes/directed-theta-six-lower-bound-construction/v1.0.pdf",
+  "title": "A missing edge in a directed Theta-6 graph lower-bound construction",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-07",
+  "public_release_date": "2026-12-07",
+  "access": "full_text_pdf",
+  "pdf_sha256": "ff1799c148e7ac6d175892bc6894f52ebbc1e6467effd639862c901b6d32fc35"
+}

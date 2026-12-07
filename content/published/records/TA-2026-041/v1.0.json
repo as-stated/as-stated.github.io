@@ -1,0 +1,121 @@
+{
+  "public_id": "TA-2026-041",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "The Spanning Ratio of the Directed Θ₆-Graph Is 5",
+  "headline": "Open finding: a closer projection excludes every alternating edge from the printed directed lower-bound path.",
+  "work": {
+    "authors": [
+      "Prosenjit Bose",
+      "Jean-Lou De Carufel",
+      "John Stuart",
+      "Darryl Hill"
+    ],
+    "title": "The Spanning Ratio of the Directed Θ₆-Graph Is 5",
+    "venue": "42nd International Symposium on Computational Geometry",
+    "year": 2026,
+    "volume": "367",
+    "pages": "20:1–20:18",
+    "doi": "10.4230/LIPIcs.SoCG.2026.20",
+    "source_url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SoCG.2026.20"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 1 lower-bound construction: alternating path",
+      "kind": "construction",
+      "role": "main",
+      "page": "20:4–20:5, Figure 2",
+      "gist": "The alternating point sequence in the specified construction is asserted to give the shortest directed path from s to t.",
+      "statement": "The alternating point sequence in the specified construction is asserted to give the shortest directed path from s to t.",
+      "conditions": [
+        "Directed edges use projection onto the cone bisector.",
+        "General position excludes slopes 0 and ±sqrt(3).",
+        "The construction uses its inward recurrence and a positive delta less than epsilon/72."
+      ],
+      "quantifiers": "The construction is used for arbitrarily small positive epsilon.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "summary": "The next p-point blocks the first proposed edge and its scaled copies.",
+        "witness": "The next p-point is strictly inside each canonical triangle from the corresponding p-point to q-point; the proposed arc is absent. An exact interval certificate also verifies a legal whole instance.",
+        "argument": "Both displacements lie in the same open cone. The next p-point has strictly smaller bisector projection, so it blocks the proposed arc. The proof scales along the inward recurrence.",
+        "not_claimed": [
+          "The existential spanning-ratio bound, the true worst-case stretch, and the separate upper-bound proof are outside scope."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "A lower-bound proof needs a different path argument or a construction whose claimed edges survive the canonical-triangle test."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "20:4–20:5, Figure 2",
+        "detail": "Relevant statement, definitions and decisive passages checked on rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "ff1799c148e7ac6d175892bc6894f52ebbc1e6467effd639862c901b6d32fc35",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/directed-theta-six-lower-bound-construction/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  }
+}

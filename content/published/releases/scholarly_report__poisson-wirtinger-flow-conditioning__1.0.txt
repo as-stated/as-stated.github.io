@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: poisson-wirtinger-flow-conditioning
+version: 1.0
+sha256: 1f5b8c07b239f3aae54f05964fbafeab1b2bf7af79fe0299688c5b3368b1bf9e

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: huffman-carnot-cycle
+version: 1.0
+sha256: 234878e868b0fe2a1f057cde4e0bb6eb48eef37e85b2c3a82f9c9f09cae6af34

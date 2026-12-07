@@ -1,0 +1,118 @@
+{
+  "public_id": "TA-2026-045",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Fixed point theorems for interpolative orthogonal relational in TVS-valued cone metric spaces",
+  "headline": "Open finding: the printed contraction condition permits a continuous map whose displacement is bounded below by one half.",
+  "work": {
+    "authors": [
+      "Lucas Wangwe"
+    ],
+    "title": "Fixed point theorems for interpolative orthogonal relational in TVS-valued cone metric spaces",
+    "venue": "Boundary Value Problems",
+    "year": 2025,
+    "volume": "2025",
+    "pages": "60",
+    "doi": "10.1186/s13661-025-02017-7",
+    "source_url": "https://link.springer.com/article/10.1186/s13661-025-02017-7"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 11, equation (27): approximate fixed points and convergence",
+      "kind": "theorem",
+      "role": "main",
+      "page": "20, with orthogonal definitions and preceding theorem",
+      "gist": "The displayed Hardy–Rogers condition of order two is asserted to imply approximate fixed points and convergence of iterates.",
+      "statement": "The displayed Hardy–Rogers condition of order two is asserted to imply approximate fixed points and convergence of iterates.",
+      "conditions": [
+        "Complete scalar-cone convex metric space and a relation-preserving continuous self-map.",
+        "The comparable-start set is nonempty; the witness uses the universal relation.",
+        "The coefficient may be two and all four exponents may equal one quarter."
+      ],
+      "quantifiers": "The conclusion is asserted for the printed hypotheses, with convergence from any point.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "The printed multiplier permits a uniformly positive displacement.",
+        "witness": "On the closed cube of nonnegative null sequences, the map inserts 1 and doubles the preceding coordinates up to 1. Every displacement is at least 1/2, so the product condition holds at gamma=2 and there is no approximate fixed point.",
+        "argument": "The displacement lower bound follows by induction on coordinates. Every product factor is bounded below and the metric space has diameter one, so the displayed inequality still holds.",
+        "not_claimed": [
+          "A smaller coefficient gives a scalar comparable-orbit convergence repair under continuity and completeness. Uniqueness requires a separate condition controlling pairs of fixed points."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "A coefficient strictly below one gives summable consecutive distances along comparable orbits in a complete ordinary metric space with continuous map. A separate fixed-point-pair condition is needed for uniqueness."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "20, with orthogonal definitions and preceding theorem",
+        "detail": "The exact statements, assumptions and decisive passages were compared with the publisher PDF text. The source check records partial rendered-page coverage."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "8f36f8a65c0cf1ec785658afe3c862579dbd99c89c2b9df88bfb21cb4f115d1e",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/orthogonal-cone-contraction-fixed-points/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  }
+}

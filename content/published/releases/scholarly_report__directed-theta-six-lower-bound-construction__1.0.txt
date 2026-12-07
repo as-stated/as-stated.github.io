@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: directed-theta-six-lower-bound-construction
+version: 1.0
+sha256: 3274c0fe951da6a0e2a66f319eb9e90a5e9a21a223ab1aea26fafd537b9fa5f5

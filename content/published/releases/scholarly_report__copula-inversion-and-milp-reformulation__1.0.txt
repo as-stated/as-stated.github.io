@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: copula-inversion-and-milp-reformulation
+version: 1.0
+sha256: 879370777eddbbc7343c54295b48ebe8d6f52e0f662bd469acc6da265a4c9881

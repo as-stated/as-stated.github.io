@@ -1,0 +1,204 @@
+{
+  "public_id": "TA-2026-040",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-07",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Copulas, m-dependence, and Markov chains",
+  "headline": "Open finding: overlapping copula terms violate the stated lag-one covariance bound. Separate witnesses show variance degeneracy and the role of stationary support.",
+  "work": {
+    "authors": [
+      "Martial Longla"
+    ],
+    "title": "Copulas, m-dependence, and Markov chains",
+    "venue": "TEST",
+    "year": 2026,
+    "volume": "35",
+    "pages": "406–439",
+    "doi": "10.1007/s11749-026-01003-0",
+    "source_url": "https://link.springer.com/article/10.1007/s11749-026-01003-0"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 4.4(2): lag-one same-function covariance",
+      "kind": "theorem",
+      "role": "main",
+      "page": "10–12; theorem on printed p. 417",
+      "gist": "The absolute lag-one covariance is at most one half the marginal variance times the largest adjacent coefficient.",
+      "statement": "The absolute lag-one covariance is at most one half the marginal variance times the largest adjacent coefficient.",
+      "conditions": [
+        "Stationary chain from the m-dependent copula in equation (11) with uniform margins.",
+        "The sufficient coefficient bound allows two adjacent nonzero terms."
+      ],
+      "quantifiers": "The bound is asserted for every square-integrable observable of the stated stationary chain.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "summary": "Adjacent copula terms can combine to exceed the printed half-factor.",
+        "witness": "A valid 2-dependent density with adjacent coefficients 1/4 gives covariance ±1/(4 sqrt(2)) at variance 1, exceeding 1/8 in magnitude.",
+        "argument": "The Markov transition reaches independence at lag three but has nonzero lag-two cross moment. Adjacent overlapping coefficients can contribute to the same covariance.",
+        "not_claimed": [
+          "The disjoint-pair half-factor and the two-function maximal-correlation assertion are outside the finding."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Replace the half-factor by the operator norm of the symmetric tridiagonal matrix whose adjacent entries are half the copula coefficients."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "10–12; theorem on printed p. 417",
+        "detail": "The exact statements, assumptions and decisive passages were compared with the publisher PDF text. The source check records partial rendered-page coverage."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    },
+    {
+      "id": "c2",
+      "label": "Theorems 4.4(4) and 5.2: standardized limits",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "12 and 15; estimator immediately before Theorem 5.2",
+      "gist": "The stated marginal moment assumptions suffice for population-standardized and feasible standardized normal limits and corresponding real confidence limits.",
+      "statement": "The stated marginal moment assumptions suffice for population-standardized and feasible standardized normal limits and corresponding real confidence limits.",
+      "conditions": [
+        "Stationary chain from equation (11).",
+        "Finite marginal variance, and finite fourth moment for the feasible result.",
+        "No positive long-run variance restriction is stated."
+      ],
+      "quantifiers": "The limits are asserted over the printed stationary finite-dependent class.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "summary": "The printed moment conditions allow variance degeneracy and negative estimated radicands.",
+        "witness": "With Y_t=Z_{t+1}-Z_t, long-run variance is zero. The printed estimator has a negative radicand on a set with probability tending to one half.",
+        "argument": "Partial sums telescope. In the specified estimator, the centered finite-dependent sign-product terms have positive long-run variance, giving a negative sign with limiting probability one half.",
+        "not_claimed": [
+          "The unstandardized degenerate limit survives. The repair requiring positive long-run variance is local."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Require positive long-run variance for the standardized statements and handle exceptional nonpositive estimated variances explicitly."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "12 and 15; estimator immediately before Theorem 5.2",
+        "detail": "The exact statements, assumptions and decisive passages were compared with the publisher PDF text. The source check records partial rendered-page coverage."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    },
+    {
+      "id": "c3",
+      "label": "Theorems 5.7 and 5.10(3): transition rows beyond stationary support",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "22 and 25; post-Theorem 5.10 prose",
+      "gist": "Process m-dependence is used to infer that the entire transition matrix has identical rows after m+1 steps, along with global uniqueness and loss of the initial law.",
+      "statement": "Process m-dependence is used to infer that the entire transition matrix has identical rows after m+1 steps, along with global uniqueness and loss of the initial law.",
+      "conditions": [
+        "Finite declared state space.",
+        "A stationary law is allowed to assign zero mass to a listed state."
+      ],
+      "quantifiers": "Identical rows are asserted for the full declared state space.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "summary": "The law of a stationary process constrains transition rows only on its support.",
+        "witness": "An exactly 1-dependent stationary three-state block can be extended by an unreachable absorbing fourth state, yielding a distinct fourth row of A squared and two invariant distributions.",
+        "argument": "The first three transition rows agree after two steps while the stationary process never visits the absorbing fourth state.",
+        "not_claimed": [
+          "The source conclusion is valid on stationary support, and the original process in the witness remains mixing. The ancillary nonstationary example is outside this proposed finding."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Restrict transition identifiability to the support of the stationary law. Full support of the initial law suffices for the nonstationary finite-horizon row conclusion."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "22 and 25; post-Theorem 5.10 prose",
+        "detail": "The exact statements, assumptions and decisive passages were compared with the publisher PDF text. The source check records partial rendered-page coverage."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-07",
+          "session": "informed",
+          "detail": "A fresh separate GPT-6.2 Sol Medium review checked the exact source passage, witness, argument and scope."
+        }
+      ],
+      "novelty": "A bounded search of publisher records and targeted DOI and title results found no public correction addressing the precise finding."
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-07",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "c006f700d0869ed0f542844acff2e13632f26d674e89f8f887c594ba6ba70b12",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/finite-dependent-markov-chains/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "type": "source",
+      "label": "Version of Record checked at the cited passages."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "audit",
+      "label": "Exact witnesses and scope checked in a separate hostile review."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "release",
+      "label": "Initial Open finding and technical note."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-07",
+      "change": "Initial Open finding and scholarly technical note."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI assisted the discovery and mathematical recheck. The findings are Open and have not received human mathematical verification."
+  }
+}
