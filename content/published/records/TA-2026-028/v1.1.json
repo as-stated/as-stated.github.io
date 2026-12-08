@@ -1,0 +1,164 @@
+{
+  "public_id": "TA-2026-028",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-08",
+  "status": "published",
+  "sample": false,
+  "kind": "status_correction",
+  "track": "game_theory",
+  "title": "Toward Convergence in Multi-Agent Reinforcement Learning: Best-Response Space Shrinking as a Sufficient Condition",
+  "headline": "Both earlier findings withdrawn: the counterexamples violate the joint-linearity assumption.",
+  "work": {
+    "authors": [
+      "Natchanon Manatphaiboon",
+      "Akito Monden",
+      "Zeynep Yücel"
+    ],
+    "title": "Toward Convergence in Multi-Agent Reinforcement Learning: Best-Response Space Shrinking as a Sufficient Condition",
+    "venue": "Mathematics",
+    "year": 2026,
+    "volume": "14",
+    "pages": "2134",
+    "doi": "10.3390/math14122134"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 3 and Theorem 2: equilibrium of every limiting product policy",
+      "kind": "theorem",
+      "role": "main",
+      "page": "Definitions 4, 8–11, 13–16; Lemma 3 and Theorems 2–3, pp. 4–10",
+      "gist": "Under stable or monotonically shrinking marginal best-response sets, every joint policy in their limiting product is claimed to be an MPE.",
+      "statement": "Under stable or monotonically shrinking marginal best-response sets, every joint policy in their limiting product is claimed to be an MPE.",
+      "conditions": [
+        "Definition 7 and Assumption 2: each value function is continuous and jointly linear on the product of policy simplices.",
+        "Finite one-state discounted repeated game.",
+        "Arbitrary best-response selections under Definitions 9–11.",
+        "Pathwise stability (16) and monotone inclusion (21)."
+      ],
+      "quantifiers": "Every policy in the product of the limiting marginal sets is asserted to be an MPE.",
+      "result": {
+        "outcome": "no_defect_found",
+        "depth": "claim_check",
+        "summary": "Under joint linearity, each player's best-response set is independent of the opponents' policies. Every profile in the product of these sets is an equilibrium.",
+        "search_scope": "The original payoff table violates joint midpoint affinity. Lean verification establishes the best-response implication under the encoded assumption; the subsequent source review establishes its relevance to the printed premise.",
+        "limits": "Withdrawal of the specific earlier finding under the literal joint-linearity assumption; not a verification of every result in the paper."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "Definitions 4, 8–11, 13–16; Lemma 3 and Theorems 2–3, pp. 4–10",
+        "detail": "Published PDF retained; decisive pages visually checked, some supporting passages checked through extraction."
+      },
+      "evidence": [],
+      "publication_revision": {
+        "from_version": "1.0",
+        "from_status": "open",
+        "to_status": "rejected",
+        "prior_sha256": "3e0e4501f436f00b2bcb2835040db95fc8fc596ff4d03fa90eb7de3f8829be5b",
+        "reason": "The earlier witness satisfies separate affinity but violates the joint-linearity assumption. Both objections are withdrawn."
+      }
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 3: sequential MAPI-LP shrinking and finite stability",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "Definitions 4, 8–11, 13–16; Lemma 3 and Theorems 2–3, pp. 4–10",
+      "gist": "From uniform policies in every pure coordination game, sequential MAPI-LP is claimed to satisfy MBRSS and reach stable best-response spaces at iteration n.",
+      "statement": "From uniform policies in every pure coordination game, sequential MAPI-LP is claimed to satisfy MBRSS and reach stable best-response spaces at iteration n.",
+      "conditions": [
+        "Definition 7 and Assumption 2: each value function is continuous and jointly linear on the product of policy simplices.",
+        "Two agents with common payoff 1 on the alignment set and 0 otherwise.",
+        "Uniform initial policies.",
+        "Cyclic one-agent updates selecting arbitrary best-response vertices."
+      ],
+      "quantifiers": "For every pure coordination game and permitted sequential MAPI-LP trajectory, spaces are asserted to shrink and stabilize by n.",
+      "result": {
+        "outcome": "no_defect_found",
+        "depth": "claim_check",
+        "summary": "Under joint linearity, best-response sets are constant. After the first full sequential sweep every player is best responding.",
+        "search_scope": "The original coordination-game example violates joint midpoint affinity. Under that premise each player enters its fixed best-response set on the first update and stays there; this implication was verified in Lean.",
+        "limits": "Withdrawal of the specific earlier finding under the literal joint-linearity assumption; not a verification of every result in the paper."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "Definitions 4, 8–11, 13–16; Lemma 3 and Theorems 2–3, pp. 4–10",
+        "detail": "Published PDF retained; decisive pages visually checked, some supporting passages checked through extraction."
+      },
+      "evidence": [],
+      "publication_revision": {
+        "from_version": "1.0",
+        "from_status": "open",
+        "to_status": "rejected",
+        "prior_sha256": "3e0e4501f436f00b2bcb2835040db95fc8fc596ff4d03fa90eb7de3f8829be5b",
+        "reason": "The earlier witness satisfies separate affinity but violates the joint-linearity assumption. Both objections are withdrawn."
+      }
+    }
+  ],
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-08",
+      "version": "1.1",
+      "pages": 1,
+      "sha256": "955d49eafa9f384aae216d613adc4a965e77c9bae10ff10a2b8e09c3784eaed8",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/pathwise-best-response-spaces/v1.1.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-30",
+      "type": "audit",
+      "label": "A separate informed AI session reconstructed the scoped issue."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "source",
+      "label": "The published PDF was checked at the cited locations."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "release",
+      "label": "Initial Open finding; no author or human confirmation claimed."
+    },
+    {
+      "date": "2026-12-08",
+      "type": "audit",
+      "label": "Lean verification and subsequent source review established that both counterexamples violate joint linearity."
+    },
+    {
+      "date": "2026-12-08",
+      "type": "release",
+      "label": "Both earlier findings withdrawn; the corrected technical note supersedes the original."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-11-30",
+      "change": "Initial Open finding with the scoped technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-08",
+      "change": "Both former Open findings rejected. We apologise for overlooking the joint-linearity assumption.",
+      "revision_type": "error_correction",
+      "our_correction": true
+    }
+  ],
+  "primary_claim_id": "c1",
+  "statements": {
+    "ai_use": "AI systems contributed to discovery, review and formalization. Lean verified the encoded implications and a separate source review checked the premise. No independent human verification is claimed."
+  }
+}

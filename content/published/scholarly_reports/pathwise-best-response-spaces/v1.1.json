@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "disposition": "correction",
+  "report_number": "TA-2026-028",
+  "case_id": "TA-2026-028",
+  "case_version": "1.1",
+  "note_path": "technical-notes/pathwise-best-response-spaces/v1.1.pdf",
+  "title": "Withdrawal of two counterexamples to best-response space shrinking",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.1",
+  "issued_on": "2026-12-08",
+  "public_release_date": "2026-12-08",
+  "access": "full_text_pdf",
+  "pdf_sha256": "955d49eafa9f384aae216d613adc4a965e77c9bae10ff10a2b8e09c3784eaed8",
+  "reference_issue": "12",
+  "supersedes_note_version": "1.0",
+  "supersedes_report_edition": "1.0"
+}

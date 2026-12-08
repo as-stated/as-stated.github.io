@@ -1856,9 +1856,14 @@ class ProductionTests(unittest.TestCase):
 
     def test_pathwise_pdf_exception_is_limited_to_v1_0(self):
         content = copy.deepcopy(self.content)
-        edition = content.scholarly_reports["pathwise-best-response-spaces"][0]
+        edition = next(item for item in content.scholarly_reports["pathwise-best-response-spaces"]
+                       if item["edition"] == "1.0")
         case_records = content.records[edition["case_id"]]
         case = next(item for item in case_records if item["version"] == edition["case_version"])
+        # Isolate the original edition before adding a synthetic future edition.
+        # Real subsequent releases must not collide with this test fixture.
+        content.scholarly_reports["pathwise-best-response-spaces"] = [edition]
+        content.records[edition["case_id"]] = [case]
         prior_note = next(item for item in case["technical_notes"] if item["path"] == edition["note_path"])
         pdf_bytes = (ROOT / "content/published/files" / prior_note["path"]).read_bytes() + b"\n% distinct future-edition test PDF\n"
         pdf_path = self.tmp / "manifest-fixture" / "content" / "published" / "files" / "technical-notes/pathwise-best-response-spaces/v1.1.pdf"
