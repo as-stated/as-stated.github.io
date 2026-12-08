@@ -51,7 +51,7 @@ are opened directly from disk. `python build.py check` verifies releases and sta
    event evidence, per-claim readiness, the applicable authorization, and a complete hash inventory of owner-hold notes.
    It is not copied here.
 4. **Leak scan.** Every build scans generated text and PDF searchable text, metadata, annotations, form fields, and
-   embedded file names and supported contents for local paths, sync-folder names, e-mail addresses and credential patterns.
+   embedded file names and supported contents for local paths, sync-folder names, e-mail addresses and credential patterns (the single authorised public contact link on Governance & People is allowed).
    Unsupported opaque attachments are refused; the five exact existing C2PA manifest pairs are retained by hash and raw-byte
    scanned. Raster-only image text is not OCR scanned. A release-specific private denylist can add terms that must remain private.
    The public operator README files are also checked by tests so local control paths stay out of this repository.

@@ -3500,53 +3500,49 @@ def render_related_projects(site):
                           cls="related-projects"))
 
 
+# Public collaboration address, verified on the founder's public website.
+GOVERNANCE_CONTACT_HREF = "mailto:sergei.v.alexeev@gmail.com?subject=As%20Stated%20collaboration"
+
+
 def render_governance(site):
     page = "governance/index.html"
     cfg = site.cfg
     body = f"""
-<div class="wrap page-head"><h1>Governance &amp; People</h1>
-<p class="lede">As Stated is developing an international network of researchers, disciplinary advisers and collaborators to advance independent mathematical verification.</p></div>
-<div class="wrap reading">
-<nav class="toc" aria-label="On this page"><a href="#leadership">Leadership</a><a href="#advisory">Scientific advice</a>
-<a href="#research">Research directions</a><a href="#independence">Scientific independence</a><a href="#participate">Working together</a></nav>
-<div class="prose">
-<section id="leadership"><h2>Leadership</h2>
-<p class="eyebrow">Founder &amp; Research Director</p>
-<h3 class="governance-person">{E(cfg['owner'])}</h3>
-<p>Responsible for research direction, operations, scientific standards and editorial decisions. {cfg['owner_bio']}</p>
-<p>As Stated is an independent research initiative. Participation does not imply institutional sponsorship or endorsement.</p></section>
-<section id="advisory"><h2>Scientific advice</h2>
-<p>We are progressively establishing a voluntary disciplinary advisory network and plan to form a Scientific Advisory Board.</p>
-<dl class="governance-roles">
-<div><dt>Scientific Advisory Board</dt><dd>To be formed. Strategic and methodological advice, research integrity and independent scientific challenge.</dd></div>
-<div><dt>Disciplinary advisers</dt><dd>Occasional advice on methods, literature and research scope, according to expertise and availability.</dd></div>
-<div><dt>Independent reviewers</dt><dd>Specialist assessment of particular mathematical or computational results, by agreement.</dd></div>
-<div><dt>Research team and collaborators</dt><dd>Research, verification, formalisation, infrastructure, joint corrections and new mathematical results.</dd></div>
-</dl>
-<p class="small muted">Individual appointments will be listed here as they are agreed and public listing is authorised.</p></section>
-<section id="research"><h2>Research directions</h2>
-<p>Researchers can help shape and lead scientific work in complementary areas. Current work includes:</p>
-<ul class="governance-directions">
-<li><strong>Published research verification.</strong> Assess claims under their stated assumptions, develop counterexamples and examine possible repairs.</li>
-<li><strong>Formal mathematics and Lean.</strong> Build reproducible machine-checked evidence for selected results.</li>
-<li><strong>Verification methodology and benchmarks.</strong> Study the reliability and limitations of AI-assisted mathematical assessment.</li>
-<li><strong>Collaborative mathematical research.</strong> Develop corrections, clarifications and new results with researchers.</li>
+<div class="wrap governance-wrap">
+<header class="governance-head"><h1>Governance &amp; People</h1>
+<p class="lede">An independent international research initiative</p></header>
+<figure class="governance-diagram" aria-label="Leadership, scientific advice and research directions">
+<div class="gov-founder gov-node">
+<span class="gov-role">Founder &amp; Research Director</span>
+<strong class="gov-name"><a href="https://www.alexeev.pw/">{E(cfg['owner'])}</a></strong>
+</div>
+<div class="gov-branch">
+<div class="gov-node gov-advice"><strong>Scientific Advisory Board</strong><span>To be established</span></div>
+<div class="gov-node gov-advice"><strong>Disciplinary advisers</strong><span>Recruitment underway</span></div>
+</div>
+<section class="gov-research" aria-labelledby="gov-research-title">
+<h2 id="gov-research-title">Research directions</h2>
+<ul class="gov-programmes">
+<li class="gov-node">Published research verification</li>
+<li class="gov-node gov-proposed">Textbook verification<span>Proposed</span></li>
+<li class="gov-node">Formal mathematics &amp; Lean</li>
+<li class="gov-node">AI verification methodology</li>
+<li class="gov-node">Scientific benchmarks</li>
+<li class="gov-node">Collaborative mathematical research</li>
 </ul>
-<p><strong>Potential new direction:</strong> textbook verification, including systematic assessment of stated results, proof repairs and missing assumptions. Its scope and leadership are open to discussion.</p>
-<p>Relevant disciplines include mathematics, statistics, biostatistics, economics, game theory, computer science, physics, information theory and formal verification. These are flexible areas of expertise, not separate departments.</p></section>
-<section id="independence"><h2>Scientific independence</h2>
-<p>Findings are evaluated on mathematical evidence. Advisers, collaborators and funders cannot determine the outcome of an assessment through their relationship with the initiative.</p>
-<ul>
-<li>Relevant conflicts of interest are declared and managed. Researchers do not independently adjudicate their own work or other work where they have a material conflict.</li>
-<li>Author feedback, human mathematical checks, AI assessments and machine-checked evidence are distinguished. An advisory appointment does not verify an individual claim.</li>
-<li>Scientific objections and corrections are assessed on their merits. Confidential correspondence and restricted evidence are protected.</li>
-</ul>
-<p>See our <a href="{site.href(page, 'methodology/')}">methodology</a> for the evidence and publication standards used in case records.</p></section>
-<section id="participate"><h2>Working together</h2>
-<p>We welcome researchers interested in disciplinary advice, independent checks, collaborative papers or developing a new research direction. Roles and commitments are agreed individually.</p>
-<p><a class="governance-link" href="{site.href(page, 'about/')}#contact">Get in touch</a></p>
-<p class="small muted">Explore other independent initiatives on our <a href="{site.href(page, 'related-projects/')}">Related projects</a> page.</p></section>
-</div></div>
+</section>
+<figcaption>Research directions are open to collaboration; they are not separate departments or appointments.</figcaption>
+</figure>
+<div class="gov-contact">
+<p>Help shape or lead a research direction.</p>
+<a class="governance-link gov-email" href="{E(GOVERNANCE_CONTACT_HREF)}">Get in touch</a>
+</div>
+<details class="gov-policy">
+<summary>Scientific independence &amp; roles</summary>
+<p>Advisers provide voluntary guidance. Independent reviewers assess individual results; collaborators develop joint research. Appointments are listed only with consent. Participation does not imply institutional endorsement.</p>
+<p>Findings are assessed on mathematical evidence. Researchers do not independently adjudicate their own work or work with a material conflict. Author feedback, AI assessments, human checks and machine-checked evidence are distinguished. See our <a href="{site.href(page, 'methodology/')}">methodology</a>.</p>
+</details>
+</div>
 """
     site.add(page, layout(site, page, "Governance & People", body, "governance/",
                           "Leadership, scientific advice, research directions and independence at As Stated",
@@ -3788,7 +3784,12 @@ def scan_output(out_dir, denylist):
             if term.lower() in text.lower():
                 problems.append("dated Lean bundle content contains a private-denylist term" if redacted
                                 else f"{label}: contains a private-denylist term")
-        if re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", text):
+        # The owner explicitly authorised this already-public contact link on the
+        # governance page. Scan all other addresses, and retain every denylist check.
+        email_text = text
+        if not redacted and label == "governance/index.html":
+            email_text = text.replace(f'href="{GOVERNANCE_CONTACT_HREF}"', 'href="public-contact"', 1)
+        if re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", email_text):
             problems.append("dated Lean bundle content contains an e-mail address" if redacted
                             else f"{label}: contains an e-mail address")
 

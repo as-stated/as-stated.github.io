@@ -752,6 +752,23 @@ class BuildTests(unittest.TestCase):
         self.assertTrue(any("e-mail" in p for p in problems))
         self.assertTrue(all("a@b.org" not in p for p in problems))
 
+    def test_governance_contact_exception_is_exact_and_page_scoped(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            governance = root / "governance" / "index.html"
+            governance.parent.mkdir()
+            link = f'<a href="{build.GOVERNANCE_CONTACT_HREF}">Get in touch</a>'
+            governance.write_text(link, encoding="utf-8")
+            self.assertEqual(build.scan_output(root, []), [])
+            self.assertTrue(build.scan_output(root, ["sergei.v.alexeev@gmail.com"]))
+            for extra in (link, "someone@example.org"):
+                governance.write_text(link + extra, encoding="utf-8")
+                self.assertTrue(any("e-mail" in p for p in build.scan_output(root, [])))
+            governance.write_text(link, encoding="utf-8")
+            (root / "other.html").write_text(link, encoding="utf-8")
+            self.assertTrue(any("other.html: contains an e-mail address" in p
+                                for p in build.scan_output(root, [])))
+
     def test_private_denylist_blocks_build(self):
         deny = self.tmp / "deny.txt"
         deny.write_text("Author A1\n", encoding="utf-8")
@@ -1521,10 +1538,14 @@ class ProductionTests(unittest.TestCase):
         self.assertIn('href="../governance/" aria-current="page">Governance &amp; People</a>', page)
         self.assertIn('class="governance-link" href="../governance/"', about)
         self.assertIn("Founder &amp; Research Director", page)
-        self.assertIn("To be formed.", page)
-        self.assertIn("Potential new direction:</strong> textbook verification", page)
+        self.assertIn("To be established", page)
+        self.assertIn('class="gov-node gov-proposed">Textbook verification<span>Proposed</span>', page)
+        self.assertIn('class="governance-diagram"', page)
+        self.assertIn('class="gov-branch"', page)
+        self.assertEqual(page.count('class="gov-node">'), 5)
+        self.assertIn('<details class="gov-policy">', page)
         self.assertIn("do not independently adjudicate their own work", page)
-        self.assertIn('href="../about/#contact"', page)
+        self.assertIn(f'href="{build.GOVERNANCE_CONTACT_HREF}">Get in touch</a>', page)
         self.assertIn('href="../methodology/"', page)
         self.assertNotIn("ADVISER_RECRUITMENT", page)
 
