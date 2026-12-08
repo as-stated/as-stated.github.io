@@ -79,6 +79,10 @@ Pull requests run the tests and build but never deploy.
 
 The public directory is maintained in the RELATED_PROJECTS collection in build.py. Check each description and link against the project's public sources; keep descriptions concise and distinguish independent initiatives from actual affiliations. Definitions retains its original route and is linked from Methodology.
 
+## Governance & People
+
+The governance page is maintained in render_governance in build.py and linked from the main navigation and About. Publish individual names and roles only with explicit appointment and public-listing consent. Keep the private recruitment register and correspondence outside this repository. Distinguish existing work from proposed directions.
+
 ## Optional pages
 
 `site.json` → `pages` switches on pages that are kept but not shown:

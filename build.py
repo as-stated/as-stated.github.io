@@ -1895,7 +1895,8 @@ class Site:
 
 NAV = [("cases/", "Cases"), ("technical-reports/", "Technical reports"), ("statistics/", "Statistics"),
        ("benchmark/", "Results"), ("methodology/", "Methodology"), ("request-verification/", "Request verification"),
-       ("related-projects/", "Related projects"), ("updates/", "Updates"), ("about/", "About")]
+       ("related-projects/", "Related projects"), ("updates/", "Updates"), ("about/", "About"),
+       ("governance/", "Governance & People")]
 OPTIONAL_PAGES = {"statistics/": "statistics", "updates/": "updates",
                   "benchmark/": "benchmark", "request-verification/": "request_verification"}
 
@@ -3499,6 +3500,59 @@ def render_related_projects(site):
                           cls="related-projects"))
 
 
+def render_governance(site):
+    page = "governance/index.html"
+    cfg = site.cfg
+    body = f"""
+<div class="wrap page-head"><h1>Governance &amp; People</h1>
+<p class="lede">As Stated is developing an international network of researchers, disciplinary advisers and collaborators to advance independent mathematical verification.</p></div>
+<div class="wrap reading">
+<nav class="toc" aria-label="On this page"><a href="#leadership">Leadership</a><a href="#advisory">Scientific advice</a>
+<a href="#research">Research directions</a><a href="#independence">Scientific independence</a><a href="#participate">Working together</a></nav>
+<div class="prose">
+<section id="leadership"><h2>Leadership</h2>
+<p class="eyebrow">Founder &amp; Research Director</p>
+<h3 class="governance-person">{E(cfg['owner'])}</h3>
+<p>Responsible for research direction, operations, scientific standards and editorial decisions. {cfg['owner_bio']}</p>
+<p>As Stated is an independent research initiative. Participation does not imply institutional sponsorship or endorsement.</p></section>
+<section id="advisory"><h2>Scientific advice</h2>
+<p>We are progressively establishing a voluntary disciplinary advisory network and plan to form a Scientific Advisory Board.</p>
+<dl class="governance-roles">
+<div><dt>Scientific Advisory Board</dt><dd>To be formed. Strategic and methodological advice, research integrity and independent scientific challenge.</dd></div>
+<div><dt>Disciplinary advisers</dt><dd>Occasional advice on methods, literature and research scope, according to expertise and availability.</dd></div>
+<div><dt>Independent reviewers</dt><dd>Specialist assessment of particular mathematical or computational results, by agreement.</dd></div>
+<div><dt>Research team and collaborators</dt><dd>Research, verification, formalisation, infrastructure, joint corrections and new mathematical results.</dd></div>
+</dl>
+<p class="small muted">Individual appointments will be listed here as they are agreed and public listing is authorised.</p></section>
+<section id="research"><h2>Research directions</h2>
+<p>Researchers can help shape and lead scientific work in complementary areas. Current work includes:</p>
+<ul class="governance-directions">
+<li><strong>Published research verification.</strong> Assess claims under their stated assumptions, develop counterexamples and examine possible repairs.</li>
+<li><strong>Formal mathematics and Lean.</strong> Build reproducible machine-checked evidence for selected results.</li>
+<li><strong>Verification methodology and benchmarks.</strong> Study the reliability and limitations of AI-assisted mathematical assessment.</li>
+<li><strong>Collaborative mathematical research.</strong> Develop corrections, clarifications and new results with researchers.</li>
+</ul>
+<p><strong>Potential new direction:</strong> textbook verification, including systematic assessment of stated results, proof repairs and missing assumptions. Its scope and leadership are open to discussion.</p>
+<p>Relevant disciplines include mathematics, statistics, biostatistics, economics, game theory, computer science, physics, information theory and formal verification. These are flexible areas of expertise, not separate departments.</p></section>
+<section id="independence"><h2>Scientific independence</h2>
+<p>Findings are evaluated on mathematical evidence. Advisers, collaborators and funders cannot determine the outcome of an assessment through their relationship with the initiative.</p>
+<ul>
+<li>Relevant conflicts of interest are declared and managed. Researchers do not independently adjudicate their own work or other work where they have a material conflict.</li>
+<li>Author feedback, human mathematical checks, AI assessments and machine-checked evidence are distinguished. An advisory appointment does not verify an individual claim.</li>
+<li>Scientific objections and corrections are assessed on their merits. Confidential correspondence and restricted evidence are protected.</li>
+</ul>
+<p>See our <a href="{site.href(page, 'methodology/')}">methodology</a> for the evidence and publication standards used in case records.</p></section>
+<section id="participate"><h2>Working together</h2>
+<p>We welcome researchers interested in disciplinary advice, independent checks, collaborative papers or developing a new research direction. Roles and commitments are agreed individually.</p>
+<p><a class="governance-link" href="{site.href(page, 'about/')}#contact">Get in touch</a></p>
+<p class="small muted">Explore other independent initiatives on our <a href="{site.href(page, 'related-projects/')}">Related projects</a> page.</p></section>
+</div></div>
+"""
+    site.add(page, layout(site, page, "Governance & People", body, "governance/",
+                          "Leadership, scientific advice, research directions and independence at As Stated",
+                          cls="governance"))
+
+
 def render_about(site):
     page = "about/index.html"
     cfg = site.cfg
@@ -3516,9 +3570,11 @@ def render_about(site):
 <section id="purpose"><h2>Purpose</h2><p>{E(cfg['name'])} investigates whether mathematical claims follow from their stated assumptions.
 The project develops counterexamples, examines proofs, identifies repairs and publishes the supporting mathematical evidence.
 Its unit of investigation is the individual claim.</p></section>
-<section id="who"><h2>Who</h2><p>{E(cfg['owner'])}. {cfg['owner_bio']}</p></section>
+<section id="who"><h2>Who</h2><p>{E(cfg['owner'])}, Founder &amp; Research Director. {cfg['owner_bio']}</p>
+<p>We are developing a network of scientific advisers and research collaborators.</p>
+<p><a class="governance-link" href="{site.href(page, 'governance/')}">Governance &amp; People</a></p></section>
 <section id="disclosure"><h2>Disclosure</h2><p><strong>Human-led, AI-assisted, independent research.</strong> AI models support discovery, mathematical reasoning and separate adversarial checks. The researcher makes editorial decisions; each record documents its source review and evidence.</p>
-<p>{E(cfg['name'])} is personal research, independent of employers, journals and publishers. Author-requested reviews are identified and assessed under the same evidence standards; requests do not imply endorsement or determine the outcome.</p></section>
+<p>{E(cfg['name'])} is an independent research initiative, separate from employers, journals and publishers. Author-requested reviews are identified and assessed under the same evidence standards; requests do not imply endorsement or determine the outcome.</p></section>
 <section id="contact"><h2>Contact</h2><p>{cfg['contact_html']}</p></section>
 <section id="licence"><h2>Licence, citation and source</h2><p>Text and data: CC BY 4.0. Code: MIT. Each record shows how
 to cite it. Cite the project as: {E(cfg['owner'])}. <em>{E(cfg['name'])}: {E(cfg['descriptor'].rstrip('.').lower())}</em>.
@@ -3962,6 +4018,7 @@ def build(channel=None, out=None, pretty=False, denylist_file=None, root=ROOT, c
     if page_on(site, "updates"):
         render_updates(site)
     render_about(site)
+    render_governance(site)
     if page_on(site, "benchmark"):
         render_benchmark(site)
     if page_on(site, "request_verification"):

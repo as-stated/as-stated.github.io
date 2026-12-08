@@ -323,7 +323,7 @@ class BuildTests(unittest.TestCase):
 
     def test_expected_pages_exist(self):
         for p in ["index.html", "cases/index.html", "statistics/index.html", "statistics/2000-03/index.html",
-                  "methodology/index.html", "definitions/index.html", "related-projects/index.html", "updates/index.html", "about/index.html",
+                  "methodology/index.html", "definitions/index.html", "related-projects/index.html", "updates/index.html", "about/index.html", "governance/index.html",
                   "404.html", "feed.xml", "cases/TEST-2000-001/index.html", "cases/TEST-2000-002/v1.0/index.html",
                   "data/records/TEST-2000-002/v1.2.json", "data/snapshots/2000-06.json", "robots.txt",
                   "sitemap.xml", ".nojekyll", "static/style.css", "static/app.js", "static/favicon.svg"]:
@@ -1019,7 +1019,7 @@ def find_browser():
 
 
 LAYOUT_PAGES = ["", "cases/", "cases/TEST-2000-001/", "cases/TEST-2000-002/v1.0/", "cases/TEST-2000-007/",
-                "statistics/", "statistics/2000-03/", "methodology/", "definitions/", "related-projects/", "updates/", "about/", "404.html"]
+                "statistics/", "statistics/2000-03/", "methodology/", "definitions/", "related-projects/", "updates/", "about/", "governance/", "404.html"]
 WIDTHS = [360, 390, 768, 1280, 1360]
 
 # Loads every page in same-origin iframes at fixed widths and reports horizontal overflow, whether the
@@ -1365,7 +1365,7 @@ class LayoutTests(unittest.TestCase):
 class ProductionLayoutTests(LayoutTests):
     """Layout of the production build (published channel, optional pages off)."""
     PAGES = ['', 'cases/', 'cases/TA-2026-001/', 'cases/TA-2026-002/', 'cases/TA-2026-003/', 'cases/TA-2026-004/', 'cases/TA-2026-005/', 'cases/TA-2026-006/', 'cases/TA-2026-007/', 'cases/TA-2026-008/', 'cases/TA-2026-010/', 'cases/TA-2026-012/', 'cases/TA-2026-013/', 'cases/TA-2026-014/', 'cases/TA-2026-015/', 'cases/TA-2026-016/', 'cases/TA-2026-017/', 'cases/TA-2026-018/', 'cases/TA-2026-019/', 'cases/TA-2026-020/', 'cases/TA-2026-021/', 'cases/TA-2026-022/', 'cases/TA-2026-023/', 'cases/TA-2026-024/', 'cases/TA-2026-025/', 'cases/TA-2026-026/', 'cases/TA-2026-027/', 'cases/TA-2026-028/', 'methodology/', 'definitions/', 'about/', 'technical-reports/', 'technical-notes/tecp-candidate-pooling/', 'technical-notes/tecp-candidate-pooling/v1.0.html', '404.html', 'technical-notes/scop-lower-fcr-bound/', 'technical-notes/scop-lower-fcr-bound/v2.0.html', 'technical-notes/pathwise-best-response-spaces/', 'technical-notes/pathwise-best-response-spaces/v1.0.html']
-    PAGES += ["benchmark/", "request-verification/", "related-projects/"]
+    PAGES += ["benchmark/", "request-verification/", "related-projects/", "governance/"]
     PAGES += [f'technical-notes/{slug}/v{edition}.html' for slug, edition in (
         ('agentmixer', '1.1'), ('imperfect-synthetic-controls', '1.1'), ('paths-to-equilibrium', '1.1'),
         ('principal-strata-mediation', '1.1'), ('randomization-confidence-intervals', '1.1'),
@@ -1512,7 +1512,21 @@ class ProductionTests(unittest.TestCase):
 
     def test_navigation_links_cases_reports_and_methods(self):
         nav = re.search(r'<nav class="nav"[^>]*>(.*?)</nav>', (self.out / "index.html").read_text(encoding="utf-8")).group(1)
-        self.assertEqual(re.findall(r">([^<]+)</a>", nav), ["Cases", "Technical reports", "Results", "Methodology", "Request verification", "Related projects", "About"])
+        self.assertEqual(re.findall(r">([^<]+)</a>", nav), ["Cases", "Technical reports", "Results", "Methodology", "Request verification", "Related projects", "About", "Governance &amp; People"])
+
+    def test_governance_people_and_independence(self):
+        page = (self.out / "governance/index.html").read_text(encoding="utf-8")
+        about = (self.out / "about/index.html").read_text(encoding="utf-8")
+        self.assertIn('<h1>Governance &amp; People</h1>', page)
+        self.assertIn('href="../governance/" aria-current="page">Governance &amp; People</a>', page)
+        self.assertIn('class="governance-link" href="../governance/"', about)
+        self.assertIn("Founder &amp; Research Director", page)
+        self.assertIn("To be formed.", page)
+        self.assertIn("Potential new direction:</strong> textbook verification", page)
+        self.assertIn("do not independently adjudicate their own work", page)
+        self.assertIn('href="../about/#contact"', page)
+        self.assertIn('href="../methodology/"', page)
+        self.assertNotIn("ADVISER_RECRUITMENT", page)
 
     def test_related_projects_directory_and_navigation(self):
         home = (self.out / "index.html").read_text(encoding="utf-8")
