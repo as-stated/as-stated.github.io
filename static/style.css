@@ -73,27 +73,26 @@ li { margin: .25em 0; }
 /* Governance: native HTML nodes and CSS connectors, using the site theme. */
 .governance-wrap { max-width: 900px; padding-top: 2.8rem; }
 .governance-head { text-align: center; margin-bottom: 1.6rem; }
-.governance-head .lede { margin: .45rem auto 0; }
 .governance-diagram { margin: 0; padding: 1.5rem; background: var(--paper-2);
   border: 1px solid var(--rule); border-radius: 8px; }
 .gov-node { min-width: 0; padding: .95rem 1rem; border: 1px solid var(--rule);
   border-radius: 6px; background: var(--paper); font: 600 .96rem/1.4 var(--sans); }
-.gov-founder { display: flex; flex-direction: column; gap: .3rem; align-items: center;
-  text-align: center; max-width: 480px; margin: auto; border-color: var(--accent);
+.gov-mission { display: flex; flex-direction: column; gap: .3rem; align-items: center;
+  text-align: center; max-width: 520px; margin: auto; border-color: var(--accent);
   background: var(--accent-wash); padding: 1.05rem; }
-.gov-role { font-size: .83rem; color: var(--ink-2); }
-.gov-name { font: 600 1.38rem/1.25 var(--display); }
-.gov-name a { color: var(--ink); }
-.gov-branch { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+.gov-mission strong { font: 600 1.45rem/1.25 var(--display); }
+.gov-mission span { font: 400 .87rem/1.45 var(--sans); color: var(--ink-2); }
+.gov-branch { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .9rem; padding-top: 27px; }
-.gov-branch::before { content: ""; position: absolute; left: 50%; top: 0; height: 13px;
+.gov-branch::before { content: ""; position: absolute; left: 50%; top: 0; height: 27px;
   border-left: 1px solid var(--accent); }
-.gov-branch::after { content: ""; position: absolute; top: 13px; left: calc(25% - .225rem);
-  right: calc(25% - .225rem); height: 14px; border: 1px solid var(--accent); border-bottom: 0;
+.gov-branch::after { content: ""; position: absolute; top: 13px; left: calc(16.666667% - .3rem);
+  right: calc(16.666667% - .3rem); height: 14px; border: 1px solid var(--accent); border-bottom: 0;
   border-radius: 3px 3px 0 0; pointer-events: none; }
 .gov-advice { display: flex; flex-direction: column; align-items: center;
   text-align: center; justify-content: center; gap: .3rem; }
 .gov-advice span, .gov-proposed span { font: 400 .8rem/1.35 var(--sans); color: var(--muted); }
+.gov-advice span a { color: inherit; }
 .gov-research { margin-top: 1.45rem; border-top: 1px solid var(--rule); padding-top: 1.15rem; }
 .gov-research h2 { margin: 0 0 .75rem; font-size: 1.08rem; }
 .gov-programmes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem .9rem;
@@ -119,8 +118,12 @@ li { margin: .25em 0; }
   .governance-head { margin-bottom: 1rem; }
   .governance-diagram { padding: .8rem; }
   .gov-node { font-size: .83rem; padding: .7rem .55rem; overflow-wrap: anywhere; }
-  .gov-branch { gap: .5rem; }
-  .gov-branch::after { left: calc(25% - .125rem); right: calc(25% - .125rem); }
+  .gov-branch { grid-template-columns: 1fr; gap: .5rem; padding: .75rem 0 0 1rem; }
+  .gov-branch::before { left: .25rem; height: auto; bottom: 1.25rem; }
+  .gov-branch::after { display: none; }
+  .gov-advice { position: relative; align-items: flex-start; text-align: left; }
+  .gov-advice::before { content: ""; position: absolute; top: 50%; right: 100%; width: .8rem;
+    border-top: 1px solid var(--accent); }
   .gov-programmes { gap: .5rem; }
   .gov-contact { align-items: flex-start; }
 }

@@ -3509,14 +3509,14 @@ def render_governance(site):
     cfg = site.cfg
     body = f"""
 <div class="wrap governance-wrap">
-<header class="governance-head"><h1>Governance &amp; People</h1>
-<p class="lede">An independent international research initiative</p></header>
-<figure class="governance-diagram" aria-label="Leadership, scientific advice and research directions">
-<div class="gov-founder gov-node">
-<span class="gov-role">Founder &amp; Research Director</span>
-<strong class="gov-name"><a href="https://www.alexeev.pw/">{E(cfg['owner'])}</a></strong>
+<header class="governance-head"><h1>Governance &amp; People</h1></header>
+<figure class="governance-diagram" aria-label="As Stated's mission, governance roles and research directions">
+<div class="gov-mission gov-node">
+<strong>{E(cfg['name'])}</strong>
+<span>Independent mathematical verification across science</span>
 </div>
 <div class="gov-branch">
+<div class="gov-node gov-advice"><strong>Research Director</strong><span><a href="https://www.alexeev.pw/">{E(cfg['owner'])}</a></span></div>
 <div class="gov-node gov-advice"><strong>Scientific Advisory Board</strong><span>To be established</span></div>
 <div class="gov-node gov-advice"><strong>Disciplinary advisers</strong><span>Recruitment underway</span></div>
 </div>
