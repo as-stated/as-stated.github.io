@@ -1,0 +1,194 @@
+{
+  "public_id": "TA-2026-086",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "On the stability of Runge–Kutta methods for arbitrarily large systems of ODEs",
+  "headline": "The printed Runge–Kutta test misclassifies imaginary-axis stability",
+  "work": {
+    "title": "On the stability of Runge–Kutta methods for arbitrarily large systems of ODEs",
+    "authors": [
+      "Eitan Tadmor"
+    ],
+    "venue": "Communications on Pure and Applied Mathematics",
+    "year": 2025,
+    "doi": "10.1002/cpa.22238",
+    "volume": "78",
+    "pages": "821–855"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Equation (4.8b), imaginary-interval characterization",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "841–843",
+      "gist": "An order-three tableau passes the printed test but has no imaginary interval. An order-two tableau fails the test but has stability out to imaginary radius two.",
+      "statement": "An explicit Runge–Kutta method has an imaginary stability interval exactly when its polynomial coefficients pass the stated parity test.",
+      "conditions": [
+        "A real stability polynomial arising from an explicit method with the stated classical order and with the coefficients defined in (4.8a)."
+      ],
+      "quantifiers": "An explicit Runge–Kutta method has an imaginary stability interval exactly when its polynomial coefficients pass the stated parity test.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The main theorems assume the actual interval. The audit makes no determination on the cited 1992 theorem."
+        ],
+        "status": "open",
+        "summary": "An order-three tableau passes the printed test but has no imaginary interval. An order-two tableau fails the test but has stability out to imaginary radius two.",
+        "witness": "Use the two rational four-stage tableaux in the note, of orders three and two.",
+        "argument": "The first has a positive \\(y^4\\) term in \\(|P(iy)|^2-1\\) and passes the printed test. The second has leading term \\(-y^6/16\\) and fails the printed test.",
+        "repair_note": "Apply the sign of the first nonzero coefficient of the squared modulus difference."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "841–843",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "196c4a1d9f694474bf1dd8c515d9e02927a37f4e9477db04fa6f479115e0012b",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/runge-kutta-imaginary-interval/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    },
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "The linked Lean source passed the pinned build and strict proof checks."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-09",
+      "change": "Added the Lean evidence and source-scope review."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "Two Runge–Kutta tableaux contradict the printed interval test",
+      "statement": "The accepted tableau is unstable at every nonzero imaginary argument. The rejected tableau is stable on the full imaginary interval from minus two to two.",
+      "fidelity": "The standard Runge–Kutta order conditions and stability-function identity connect the checked tableau moments and real polynomial inequalities to equation (4.8b).",
+      "source": {
+        "path": "lean-verification/2026-12-09/December/Campaign/ImaginaryStability.lean",
+        "sha256": "2c8bfd5bc20f2e1ff29afe7fa48be80cc5a98056bc27e2447dba48faa8a50b28"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/AtomicCalibration.lean",
+          "sha256": "ba7c30b23082fe7ac027c74fcebc47363f92b641e1207040f8774ef2daa39373"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/BernoulliDependence.lean",
+          "sha256": "925c92c5dfcdc95b1056c2d9f48b33df114288c439aeb3fa11a637b2272cfad6"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/ConicUpdate.lean",
+          "sha256": "a82d6cf6554c2fcbeec96f7a6bda5618f04d1eea08d857a72b7a06b15a8d2d2e"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/FourPointKannan.lean",
+          "sha256": "f30c0e3ac1671b629a7c6f686dbe5d5ba23ce68315a8eab4195999272d41d66e"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/HypergraphMatching.lean",
+          "sha256": "c64be1fa9bf7e162bfe05684acd6666c9e0978e08747ff064053bf8a2f0abc81"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/PenaltyMultiplicity.lean",
+          "sha256": "3b6de7fbfea2891c58d785981214ee74a8b9d9cc0eb32d2f8e5aa9d60e33cb60"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/SellerTransfers.lean",
+          "sha256": "b823a2f3d6a76be34c66c5191b9cc57d2c06c536b2b32896b0c441db82e73cbd"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign.lean",
+          "sha256": "aa5ce762ca4d0a825b5340d88609f73ad46fa4cb3c705cddb764de1eb0d930e3"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/lean-verification-2026-12-09-december.zip",
+          "sha256": "e79ad2ee3cb165b32206d2a693214643cbc382d5fc4822be7b3d376e367f8130"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/README.md",
+          "sha256": "58f94f694ec9bf17d6a2c49c01c0aeda76db30e0c958d599ed6bb50858c6ea1f"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/reproduce.ps1",
+          "sha256": "0a999c6cd99d0b1442c639a7d88a18683a82df8c9167a6b905502e1ef7590995"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/VerificationResults.json",
+          "sha256": "a5a9bca3855045b81fd5afd01598bb591f24cace6883dc908400496fb10af6cb"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-09"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "public_id": "TA-2026-091",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Semi-Streaming Algorithms for Hypergraph Matching",
+  "headline": "Edge-size weights can prefer a smaller matching",
+  "work": {
+    "authors": [
+      "Henrik Reinstädtler",
+      "S M Ferdous",
+      "Alex Pothen",
+      "Bora Uçar",
+      "Christian Schulz"
+    ],
+    "title": "Semi-Streaming Algorithms for Hypergraph Matching",
+    "venue": "33rd Annual European Symposium on Algorithms (ESA 2025), LIPIcs",
+    "year": 2025,
+    "doi": "10.4230/LIPIcs.ESA.2025.79",
+    "volume": "351",
+    "pages": "79:1–79:19"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 5.1, edge-size weight transformation",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "79:11, 79:14–79:16",
+      "gist": "The unique weight-optimal matching has one edge, whereas two edges can be matched. The archived positive offset yields the same mismatch on another instance.",
+      "statement": "A shift by maximum edge size followed by subtraction of edge size maximizes matching cardinality.",
+      "conditions": [
+        "Hypergraph matching with edges of different sizes and the stated shifted weights."
+      ],
+      "quantifiers": "A shift by maximum edge size followed by subtraction of edge size maximizes matching cardinality.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The computation does not establish which preprocessing ran for particular data or refute the weighted approximation theorems."
+        ],
+        "status": "open",
+        "summary": "The unique weight-optimal matching has one edge, whereas two edges can be matched. The archived positive offset yields the same mismatch on another instance.",
+        "witness": "Use two disjoint triples and one pair meeting both. For the positive-offset version use two disjoint four-edges and one pair meeting both.",
+        "argument": "The maximum-weight matchings have one edge. The two feasible larger edges give cardinality two. With the helper's positive weights the single pair has weight three and the two larger edges have total weight two.",
+        "repair_note": "For an exact weighted optimization reduction choose a constant offset \\(K>|V|\\)."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "79:11, 79:14–79:16",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "30e7e50dfe54d4bd957f57e5dbfbd417d3a0dca1128950c746761f8c2dd8cd91",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/hypergraph-matching-weight-proxy/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    },
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "The linked Lean source passed the pinned build and strict proof checks."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-09",
+      "change": "Added the Lean evidence and source-scope review."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "The edge-size weight optimum can match fewer edges",
+      "statement": "All eight subsets of the three edges are checked. The unique maximum-weight matching has one edge, while the maximum cardinality is two.",
+      "fidelity": "The code checks the printed weight rule on a rank-three instance and the positive-offset variant on a rank-four instance.",
+      "source": {
+        "path": "lean-verification/2026-12-09/December/Campaign/HypergraphMatching.lean",
+        "sha256": "c64be1fa9bf7e162bfe05684acd6666c9e0978e08747ff064053bf8a2f0abc81"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/AtomicCalibration.lean",
+          "sha256": "ba7c30b23082fe7ac027c74fcebc47363f92b641e1207040f8774ef2daa39373"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/BernoulliDependence.lean",
+          "sha256": "925c92c5dfcdc95b1056c2d9f48b33df114288c439aeb3fa11a637b2272cfad6"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/ConicUpdate.lean",
+          "sha256": "a82d6cf6554c2fcbeec96f7a6bda5618f04d1eea08d857a72b7a06b15a8d2d2e"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/FourPointKannan.lean",
+          "sha256": "f30c0e3ac1671b629a7c6f686dbe5d5ba23ce68315a8eab4195999272d41d66e"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/ImaginaryStability.lean",
+          "sha256": "2c8bfd5bc20f2e1ff29afe7fa48be80cc5a98056bc27e2447dba48faa8a50b28"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/PenaltyMultiplicity.lean",
+          "sha256": "3b6de7fbfea2891c58d785981214ee74a8b9d9cc0eb32d2f8e5aa9d60e33cb60"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/SellerTransfers.lean",
+          "sha256": "b823a2f3d6a76be34c66c5191b9cc57d2c06c536b2b32896b0c441db82e73cbd"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign.lean",
+          "sha256": "aa5ce762ca4d0a825b5340d88609f73ad46fa4cb3c705cddb764de1eb0d930e3"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/lean-verification-2026-12-09-december.zip",
+          "sha256": "e79ad2ee3cb165b32206d2a693214643cbc382d5fc4822be7b3d376e367f8130"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/README.md",
+          "sha256": "58f94f694ec9bf17d6a2c49c01c0aeda76db30e0c958d599ed6bb50858c6ea1f"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/reproduce.ps1",
+          "sha256": "0a999c6cd99d0b1442c639a7d88a18683a82df8c9167a6b905502e1ef7590995"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/VerificationResults.json",
+          "sha256": "a5a9bca3855045b81fd5afd01598bb591f24cace6883dc908400496fb10af6cb"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-09"
+    }
+  ]
+}

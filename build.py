@@ -802,6 +802,20 @@ def validate_formal_checks(rec, rid, version, static_root=None):
         _require(isinstance(source_items, list) and source_items and isinstance(pin_items, list) and pin_items,
                  f"{label}: linked machine results need source and pin hashes")
 
+        # Published collections can keep independent bundles under one date.
+        # Original nested bundles recorded date-relative paths. New runners
+        # record paths relative to their own bundle directory.
+        results_relative = formal_asset_relative(results_rel)
+        results_dir, _, _ = results_relative.rpartition("/")
+        bundle_prefix = results_dir + "/" if results_dir else ""
+        _require(all(path.startswith(bundle_prefix) for path in asset_hashes),
+                 f"{label}: all assets must stay inside the result file's bundle directory")
+        declared_sources = {item.get("path") for item in source_items
+                            if isinstance(item, dict) and isinstance(item.get("path"), str)}
+        relative_offset = len(bundle_prefix) if source_relative not in declared_sources else 0
+        source_relative = source_relative[relative_offset:]
+        asset_hashes = {path[relative_offset:]: digest for path, digest in asset_hashes.items()}
+
         def verify_inventory(items, kind):
             inventory = {}
             for item in items:
@@ -832,7 +846,7 @@ def validate_formal_checks(rec, rid, version, static_root=None):
         zip_assets = [path for path in paths if path.lower().endswith(".zip")]
         _require(len(zip_assets) == 1,
                  f"{label}: exactly one pinned source bundle ZIP is required")
-        zip_relative = formal_asset_relative(zip_assets[0])
+        zip_relative = formal_asset_relative(zip_assets[0])[relative_offset:]
         declared_loose_inventory = {path: digest for path, digest in asset_hashes.items()
                                     if path != zip_relative}
         static_path = Path(static_root or ROOT / "static").resolve(strict=True)
@@ -2268,6 +2282,16 @@ BENCHMARK_RELEASES = (
     ("TA-2026-055", "1.1"),
     ("TA-2026-056", "1.2"),
     ("TA-2026-057", "1.1"),
+    ("TA-2026-067", "1.2"),
+    ("TA-2026-069", "1.1"),
+    ("TA-2026-081", "1.1"),
+    ("TA-2026-083", "1.2"),
+    ("TA-2026-086", "1.1"),
+    ("TA-2026-090", "1.1"),
+    ("TA-2026-091", "1.1"),
+    ("TA-2026-109", "1.1"),
+    ("TA-2026-110", "1.1"),
+    ("TA-2026-114", "1.1"),
 )
 
 
@@ -2277,7 +2301,7 @@ def benchmark_records(site):
         rec = next((r for r in site.c.records.get(rid, []) if r["version"] == version), None)
         _require(rec is not None, f"benchmark: missing released record {rid} v{version}")
         records.append(rec)
-    _require(sum(c["role"] == "counterexample" for r in records for c in r.get("formal_checks", [])) == 37,
+    _require(sum(c["role"] == "counterexample" for r in records for c in r.get("formal_checks", [])) == 49,
              "benchmark: unexpected counterexample scope count")
     _require(sum(c["role"] == "supplementary_theorem" for r in records for c in r.get("formal_checks", [])) == 2,
              "benchmark: unexpected supplementary scope count")
@@ -2303,9 +2327,9 @@ def home_benchmark_summary(site, page):
     <a class="more" href="{site.href(page, 'benchmark/')}">Explore the results</a></div>
   <p class="sec-lede">Our public Lean collection contains counterexamples and positive mathematical results. Each is accompanied by source code and a pinned reproduction environment.</p>
   <div class="benchmark-metrics">
-    <div><strong>37</strong><span>Counterexample encodings</span></div>
+    <div><strong>49</strong><span>Counterexample encodings</span></div>
     <div><strong>2</strong><span>Supplementary positive results</span></div>
-    <div><strong>45/45</strong><span>December 8 bundle checks passed</span></div>
+    <div><strong>18/18</strong><span>December 9 bundle checks passed</span></div>
   </div>
 </section>"""
 
@@ -2345,9 +2369,16 @@ def render_benchmark(site):
   <ul class="result-bars" aria-label="Current published claim outcomes">{bars}</ul>
   <p class="small"><a href="{h('cases/')}">Explore the case records</a> &middot; <a href="{h('methodology/')}#standard">Evidence standards</a></p></section>
 <section id="evidence"><h2>Formal verification</h2>
-  <div class="benchmark-metrics"><div><strong>37</strong><span>Counterexample encodings</span></div>
-  <div><strong>2</strong><span>Supplementary positive results</span></div><div><strong>45/45</strong><span>December 8 bundle checks passed</span></div></div>
+  <div class="benchmark-metrics"><div><strong>49</strong><span>Counterexample encodings</span></div>
+  <div><strong>2</strong><span>Supplementary positive results</span></div><div><strong>18/18</strong><span>December 9 bundle checks passed</span></div></div>
   <p>On 8 December 2026, the three pinned Lean 4.36.0 bundles passed all 45 commands with cached dependencies. Their recorded run times were 181.574, 152.027 and 109.601 seconds. The 5 December bundle passed 12/12 commands in a separate warm recheck.</p>
+  <p>On 9 December 2026, two pinned bundles passed all 18 commands with cached dependencies.</p>
+  <p><a href="{h('static/lean-verification/2026-12-09/December/README.md')}">December reproduction instructions</a> &middot;
+  <a href="{h('static/lean-verification/2026-12-09/December/VerificationResults.json')}">Build results</a> &middot;
+  <a href="{h('static/lean-verification/2026-12-09/December/lean-verification-2026-12-09-december.zip')}">Pinned source bundle</a></p>
+  <p><a href="{h('static/lean-verification/2026-12-09/Analysis/README.md')}">Analysis reproduction instructions</a> &middot;
+  <a href="{h('static/lean-verification/2026-12-09/Analysis/VerificationResults.json')}">Build results</a> &middot;
+  <a href="{h('static/lean-verification/2026-12-09/Analysis/lean-verification-2026-12-09-analysis.zip')}">Pinned source bundle</a></p>
   <p><a href="{h('static/lean-verification/2026-12-08/README.md')}">December 8 reproduction instructions</a> &middot;
   <a href="{h('static/lean-verification/2026-12-08/VerificationResults.json')}">Build results</a> &middot;
   <a href="{h('static/lean-verification/2026-12-08/lean-verification-2026-12-08.zip')}">Pinned source bundle</a></p>

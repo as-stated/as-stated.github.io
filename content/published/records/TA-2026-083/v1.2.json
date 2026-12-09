@@ -1,0 +1,243 @@
+{
+  "public_id": "TA-2026-083",
+  "version": "1.2",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Convergence of a novel penalty method for quasi variational-hemivariational inequality with application",
+  "headline": "Finite-penalty uniqueness and an auxiliary compactness step can fail",
+  "work": {
+    "authors": [
+      "Stanisław Migórski",
+      "Sylwia Dudek",
+      "Yaojia Zhang"
+    ],
+    "title": "Convergence of a novel penalty method for quasi variational-hemivariational inequality with application",
+    "venue": "Nonlinear Differential Equations and Applications NoDEA",
+    "year": 2026,
+    "doi": "10.1007/s00030-025-01180-1",
+    "volume": "33",
+    "pages": "39"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Corollary 14, concluding finite-uniqueness assertion",
+      "kind": "corollary",
+      "role": "secondary",
+      "page": "5–7, 11, 14",
+      "gist": "A scalar example has a singleton constrained solution and exactly five solutions at its first penalized problem.",
+      "statement": "Uniqueness of the constrained solution implies uniqueness at every finite penalty in the sequence.",
+      "conditions": [
+        "Theorem 13 and Theorem 10 hypotheses, with the stated smallness condition and a sequence of positive penalties tending to zero."
+      ],
+      "quantifiers": "Uniqueness of the constrained solution implies uniqueness at every finite penalty in the sequence.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The displayed Kuratowski limit assertions hold in the example. The witness concerns the finite-uniqueness inference."
+        ],
+        "status": "open",
+        "summary": "A scalar example has a singleton constrained solution and exactly five solutions at its first penalized problem.",
+        "witness": "Use \\(C=\\mathbb R\\), \\(K(v)=\\{0\\}\\), identity maps \\(A,M\\), and \\(F(w)=\\{-4w/(1+w^2)\\}\\). Set the remaining terms to zero and take \\(\\lambda_n=1/n\\).",
+        "argument": "At \\(n=1\\), positive solutions are the positive roots of \\((u-1)(u^2+2u-1)=0\\), and the inequality is symmetric. Together with zero they give exactly five solutions. All later solution sets equal the constrained singleton.",
+        "repair_note": "Keep the limit conclusions and require separate monotonicity control for finite uniqueness."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5–7, 11, 14",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 10, Step 3 and equation (12)",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "5–6, 8–9",
+      "gist": "An orthonormal weakly null sequence gives auxiliary solutions of constant norm one half. The upper limit in equation (12) is one quarter.",
+      "statement": "The frozen auxiliary map is completely continuous under the hypotheses of Theorem 10.",
+      "conditions": [
+        "The stated strongly monotone operator, weak–strong row estimates and distance penalty, with weak Mosco continuity of the constraint map."
+      ],
+      "quantifiers": "The frozen auxiliary map is completely continuous under the hypotheses of Theorem 10.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The unfrozen problem has a solution in this example. The 2024 precursor has the same proof mechanism. Finite-penalty uniqueness is a distinct target."
+        ],
+        "status": "open",
+        "summary": "An orthonormal weakly null sequence gives auxiliary solutions of constant norm one half. The upper limit in equation (12) is one quarter.",
+        "witness": "On \\(\\ell^2\\), set the distance penalty to zero by taking the constraint to be the full space. Use the identity and \\(\\varphi(v,z)=-\\langle v,z\\rangle/2\\).",
+        "argument": "The map \\(v\\mapsto v/2\\) sends a weakly null orthonormal sequence to one with constant norm. The row difference in equation (12) is \\(1/4\\).",
+        "repair_note": "Use a limit argument that accounts for a weakly convergent second argument."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5–6, 8–9",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.1",
+      "pages": 2,
+      "sha256": "a4815a2282097f274cb4e27136d35d52612af8561ec9df982a0a43fca3c8b8d4",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/finite-penalty-nonuniqueness/v1.1.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    },
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "The linked Lean source passed the pinned build and strict proof checks."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-09",
+      "change": "Added a companion finding and updated the technical note."
+    },
+    {
+      "version": "1.2",
+      "date": "2026-12-09",
+      "change": "Added the Lean evidence and source-scope review."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "Two distinct solutions at the first penalty",
+      "statement": "One and the positive square root of two minus one both satisfy the reduced scalar variational inequality for every real test point.",
+      "fidelity": "The source review checks the scalar problem’s admissibility and the unique constrained solution. Two penalized solutions suffice to refute the finite-penalty uniqueness claim.",
+      "source": {
+        "path": "lean-verification/2026-12-09/December/Campaign/PenaltyMultiplicity.lean",
+        "sha256": "3b6de7fbfea2891c58d785981214ee74a8b9d9cc0eb32d2f8e5aa9d60e33cb60"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/AtomicCalibration.lean",
+          "sha256": "ba7c30b23082fe7ac027c74fcebc47363f92b641e1207040f8774ef2daa39373"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/BernoulliDependence.lean",
+          "sha256": "925c92c5dfcdc95b1056c2d9f48b33df114288c439aeb3fa11a637b2272cfad6"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/ConicUpdate.lean",
+          "sha256": "a82d6cf6554c2fcbeec96f7a6bda5618f04d1eea08d857a72b7a06b15a8d2d2e"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/FourPointKannan.lean",
+          "sha256": "f30c0e3ac1671b629a7c6f686dbe5d5ba23ce68315a8eab4195999272d41d66e"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/HypergraphMatching.lean",
+          "sha256": "c64be1fa9bf7e162bfe05684acd6666c9e0978e08747ff064053bf8a2f0abc81"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/ImaginaryStability.lean",
+          "sha256": "2c8bfd5bc20f2e1ff29afe7fa48be80cc5a98056bc27e2447dba48faa8a50b28"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/SellerTransfers.lean",
+          "sha256": "b823a2f3d6a76be34c66c5191b9cc57d2c06c536b2b32896b0c441db82e73cbd"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign.lean",
+          "sha256": "aa5ce762ca4d0a825b5340d88609f73ad46fa4cb3c705cddb764de1eb0d930e3"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/lean-verification-2026-12-09-december.zip",
+          "sha256": "e79ad2ee3cb165b32206d2a693214643cbc382d5fc4822be7b3d376e367f8130"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/README.md",
+          "sha256": "58f94f694ec9bf17d6a2c49c01c0aeda76db30e0c958d599ed6bb50858c6ea1f"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/reproduce.ps1",
+          "sha256": "0a999c6cd99d0b1442c639a7d88a18683a82df8c9167a6b905502e1ef7590995"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/VerificationResults.json",
+          "sha256": "a5a9bca3855045b81fd5afd01598bb591f24cace6883dc908400496fb10af6cb"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-09"
+    }
+  ]
+}

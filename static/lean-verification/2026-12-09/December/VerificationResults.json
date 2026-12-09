@@ -1,0 +1,245 @@
+{
+    "status":  "passed",
+    "toolchain":  "leanprover/lean4:v4.36.0",
+    "mathlib_tag":  "v4.36.0",
+    "mathlib_revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "started_utc":  "2026-12-09T08:31:08.2612524Z",
+    "source_hashes":  [
+                          {
+                              "path":  "Campaign/AtomicCalibration.lean",
+                              "sha256":  "ba7c30b23082fe7ac027c74fcebc47363f92b641e1207040f8774ef2daa39373"
+                          },
+                          {
+                              "path":  "Campaign/BernoulliDependence.lean",
+                              "sha256":  "925c92c5dfcdc95b1056c2d9f48b33df114288c439aeb3fa11a637b2272cfad6"
+                          },
+                          {
+                              "path":  "Campaign/ConicUpdate.lean",
+                              "sha256":  "a82d6cf6554c2fcbeec96f7a6bda5618f04d1eea08d857a72b7a06b15a8d2d2e"
+                          },
+                          {
+                              "path":  "Campaign/FourPointKannan.lean",
+                              "sha256":  "f30c0e3ac1671b629a7c6f686dbe5d5ba23ce68315a8eab4195999272d41d66e"
+                          },
+                          {
+                              "path":  "Campaign/HypergraphMatching.lean",
+                              "sha256":  "c64be1fa9bf7e162bfe05684acd6666c9e0978e08747ff064053bf8a2f0abc81"
+                          },
+                          {
+                              "path":  "Campaign/ImaginaryStability.lean",
+                              "sha256":  "2c8bfd5bc20f2e1ff29afe7fa48be80cc5a98056bc27e2447dba48faa8a50b28"
+                          },
+                          {
+                              "path":  "Campaign/PenaltyMultiplicity.lean",
+                              "sha256":  "3b6de7fbfea2891c58d785981214ee74a8b9d9cc0eb32d2f8e5aa9d60e33cb60"
+                          },
+                          {
+                              "path":  "Campaign/SellerTransfers.lean",
+                              "sha256":  "b823a2f3d6a76be34c66c5191b9cc57d2c06c536b2b32896b0c441db82e73cbd"
+                          },
+                          {
+                              "path":  "Campaign.lean",
+                              "sha256":  "aa5ce762ca4d0a825b5340d88609f73ad46fa4cb3c705cddb764de1eb0d930e3"
+                          }
+                      ],
+    "pin_hashes":  [
+                       {
+                           "path":  "lean-toolchain",
+                           "sha256":  "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+                       },
+                       {
+                           "path":  "lakefile.lean",
+                           "sha256":  "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+                       },
+                       {
+                           "path":  "lake-manifest.json",
+                           "sha256":  "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+                       }
+                   ],
+    "package_revisions_before":  [
+                                     {
+                                         "revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+                                         "name":  "mathlib"
+                                     },
+                                     {
+                                         "revision":  "054b228ce0ac61d767c6e71ba73a24728f191b72",
+                                         "name":  "plausible"
+                                     },
+                                     {
+                                         "revision":  "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+                                         "name":  "LeanSearchClient"
+                                     },
+                                     {
+                                         "revision":  "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+                                         "name":  "importGraph"
+                                     },
+                                     {
+                                         "revision":  "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+                                         "name":  "proofwidgets"
+                                     },
+                                     {
+                                         "revision":  "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+                                         "name":  "aesop"
+                                     },
+                                     {
+                                         "revision":  "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+                                         "name":  "Qq"
+                                     },
+                                     {
+                                         "revision":  "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+                                         "name":  "batteries"
+                                     },
+                                     {
+                                         "revision":  "50810f72af7618bee62fe9800dc26e806c188703",
+                                         "name":  "Cli"
+                                     }
+                                 ],
+    "package_revisions_after":  [
+                                    {
+                                        "revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+                                        "name":  "mathlib"
+                                    },
+                                    {
+                                        "revision":  "054b228ce0ac61d767c6e71ba73a24728f191b72",
+                                        "name":  "plausible"
+                                    },
+                                    {
+                                        "revision":  "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+                                        "name":  "LeanSearchClient"
+                                    },
+                                    {
+                                        "revision":  "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+                                        "name":  "importGraph"
+                                    },
+                                    {
+                                        "revision":  "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+                                        "name":  "proofwidgets"
+                                    },
+                                    {
+                                        "revision":  "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+                                        "name":  "aesop"
+                                    },
+                                    {
+                                        "revision":  "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+                                        "name":  "Qq"
+                                    },
+                                    {
+                                        "revision":  "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+                                        "name":  "batteries"
+                                    },
+                                    {
+                                        "revision":  "50810f72af7618bee62fe9800dc26e806c188703",
+                                        "name":  "Cli"
+                                    }
+                                ],
+    "reused_pinned_cache":  true,
+    "checks":  [
+                   {
+                       "command":  "lake env lean --version",
+                       "exit_code":  0,
+                       "elapsed_seconds":  2.809,
+                       "output":  "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+                   },
+                   {
+                       "command":  "lake --version",
+                       "exit_code":  0,
+                       "elapsed_seconds":  0.076,
+                       "output":  "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)"
+                   },
+                   {
+                       "command":  "lake build",
+                       "exit_code":  0,
+                       "elapsed_seconds":  28.701,
+                       "output":  "⚠ [3124/3142] Built Campaign.HypergraphMatching (12s)\nwarning: Campaign\\HypergraphMatching.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\HypergraphMatching.lean: imports `Mathlib.Data.Fintype.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/HypergraphMatching.lean:42:0: \u0027HypergraphMatching.rank_three_optima\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/HypergraphMatching.lean:43:0: \u0027HypergraphMatching.positive_offset_rank_four_optima\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [3125/3142] Ran Campaign.HypergraphMatching:irArts\nwarning: Campaign\\HypergraphMatching.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\HypergraphMatching.lean: imports `Mathlib.Data.Fintype.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [3126/3142] Built Campaign.AtomicCalibration (15s)\nwarning: Campaign\\AtomicCalibration.lean: imports `Mathlib.Data.Rat.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\AtomicCalibration.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\AtomicCalibration.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/AtomicCalibration.lean:32:0: \u0027AtomicCalibration.proxy_bounds_failure\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/AtomicCalibration.lean:33:0: \u0027AtomicCalibration.lowest_quantile_zero\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/AtomicCalibration.lean:34:0: \u0027AtomicCalibration.strict_tail_calibration_fails\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [3127/3142] Ran Campaign.AtomicCalibration:irArts\nwarning: Campaign\\AtomicCalibration.lean: imports `Mathlib.Data.Rat.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\AtomicCalibration.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\AtomicCalibration.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [3128/3142] Built Campaign.BernoulliDependence (16s)\nwarning: Campaign\\BernoulliDependence.lean: imports `Mathlib.Data.Rat.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\BernoulliDependence.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\BernoulliDependence.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\BernoulliDependence.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/BernoulliDependence.lean:94:0: \u0027BernoulliDependence.normalized_top_coefficient\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/BernoulliDependence.lean:95:0: \u0027BernoulliDependence.top_deviation_zero_without_pairwise_independence\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Campaign/BernoulliDependence.lean:96:0: \u0027BernoulliDependence.printed_third_branch_excludes_product_law\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Campaign/BernoulliDependence.lean:97:0: \u0027BernoulliDependence.exact_compatibility_interval\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [3129/3142] Ran Campaign.BernoulliDependence:irArts\nwarning: Campaign\\BernoulliDependence.lean: imports `Mathlib.Data.Rat.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\BernoulliDependence.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\BernoulliDependence.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\BernoulliDependence.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [3130/3142] Built Campaign.SellerTransfers (14s)\nwarning: Campaign\\SellerTransfers.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\SellerTransfers.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\SellerTransfers.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\SellerTransfers.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\SellerTransfers.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/SellerTransfers.lean:38:0: \u0027SellerTransfers.last_choice_unique\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/SellerTransfers.lean:39:0: \u0027SellerTransfers.first_choice_unique\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/SellerTransfers.lean:40:0: \u0027SellerTransfers.same_allocations_different_payments\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [3131/3142] Ran Campaign.SellerTransfers:irArts\nwarning: Campaign\\SellerTransfers.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\SellerTransfers.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\SellerTransfers.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\SellerTransfers.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\SellerTransfers.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [3132/3142] Built Campaign.FourPointKannan (16s)\nwarning: Campaign\\FourPointKannan.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\FourPointKannan.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\FourPointKannan.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\FourPointKannan.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\FourPointKannan.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/FourPointKannan.lean:62:0: \u0027FourPointKannan.preserves_interval\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/FourPointKannan.lean:63:0: \u0027FourPointKannan.no_fixed_point\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/FourPointKannan.lean:64:0: \u0027FourPointKannan.four_point_bound\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/FourPointKannan.lean:65:0: \u0027FourPointKannan.arbitrary_small_residual\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/FourPointKannan.lean:66:0: \u0027FourPointKannan.consecutive_positive_iterates\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/FourPointKannan.lean:67:0: \u0027FourPointKannan.joint_limit_premise_impossible\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [3133/3142] Ran Campaign.FourPointKannan:irArts\nwarning: Campaign\\FourPointKannan.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\FourPointKannan.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\FourPointKannan.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\FourPointKannan.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\FourPointKannan.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [3134/3142] Built Campaign.ConicUpdate (16s)\nwarning: Campaign\\ConicUpdate.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ConicUpdate.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ConicUpdate.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ConicUpdate.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ConicUpdate.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ConicUpdate.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/ConicUpdate.lean:59:0: \u0027ConicUpdate.every_interior_value_above_infimum\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ConicUpdate.lean:60:0: \u0027ConicUpdate.arbitrarily_near_infimum\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ConicUpdate.lean:61:0: \u0027ConicUpdate.unique_quadratic_minimizer\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ConicUpdate.lean:62:0: \u0027ConicUpdate.expanded_second_reflection_wrong\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [3135/3142] Ran Campaign.ConicUpdate:irArts\nwarning: Campaign\\ConicUpdate.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ConicUpdate.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ConicUpdate.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ConicUpdate.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ConicUpdate.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ConicUpdate.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [3136/3142] Built Campaign.ImaginaryStability (16s)\nwarning: Campaign\\ImaginaryStability.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ImaginaryStability.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ImaginaryStability.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ImaginaryStability.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ImaginaryStability.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/ImaginaryStability.lean:71:0: \u0027ImaginaryStability.literal_even_branch_rejects_and_normalized_branch_is_zero\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Campaign/ImaginaryStability.lean:72:0: \u0027ImaginaryStability.first_tableau\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ImaginaryStability.lean:73:0: \u0027ImaginaryStability.second_tableau\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ImaginaryStability.lean:74:0: \u0027ImaginaryStability.first_has_no_stability_interval\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ImaginaryStability.lean:75:0: \u0027ImaginaryStability.second_has_stability_interval\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [3137/3142] Ran Campaign.ImaginaryStability:irArts\nwarning: Campaign\\ImaginaryStability.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ImaginaryStability.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ImaginaryStability.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ImaginaryStability.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ImaginaryStability.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [3138/3142] Built Campaign.PenaltyMultiplicity (15s)\nwarning: Campaign\\PenaltyMultiplicity.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PenaltyMultiplicity.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PenaltyMultiplicity.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PenaltyMultiplicity.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PenaltyMultiplicity.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/PenaltyMultiplicity.lean:37:0: \u0027PenaltyMultiplicity.positive_solution_of_polynomial\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/PenaltyMultiplicity.lean:38:0: \u0027PenaltyMultiplicity.two_distinct_positive_solutions\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [3139/3142] Ran Campaign.PenaltyMultiplicity:irArts\nwarning: Campaign\\PenaltyMultiplicity.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PenaltyMultiplicity.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PenaltyMultiplicity.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PenaltyMultiplicity.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\PenaltyMultiplicity.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n✔ [3140/3142] Built Campaign (8.3s)\nBuild completed successfully (3142 jobs)."
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/AtomicCalibration.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  10.42,
+                       "output":  "\u0027AtomicCalibration.proxy_bounds_failure\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027AtomicCalibration.lowest_quantile_zero\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027AtomicCalibration.strict_tail_calibration_fails\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/BernoulliDependence.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  9.966,
+                       "output":  "\u0027BernoulliDependence.normalized_top_coefficient\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027BernoulliDependence.top_deviation_zero_without_pairwise_independence\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\u0027BernoulliDependence.printed_third_branch_excludes_product_law\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\u0027BernoulliDependence.exact_compatibility_interval\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/ConicUpdate.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  10.894,
+                       "output":  "\u0027ConicUpdate.every_interior_value_above_infimum\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ConicUpdate.arbitrarily_near_infimum\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ConicUpdate.unique_quadratic_minimizer\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ConicUpdate.expanded_second_reflection_wrong\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/FourPointKannan.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  11.029,
+                       "output":  "\u0027FourPointKannan.preserves_interval\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027FourPointKannan.no_fixed_point\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027FourPointKannan.four_point_bound\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027FourPointKannan.arbitrary_small_residual\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027FourPointKannan.consecutive_positive_iterates\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027FourPointKannan.joint_limit_premise_impossible\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/HypergraphMatching.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  9.181,
+                       "output":  "\u0027HypergraphMatching.rank_three_optima\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027HypergraphMatching.positive_offset_rank_four_optima\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/ImaginaryStability.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  11.831,
+                       "output":  "\u0027ImaginaryStability.literal_even_branch_rejects_and_normalized_branch_is_zero\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\u0027ImaginaryStability.first_tableau\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ImaginaryStability.second_tableau\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ImaginaryStability.first_has_no_stability_interval\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ImaginaryStability.second_has_stability_interval\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/PenaltyMultiplicity.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  12.398,
+                       "output":  "\u0027PenaltyMultiplicity.positive_solution_of_polynomial\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027PenaltyMultiplicity.two_distinct_positive_solutions\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/SellerTransfers.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  10.439,
+                       "output":  "\u0027SellerTransfers.last_choice_unique\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027SellerTransfers.first_choice_unique\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027SellerTransfers.same_allocations_different_payments\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  10.193,
+                       "output":  ""
+                   }
+               ],
+    "axiom_lines":  [
+                        "\u0027AtomicCalibration.proxy_bounds_failure\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027AtomicCalibration.lowest_quantile_zero\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027AtomicCalibration.strict_tail_calibration_fails\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027BernoulliDependence.normalized_top_coefficient\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027BernoulliDependence.top_deviation_zero_without_pairwise_independence\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027BernoulliDependence.printed_third_branch_excludes_product_law\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027BernoulliDependence.exact_compatibility_interval\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ConicUpdate.every_interior_value_above_infimum\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ConicUpdate.arbitrarily_near_infimum\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ConicUpdate.unique_quadratic_minimizer\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ConicUpdate.expanded_second_reflection_wrong\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027FourPointKannan.preserves_interval\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027FourPointKannan.no_fixed_point\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027FourPointKannan.four_point_bound\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027FourPointKannan.arbitrary_small_residual\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027FourPointKannan.consecutive_positive_iterates\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027FourPointKannan.joint_limit_premise_impossible\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027HypergraphMatching.rank_three_optima\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027HypergraphMatching.positive_offset_rank_four_optima\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ImaginaryStability.literal_even_branch_rejects_and_normalized_branch_is_zero\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ImaginaryStability.first_tableau\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ImaginaryStability.second_tableau\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ImaginaryStability.first_has_no_stability_interval\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ImaginaryStability.second_has_stability_interval\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027PenaltyMultiplicity.positive_solution_of_polynomial\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027PenaltyMultiplicity.two_distinct_positive_solutions\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027SellerTransfers.last_choice_unique\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027SellerTransfers.first_choice_unique\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027SellerTransfers.same_allocations_different_payments\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                    ],
+    "lean_version":  "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "lake_version":  "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+    "elapsed_seconds":  129.497,
+    "finished_utc":  "2026-12-09T08:33:17.7546268Z"
+}

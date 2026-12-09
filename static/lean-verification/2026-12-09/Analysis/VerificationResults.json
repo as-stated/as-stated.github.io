@@ -1,0 +1,164 @@
+{
+    "status":  "passed",
+    "toolchain":  "leanprover/lean4:v4.36.0",
+    "mathlib_tag":  "v4.36.0",
+    "mathlib_revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "started_utc":  "2026-12-09T08:31:39.5179445Z",
+    "source_hashes":  [
+                          {
+                              "path":  "Campaign/EscapingOrbit.lean",
+                              "sha256":  "f910398f9e3f2547e102591d86cdd3e26435e8d22ed44dbda47270828a520643"
+                          },
+                          {
+                              "path":  "Campaign/OperatorRefinement.lean",
+                              "sha256":  "f11b5e7d580f499f9d3f3b3ff84cea10200422d17d97af0576198d929d59b5bb"
+                          },
+                          {
+                              "path":  "Campaign.lean",
+                              "sha256":  "f8d5b34a6882033c93b6ef1c20be3bd6764d912ecbd703b2f559e9dbdd1ed9db"
+                          }
+                      ],
+    "pin_hashes":  [
+                       {
+                           "path":  "lean-toolchain",
+                           "sha256":  "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+                       },
+                       {
+                           "path":  "lakefile.lean",
+                           "sha256":  "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+                       },
+                       {
+                           "path":  "lake-manifest.json",
+                           "sha256":  "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+                       }
+                   ],
+    "package_revisions_before":  [
+                                     {
+                                         "revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+                                         "name":  "mathlib"
+                                     },
+                                     {
+                                         "revision":  "054b228ce0ac61d767c6e71ba73a24728f191b72",
+                                         "name":  "plausible"
+                                     },
+                                     {
+                                         "revision":  "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+                                         "name":  "LeanSearchClient"
+                                     },
+                                     {
+                                         "revision":  "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+                                         "name":  "importGraph"
+                                     },
+                                     {
+                                         "revision":  "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+                                         "name":  "proofwidgets"
+                                     },
+                                     {
+                                         "revision":  "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+                                         "name":  "aesop"
+                                     },
+                                     {
+                                         "revision":  "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+                                         "name":  "Qq"
+                                     },
+                                     {
+                                         "revision":  "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+                                         "name":  "batteries"
+                                     },
+                                     {
+                                         "revision":  "50810f72af7618bee62fe9800dc26e806c188703",
+                                         "name":  "Cli"
+                                     }
+                                 ],
+    "package_revisions_after":  [
+                                    {
+                                        "revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+                                        "name":  "mathlib"
+                                    },
+                                    {
+                                        "revision":  "054b228ce0ac61d767c6e71ba73a24728f191b72",
+                                        "name":  "plausible"
+                                    },
+                                    {
+                                        "revision":  "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+                                        "name":  "LeanSearchClient"
+                                    },
+                                    {
+                                        "revision":  "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+                                        "name":  "importGraph"
+                                    },
+                                    {
+                                        "revision":  "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+                                        "name":  "proofwidgets"
+                                    },
+                                    {
+                                        "revision":  "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+                                        "name":  "aesop"
+                                    },
+                                    {
+                                        "revision":  "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+                                        "name":  "Qq"
+                                    },
+                                    {
+                                        "revision":  "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+                                        "name":  "batteries"
+                                    },
+                                    {
+                                        "revision":  "50810f72af7618bee62fe9800dc26e806c188703",
+                                        "name":  "Cli"
+                                    }
+                                ],
+    "reused_pinned_cache":  true,
+    "checks":  [
+                   {
+                       "command":  "lake env lean --version",
+                       "exit_code":  0,
+                       "elapsed_seconds":  3.328,
+                       "output":  "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+                   },
+                   {
+                       "command":  "lake --version",
+                       "exit_code":  0,
+                       "elapsed_seconds":  0.085,
+                       "output":  "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)"
+                   },
+                   {
+                       "command":  "lake build",
+                       "exit_code":  0,
+                       "elapsed_seconds":  27.442,
+                       "output":  "⚠ [3122/3128] Built Campaign.EscapingOrbit (13s)\nwarning: Campaign\\EscapingOrbit.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\EscapingOrbit.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\EscapingOrbit.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\EscapingOrbit.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\EscapingOrbit.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\EscapingOrbit.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/EscapingOrbit.lean:85:0: \u0027EscapingOrbit.uniform_error_bound\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/EscapingOrbit.lean:86:0: \u0027EscapingOrbit.limiting_map_fixed_point\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/EscapingOrbit.lean:87:0: \u0027EscapingOrbit.distance_factor_identity\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/EscapingOrbit.lean:88:0: \u0027EscapingOrbit.explicit_orbit\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/EscapingOrbit.lean:89:0: \u0027EscapingOrbit.orbit_exceeds_arbitrary_squared_threshold\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [3123/3128] Ran Campaign.EscapingOrbit:irArts\nwarning: Campaign\\EscapingOrbit.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\EscapingOrbit.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\EscapingOrbit.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\EscapingOrbit.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\EscapingOrbit.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\EscapingOrbit.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [3124/3128] Built Campaign.OperatorRefinement (13s)\nwarning: Campaign\\OperatorRefinement.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\OperatorRefinement.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\OperatorRefinement.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\OperatorRefinement.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\OperatorRefinement.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/OperatorRefinement.lean:64:0: \u0027OperatorRefinement.midpoint_defect\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/OperatorRefinement.lean:65:0: \u0027OperatorRefinement.integral_and_endpoint_invariants\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/OperatorRefinement.lean:66:0: \u0027OperatorRefinement.radical_quadratic_forms_reverse_order\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [3125/3128] Ran Campaign.OperatorRefinement:irArts\nwarning: Campaign\\OperatorRefinement.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\OperatorRefinement.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\OperatorRefinement.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\OperatorRefinement.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\OperatorRefinement.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n✔ [3126/3128] Built Campaign (8.1s)\nBuild completed successfully (3128 jobs)."
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/EscapingOrbit.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  13.835,
+                       "output":  "\u0027EscapingOrbit.uniform_error_bound\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027EscapingOrbit.limiting_map_fixed_point\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027EscapingOrbit.distance_factor_identity\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027EscapingOrbit.explicit_orbit\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027EscapingOrbit.orbit_exceeds_arbitrary_squared_threshold\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/OperatorRefinement.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  15.176,
+                       "output":  "\u0027OperatorRefinement.midpoint_defect\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027OperatorRefinement.integral_and_endpoint_invariants\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027OperatorRefinement.radical_quadratic_forms_reverse_order\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  11.173,
+                       "output":  ""
+                   }
+               ],
+    "axiom_lines":  [
+                        "\u0027EscapingOrbit.uniform_error_bound\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027EscapingOrbit.limiting_map_fixed_point\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027EscapingOrbit.distance_factor_identity\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027EscapingOrbit.explicit_orbit\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027EscapingOrbit.orbit_exceeds_arbitrary_squared_threshold\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027OperatorRefinement.midpoint_defect\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027OperatorRefinement.integral_and_endpoint_invariants\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027OperatorRefinement.radical_quadratic_forms_reverse_order\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                    ],
+    "lean_version":  "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "lake_version":  "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+    "elapsed_seconds":  72.701,
+    "finished_utc":  "2026-12-09T08:32:52.2131135Z"
+}

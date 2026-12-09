@@ -1,0 +1,172 @@
+{
+  "public_id": "TA-2026-114",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "On the global stability of the discrete-time epidemic models: A new approach",
+  "headline": "Uniform map convergence does not prevent orbit escape",
+  "work": {
+    "authors": [
+      "Omaima Slimani",
+      "Bouchra Aylaj",
+      "Saber Elaydi"
+    ],
+    "title": "On the global stability of the discrete-time epidemic models: A new approach",
+    "venue": "Mathematical Biosciences and Engineering",
+    "year": 2026,
+    "doi": "10.3934/mbe.2026027",
+    "pages": "702–721",
+    "volume": "23"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2.1, global attraction by uniform convergence",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "705",
+      "gist": "A uniformly vanishing additive perturbation gives the exact orbit equal to the square root of time plus four, despite the limiting fixed point one attracting all nonnegative starts.",
+      "statement": "Every positive orbit converges to the globally asymptotically stable fixed point of the uniform limiting map.",
+      "conditions": [
+        "Continuous maps with a uniform limit and an interior globally asymptotically stable limiting fixed point."
+      ],
+      "quantifiers": "Every positive orbit converges to the globally asymptotically stable fixed point of the uniform limiting map.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "none_proposed",
+        "not_claimed": [
+          "This targets the statement printed in this article. Earlier cited theorems and particular population models are outside the finding."
+        ],
+        "status": "open",
+        "summary": "A uniformly vanishing additive perturbation gives the exact orbit equal to the square root of time plus four, despite the limiting fixed point one attracting all nonnegative starts.",
+        "witness": "Let \\(g(x)=x+(1-x)/(1+x^2)\\) and use vanishing additive perturbations that send \\(z_t=\\sqrt{t+4}\\) to \\(z_{t+1}\\).",
+        "argument": "The limit map moves every positive start toward \\(1\\) without crossing it. The nonautonomous trajectory started at \\(2\\) instead grows like \\(\\sqrt{t+4}\\).",
+        "repair_note": "The claimed transfer needs control of orbit escape, for example eventual compact containment in the attraction basin."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "705",
+        "detail": "Checked the published claim, assumptions and decisive reasoning on the retained final publisher sources."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "8221fcdbf80e0014d7ae0b42486e5f71e584a0d27997fe2132818048ae75851e",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/uniform-limit-orbit-escape/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    },
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "The linked Lean source passed the pinned build and strict proof checks."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-09",
+      "change": "Added the Lean evidence and source-scope review."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "A uniformly vanishing perturbation gives an unbounded orbit",
+      "statement": "The perturbation has a uniform bound tending to zero. The orbit starting at two follows the square root of time plus four and exceeds every fixed threshold.",
+      "fidelity": "The limiting-map identity gives strict contraction of distance to one, with iterates converging monotonically on either side. The certificate concerns the general recurrence in Theorem 2.1.",
+      "source": {
+        "path": "lean-verification/2026-12-09/Analysis/Campaign/EscapingOrbit.lean",
+        "sha256": "f910398f9e3f2547e102591d86cdd3e26435e8d22ed44dbda47270828a520643"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-09/Analysis/Campaign/OperatorRefinement.lean",
+          "sha256": "f11b5e7d580f499f9d3f3b3ff84cea10200422d17d97af0576198d929d59b5bb"
+        },
+        {
+          "path": "lean-verification/2026-12-09/Analysis/Campaign.lean",
+          "sha256": "f8d5b34a6882033c93b6ef1c20be3bd6764d912ecbd703b2f559e9dbdd1ed9db"
+        },
+        {
+          "path": "lean-verification/2026-12-09/Analysis/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-09/Analysis/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-09/Analysis/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-09/Analysis/lean-verification-2026-12-09-analysis.zip",
+          "sha256": "da33e2a5daa6774e7019f2cab61e4166d1ebf8b78708290bbabfadb4454fb435"
+        },
+        {
+          "path": "lean-verification/2026-12-09/Analysis/README.md",
+          "sha256": "58f94f694ec9bf17d6a2c49c01c0aeda76db30e0c958d599ed6bb50858c6ea1f"
+        },
+        {
+          "path": "lean-verification/2026-12-09/Analysis/reproduce.ps1",
+          "sha256": "0a999c6cd99d0b1442c639a7d88a18683a82df8c9167a6b905502e1ef7590995"
+        },
+        {
+          "path": "lean-verification/2026-12-09/Analysis/VerificationResults.json",
+          "sha256": "23af82df2844c8575041e8e28e8b29e12f420a0fe17db82f354c9854e1bc1e21"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-09"
+    }
+  ]
+}

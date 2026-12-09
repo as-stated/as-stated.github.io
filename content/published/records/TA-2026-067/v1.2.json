@@ -1,0 +1,242 @@
+{
+  "public_id": "TA-2026-067",
+  "version": "1.2",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Fixed point results for four-point Kannan mappings with applications to fractional BVPs and Diophantine equations",
+  "headline": "Two existence failures in a four-point Kannan paper",
+  "work": {
+    "authors": [
+      "Ravindra K. Bisht",
+      "Stojan Radenović"
+    ],
+    "title": "Fixed point results for four-point Kannan mappings with applications to fractional BVPs and Diophantine equations",
+    "venue": "Nonlinear Analysis: Modelling and Control",
+    "year": 2026,
+    "doi": "10.15388/namc.2026.31.47654",
+    "volume": "31",
+    "pages": "981–1002"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3 (existence conclusion)",
+      "kind": "theorem",
+      "role": "main",
+      "page": "992–995",
+      "gist": "A map on the unit interval satisfies the statement using Definition 5(ii) as printed, has approximate fixed points and has no fixed point.",
+      "statement": "An asymptotically k-continuous four-point G-Kannan map on a complete metric space with at least four points has a fixed point if it has an approximate fixed-point sequence.",
+      "conditions": [
+        "Definitions 5(ii) and 6, completeness, cardinality at least four and an approximate fixed-point sequence."
+      ],
+      "quantifiers": "An asymptotically k-continuous four-point G-Kannan map on a complete metric space with at least four points has a fixed point if it has an approximate fixed-point sequence.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The upper bound of three survives. The witness is discontinuous at zero, so any version with a separate ordinary-continuity assumption excludes it."
+        ],
+        "status": "open",
+        "summary": "A map on the unit interval satisfies the statement using Definition 5(ii) as printed, has approximate fixed points and has no fixed point.",
+        "witness": "On \\([0,1]\\), set \\(T(0)=1\\) and \\(T(x)=0\\) for \\(x>0\\). Use \\(G(t_1,t_2,t_3,t_4)=3\\sum_i t_i\\) and the approximate fixed points \\(1/n\\).",
+        "argument": "The four-point inequality follows from \\(|Tx|\\le |x-Tx|\\). Consecutive positive iterates alternate, so the premise of the conditional limit property in Definition 5(ii) never occurs. All theorem hypotheses hold under that definition, but no point is fixed.",
+        "repair_note": "Require that limits of convergent approximate fixed-point sequences be fixed points and apply the four-point inequality to the given sequence."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "992–995",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 5, classical existence",
+      "kind": "theorem",
+      "role": "main",
+      "page": "996–999",
+      "gist": "Constant forcing gives one integral fixed point but no C4 solution. The Caputo derivative of every C4 candidate tends to zero at the left endpoint.",
+      "statement": "The stated fractional boundary-value problem has at least one solution in the class in Definition 9.",
+      "conditions": [
+        "The specified Caputo order, continuous forcing, strict bound in equations (17)–(18), and absence of periods two and three."
+      ],
+      "quantifiers": "The stated fractional boundary-value problem has at least one solution in the class in Definition 9.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The mild integral formulation has a solution. The finding is separate from the fixed-point theorem already audited."
+        ],
+        "status": "open",
+        "summary": "Constant forcing gives one integral fixed point but no C4 solution. The Caputo derivative of every C4 candidate tends to zero at the left endpoint.",
+        "witness": "Set \\(\\alpha=7/2\\), all four boundary constants to zero, and the forcing to one for every input. Use \\(K=1/4\\).",
+        "argument": "The constant integral operator satisfies the contraction hypothesis and has no nontrivial cycles. A classical solution has bounded fourth derivative, forcing its Caputo derivative to tend to zero at the left endpoint.",
+        "repair_note": "State the existence result for integral solutions or strengthen the regularity conditions on the realized forcing."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "996–999",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.1",
+      "pages": 2,
+      "sha256": "dd2cacacb969175c0a6d208ebbc8991a2c694cb60f50ff73709541e3a6888821",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/kannan-approximate-fixed-points/v1.1.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    },
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "The linked Lean source passed the pinned build and strict proof checks."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-09",
+      "change": "Added a companion finding and updated the technical note."
+    },
+    {
+      "version": "1.2",
+      "date": "2026-12-09",
+      "change": "Added the Lean evidence and source-scope review."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "The four-point conditions admit a map with no fixed point",
+      "statement": "The unit-interval map has arbitrarily small residuals and satisfies the six-distance inequality for every quadruple. Consecutive positive iterates differ by one, so the joint-limit premise cannot hold.",
+      "fidelity": "The certificate addresses existence under the printed joint-limit definition. Completeness of the closed interval and continuity of the linear bound supply the metric-space interpretation.",
+      "source": {
+        "path": "lean-verification/2026-12-09/December/Campaign/FourPointKannan.lean",
+        "sha256": "f30c0e3ac1671b629a7c6f686dbe5d5ba23ce68315a8eab4195999272d41d66e"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/AtomicCalibration.lean",
+          "sha256": "ba7c30b23082fe7ac027c74fcebc47363f92b641e1207040f8774ef2daa39373"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/BernoulliDependence.lean",
+          "sha256": "925c92c5dfcdc95b1056c2d9f48b33df114288c439aeb3fa11a637b2272cfad6"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/ConicUpdate.lean",
+          "sha256": "a82d6cf6554c2fcbeec96f7a6bda5618f04d1eea08d857a72b7a06b15a8d2d2e"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/HypergraphMatching.lean",
+          "sha256": "c64be1fa9bf7e162bfe05684acd6666c9e0978e08747ff064053bf8a2f0abc81"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/ImaginaryStability.lean",
+          "sha256": "2c8bfd5bc20f2e1ff29afe7fa48be80cc5a98056bc27e2447dba48faa8a50b28"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/PenaltyMultiplicity.lean",
+          "sha256": "3b6de7fbfea2891c58d785981214ee74a8b9d9cc0eb32d2f8e5aa9d60e33cb60"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign/SellerTransfers.lean",
+          "sha256": "b823a2f3d6a76be34c66c5191b9cc57d2c06c536b2b32896b0c441db82e73cbd"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/Campaign.lean",
+          "sha256": "aa5ce762ca4d0a825b5340d88609f73ad46fa4cb3c705cddb764de1eb0d930e3"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/lean-verification-2026-12-09-december.zip",
+          "sha256": "e79ad2ee3cb165b32206d2a693214643cbc382d5fc4822be7b3d376e367f8130"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/README.md",
+          "sha256": "58f94f694ec9bf17d6a2c49c01c0aeda76db30e0c958d599ed6bb50858c6ea1f"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/reproduce.ps1",
+          "sha256": "0a999c6cd99d0b1442c639a7d88a18683a82df8c9167a6b905502e1ef7590995"
+        },
+        {
+          "path": "lean-verification/2026-12-09/December/VerificationResults.json",
+          "sha256": "a5a9bca3855045b81fd5afd01598bb591f24cace6883dc908400496fb10af6cb"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-09"
+    }
+  ]
+}
