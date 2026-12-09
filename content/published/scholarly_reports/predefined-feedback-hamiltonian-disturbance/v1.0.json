@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-103",
+  "case_id": "TA-2026-103",
+  "case_version": "1.0",
+  "note_path": "technical-notes/predefined-feedback-hamiltonian-disturbance/v1.0.pdf",
+  "title": "Exact value representation and Hamiltonian error",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "a21b4503e7fec2b62a20ea1ced874e90a1dd535193bc4526ddcdfca10a6b129e"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-102",
+  "case_id": "TA-2026-102",
+  "case_version": "1.0",
+  "note_path": "technical-notes/prescribed-time-observer-cross-block-scaling/v1.0.pdf",
+  "title": "Cross-block scaling in a prescribed-time observer",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "683a2ca3aec845580648e6422ad56bb4428df84a4a5e53dd1960840e2e3209fd"
+}

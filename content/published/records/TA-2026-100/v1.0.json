@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-100",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Leveraging Randomness in Model and Data Partitioning for Privacy Amplification",
+  "headline": "The Gaussian comparison can understate reverse Rényi divergence",
+  "work": {
+    "authors": [
+      "Andy Dong",
+      "Wei-Ning Chen",
+      "Ayfer Ozgur"
+    ],
+    "title": "Leveraging Randomness in Model and Data Partitioning for Privacy Amplification",
+    "venue": "Proceedings of the 42nd International Conference on Machine Learning, PMLR",
+    "year": 2025,
+    "doi": null,
+    "volume": "267",
+    "pages": "13938–13962",
+    "source_url": "https://proceedings.mlr.press/v267/dong25a.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 3.18 and Corollary 3.19, reverse Rényi comparison",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "PDF pp. 8, 16–18",
+      "gist": "A two-center example gives a lower bound of 1/20401 for the reverse divergence and an upper bound of 1/40000 for the comparator.",
+      "statement": "The stated isotropic Gaussian comparator upper bounds the centered reverse Rényi divergence for orders at least two.",
+      "conditions": [
+        "The uniform subset mixture with positive component variance, positive shift scale, and the permitted order-two endpoint."
+      ],
+      "quantifiers": "The stated isotropic Gaussian comparator upper bounds the centered reverse Rényi divergence for orders at least two.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The forward term in the final maximum remains larger than the true reverse divergence for this witness."
+        ],
+        "status": "open",
+        "summary": "A two-center example gives a lower bound of 1/20401 for the reverse divergence and an upper bound of 1/40000 for the comparator.",
+        "witness": "Use \\(d=2\\), \\(k=1\\), order two, shift scale \\(1/10\\), and Gaussian variance \\(1/2\\).",
+        "argument": "The reverse Rényi divergence is at least \\(1/20401\\) by a quadratic moment test. The proposed comparator is at most \\(1/40000\\). The actual forward divergence remains larger than the reverse divergence in the original uncentered problem.",
+        "repair_note": "Retain a reverse bound that accounts for the active mixture direction."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF pp. 8, 16–18",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "25191f0b46ffe002f302c5091c226e182c268a0d72d71087aca63f80879fdf9e",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/reverse-gaussian-mixture-bound/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: prescribed-time-observer-cross-block-scaling
+version: 1.0
+sha256: 572cefeab016d01c50484e61f4ba3796efd91e8c90ce240d1e5ac7bfffc4133c

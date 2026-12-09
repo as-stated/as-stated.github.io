@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-101",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Distributed safe control design and probabilistic safety verification for multi-agent systems",
+  "headline": "A positive lower confidence endpoint can accompany zero violation",
+  "work": {
+    "authors": [
+      "Han Wang",
+      "Antonis Papachristodoulou",
+      "Kostas Margellos"
+    ],
+    "title": "Distributed safe control design and probabilistic safety verification for multi-agent systems",
+    "venue": "Automatica",
+    "year": 2025,
+    "doi": "10.1016/j.automatica.2025.112393",
+    "volume": "179",
+    "pages": "112393"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 4 and equations (29)–(30), lower endpoint",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF pp. 7–8, 12",
+      "gist": "At zero margin, the optimized strict violation probability is zero but the lower confidence endpoint is strictly positive for every training draw.",
+      "statement": "The printed active-count formula certifies a lower confidence endpoint for the strict violation probability.",
+      "conditions": [
+        "Connected subnetwork, admissible barrier and feedback, independent scenarios and the printed confidence parameters."
+      ],
+      "quantifiers": "The printed active-count formula certifies a lower confidence endpoint for the strict violation probability.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The witness concerns the lower endpoint and preserves safety of the fixed feedback. It does not contradict the upper endpoint."
+        ],
+        "status": "open",
+        "summary": "At zero margin, the optimized strict violation probability is zero but the lower confidence endpoint is strictly positive for every training draw.",
+        "witness": "Use two agents with \\(\\dot x_i=-x_i+u_i\\), one shared barrier \\(x_1+x_2\\), and zero feedback. Draw three independent training scenarios.",
+        "argument": "The aggregate margin and optimized slacks vanish. Both active counts are three. The endpoint polynomial has its positive root below one, so the lower confidence endpoint is positive while the strict violation probability is zero.",
+        "repair_note": "Justify how the confidence construction handles boundary mass before inferring a positive lower endpoint."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF pp. 7–8, 12",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "f330ff85dc63426370d8b71bf725e759acbcfdff7b780920a642232e24f4a075",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/zero-violation-confidence-lower-bound/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

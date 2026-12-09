@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: zero-violation-confidence-lower-bound
+version: 1.0
+sha256: 20bac9a309d877b63e85a84a4f660e92333702ca515b7f0e19590213a368e2d4

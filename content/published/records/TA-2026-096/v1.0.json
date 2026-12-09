@@ -1,0 +1,151 @@
+{
+  "public_id": "TA-2026-096",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Extending Prediction-Powered Inference through Conformal Prediction",
+  "headline": "The printed conformal betting cap can produce negative factors",
+  "work": {
+    "authors": [
+      "Daniel Csillag",
+      "Pedro Dall’Antonia",
+      "Claudio Jose Struchiner",
+      "Guilherme Tegoni Goedert"
+    ],
+    "title": "Extending Prediction-Powered Inference through Conformal Prediction",
+    "venue": "Proceedings of the 43rd International Conference on Machine Learning, PMLR",
+    "year": 2026,
+    "doi": null,
+    "volume": "306",
+    "pages": "21777–21804",
+    "source_url": "https://proceedings.mlr.press/v306/csillag26a.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 2.8, equation (4) and its betting interval",
+      "kind": "proposition",
+      "role": "main",
+      "page": "PDF pp. 5, 17",
+      "gist": "The printed cap admits factors minus two and plus two. The two-step level-one-quarter test rejects with probability five eighths, or 135/512 when averaging over an actual independent split calibration.",
+      "statement": "The constructed process is an e-value at any stopping time under the printed predictable betting bound.",
+      "conditions": [
+        "Independent pairs, a predictable predictor and strictly positive bounded original factors forming a test supermartingale."
+      ],
+      "quantifiers": "The constructed process is an e-value at any stopping time under the printed predictable betting bound.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The failure concerns the e-value construction under the printed cap. The other inference tasks are separate."
+        ],
+        "status": "open",
+        "summary": "The printed cap admits factors minus two and plus two. The two-step level-one-quarter test rejects with probability five eighths, or 135/512 when averaging over an actual independent split calibration.",
+        "witness": "Use independent types \\(A,B,C\\) with probabilities \\(1/2,1/4,1/4\\), labels \\(0,1,1\\), and predictions \\(\\{0\\},\\{1\\},\\{0\\}\\). Bet four on \\(e(y)=1/2+y\\) under the printed cap.",
+        "argument": "The factors are minus two and plus two with probabilities \\(3/4\\) and \\(1/4\\). A two-observation test rejects with probability \\(5/8\\) at nominal level \\(1/4\\). Averaging an actual split calibration gives \\(135/512\\).",
+        "repair_note": "Use \\(1-a+d\\) in the cap, with scores bounded on candidate sets and true labels and with a conditional miscoverage bound."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF pp. 5, 17",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Proposition 2.9, uniform log-growth comparison",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "PDF pp. 5–6, 17–20",
+      "gist": "The per-step penalties stay bounded, but expected average log growth tends to negative infinity for a sequence of admissible strictly positive bets.",
+      "statement": "A common finite constant independent of the horizon controls the stated loss of average expected log growth.",
+      "conditions": [
+        "The Proposition 2.9 bounds and predictable betting assumptions, including strictly positive factors in this witness."
+      ],
+      "quantifiers": "A common finite constant independent of the horizon controls the stated loss of average expected log growth.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The strictly positive example lies inside the corrected cap. A uniform positive lower bound on the rescaled lower factors permits a common constant."
+        ],
+        "status": "open",
+        "summary": "The per-step penalties stay bounded, but expected average log growth tends to negative infinity for a sequence of admissible strictly positive bets.",
+        "witness": "Keep the same data and use predictable bets \\(\\eta_i=(4/3)(1-2^{-i})\\).",
+        "argument": "The positive factors approach zero on three quarters of the distribution. Average expected log growth tends to negative infinity while the proposed penalties remain bounded.",
+        "repair_note": "Require a uniform positive lower factor or retain its time-dependent reciprocal in the log bound."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF pp. 5–6, 17–20",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "48e6db55180b2f428bc58f6f3d5e93e2c4d21830e3cf1a7eb7f4a5d4272769c6",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/conformal-e-value-betting/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

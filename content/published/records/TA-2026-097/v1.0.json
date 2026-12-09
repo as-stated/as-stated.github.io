@@ -1,0 +1,109 @@
+{
+  "public_id": "TA-2026-097",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Differential Privacy Guarantees of Markov Chain Monte Carlo Algorithms",
+  "headline": "The stated change of measure can give different process laws",
+  "work": {
+    "authors": [
+      "Andrea Bertazzi",
+      "Tim Johnston",
+      "Gareth O. Roberts",
+      "Alain Oliviero Durmus"
+    ],
+    "title": "Differential Privacy Guarantees of Markov Chain Monte Carlo Algorithms",
+    "venue": "Proceedings of the 42nd International Conference on Machine Learning, PMLR",
+    "year": 2025,
+    "doi": null,
+    "volume": "267",
+    "pages": "3931–3951",
+    "source_url": "https://proceedings.mlr.press/v267/bertazzi25a.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma B.1, equation (22) law transfer",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "PDF pp. 15–16",
+      "gist": "At beta two the candidate marginal variances are e minus one and 19/12. They differ despite the correctly scaled Novikov condition holding.",
+      "statement": "The printed measure change gives the base process the original law of the perturbed process for arbitrary adapted forcing.",
+      "conditions": [
+        "Two unique strong solutions, independent deterministic auxiliary input, adapted drift and the printed Novikov condition."
+      ],
+      "quantifiers": "The printed measure change gives the base process the original law of the perturbed process for arbitrary adapted forcing.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "This refutes the auxiliary law-transfer statement. The main MCMC privacy bounds depend on the drift and auxiliary inputs in each application."
+        ],
+        "status": "open",
+        "summary": "At beta two the candidate marginal variances are e minus one and 19/12. They differ despite the correctly scaled Novikov condition holding.",
+        "witness": "At \\(\\beta=2\\), take zero drift, deterministic auxiliary input and adapted forcing \\(u_t=W_t/2\\) on \\(0\\le t\\le1\\).",
+        "argument": "The printed density gives the terminal variance \\(e-1\\) for the base process. The perturbed process under the original law has variance \\(19/12\\). Novikov's condition holds.",
+        "repair_note": "To transfer the perturbed process back to the base law, remove the perturbation with the negative exponential and check the auxiliary inputs."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF pp. 15–16",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "49f35f640490843a64c6cf70da934b1622381381c3183fcdff73b74fcde456fa",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/girsanov-adapted-input/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

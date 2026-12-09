@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-100",
+  "case_id": "TA-2026-100",
+  "case_version": "1.0",
+  "note_path": "technical-notes/reverse-gaussian-mixture-bound/v1.0.pdf",
+  "title": "A reverse Rényi bound for a two-point Gaussian mixture",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "25191f0b46ffe002f302c5091c226e182c268a0d72d71087aca63f80879fdf9e"
+}

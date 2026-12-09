@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-103",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Predefined-time reinforcement learning for optimal feedback control",
+  "headline": "Exact value representation can leave a Hamiltonian disturbance",
+  "work": {
+    "authors": [
+      "Nick-Marios T. Kokolakis",
+      "Kyriakos G. Vamvoudakis",
+      "Wassim M. Haddad"
+    ],
+    "title": "Predefined-time reinforcement learning for optimal feedback control",
+    "venue": "Automatica",
+    "year": 2025,
+    "doi": "10.1016/j.automatica.2025.112421",
+    "volume": "179",
+    "pages": "112421"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 1, vanishing Hamiltonian disturbance clause",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "PDF pp. 3–5, 7",
+      "gist": "An exact quadratic value lies in every nested polynomial span. At the same state and zero initialization the Hamiltonian disturbance is one half for every dimension.",
+      "statement": "The Hamiltonian disturbance vanishes as the critic dimension grows.",
+      "conditions": [
+        "The published continuous scalar control setup, exact value representation and admissible critic initialization."
+      ],
+      "quantifiers": "The Hamiltonian disturbance vanishes as the critic dimension grows.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The weak boundedness clause and the conditional zero-disturbance theorem are outside the counterexample."
+        ],
+        "status": "open",
+        "summary": "An exact quadratic value lies in every nested polynomial span. At the same state and zero initialization the Hamiltonian disturbance is one half for every dimension.",
+        "witness": "Take \\(\\dot x=u\\) with optimal value \\(x^2/2\\), and the nested polynomial critic with zero initial weights.",
+        "argument": "At \\(x=1\\) the Hamiltonian disturbance equals \\(1/2\\) for every critic dimension. The same nonoptimal saved action leaves a residual of \\(1/2\\) at the ideal critic.",
+        "repair_note": "Control the discrepancy between the action used in the residual and the optimal action in addition to the representation error."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF pp. 3–5, 7",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "a21b4503e7fec2b62a20ea1ced874e90a1dd535193bc4526ddcdfca10a6b129e",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/predefined-feedback-hamiltonian-disturbance/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

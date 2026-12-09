@@ -1,0 +1,109 @@
+{
+  "public_id": "TA-2026-099",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Privacy Amplification Through Synthetic Data: Insights from Linear Regression",
+  "headline": "Noisy gradient descent has a different stationary privacy parameter",
+  "work": {
+    "authors": [
+      "Clément Pierquin",
+      "Aurélien Bellet",
+      "Marc Tommasi",
+      "Matthieu Boussard"
+    ],
+    "title": "Privacy Amplification Through Synthetic Data: Insights from Linear Regression",
+    "venue": "Proceedings of the 42nd International Conference on Machine Learning, PMLR",
+    "year": 2025,
+    "doi": null,
+    "volume": "267",
+    "pages": "49329–49354",
+    "source_url": "https://proceedings.mlr.press/v267/pierquin25a.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 3.2, exact stationary Gaussian trade-off",
+      "kind": "proposition",
+      "role": "main",
+      "page": "PDF pp. 4, 12–14",
+      "gist": "In a one-record scalar example the exact squared Gaussian privacy parameter is 3/4 for the full stationary model and identity query. The printed expression gives 1/4.",
+      "statement": "The stated covariance factors determine the exact Gaussian trade-off for the stationary noisy-gradient model and query.",
+      "conditions": [
+        "Bounded feature and label data, label adjacency, the stated Gaussian initialization and update, and the strict stepsize condition."
+      ],
+      "quantifiers": "The stated covariance factors determine the exact Gaussian trade-off for the stationary noisy-gradient model and query.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The existence of a chosen query attaining full-model leakage for each adjacent pair survives the covariance correction. Output perturbation is outside the witness."
+        ],
+        "status": "open",
+        "summary": "In a one-record scalar example the exact squared Gaussian privacy parameter is 3/4 for the full stationary model and identity query. The printed expression gives 1/4.",
+        "witness": "Use one record, feature one, and neighboring labels zero and one with ridge one, step size \\(1/8\\), and noise parameter one.",
+        "argument": "The scalar Gaussian update has mean separation \\(1/2\\) and stationary variance \\(1/3\\). The squared privacy parameter is \\(3/4\\), while the printed formula gives \\(1/4\\).",
+        "repair_note": "The stationary covariance contains \\((I+M)^{-1}\\). The corrected covariance preserves the rank-one chosen-query argument."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF pp. 4, 12–14",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "2b1a146b03185dcd4577a0d768c6284bea7f6b7229edbe1721be3ffb8c541206",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/stationary-noisy-gradient-covariance/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

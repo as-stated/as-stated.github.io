@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: embedding-weight-conditioning
+version: 1.0
+sha256: 7ec180b78eff7b7e754462a8a943df884461f7b44d0d3fc4ae1afa5530f13b05

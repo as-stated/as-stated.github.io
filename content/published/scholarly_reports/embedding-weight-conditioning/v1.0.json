@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-098",
+  "case_id": "TA-2026-098",
+  "case_version": "1.0",
+  "note_path": "technical-notes/embedding-weight-conditioning/v1.0.pdf",
+  "title": "Conditioning on prompt weights in conformal prediction",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "23218fec31dd656b4b00ea44c708fd14ec9388d967f562ad167a79e088bc01da"
+}

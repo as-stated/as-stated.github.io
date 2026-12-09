@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-102",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Distributed Prescribed-Time Observer for Nonlinear Systems in Block-Triangular Form",
+  "headline": "The published observer can diverge at the prescribed time",
+  "work": {
+    "authors": [
+      "Vincent de Heij",
+      "M. Umar B. Niazi",
+      "Karl H. Johansson",
+      "Saeed Ahmed"
+    ],
+    "title": "Distributed Prescribed-Time Observer for Nonlinear Systems in Block-Triangular Form",
+    "venue": "IEEE Control Systems Letters",
+    "year": 2025,
+    "doi": "10.1109/LCSYS.2025.3570577",
+    "volume": "9",
+    "pages": "222–227"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 1, observer (5) and the bound between (17) and (18)",
+      "kind": "theorem",
+      "role": "main",
+      "page": "223–226",
+      "gist": "A three-state two-block plant has an admissible estimation error growing exponentially in transformed time and diverging at the deadline.",
+      "statement": "The observer converges at the prescribed time for the stated class of triangular nonlinearities and feasible gain inequalities.",
+      "conditions": [
+        "Strong graph connectivity, joint observability, the printed Lipschitz condition and all four design inequalities."
+      ],
+      "quantifiers": "The observer converges at the prescribed time for the stated class of triangular nonlinearities and feasible gain inequalities.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "A cross-block coefficient increases under the printed scaling. The witness concerns this observer and the stated triangular class."
+        ],
+        "status": "open",
+        "summary": "A three-state two-block plant has an admissible estimation error growing exponentially in transformed time and diverging at the deadline.",
+        "witness": "Use blocks of sizes two and one with \\(\\dot x_{11}=x_{12},\\dot x_{12}=0,\\dot x_{21}=100x_{12}\\), both directed edges, and the exact gains and matrices in the note.",
+        "argument": "The transformed cross-block coefficient is \\(100\\mu^2\\). Exact matrix bounds force a positive error norm to grow exponentially in \\(s=1000t/(1000-t)\\).",
+        "repair_note": "Control each cross-block scaling term explicitly when deriving a uniform nonlinear estimate."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "223–226",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "683a2ca3aec845580648e6422ad56bb4428df84a4a5e53dd1960840e2e3209fd",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/prescribed-time-observer-cross-block-scaling/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

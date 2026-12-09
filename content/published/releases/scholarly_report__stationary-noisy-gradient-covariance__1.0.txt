@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: stationary-noisy-gradient-covariance
+version: 1.0
+sha256: c691dac2d4d74439eec3c501f9d854279888c678fcbfbfd695bbcb62d51bc89b

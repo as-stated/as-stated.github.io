@@ -1,0 +1,110 @@
+{
+  "public_id": "TA-2026-098",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Domain-Shift-Aware Conformal Prediction for Large Language Models",
+  "headline": "Prompt-derived weights can invalidate the embedding comparison",
+  "work": {
+    "authors": [
+      "Zhexiao Lin",
+      "Yuanyuan Li",
+      "Neeraj Sarna",
+      "Yuanyuan Gao",
+      "Michael Berger"
+    ],
+    "title": "Domain-Shift-Aware Conformal Prediction for Large Language Models",
+    "venue": "Proceedings of the 43rd International Conference on Machine Learning, PMLR",
+    "year": 2026,
+    "doi": null,
+    "volume": "306",
+    "pages": "74585–74605",
+    "source_url": "https://proceedings.mlr.press/v306/lin26t.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 4.2, conditioning on prompt-derived weights",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "PDF pp. 5–6, 13–14",
+      "gist": "One fair prompt revealed by its weight and a constant embedding give a weighted joint distance of one quarter with zero marginal distance.",
+      "statement": "The weighted joint conditional swap distance is bounded by twice the weighted total variation between the score marginals conditional on embeddings.",
+      "conditions": [
+        "The printed embedding-conditional independence assumptions and the scope of prompt-only weights and regularization in Section 4."
+      ],
+      "quantifiers": "The weighted joint conditional swap distance is bounded by twice the weighted total variation between the score marginals conditional on embeddings.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The embedding-based algorithm can satisfy the additional conditional independence. Theorem 4.1 retains the joint distance."
+        ],
+        "status": "open",
+        "summary": "One fair prompt revealed by its weight and a constant embedding give a weighted joint distance of one quarter with zero marginal distance.",
+        "witness": "Use two independent fair prompts with constant embeddings and scores equal to the prompts. Set the only calibration weight and regularizer to \\(1+X_1\\).",
+        "argument": "Conditioning on the weight reveals \\(X_1\\). The weighted conditional joint swap distance is \\(1/4\\), although the individual conditional score laws are identical.",
+        "repair_note": "Require conditional independence of the score vector and the weight information given the embeddings."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF pp. 5–6, 13–14",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "23218fec31dd656b4b00ea44c708fd14ec9388d967f562ad167a79e088bc01da",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/embedding-weight-conditioning/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: reverse-gaussian-mixture-bound
+version: 1.0
+sha256: 54e529effd5d28193fd65f9f4bb2629f45ea8ad6a325b8cb70e2f42506cb959d

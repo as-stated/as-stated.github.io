@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-099",
+  "case_id": "TA-2026-099",
+  "case_version": "1.0",
+  "note_path": "technical-notes/stationary-noisy-gradient-covariance/v1.0.pdf",
+  "title": "Stationary covariance in noisy ridge regression",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "2b1a146b03185dcd4577a0d768c6284bea7f6b7229edbe1721be3ffb8c541206"
+}

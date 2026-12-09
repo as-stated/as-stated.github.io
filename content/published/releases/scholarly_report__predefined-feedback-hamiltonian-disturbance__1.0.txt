@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: predefined-feedback-hamiltonian-disturbance
+version: 1.0
+sha256: 661eb4c9cf582f87b814a399c628a781dcba497d52fe13ddaf83c652edf60d09

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: girsanov-adapted-input
+version: 1.0
+sha256: 5061bfd5a1b6020f3d165935efd6bc2931bd4dad71cdfbbecde09132a21b3b06

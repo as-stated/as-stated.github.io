@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-097",
+  "case_id": "TA-2026-097",
+  "case_version": "1.0",
+  "note_path": "technical-notes/girsanov-adapted-input/v1.0.pdf",
+  "title": "Law transfer with a Brownian-adapted drift",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "49f35f640490843a64c6cf70da934b1622381381c3183fcdff73b74fcde456fa"
+}

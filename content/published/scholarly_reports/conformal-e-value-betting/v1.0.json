@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-096",
+  "case_id": "TA-2026-096",
+  "case_version": "1.0",
+  "note_path": "technical-notes/conformal-e-value-betting/v1.0.pdf",
+  "title": "Bet sizes and log growth in conformal e-values",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "48e6db55180b2f428bc58f6f3d5e93e2c4d21830e3cf1a7eb7f4a5d4272769c6"
+}

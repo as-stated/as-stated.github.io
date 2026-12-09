@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: conformal-e-value-betting
+version: 1.0
+sha256: 04b255d0827a05db6b2d9473abc8a9bbe1ac5f3c4314ffbebb68368f99f8ef27
