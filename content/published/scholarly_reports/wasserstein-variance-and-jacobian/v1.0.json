@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-105",
+  "case_id": "TA-2026-105",
+  "case_version": "1.0",
+  "note_path": "technical-notes/wasserstein-variance-and-jacobian/v1.0.pdf",
+  "title": "Small-noise Wasserstein covariance and a matrix orientation",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "e165b7dafdd33cca4facf82a856f28e0962f8742609e25cba92509a96e68d598",
+  "reference_issue": "2"
+}

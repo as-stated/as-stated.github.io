@@ -1,0 +1,148 @@
+{
+  "public_id": "TA-2026-106",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "A fractal-fractional chemo-immune model for non-muscle-invasive bladder cancer: Analysis and simulation",
+  "headline": "A positive tumour equilibrium can persist below the stated threshold",
+  "work": {
+    "authors": [
+      "Sagar R. Khirsariya",
+      "Saud Fahad Aldosary"
+    ],
+    "title": "A fractal-fractional chemo-immune model for non-muscle-invasive bladder cancer: Analysis and simulation",
+    "venue": "AIMS Mathematics",
+    "year": 2026,
+    "doi": "10.3934/math.2026359",
+    "volume": "11",
+    "pages": "8716–8761"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 5.4, global tumour-free attraction",
+      "kind": "theorem",
+      "role": "main",
+      "page": "8736–8738",
+      "gist": "A constant positive tumour and effector state satisfies the equations with threshold 2/3. In the ordinary-order system it is also a sink.",
+      "statement": "The reduced system's tumour-free state attracts all strictly positive initial states at the stated threshold at most one.",
+      "conditions": [
+        "Strictly positive model parameters, the drug-equilibrium manifold and a strictly positive state for the reduced system."
+      ],
+      "quantifiers": "The reduced system's tumour-free state attracts all strictly positive initial states at the stated threshold at most one.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The witness concerns the model's global attraction claim. The local ordinary-order stability of the tumour-free state survives."
+        ],
+        "status": "open",
+        "summary": "A constant positive tumour and effector state satisfies the equations with threshold 2/3. In the ordinary-order system it is also a sink.",
+        "witness": "Use the exact drug-equilibrium manifold and the reduced planar equations given in the note. The threshold is \\(R_0=2/3\\).",
+        "argument": "The strictly positive point \\((T,E)=(5,1/2)\\) solves both equilibrium equations, so its constant trajectory never approaches the tumour-free state. It is a sink in the ordinary differential system.",
+        "repair_note": "The threshold is local in the ordinary differential example. Global attraction requires excluding positive equilibria."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "8736–8738",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Lemma 3.5, inverse composition in equations (3.5)–(3.7)",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "8723–8724",
+      "gist": "The composition on u(t)=t yields 16/15 at t=1 instead of one.",
+      "statement": "The fractional integral in Definition 3.4 inverts the derivative in Definition 3.3 up to its initial value.",
+      "conditions": [
+        "The exact printed kernels with both fractional orders one half on a smooth zero-initial-value function."
+      ],
+      "quantifiers": "The fractional integral in Definition 3.4 inverts the derivative in Definition 3.3 up to its initial value.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The integral matches a Caputo derivative in the clock t to the power beta. This witness concerns the printed differential–integral equivalence."
+        ],
+        "status": "open",
+        "summary": "The composition on u(t)=t yields 16/15 at t=1 instead of one.",
+        "witness": "Use \\(\\alpha=\\beta=1/2\\) and \\(u(t)=t\\) in the printed derivative and integral.",
+        "argument": "Direct integration gives \\(IDu(t)=(16/15)t^{5/4}\\), which differs from \\(u(t)-u(0)\\) already at one.",
+        "repair_note": "Pair the printed integral with the Caputo derivative in the clock \\(t^\\beta\\)."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "8723–8724",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "1891e193cfa4385968bbc1f2b777c1c18307efbc1754358275df7f2cef99203a",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/tumour-equilibria-and-fractional-inverse/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-106",
+  "case_id": "TA-2026-106",
+  "case_version": "1.0",
+  "note_path": "technical-notes/tumour-equilibria-and-fractional-inverse/v1.0.pdf",
+  "title": "A positive tumour equilibrium below the stated threshold",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "1891e193cfa4385968bbc1f2b777c1c18307efbc1754358275df7f2cef99203a",
+  "reference_issue": "3"
+}

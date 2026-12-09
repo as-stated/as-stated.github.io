@@ -1,0 +1,106 @@
+{
+  "public_id": "TA-2026-105",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Information geometry of Wasserstein statistics on shapes and affine deformations",
+  "headline": "Small variance alone does not determine the covariance derivative",
+  "work": {
+    "authors": [
+      "Shun-ichi Amari",
+      "Takeru Matsuda"
+    ],
+    "title": "Information geometry of Wasserstein statistics on shapes and affine deformations",
+    "venue": "Information Geometry",
+    "year": 2024,
+    "doi": "10.1007/s41884-024-00139-y",
+    "volume": "7",
+    "pages": "285–309"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 4, quadratic small-noise covariance identity",
+      "kind": "theorem",
+      "role": "main",
+      "page": "303–304",
+      "gist": "The scaled fourth moment tends to three. The variance derivative is seven while the Wasserstein variance is four.",
+      "statement": "For a statistic of constant Laplacian the small-noise variance derivative equals the Wasserstein variance.",
+      "conditions": [
+        "Centered independent smooth Gaussian-mixture noise of variance tending to zero and a smooth quadratic statistic with square-integrable gradient."
+      ],
+      "quantifiers": "For a statistic of constant Laplacian the small-noise variance derivative equals the Wasserstein variance.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "A fixed-shape finite-fourth-moment noise family gives the claimed quadratic identity. The matrix orientation has prior literature and is separate."
+        ],
+        "status": "open",
+        "summary": "The scaled fourth moment tends to three. The variance derivative is seven while the Wasserstein variance is four.",
+        "witness": "Take \\(T(x)=x^2\\) at a standard normal observation and independent noise of total variance \\(v\\), with a Gaussian component of probability \\(v\\) whose variance tends to one.",
+        "argument": "The fourth moment divided by \\(v\\) tends to three. The variance derivative is seven, compared with Wasserstein variance four.",
+        "repair_note": "For the quadratic statistic, require the fourth moment to be \\(o(v)\\)."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "303–304",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "e165b7dafdd33cca4facf82a856f28e0962f8742609e25cba92509a96e68d598",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/wasserstein-variance-and-jacobian/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

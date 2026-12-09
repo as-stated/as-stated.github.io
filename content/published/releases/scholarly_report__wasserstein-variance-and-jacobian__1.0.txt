@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: wasserstein-variance-and-jacobian
+version: 1.0
+sha256: 9e273e332736c08734e50b7cf1b05e6b30758b9d321bcb3c56ad75c36e616f7f

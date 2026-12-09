@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: cube-root-policy-boundary
+version: 1.0
+sha256: 02640cfd116f5ebd1114f355d82fb533ebb81dce206c3404f4afd869eface3d5

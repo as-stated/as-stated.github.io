@@ -1,0 +1,148 @@
+{
+  "public_id": "TA-2026-104",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "A semiparametric instrumented difference-in-differences approach to policy learning",
+  "headline": "Policy boundary rates can fail with flat curvature or localized nuisance bias",
+  "work": {
+    "authors": [
+      "Pan Zhao",
+      "Yifan Cui"
+    ],
+    "title": "A semiparametric instrumented difference-in-differences approach to policy learning",
+    "venue": "Biometrika",
+    "year": 2025,
+    "doi": "10.1093/biomet/asaf043",
+    "volume": "112",
+    "pages": "asaf043"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorems 5 and 6, parts (i) and (iv), flat criterion",
+      "kind": "theorem",
+      "role": "main",
+      "page": "9–10; Supplement H–I",
+      "gist": "A quartic population criterion gives fluctuations that keep every empirical maximizer outside any fixed cube-root neighborhood with limiting probability at least one half, even with root-n parametric nuisance fitting.",
+      "statement": "The fitted policy parameter and disagreement probability have cube-root rates under the printed conditions.",
+      "conditions": [
+        "Assumptions 1–7, Condition 1 and the applicable nuisance conditions, with a compact normalized threshold class."
+      ],
+      "quantifiers": "The fitted policy parameter and disagreement probability have cube-root rates under the printed conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "This witness addresses the policy parameter and disagreement rates. The optimized-value conclusions are separate."
+        ],
+        "status": "open",
+        "summary": "A quartic population criterion gives fluctuations that keep every empirical maximizer outside any fixed cube-root neighborhood with limiting probability at least one half, even with root-n parametric nuisance fitting.",
+        "witness": "Use a uniform score covariate and a conditional treatment effect \\(S^3\\), with the correctly specified difference-in-differences cells in the note.",
+        "argument": "The oracle criterion has a quartic gap. A threshold \\(n^{-1/4}\\) beats every point in any fixed cube-root neighborhood with limiting probability at least \\(1/2\\). Uniform root-\\(n\\) score errors are negligible on these shrinking increments.",
+        "repair_note": "Check a quantitative local separation condition before using a quadratic argmax rate."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "9–10; Supplement H–I",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 6, parts (i) and (iv), localized nuisance error",
+      "kind": "theorem",
+      "role": "main",
+      "page": "9–10; Supplement I",
+      "gist": "Deterministic foldwise nuisance errors of order n to the minus three tenths in L2 shift the population optimum by that order. Empirical maximizers track the displaced boundary.",
+      "statement": "The cross-fitted policy parameter and disagreement probability have cube-root rates with the stated global nuisance rates.",
+      "conditions": [
+        "Assumptions 1–7 and Conditions 1 and 3, with strict local quadratic curvature in this example."
+      ],
+      "quantifiers": "The cross-fitted policy parameter and disagreement probability have cube-root rates with the stated global nuisance rates.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "This witness addresses global L2 control and the boundary rates. It leaves the root-n value scale separate."
+        ],
+        "status": "open",
+        "summary": "Deterministic foldwise nuisance errors of order n to the minus three tenths in L2 shift the population optimum by that order. Empirical maximizers track the displaced boundary.",
+        "witness": "Use conditional treatment effect \\(S\\) and perturb the fitted outcome and cell probabilities on \\(0<S\\le h=n^{-3/10}/4\\).",
+        "argument": "The fitted score bias is \\(-h/(1-h)\\) on the band. The fitted criterion maximizes at \\(h\\) and the empirical maximizers track it despite both nuisance errors being \\(o(n^{-1/4})\\).",
+        "repair_note": "Bound the nuisance contribution locally on policy-disagreement bands."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "9–10; Supplement I",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "bead128c121063b2e0c95d9dcfdbd4a75f840994fb1b0eb26fa7da00152a7f86",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/cube-root-policy-boundary/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

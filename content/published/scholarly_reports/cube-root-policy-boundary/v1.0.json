@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-104",
+  "case_id": "TA-2026-104",
+  "case_version": "1.0",
+  "note_path": "technical-notes/cube-root-policy-boundary/v1.0.pdf",
+  "title": "Two failures of cube-root policy boundary rates",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "bead128c121063b2e0c95d9dcfdbd4a75f840994fb1b0eb26fa7da00152a7f86",
+  "reference_issue": "4"
+}

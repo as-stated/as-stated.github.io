@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: tumour-equilibria-and-fractional-inverse
+version: 1.0
+sha256: 69246e387b33893df5bd19bcaab3f8c8c30d200535d20c6b663f59e5c60b18be
