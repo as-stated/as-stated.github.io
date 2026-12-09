@@ -1,0 +1,106 @@
+{
+  "public_id": "TA-2026-093",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Finite Time Stability and Optimal Control for Stochastic Dynamical Systems",
+  "headline": "Divergence at infinity does not ensure stochastic uniqueness",
+  "work": {
+    "authors": [
+      "Ronit Chitre",
+      "Wassim M. Haddad"
+    ],
+    "title": "Finite Time Stability and Optimal Control for Stochastic Dynamical Systems",
+    "venue": "Axioms",
+    "year": 2025,
+    "doi": "10.3390/axioms14100767",
+    "volume": "14",
+    "pages": "767"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 1, uniqueness under the improper-integral hypothesis",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "4–5",
+      "gist": "With zero diffusion, square-root drift and modulus r^(3/4), the integral diverges only at infinity and every waiting time gives a different strong solution.",
+      "statement": "The displayed improper-integral condition and regularity requirements ensure uniqueness of a solution.",
+      "conditions": [
+        "Continuous drift and diffusion with linear growth, permitted initial moments, a concave increasing modulus and the printed integral over zero to infinity."
+      ],
+      "quantifiers": "The displayed improper-integral condition and regularity requirements ensure uniqueness of a solution.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "This is the preliminary uniqueness result. The standard Osgood condition uses divergence at zero, and the main finite-time results are outside the witness."
+        ],
+        "status": "open",
+        "summary": "With zero diffusion, square-root drift and modulus r^(3/4), the integral diverges only at infinity and every waiting time gives a different strong solution.",
+        "witness": "Let the drift be \\(\\sqrt{|x|}\\), take zero diffusion and initial state zero, and use the modulus \\(g(r)=r^{3/4}\\).",
+        "argument": "The printed integral diverges at infinity. Every nonnegative waiting time \\(a\\) gives the strong solution \\((\\max\\{t-a,0\\})^2/4\\), including distinct solutions for the same initial state.",
+        "repair_note": "Require \\(\\int_0^1 dr/g(r)=\\infty\\), so the divergence occurs at the lower endpoint."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "4–5",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "73700ca1b3ff078a02dba2cf8c619c0d59b1e84613b964c94f98673e71025012",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/stochastic-uniqueness-integral-endpoint/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

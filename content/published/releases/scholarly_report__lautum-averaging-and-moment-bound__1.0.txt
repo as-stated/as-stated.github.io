@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: lautum-averaging-and-moment-bound
+version: 1.0
+sha256: ce725233e406301d9d7c972d06b1a5a3312532b090812eb1944e06c424491a03

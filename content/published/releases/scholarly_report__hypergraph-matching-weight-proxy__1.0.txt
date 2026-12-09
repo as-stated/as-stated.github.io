@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: hypergraph-matching-weight-proxy
+version: 1.0
+sha256: 3fe776a8c26b2852b2680525bd4e407244a62dc9b8e26baa3edef749bcdbae2c

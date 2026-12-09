@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-093",
+  "case_id": "TA-2026-093",
+  "case_version": "1.0",
+  "note_path": "technical-notes/stochastic-uniqueness-integral-endpoint/v1.0.pdf",
+  "title": "The integral endpoint in a stochastic uniqueness condition",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "73700ca1b3ff078a02dba2cf8c619c0d59b1e84613b964c94f98673e71025012",
+  "reference_issue": "10"
+}

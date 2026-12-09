@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: coupled-calibration-quantile-atoms
+version: 1.0
+sha256: bae54e07439267fa9344fe9f0a95a0c5ce4a6b834738389eb6ee394e494c4c51

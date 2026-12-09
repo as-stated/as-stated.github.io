@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: ridge-projection-and-effective-dimension
+version: 1.0
+sha256: b8d5abcf4a2cd777e1e6c637e24f64c9cacb896108e33bcf717853e744ab92dc

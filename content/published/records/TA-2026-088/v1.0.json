@@ -1,0 +1,150 @@
+{
+  "public_id": "TA-2026-088",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Forward-Aware Multi-Source Distributed Vector Quantization for Noisy Channels via Information Bottleneck Principle",
+  "headline": "Two encoder surrogates can fail convexity in the joint encoder tuple",
+  "work": {
+    "authors": [
+      "Shayan Hassanpour",
+      "Alireza Danaee",
+      "Dirk Wübben",
+      "Armin Dekorsy"
+    ],
+    "title": "Forward-Aware Multi-Source Distributed Vector Quantization for Noisy Channels via Information Bottleneck Principle",
+    "venue": "IEEE Open Journal of the Communications Society",
+    "year": 2025,
+    "doi": "10.1109/OJCOMS.2025.3605737",
+    "volume": "6",
+    "pages": "7424–7440"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 2, parallel encoder surrogate",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "7429–7430",
+      "gist": "Two strictly positive configurations with a common old posterior give a positive midpoint gap of (9/128) log(5/3).",
+      "statement": "The parallel surrogate is convex in the tuple of encoders at fixed variational decoder distributions.",
+      "conditions": [
+        "Local stochastic encoders, prescribed access and forward channels, and a normalized fixed variational decoder."
+      ],
+      "quantifiers": "The parallel surrogate is convex in the tuple of encoders at fixed variational decoder distributions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The witness leaves individual-block convexity and the convergence of actual algorithm orbits separate."
+        ],
+        "status": "open",
+        "summary": "Two strictly positive configurations with a common old posterior give a positive midpoint gap of (9/128) log(5/3).",
+        "witness": "Use one fair bit, two independent access and forward channels of crossover \\(1/8\\), and fixed posterior decoders from local channels of crossover \\(1/18\\). At the endpoints choose complementary output biases \\(1/4\\) and \\(3/4\\).",
+        "argument": "The reference decoders stay fixed. Agreement of forwarded bits rises from \\(55/128\\) to \\(1/2\\) at the midpoint, giving a positive surrogate gap of \\((9/128)\\log(5/3)\\).",
+        "repair_note": "Use convexity of each single encoder block only and supply a distinct argument for a joint update."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "7429–7430",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Lemma 6, successive encoder surrogate",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "7430–7431",
+      "gist": "At multiplier 1/100 the same midpoint gap stays positive after the extra successive entropy term.",
+      "statement": "The successive surrogate is convex in the tuple of encoders at fixed variational conditional distributions.",
+      "conditions": [
+        "Two local stochastic encoders, specified memoryless channels, a positive multiplier and normalized fixed variational conditional distributions."
+      ],
+      "quantifiers": "The successive surrogate is convex in the tuple of encoders at fixed variational conditional distributions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "No failure of an actual synchronous iteration is established."
+        ],
+        "status": "open",
+        "summary": "At multiplier 1/100 the same midpoint gap stays positive after the extra successive entropy term.",
+        "witness": "Use the same channels and old encoder for both variational decoder terms, with successive multiplier \\(1/100\\).",
+        "argument": "The entropy and conditional-decoder terms reduce the parallel gap by \\((1/100)[(35/32)\\log 2-h(1/4)]\\), where \\(h\\) is binary entropy in nats. The remaining gap is positive.",
+        "repair_note": "A block-by-block argument must establish descent for the actual update rule."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "7430–7431",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "6eba31b52f7ac8c0cd3fcad704cccbffe9095a2274c8dd0c124faea4a8dbb4c6",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/distributed-bottleneck-encoder-convexity/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

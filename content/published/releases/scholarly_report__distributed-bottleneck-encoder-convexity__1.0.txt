@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: distributed-bottleneck-encoder-convexity
+version: 1.0
+sha256: fbcfd2c285255ee1e4d8d9e0573ba8e3d26aea3d2c69cad48207d63d30a80760

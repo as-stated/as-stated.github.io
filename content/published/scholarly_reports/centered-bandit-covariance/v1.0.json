@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-095",
+  "case_id": "TA-2026-095",
+  "case_version": "1.0",
+  "note_path": "technical-notes/centered-bandit-covariance/v1.0.pdf",
+  "title": "A small-sample covariance bound in semiparametric bandits",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "9b44ecdaaf4bd16d39341494c881808830019804e3ac9fcc024c3631fba82f8f"
+}

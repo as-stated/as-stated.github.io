@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: stochastic-uniqueness-integral-endpoint
+version: 1.0
+sha256: 6660f4e23a3349a544277726c16e7bbae02dde878e2dcd74f4b04db3d87fb311

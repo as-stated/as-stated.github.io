@@ -1,0 +1,149 @@
+{
+  "public_id": "TA-2026-089",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Bounds on the Excess Minimum Risk via Generalized Information Divergence Measures",
+  "headline": "Two information-theoretic proof steps fail on finite positive laws",
+  "work": {
+    "authors": [
+      "Ananya Omanwar",
+      "Fady Alajaji",
+      "Tamás Linder"
+    ],
+    "title": "Bounds on the Excess Minimum Risk via Generalized Information Divergence Measures",
+    "venue": "Entropy",
+    "year": 2025,
+    "doi": "10.3390/e27070727",
+    "volume": "27",
+    "pages": "727"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Appendix B, equation (A23) in the proof of Lemma 6",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "12–13, 22",
+      "gist": "A full-support independent Bernoulli-and-sign model violates the estimate at tilt 10.",
+      "statement": "The log moment of the centered tilted-product statistic is bounded by a quadratic with coefficient equal to the log moment of the conditional variance proxies.",
+      "conditions": [
+        "Conditional sub-Gaussian proxies, centered sub-Gaussian bounds under the joint and product laws, and finite exponential proxy moment."
+      ],
+      "quantifiers": "The log moment of the centered tilted-product statistic is bounded by a quadratic with coefficient equal to the log moment of the conditional variance proxies.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The example does not refute Lemma 6. Conditional entropy transport gives the bound under the specified finite-information and finite-mean-proxy regime."
+        ],
+        "status": "open",
+        "summary": "A full-support independent Bernoulli-and-sign model violates the estimate at tilt 10.",
+        "witness": "Let \\(U\\) be Bernoulli with success probability \\(1/100\\) and \\(V\\) an independent fair sign. Use \\(h(U,V)=UV\\) and proxies \\(1/100,1\\) conditional on \\(U\\).",
+        "argument": "At tilt ten the left side of (A23) exceeds \\(4\\), whereas the proposed upper bound is below \\(3/2\\). Convexity of the log moment-generating function reverses the extrapolation for the exponent used.",
+        "repair_note": "Apply conditional entropy transport under the tilted law whose marginal is the optimizing marginal."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "12–13, 22",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Remark 4, equality in equation (34)",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "10–11",
+      "gist": "With two binary symmetric channels of crossover one quarter, the conditional divergence minus the Lautum difference is log(25/27)/16.",
+      "statement": "The conditional reverse KL averaged over the observed conditioning variable equals the difference of the two ordinary Lautum informations.",
+      "conditions": [
+        "A finite full-support Markov chain from Y through X to Z and bounded loss if needed for taking the endpoint of the risk bound."
+      ],
+      "quantifiers": "The conditional reverse KL averaged over the observed conditioning variable equals the difference of the two ordinary Lautum informations.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The conditional reverse KL remains the endpoint expression. The generic failure of Lautum chain identities has prior documentation."
+        ],
+        "status": "open",
+        "summary": "With two binary symmetric channels of crossover one quarter, the conditional divergence minus the Lautum difference is log(25/27)/16.",
+        "witness": "Use a fair bit followed by two independent binary symmetric channels of crossover \\(1/4\\).",
+        "argument": "The conditional reverse KL averages under the joint law, while subtraction of ordinary Lautum informations averages under the product of marginals. Their difference is \\(\\log(25/27)/16\\).",
+        "repair_note": "Retain the conditional reverse divergence in the endpoint expression."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "10–11",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "90e70435d446eb39e429108cbf30ebfac3347b2e38162a530481790f8b8d1f6c",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/lautum-averaging-and-moment-bound/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

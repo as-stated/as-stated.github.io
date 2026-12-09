@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-092",
+  "case_id": "TA-2026-092",
+  "case_version": "1.0",
+  "note_path": "technical-notes/zero-lipschitz-barrier-margin/v1.0.pdf",
+  "title": "A zero Lipschitz margin can fail to ensure invariance",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "0abcaf91acf5dd4300b4fc7023bce5b9102e16e49a06988299f4fef0b4155d41"
+}

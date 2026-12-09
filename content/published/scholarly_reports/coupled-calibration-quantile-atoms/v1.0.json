@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-090",
+  "case_id": "TA-2026-090",
+  "case_version": "1.0",
+  "note_path": "technical-notes/coupled-calibration-quantile-atoms/v1.0.pdf",
+  "title": "Quantile atoms in a coupled calibration bound",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "bb3d17d7e975707a7a308f570b7ca9c4d2487e1fe7f960273f39c2ebac775ce5",
+  "reference_issue": "3"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-091",
+  "case_id": "TA-2026-091",
+  "case_version": "1.0",
+  "note_path": "technical-notes/hypergraph-matching-weight-proxy/v1.0.pdf",
+  "title": "Edge-size weights can prefer smaller hypergraph matchings",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "30e7e50dfe54d4bd957f57e5dbfbd417d3a0dca1128950c746761f8c2dd8cd91"
+}

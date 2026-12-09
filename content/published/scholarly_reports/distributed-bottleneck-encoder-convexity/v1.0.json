@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-088",
+  "case_id": "TA-2026-088",
+  "case_version": "1.0",
+  "note_path": "technical-notes/distributed-bottleneck-encoder-convexity/v1.0.pdf",
+  "title": "Joint encoder convexity in a distributed information bottleneck",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "6eba31b52f7ac8c0cd3fcad704cccbffe9095a2274c8dd0c124faea4a8dbb4c6"
+}

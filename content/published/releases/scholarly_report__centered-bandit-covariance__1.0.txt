@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: centered-bandit-covariance
+version: 1.0
+sha256: 120c4b5db765dcb94fb5a3c063bc4d44023dbef8c32ddf6a728cd3ce44d39182

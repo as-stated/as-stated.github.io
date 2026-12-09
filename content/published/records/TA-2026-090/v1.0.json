@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-090",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Sharp anti-concentration inequalities for extremum statistics via copulas",
+  "headline": "A reference quantile atom can defeat the calibration bound",
+  "work": {
+    "authors": [
+      "Matias D. Cattaneo",
+      "Ricardo P. Masini",
+      "William G. Underwood"
+    ],
+    "title": "Sharp anti-concentration inequalities for extremum statistics via copulas",
+    "venue": "Bernoulli",
+    "year": 2026,
+    "doi": "10.3150/25-BEJ1943",
+    "volume": "32",
+    "pages": "2022–2045"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 4, strict upper-tail calibration bound",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "2032–2033",
+      "gist": "For a two-point law the nominal level gives error 3/4 while the entire printed bound is 1/2. A separate witness also has a strictly decreasing coupling bound.",
+      "statement": "Absolute calibration error is bounded by the coupling error plus the larger adjacent reference interval probability.",
+      "conditions": [
+        "The printed quantile for a reference statistic and the stated uniform coupling probability bound."
+      ],
+      "quantifiers": "Absolute calibration error is bounded by the coupling error plus the larger adjacent reference interval probability.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The main anti-concentration inequalities survive. When the reference CDF attains the nominal level at the chosen quantile, the printed calibration formula follows."
+        ],
+        "status": "open",
+        "summary": "For a two-point law the nominal level gives error 3/4 while the entire printed bound is 1/2. A separate witness also has a strictly decreasing coupling bound.",
+        "witness": "Take a fair \\(T\\in\\{0,1\\}\\), set \\(X=T-1\\), use error tolerance one and nominal level \\(3/4\\).",
+        "argument": "The reference quantile is zero, the coupling tail is zero, and each adjacent probability is \\(1/2\\). The actual calibration error is \\(3/4\\).",
+        "repair_note": "Include the difference between the CDF at the reference quantile and its target level."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "2032–2033",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "bb3d17d7e975707a7a308f570b7ca9c4d2487e1fe7f960273f39c2ebac775ce5",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/coupled-calibration-quantile-atoms/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

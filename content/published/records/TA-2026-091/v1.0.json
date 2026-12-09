@@ -1,0 +1,109 @@
+{
+  "public_id": "TA-2026-091",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Semi-Streaming Algorithms for Hypergraph Matching",
+  "headline": "Edge-size weights can prefer a smaller matching",
+  "work": {
+    "authors": [
+      "Henrik Reinstädtler",
+      "S M Ferdous",
+      "Alex Pothen",
+      "Bora Uçar",
+      "Christian Schulz"
+    ],
+    "title": "Semi-Streaming Algorithms for Hypergraph Matching",
+    "venue": "33rd Annual European Symposium on Algorithms (ESA 2025), LIPIcs",
+    "year": 2025,
+    "doi": "10.4230/LIPIcs.ESA.2025.79",
+    "volume": "351",
+    "pages": "79:1–79:19"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 5.1, edge-size weight transformation",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "79:11, 79:14–79:16",
+      "gist": "The unique weight-optimal matching has one edge, whereas two edges can be matched. The archived positive offset yields the same mismatch on another instance.",
+      "statement": "A shift by maximum edge size followed by subtraction of edge size maximizes matching cardinality.",
+      "conditions": [
+        "Hypergraph matching with edges of different sizes and the stated shifted weights."
+      ],
+      "quantifiers": "A shift by maximum edge size followed by subtraction of edge size maximizes matching cardinality.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The computation does not establish which preprocessing ran for particular data or refute the weighted approximation theorems."
+        ],
+        "status": "open",
+        "summary": "The unique weight-optimal matching has one edge, whereas two edges can be matched. The archived positive offset yields the same mismatch on another instance.",
+        "witness": "Use two disjoint triples and one pair meeting both. For the positive-offset version use two disjoint four-edges and one pair meeting both.",
+        "argument": "The maximum-weight matchings have one edge. The two feasible larger edges give cardinality two. With the helper's positive weights the single pair has weight three and the two larger edges have total weight two.",
+        "repair_note": "For an exact weighted optimization reduction choose a constant offset \\(K>|V|\\)."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "79:11, 79:14–79:16",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "30e7e50dfe54d4bd957f57e5dbfbd417d3a0dca1128950c746761f8c2dd8cd91",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/hypergraph-matching-weight-proxy/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

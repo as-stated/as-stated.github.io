@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-092",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Counterexample-Guided Synthesis of Robust Discrete-Time Control Barrier Functions",
+  "headline": "A zero barrier margin can allow a state to leave the set",
+  "work": {
+    "authors": [
+      "Erfan Shakhesi",
+      "Alexander Katriniok",
+      "W. P. M. H. Heemels"
+    ],
+    "title": "Counterexample-Guided Synthesis of Robust Discrete-Time Control Barrier Functions",
+    "venue": "IEEE Control Systems Letters",
+    "year": 2025,
+    "doi": "10.1109/LCSYS.2025.3578971",
+    "volume": "9",
+    "pages": "1574–1579"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 1, robust invariance at zero Lipschitz constant",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "1575",
+      "gist": "A globally Lipschitz plateau satisfies the nominal inequality with local constant zero, but an allowed perturbation gives a barrier value of minus one half outside the superlevel set.",
+      "statement": "The nominal inequality with the stated nonnegative on-set Lipschitz constant implies robust controlled invariance.",
+      "conditions": [
+        "An admissible bounded disturbance, admissible input, the zero superlevel set and the nominal tightened inequality."
+      ],
+      "quantifiers": "The nominal inequality with the stated nonnegative on-set Lipschitz constant implies robust controlled invariance.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "With continuity along the disturbance segment a positive margin supplies a boundary-point proof. No software certification claim is made."
+        ],
+        "status": "open",
+        "summary": "A globally Lipschitz plateau satisfies the nominal inequality with local constant zero, but an allowed perturbation gives a barrier value of minus one half outside the superlevel set.",
+        "witness": "Use \\(x_{t+1}=w_t\\), \\(|w_t|\\le2\\), and \\(h(x)=-a(x)^4/(1+a(x)^4)\\) with \\(a(x)=\\max\\{|x|-1,0\\}\\).",
+        "argument": "The globally Lipschitz barrier is constant on \\([-1,1]\\), so the nominal inequality holds with local constant zero. The successor at disturbance two lies outside the set and gives \\(h(2)=-1/2\\).",
+        "repair_note": "Use a positive Lipschitz margin and continuity along each disturbance segment to exclude a first boundary crossing."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1575",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "0abcaf91acf5dd4300b4fc7023bce5b9102e16e49a06988299f4fef0b4155d41",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/zero-lipschitz-barrier-margin/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

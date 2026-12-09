@@ -1,0 +1,154 @@
+{
+  "public_id": "TA-2026-094",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Finite-Sample Regret Analysis of Nash Q-Learning with Random-Feature Approximation",
+  "headline": "Projection residuals and effective dimension can defeat ridge bounds",
+  "work": {
+    "authors": [
+      "Yongshan Chen",
+      "Yuchen Hou",
+      "Zhuowen Zou",
+      "Calvin Yeung",
+      "Mohsen Imani",
+      "Tian Lan",
+      "Mahdi Imani"
+    ],
+    "title": "Finite-Sample Regret Analysis of Nash Q-Learning with Random-Feature Approximation",
+    "venue": "Proceedings of the 42nd Conference on Uncertainty in Artificial Intelligence, PMLR",
+    "year": 2026,
+    "doi": null,
+    "volume": "337",
+    "pages": "1154–1180",
+    "source_url": "https://proceedings.mlr.press/v337/chen26b.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 5.2 and Corollary D.2 (ridge confidence radius)",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "1158, 1170–1171",
+      "gist": "In a two-state game the signed prediction error exceeds the radius with probability greater than 1/3456, above the nominal 1/10000. Lemma D.5 drops the realized projection residual.",
+      "statement": "The printed pointwise radius bounds the prediction error relative to the population projection of the true action value.",
+      "conditions": [
+        "Normalized random Fourier features, positive ridge, and a sub-Gaussian noise proxy. The witness also satisfies the Section 5 pathwise approximation requirement."
+      ],
+      "quantifiers": "The printed pointwise radius bounds the prediction error relative to the population projection of the true action value.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The confidence counterexample uses misspecification. The final regret rate is outside the witness."
+        ],
+        "status": "open",
+        "summary": "In a two-state game the signed prediction error exceeds the radius with probability greater than 1/3456, above the nominal 1/10000. Lemma D.5 drops the realized projection residual.",
+        "witness": "Take a horizon-two game with a uniformly random terminal state, deterministic terminal label one, one Fourier feature and ridge one.",
+        "argument": "On the stated phase, frequency and first-state event the signed prediction error is at least \\(1/3+u|w^\\dagger|\\). The radius is below \\(1/20+u|w^\\dagger|\\). The event has probability greater than \\(1/3456\\).",
+        "repair_note": "Keep the empirical projection residual in the normal equation and bound its regularized norm in the radius."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1158, 1170–1171",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Corollary E.1 (covariance normalization and summed widths)",
+      "kind": "corollary",
+      "role": "secondary",
+      "page": "1179",
+      "gist": "One state and one feature give log 2 above log 17 divided by 17. The scalar family also violates the summed-width bound for any universal constant.",
+      "statement": "The effective dimension at the printed ridge controls the regularized design log determinant and the sum of prediction widths.",
+      "conditions": [
+        "Normalized sample covariance, unit-bounded features, and positive ridge."
+      ],
+      "quantifiers": "The effective dimension at the printed ridge controls the regularized design log determinant and the sum of prediction widths.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The determinant uses the normalized ridge divided by the sample size. The final regret rate is outside the witness."
+        ],
+        "status": "open",
+        "summary": "One state and one feature give log 2 above log 17 divided by 17. The scalar family also violates the summed-width bound for any universal constant.",
+        "witness": "At one state repeat a scalar feature of value \\(1/4\\) sixteen times with ridge one. For the widths, use feature square \\(1/n\\) and \\(n\\) visits.",
+        "argument": "The determinant inequality would give \\(\\log 2\\le\\log(17)/17\\). The sum of widths grows at least as \\(\\sqrt{n/2}\\), while the stated upper bound grows at most as \\(\\sqrt{\\log(1+n)}\\).",
+        "repair_note": "For the normalized empirical covariance use effective dimension at \\(\\lambda/n\\), with the corresponding one-plus-log bound."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1179",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "d2a4a928685ed2fae698451e2493f547554feb8907dc9a13b44a0aa1d43735f0",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/ridge-projection-and-effective-dimension/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

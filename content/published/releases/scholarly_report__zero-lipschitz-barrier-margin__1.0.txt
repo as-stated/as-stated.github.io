@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: zero-lipschitz-barrier-margin
+version: 1.0
+sha256: cf10978e225a01efadcda6d66442de36845d2346beb6d1afc1356121704e6016
