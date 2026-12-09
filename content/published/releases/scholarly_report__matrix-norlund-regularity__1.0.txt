@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: matrix-norlund-regularity
+version: 1.0
+sha256: cb0af904cee135b5ee1b6814bb6ceaa2a59db59d3831aee952852c1bf7a4e678

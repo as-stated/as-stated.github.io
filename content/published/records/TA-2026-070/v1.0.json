@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-070",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Proximal Policy Optimization Suffices for On-Policy Reinforcement Learning",
+  "headline": "The trajectory-TV bound can certify a policy that worsens return",
+  "work": {
+    "authors": [
+      "Rayane Bouftini",
+      "Mohammed Benzaouia"
+    ],
+    "title": "Proximal Policy Optimization Suffices for On-Policy Reinforcement Learning",
+    "venue": "Proceedings of the Forty-second Conference on Uncertainty in Artificial Intelligence, PMLR",
+    "year": 2026,
+    "doi": null,
+    "volume": "337",
+    "pages": "640–657",
+    "source_url": "https://proceedings.mlr.press/v337/bouftini26a.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2, equation (9)",
+      "kind": "theorem",
+      "role": "main",
+      "page": "643, 652",
+      "gist": "An exact two-step MDP gives a claimed lower bound of 17/512 and a new policy return of 13/512, below the old return of 16/512.",
+      "statement": "The stated quadratic trajectory-TV lower bound on the new policy return holds for the printed surrogate.",
+      "conditions": [
+        "Finite horizon, a common initial law, the old-policy advantage and trajectory-law total variation."
+      ],
+      "quantifiers": "The stated quadratic trajectory-TV lower bound on the new policy return holds for the printed surrogate.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The counterexample addresses the trajectory-TV bound. The standalone reverse-KL comparison and later long-horizon result are distinct."
+        ],
+        "status": "open",
+        "summary": "An exact two-step MDP gives a claimed lower bound of 17/512 and a new policy return of 13/512, below the old return of 16/512.",
+        "witness": "Use a two-step process with probability \\(1/8\\) of starting on the branch where actions matter. There, change the probability of reaching the rewarding state from \\(1/2\\) to \\(1/4\\), and of taking the good action at that state from \\(1/2\\) to \\(13/16\\).",
+        "argument": "The trajectory distance is \\(1/32\\), the advantage scale is \\(1/2\\), and the surrogate is \\(18/512\\). Equation (9) yields \\(17/512\\) as a lower bound for an actual return of \\(13/512\\). The old return is \\(16/512\\).",
+        "repair_note": "Use a separate uniform conditional-policy TV factor for the statewise advantage."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "643, 652",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "a2503c849d00e35978b114fb64d8dd621552085d7d057080f6c4dbbce2213ca2",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/trajectory-tv-policy-improvement/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

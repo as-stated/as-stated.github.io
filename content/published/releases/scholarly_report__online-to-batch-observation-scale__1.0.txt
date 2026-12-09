@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: online-to-batch-observation-scale
+version: 1.0
+sha256: 006bd0aec1314e71e0d0667f9d29ab20d7eb9ddb8ba37aa14ad27511e1fa298b

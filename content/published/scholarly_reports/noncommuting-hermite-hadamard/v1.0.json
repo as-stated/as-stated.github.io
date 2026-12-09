@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-069",
+  "case_id": "TA-2026-069",
+  "case_version": "1.0",
+  "note_path": "technical-notes/noncommuting-hermite-hadamard/v1.0.pdf",
+  "title": "A noncommuting counterexample to an operator Hermite–Hadamard refinement",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "76519fa2818da32c280d6e1c609b2a60d68bc979d1877e8ad1274bd356aa1ee2"
+}

@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-066",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Summing divergent matrix series",
+  "headline": "Positive matrix weights can fail to give a regular Nörlund mean",
+  "work": {
+    "authors": [
+      "Rongbiao Wang",
+      "JungHo Lee",
+      "Lek-Heng Lim"
+    ],
+    "title": "Summing divergent matrix series",
+    "venue": "Numerische Mathematik",
+    "year": 2025,
+    "doi": "10.1007/s00211-025-01493-4",
+    "volume": "157",
+    "pages": "1793–1846"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Corollary 3.3",
+      "kind": "corollary",
+      "role": "secondary",
+      "page": "1800–1802",
+      "gist": "Exact paired positive definite weights meet (3.3), yet the odd matrix Nörlund means stay at least one unit away from the ordinary zero sum.",
+      "statement": "Positive definite matrix weights satisfying (3.3) give a regular left-normalized Nörlund mean.",
+      "conditions": [
+        "Positive definiteness, the spectral norm condition (3.3), and ordinarily convergent matrix partial sums."
+      ],
+      "quantifiers": "Positive definite matrix weights satisfying (3.3) give a regular left-normalized Nörlund mean.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Theorem 3.1 and scalar-weight Cesàro regularity are unaffected."
+        ],
+        "status": "open",
+        "summary": "Exact paired positive definite weights meet (3.3), yet the odd matrix Nörlund means stay at least one unit away from the ordinary zero sum.",
+        "witness": "For \\(q_j=\\lfloor(j+1)^{1/4}\\rfloor\\), pair \\(P_{2j}\\) and \\(P_{2j+1}\\) with diagonals \\(q_j^2+1,1\\) and off-diagonals \\(q_j,-q_j\\), respectively. Use partial sums \\(S_{2j}=E_{11}/q_j\\), \\(S_{2j+1}=-E_{11}/q_j\\).",
+        "argument": "The weights have determinant one, the partial sums tend to zero and condition (3.3) holds. The odd mean is \\(-E_{21}\\) times the average of \\(q_{m-j}/q_j\\) for \\(0\\le j\\le m\\). Reciprocal pairing makes that average at least one.",
+        "repair_note": "Require a uniform bound on the sum of the norms of the normalized weights."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1800–1802",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "fd0178a2c74f873fab0f61380c6a8a932cff81d060aef4961972c366ad2a950f",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/matrix-norlund-regularity/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

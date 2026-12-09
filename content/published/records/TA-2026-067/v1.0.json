@@ -1,0 +1,106 @@
+{
+  "public_id": "TA-2026-067",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Fixed point results for four-point Kannan mappings with applications to fractional BVPs and Diophantine equations",
+  "headline": "Approximate fixed points need not yield a fixed point",
+  "work": {
+    "authors": [
+      "Ravindra K. Bisht",
+      "Stojan Radenović"
+    ],
+    "title": "Fixed point results for four-point Kannan mappings with applications to fractional BVPs and Diophantine equations",
+    "venue": "Nonlinear Analysis: Modelling and Control",
+    "year": 2026,
+    "doi": "10.15388/namc.2026.31.47654",
+    "volume": "31",
+    "pages": "981–1002"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3 (existence conclusion)",
+      "kind": "theorem",
+      "role": "main",
+      "page": "992–995",
+      "gist": "A map on the unit interval satisfies the statement using Definition 5(ii) as printed, has approximate fixed points and has no fixed point.",
+      "statement": "An asymptotically k-continuous four-point G-Kannan map on a complete metric space with at least four points has a fixed point if it has an approximate fixed-point sequence.",
+      "conditions": [
+        "Definitions 5(ii) and 6, completeness, cardinality at least four and an approximate fixed-point sequence."
+      ],
+      "quantifiers": "An asymptotically k-continuous four-point G-Kannan map on a complete metric space with at least four points has a fixed point if it has an approximate fixed-point sequence.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The upper bound of three survives. The witness is discontinuous at zero, so any version with a separate ordinary-continuity assumption excludes it."
+        ],
+        "status": "open",
+        "summary": "A map on the unit interval satisfies the statement using Definition 5(ii) as printed, has approximate fixed points and has no fixed point.",
+        "witness": "On \\([0,1]\\), set \\(T(0)=1\\) and \\(T(x)=0\\) for \\(x>0\\). Use \\(G(t_1,t_2,t_3,t_4)=3\\sum_i t_i\\) and the approximate fixed points \\(1/n\\).",
+        "argument": "The four-point inequality follows from \\(|Tx|\\le |x-Tx|\\). Consecutive positive iterates alternate, so the premise of the conditional limit property in Definition 5(ii) never occurs. All theorem hypotheses hold under that definition, but no point is fixed.",
+        "repair_note": "Require that limits of convergent approximate fixed-point sequences be fixed points and apply the four-point inequality to the given sequence."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "992–995",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "a153f0abe8767591e9679f3104c42d55aeaf3f24cc341fa94276eea664a1f9f9",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/kannan-approximate-fixed-points/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-067",
+  "case_id": "TA-2026-067",
+  "case_version": "1.0",
+  "note_path": "technical-notes/kannan-approximate-fixed-points/v1.0.pdf",
+  "title": "Approximate fixed points without a fixed point in a four-point Kannan theorem",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "a153f0abe8767591e9679f3104c42d55aeaf3f24cc341fa94276eea664a1f9f9",
+  "reference_issue": "5"
+}

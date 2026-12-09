@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: trajectory-tv-policy-improvement
+version: 1.0
+sha256: a68b7872102567fc8503ed39dbf415f586e10e3ac40df7d11ed137f6ecee5739

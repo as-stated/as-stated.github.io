@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: noncommuting-hermite-hadamard
+version: 1.0
+sha256: 00cb0b516e8faa581fc4ae9783b4fbe54631968b3c48315cf771a882199c923a

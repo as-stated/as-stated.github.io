@@ -50,6 +50,7 @@ TRACKS = {
     "statistics": "Statistics",
     "econometrics": "Econometrics",
     "operations_research": "Operations research",
+    "mathematical_analysis": "Mathematical analysis",
     "theoretical_computer_science": "Theoretical computer science",
 }
 KINDS = {"defect", "negative"}
@@ -1848,6 +1849,8 @@ def check_statistics(content):
         for name, public, released in checks:
             _require(public >= released, f"{tag}: {name} = {public} is below the {released} shown by released records")
         for metric, cells in snap.get("examined_by_track", {}).items():
+            if "mathematical_analysis" not in cells and not rs["papers_by_track"]["mathematical_analysis"]:
+                cells = {**cells, "mathematical_analysis": 0}
             _require(set(cells) == set(TRACKS), f"{tag}: {metric} breakdown must list every track")
             for k, v in cells.items():
                 _require(v is None or v == 0 or v >= 5,
@@ -1911,6 +1914,7 @@ def nav_items(site):
 TRACK_SHORT = {"game_theory": "Game theory", "mechanism_design": "Mechanism design",
                "matching_social_choice": "Matching and social choice", "statistics": "Statistics",
                "econometrics": "Econometrics", "operations_research": "Operations research",
+               "mathematical_analysis": "Mathematical analysis",
                "theoretical_computer_science": "Theoretical computer science"}
 CLAIM_KINDS = {"theorem": "Theorem", "proposition": "Proposition", "lemma": "Lemma", "corollary": "Corollary",
                "remark": "Remark", "algorithm": "Algorithm", "definition": "Definition",
@@ -2484,7 +2488,10 @@ def render_claim(site, page, rec, c, i, n):
     res = c["result"]
     where = f"{rec['public_id']} {c['id']}"
     fam = family(c)[0]
-    meta = [f"Claim {i} of {n}" if n > 1 else "Claim", CLAIM_KINDS[c["kind"]].lower(), ROLES[c["role"]], f"p. {c['page']}"]
+    locator = c["page"]
+    if locator[:1].isdigit():
+        locator = "p. " + locator
+    meta = [f"Claim {i} of {n}" if n > 1 else "Claim", CLAIM_KINDS[c["kind"]].lower(), ROLES[c["role"]], locator]
     stmt_meta = ""
     if c.get("conditions"):
         stmt_meta += f"<dt>Assumptions</dt><dd>{'; '.join(rich(rec, x, where + ' condition') for x in c['conditions'])}</dd>"
@@ -2492,7 +2499,10 @@ def render_claim(site, page, rec, c, i, n):
         stmt_meta += f"<dt>Scope of the claim</dt><dd>{rich(rec, c['quantifiers'], where + ' quantifiers')}</dd>"
     v = c["vor_check"]
     plural = "pp." if re.search(r"[\u2013,;]", v["pages"]) else "p."
-    source = (f'<strong>{E(VOR_LEVELS[v["level"]].split(":")[0])}</strong> source check, {plural} {E(v["pages"])}. '
+    pages = v["pages"]
+    if pages[:1].isdigit():
+        pages = f"{plural} {pages}"
+    source = (f'<strong>{E(VOR_LEVELS[v["level"]].split(":")[0])}</strong> source check, {E(pages)}. '
               f'{rich(rec, v["detail"], where + " source check")}')
     parts = [blk("Source check", f"<p>{source}</p>")]
     _, _, q = family(c)

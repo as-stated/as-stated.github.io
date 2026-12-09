@@ -1067,7 +1067,7 @@ function load(src, w, h) { return new Promise(res => { const f = document.create
       const track = d.getElementById("f-track");
       if ([...track.options].some(o => o.value === "operations_research")) {
         sel.value = ""; sel.dispatchEvent(new Event("change"));
-        for (const value of ["operations_research", "theoretical_computer_science"]) {
+        for (const value of ["operations_research", "theoretical_computer_science", "mathematical_analysis"]) {
           track.value = value; track.dispatchEvent(new Event("change"));
           const n = [...d.querySelectorAll("#case-index tr.ix-row")].filter(r => !r.hidden && !r.parentElement.hidden).length;
           out.push({trackFilter: value, shown: n, count: d.getElementById("f-count").textContent});
@@ -1441,15 +1441,17 @@ class ProductionLayoutTests(LayoutTests):
         self.assertTrue(f["formVisible"])
         self.assertFalse(f["moreOpen"], "secondary filters should start collapsed on a phone")
         self.assertEqual(f["filter"], "construction")
-        self.assertEqual(f["shown"], 12)
+        self.assertEqual(f["shown"], 13)
 
     def test_new_track_filters_return_their_claim_counts(self):
         self.assertIsNotNone(self.results, self.raw)
         by_track = {x["trackFilter"]: x for x in self.results if "trackFilter" in x}
-        self.assertEqual(by_track["operations_research"]["shown"], 20)
-        self.assertEqual(by_track["operations_research"]["count"], "20 of 87 claims, in 16 papers")
-        self.assertEqual(by_track["theoretical_computer_science"]["shown"], 21)
-        self.assertEqual(by_track["theoretical_computer_science"]["count"], "21 of 87 claims, in 14 papers")
+        self.assertEqual(by_track["operations_research"]["shown"], 22)
+        self.assertEqual(by_track["operations_research"]["count"], "22 of 97 claims, in 18 papers")
+        self.assertEqual(by_track["theoretical_computer_science"]["shown"], 22)
+        self.assertEqual(by_track["theoretical_computer_science"]["count"], "22 of 97 claims, in 15 papers")
+        self.assertEqual(by_track["mathematical_analysis"]["shown"], 4)
+        self.assertEqual(by_track["mathematical_analysis"]["count"], "4 of 97 claims, in 3 papers")
 
     def test_scholarly_abstract_and_full_text_precede_citation_panel_on_phone(self):
         self.assertIsNotNone(self.results, self.raw)
@@ -1488,7 +1490,7 @@ class ProductionTests(unittest.TestCase):
 
     def test_builds_from_the_published_channel_only(self):
         self.assertEqual(self.content.channel, "published")
-        self.assertEqual(set(self.content.records), {f"TA-2026-{i:03}" for i in range(1, 66)})
+        self.assertEqual(set(self.content.records), {f"TA-2026-{i:03}" for i in range(1, 73)})
         for rid in self.content.records:
             self.assertTrue((self.out / f"data/records/{rid}/v1.0.json").exists())
 

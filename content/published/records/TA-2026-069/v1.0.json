@@ -1,0 +1,148 @@
+{
+  "public_id": "TA-2026-069",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "A new refinement of the Hermite-Hadamard type inequalities for operator (p-q)-convex functions",
+  "headline": "The operator Hermite–Hadamard refinement fails without commutativity",
+  "work": {
+    "authors": [
+      "Gholamreza Zabandan",
+      "Farideh Tahmasbnia"
+    ],
+    "title": "A new refinement of the Hermite-Hadamard type inequalities for operator (p-q)-convex functions",
+    "venue": "Journal of Inequalities and Applications",
+    "year": 2025,
+    "doi": "10.1186/s13660-025-03327-1",
+    "volume": "2025",
+    "pages": "72"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Remark 3.5, extension of Theorem 3.4(1)",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "11–14, 18",
+      "gist": "An exact quadratic-form comparison of two square roots reverses the necessary integral order for strictly positive noncommuting matrices.",
+      "statement": "The operator Hermite–Hadamard refinement in Theorem 3.4(1) remains valid without commutativity.",
+      "conditions": [
+        "Positive operators with spectra in I and a continuous operator (p-q)-convex function on I."
+      ],
+      "quantifiers": "The operator Hermite–Hadamard refinement in Theorem 3.4(1) remains valid without commutativity.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The commuting theorem survives. Other parts of the theorem retain their original commutativity requirement."
+        ],
+        "status": "open",
+        "summary": "An exact quadratic-form comparison of two square roots reverses the necessary integral order for strictly positive noncommuting matrices.",
+        "witness": "Take \\(p=1\\), \\(q=2\\), \\(f(x)=x^2\\) on \\([1,10]\\), \\(A=\\operatorname{diag}(1,2)\\), and \\(B\\) with diagonal entries \\(5,6\\) and both off-diagonal entries \\(4\\).",
+        "argument": "Let \\(C_t=(1-t)A+tB\\). Exact integration and the positive square-root formula for two-by-two matrices give a strictly larger quadratic form for \\((\\int_0^1 C_t^4\\,dt)^{1/2}\\) than for \\(((A^4+B^4)/2)^{1/2}\\) at \\((1,-1)\\).",
+        "repair_note": "Keep commutativity, or for the scoped positive-exponent case require operator convexity of the powered function."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "11–14, 18",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Remark 3.5, extension of Lemma 3.3(1)",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "11–12, 18",
+      "gist": "The same strictly positive matrices give a different unit vector with a negative exact midpoint gap of -124/113.",
+      "statement": "The scalar path convexity in Lemma 3.3(1) remains valid without commutativity.",
+      "conditions": [
+        "A unit vector, positive self-adjoint operators with spectra in I, and an operator (p-q)-convex function."
+      ],
+      "quantifiers": "The scalar path convexity in Lemma 3.3(1) remains valid without commutativity.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The commuting lemma survives. This witness concerns the noncommuting extension."
+        ],
+        "status": "open",
+        "summary": "The same strictly positive matrices give a different unit vector with a negative exact midpoint gap of -124/113.",
+        "witness": "Use the same matrices and the unit vector \\(w=(8,-7)^{\\mathsf T}/\\sqrt{113}\\).",
+        "argument": "The midpoint gap for the scalar path \\(t\\mapsto w^{\\mathsf T}C_t^4w\\) is \\(-124/113\\). Squaring the rooted operator inequality from the definition is invalid without commutativity.",
+        "repair_note": "Keep the original commutativity hypothesis."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "11–12, 18",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "76519fa2818da32c280d6e1c609b2a60d68bc979d1877e8ad1274bd356aa1ee2",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/noncommuting-hermite-hadamard/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

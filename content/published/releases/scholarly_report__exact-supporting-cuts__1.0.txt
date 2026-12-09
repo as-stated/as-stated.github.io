@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: exact-supporting-cuts
+version: 1.0
+sha256: 128c9101e0e01f0ed66215628e89f4c79e27fa226cacc948b24e3f2f9b833ec5

@@ -1,0 +1,109 @@
+{
+  "public_id": "TA-2026-072",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Return Capping: Sample Efficient CVaR Policy Gradient Optimisation",
+  "headline": "Raw-prefix capping can reverse the discounted policy ranking",
+  "work": {
+    "authors": [
+      "Harry Mead",
+      "Clarissa Costen",
+      "Bruno Lacerda",
+      "Nick Hawes"
+    ],
+    "title": "Return Capping: Sample Efficient CVaR Policy Gradient Optimisation",
+    "venue": "Proceedings of the 42nd International Conference on Machine Learning, PMLR",
+    "year": 2025,
+    "doi": null,
+    "volume": "267",
+    "pages": "43503–43518",
+    "source_url": "https://proceedings.mlr.press/v267/mead25a.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 4.2, equations (19)–(20)",
+      "kind": "algorithm",
+      "role": "secondary",
+      "page": "PDF pp. 3–5",
+      "gist": "Two deterministic paths reverse their policy ordering after discounting the printed raw-prefix reward adjustment at the oracle cap.",
+      "statement": "Discounting the stated adjusted rewards implements the capped discounted-return objective in the setting of Section 3.2.",
+      "conditions": [
+        "Discounted episodic return, fixed oracle cap and the reward adjustment of (19)–(20)."
+      ],
+      "quantifiers": "Discounting the stated adjusted rewards implements the capped discounted-return objective in the setting of Section 3.2.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Proposition 4.1 concerns the capped objective itself. The finding does not test implementation commits or benchmark outcomes."
+        ],
+        "status": "open",
+        "summary": "Two deterministic paths reverse their policy ordering after discounting the printed raw-prefix reward adjustment at the oracle cap.",
+        "witness": "At discount \\(0<\\gamma<1\\), compare the deterministic paths \\(((1+\\gamma)/2,0)\\) and \\((0,1/\\gamma)\\). Use the oracle cap one.",
+        "argument": "The discounted values before adjustment are \\((1+\\gamma)/2\\) and one. The printed raw-prefix rule followed by discounting yields \\((1+\\gamma)/2\\) and \\(\\gamma\\), reversing the ranking.",
+        "repair_note": "Apply the cap to discounted prefixes and divide each increment by its time discount."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF pp. 3–5",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "1299348cc3a0aefbcdb3b8770078e94ff3b802332247e97874c4570da8baca3e",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/discounted-return-capping/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

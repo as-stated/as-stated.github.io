@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-068",
+  "case_id": "TA-2026-068",
+  "case_version": "1.0",
+  "note_path": "technical-notes/exact-supporting-cuts/v1.0.pdf",
+  "title": "When an exact supporting cut does not exist",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "6da2b08be75a3ca8daa58d356f084da457dfc697b526cf6dae49c3b2937cb8b2"
+}

@@ -1,0 +1,192 @@
+{
+  "public_id": "TA-2026-071",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Generalization Bounds for Dependent Data using Online-to-Batch Conversion",
+  "headline": "Observation scale is missing from three generalization bounds",
+  "work": {
+    "authors": [
+      "Sagnik Chatterjee",
+      "Manuj Mukherjee",
+      "Alhad Sethi"
+    ],
+    "title": "Generalization Bounds for Dependent Data using Online-to-Batch Conversion",
+    "venue": "Proceedings of the 28th International Conference on Artificial Intelligence and Statistics, PMLR",
+    "year": 2025,
+    "doi": null,
+    "volume": "258",
+    "pages": "2152–2160",
+    "source_url": "https://proceedings.mlr.press/v258/chatterjee25b.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF pp. 6–7, 15–16",
+      "gist": "Independent fair Bernoulli observations give a violation with probability at least 14893/65536 when the allowed failure probability is 1/8.",
+      "statement": "The conditional generalization error obeys the stated high-probability online-to-batch bound with its hypothesis-scale concentration term.",
+      "conditions": [
+        "Bounded Polish spaces and Lipschitz loss, mixing, Wasserstein-stable learner and an admissible lag."
+      ],
+      "quantifiers": "The conditional generalization error obeys the stated high-probability online-to-batch bound with its hypothesis-scale concentration term.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The expectation analysis and EWA stability statement are outside the high-probability counterexample."
+        ],
+        "status": "open",
+        "summary": "Independent fair Bernoulli observations give a violation with probability at least 14893/65536 when the allowed failure probability is 1/8.",
+        "witness": "Use independent fair Bernoulli observations, loss \\(\\ell(h,z)=z+h/100\\) on \\(\\{0,1\\}^2\\), and the fixed uniform learner.",
+        "argument": "The regret and stability terms vanish. At \\(n=16\\) and \\(\\delta=1/8\\), the claimed bound is below \\(1/8\\), but at most six successes give error at least \\(1/8\\) with probability \\(14893/65536\\).",
+        "repair_note": "Bound the fluctuation by observation scale and block the delayed increments according to their reveal times."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF pp. 6–7, 15–16",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 4",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "PDF pp. 7–8, 15–16",
+      "gist": "For the same Bernoulli example and learning rate one millionth, the exact binomial exceedance probability is greater than 1/8.",
+      "statement": "The printed data-dependent high-probability generalization bound follows for a geometric-mixing process using exponential weights.",
+      "conditions": [
+        "Geometric mixing and positive learning rate, with the prior and hypotheses as in the printed theorem."
+      ],
+      "quantifiers": "The printed data-dependent high-probability generalization bound follows for a geometric-mixing process using exponential weights.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The witness has zero regret and does not undermine the EWA stability inequality."
+        ],
+        "status": "open",
+        "summary": "For the same Bernoulli example and learning rate one millionth, the exact binomial exceedance probability is greater than 1/8.",
+        "witness": "Use the same Bernoulli example, now with \\(1024\\) observations and learning rate \\(10^{-6}\\). The uniform learner is exponential weights with a uniform prior.",
+        "argument": "At \\(\\delta=1/8\\) the bound is below \\(1/64\\). At most \\(496\\) successes give error at least \\(1/64\\) with exact binomial probability greater than \\(1/8\\).",
+        "repair_note": "Derive the exponential-weights companion bound with the corrected concentration term."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF pp. 7–8, 15–16",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    },
+    {
+      "id": "c3",
+      "label": "Corollary 14",
+      "kind": "corollary",
+      "role": "secondary",
+      "page": "PDF p. 8 and appendix",
+      "gist": "For 1024 Bernoulli draws the exact exceedance probability is greater than 1/128 at the allowed confidence level.",
+      "statement": "The stated high-probability generalization bound holds at the specified sample-size learning rate.",
+      "conditions": [
+        "Geometric mixing and the corollary's prescribed learning-rate specialization."
+      ],
+      "quantifiers": "The stated high-probability generalization bound holds at the specified sample-size learning rate.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The counterexample concerns the high-probability bound at the printed rate."
+        ],
+        "status": "open",
+        "summary": "For 1024 Bernoulli draws the exact exceedance probability is greater than 1/128 at the allowed confidence level.",
+        "witness": "Use the same Bernoulli example, \\(1024\\) observations and the corollary's learning rate \\(1/32\\).",
+        "argument": "At \\(\\delta=1/128\\) the bound is below \\(1/32\\). At most \\(480\\) successes give error at least \\(1/32\\) with exact binomial probability greater than \\(1/128\\).",
+        "repair_note": "Carry the observation-scale fluctuation into the fixed-learning-rate specialization."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF p. 8 and appendix",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "9edb81809a0dc95cbebd9c696e70fe12ca67ed89b84c3b1699bcf01e280b5fba",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/online-to-batch-observation-scale/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}
