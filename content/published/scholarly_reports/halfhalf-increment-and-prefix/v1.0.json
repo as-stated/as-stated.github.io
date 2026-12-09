@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-080",
+  "case_id": "TA-2026-080",
+  "case_version": "1.0",
+  "note_path": "technical-notes/halfhalf-increment-and-prefix/v1.0.pdf",
+  "title": "Per-arrival and prefix bounds for HalfHalf matching",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "6f865883023e2ae0908040f91e7723ea91d760f051e8fb3eae61c949a1ce4c7a"
+}

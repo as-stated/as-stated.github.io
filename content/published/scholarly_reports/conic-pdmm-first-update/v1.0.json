@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-081",
+  "case_id": "TA-2026-081",
+  "case_version": "1.0",
+  "note_path": "technical-notes/conic-pdmm-first-update/v1.0.pdf",
+  "title": "A conic PDMM initialization with no first update",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "4eedf39d67dcf04ba65e5218f9949c35875c581c526a510c23335f44e1de9ada",
+  "reference_issue": "1"
+}

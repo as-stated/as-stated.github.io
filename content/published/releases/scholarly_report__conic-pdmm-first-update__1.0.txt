@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: conic-pdmm-first-update
+version: 1.0
+sha256: 7be1b9b7762a41ee7b99b8c74c65e064aff0ce1fa4916f30ff4d1a1403695b73

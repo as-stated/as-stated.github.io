@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: halfhalf-increment-and-prefix
+version: 1.0
+sha256: d9274dbb788165cd5f7c540fcbedb87168da89ead313acf88690936fa1ea2f7d

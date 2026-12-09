@@ -1,0 +1,147 @@
+{
+  "public_id": "TA-2026-079",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Toughness of directed graphs",
+  "headline": "Directed toughness differs at sparse and complete endpoints",
+  "work": {
+    "authors": [
+      "Kevin K. Ferland"
+    ],
+    "title": "Toughness of directed graphs",
+    "venue": "Journal of Combinatorial Mathematics and Combinatorial Computing",
+    "year": 2025,
+    "doi": "10.61091/jcmcc125-19",
+    "volume": "125",
+    "pages": "271–275"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3.3, complete symmetric endpoint",
+      "kind": "theorem",
+      "role": "main",
+      "page": "271–274",
+      "gist": "The complete symmetric cycle power has no separating set, while the printed formula assigns a finite value.",
+      "statement": "The cycle-power toughness formula covers every integer radius at least one and less than the vertex count.",
+      "conditions": [
+        "The cycle power radius equals the vertex count minus one. The stated separating-set definition applies."
+      ],
+      "quantifiers": "The cycle-power toughness formula covers every integer radius at least one and less than the vertex count.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The formula survives for noncomplete cycle powers."
+        ],
+        "status": "open",
+        "summary": "The complete symmetric cycle power has no separating set, while the printed formula assigns a finite value.",
+        "witness": "Take the radius \\(r=n-1\\) in a directed cycle power on \\(n\\) vertices.",
+        "argument": "Every surviving pair of vertices has both arcs. The proposed deletion leaves one vertex, so it does not separate the graph. The defining minimum is empty and yields no finite value \\(n-1\\).",
+        "repair_note": "State the finite formula for noncomplete cycle powers."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "271–274",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Conjecture 4.2 (sparse range)",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "271–272, 275",
+      "gist": "A directed four-cycle has toughness one third. Every ordinary graph with four vertices and two edges has toughness zero.",
+      "statement": "At the specified edge and arc counts, the maximum directed toughness always equals the maximum ordinary toughness.",
+      "conditions": [
+        "At least four vertices, the published sparse counts, and the printed strong-component and separating-set definitions."
+      ],
+      "quantifiers": "At the specified edge and arc counts, the maximum directed toughness always equals the maximum ordinary toughness.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The source explicitly labels this statement a conjecture. The comparison for m at least n−1 remains separate."
+        ],
+        "status": "open",
+        "summary": "A directed four-cycle has toughness one third. Every ordinary graph with four vertices and two edges has toughness zero.",
+        "witness": "Use \\(n=4,m=2\\) and the directed four-cycle.",
+        "argument": "The cycle has four arcs and toughness \\(1/3\\); every ordinary graph on four vertices and two edges is disconnected and has toughness zero.",
+        "repair_note": "Restrict the comparison to the remaining regime before testing it."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "271–272, 275",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "bfa5afad2cc6b9c522b411ed48f97205dfa9087648794de862325f7f5fc1db45",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/toughness-discrete-endpoints/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

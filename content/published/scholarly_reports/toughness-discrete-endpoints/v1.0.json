@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-079",
+  "case_id": "TA-2026-079",
+  "case_version": "1.0",
+  "note_path": "technical-notes/toughness-discrete-endpoints/v1.0.pdf",
+  "title": "Sparse and complete endpoints for directed toughness",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "bfa5afad2cc6b9c522b411ed48f97205dfa9087648794de862325f7f5fc1db45"
+}

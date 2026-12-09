@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: toughness-discrete-endpoints
+version: 1.0
+sha256: 8918965d0e23b29cc3dd932b93f758e02dddc0386578b87d483d5c43b50ce2a9

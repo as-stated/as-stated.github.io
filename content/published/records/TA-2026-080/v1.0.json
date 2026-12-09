@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-080",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Optimal Online Bipartite Matching in Degree-2 Graphs",
+  "headline": "HalfHalf can gain less per arrival than Claim 7 asserts",
+  "work": {
+    "authors": [
+      "Amey Bhangale",
+      "Arghya Chakraborty",
+      "Prahladh Harsha"
+    ],
+    "title": "Optimal Online Bipartite Matching in Degree-2 Graphs",
+    "venue": "19th International Symposium on Algorithms and Computation (ISAAC 2025), LIPIcs",
+    "year": 2025,
+    "doi": "10.4230/LIPIcs.ISAAC.2025.13",
+    "volume": "359",
+    "pages": "13:1–13:19"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Claim 7, expected matching increment",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "13:8–13:9",
+      "gist": "At the third identical two-neighbor arrival the expected increase is zero while the auxiliary sum increases by 15/64.",
+      "statement": "Every expected per-arrival increase in HalfHalf matching size is at least the change in the auxiliary primal sum.",
+      "conditions": [
+        "Online vertices have degree at most two and arrivals are fixed."
+      ],
+      "quantifiers": "Every expected per-arrival increase in HalfHalf matching size is at least the change in the auxiliary primal sum.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The separate cumulative prefix inequality supplies the aggregate comparison, and the competitive guarantee is outside the counterexample."
+        ],
+        "status": "open",
+        "summary": "At the third identical two-neighbor arrival the expected increase is zero while the auxiliary sum increases by 15/64.",
+        "witness": "Present three online vertices with the same two offline neighbors to HalfHalf.",
+        "argument": "The first two arrivals match and the third cannot. The auxiliary sum still grows by \\(15/64\\) at the third arrival. A separate prefix invariant gives an aggregate comparison for fixed inputs.",
+        "repair_note": "Use the prefix lower bound instead of a comparison at every individual arrival."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "13:8–13:9",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "6f865883023e2ae0908040f91e7723ea91d760f051e8fb3eae61c949a1ce4c7a",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/halfhalf-increment-and-prefix/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

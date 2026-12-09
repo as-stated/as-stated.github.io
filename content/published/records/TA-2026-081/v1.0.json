@@ -1,0 +1,148 @@
+{
+  "public_id": "TA-2026-081",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Distributed Nonlinear Conic Optimization with Partially Separable Structure",
+  "headline": "An allowed conic PDMM initialization can have no first update",
+  "work": {
+    "authors": [
+      "Richard Heusdens",
+      "Guoqiang Zhang"
+    ],
+    "title": "Distributed Nonlinear Conic Optimization with Partially Separable Structure",
+    "venue": "SIAM Journal on Optimization",
+    "year": 2026,
+    "doi": "10.1137/24M1693581",
+    "volume": "36",
+    "pages": "263–289"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Equation (4.5) maximality and Algorithm 4.1 first update",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "269–274",
+      "gist": "The first primal argmin is empty for every positive penalty from an allowed initialization, and the composed dual operator has a proper monotone extension.",
+      "statement": "The composed operator in the lifted space is maximal monotone and the printed iteration permits any lifted initialization.",
+      "conditions": [
+        "Proper closed convex objectives, an attained primal and dual optimum, conic edge constraints and an arbitrary allowed lifted vector."
+      ],
+      "quantifiers": "The composed operator in the lifted space is maximal monotone and the printed iteration permits any lifted initialization.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The counterexample does not satisfy the uniform monotonicity used in the conditional convergence propositions."
+        ],
+        "status": "open",
+        "summary": "The first primal argmin is empty for every positive penalty from an allowed initialization, and the composed dual operator has a proper monotone extension.",
+        "witness": "Use the closed perspective \\(f_1(u,v)=u^2/v\\) for \\(v>0\\), \\(f_2(t)=t^2/2\\), the edge \\(u\\ge t\\), and the lifted initialization \\((1,0)\\).",
+        "argument": "The first node's penalized objective has unattained infimum \\(-1/(2c)\\) for every \\(c>0\\). The composed operator is a proper restriction of the true composite subdifferential, and its resolvent is undefined at the start.",
+        "repair_note": "Require a conjugate chain-rule qualification or attainment of all penalized primal subproblems."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "269–274",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Equation (5.3), second equality",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "274, 277",
+      "gist": "At the second update Algorithm 4.1 gives both coordinates −1/3, whereas the expanded right-hand side gives both +1/3.",
+      "statement": "Two consecutive lifted updates satisfy the expanded reflection equality in equation (5.3).",
+      "conditions": [
+        "The printed synchronous algorithm with two strongly convex scalar quadratic objectives and an admissible edge constraint."
+      ],
+      "quantifiers": "Two consecutive lifted updates satisfy the expanded reflection equality in equation (5.3).",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The first equality defining the update remains valid. The conditional primal convergence can be argued without the failed expansion."
+        ],
+        "status": "open",
+        "summary": "At the second update Algorithm 4.1 gives both coordinates −1/3, whereas the expanded right-hand side gives both +1/3.",
+        "witness": "Take the scalar objectives \\(s^2,t^2\\), the edge \\(s+t\\ge0\\), unit penalty and lifted initialization \\((3,3)\\).",
+        "argument": "The second update is \\((-1/3,-1/3)\\). The expansion in the second equality of (5.3) gives \\((1/3,1/3)\\).",
+        "repair_note": "Use the actual composition of the reflections and a separate argument for conditional primal convergence."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "274, 277",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "4eedf39d67dcf04ba65e5218f9949c35875c581c526a510c23335f44e1de9ada",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/conic-pdmm-first-update/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

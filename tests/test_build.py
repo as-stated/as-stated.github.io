@@ -1441,17 +1441,17 @@ class ProductionLayoutTests(LayoutTests):
         self.assertTrue(f["formVisible"])
         self.assertFalse(f["moreOpen"], "secondary filters should start collapsed on a phone")
         self.assertEqual(f["filter"], "construction")
-        self.assertEqual(f["shown"], 13)
+        self.assertEqual(f["shown"], 14)
 
     def test_new_track_filters_return_their_claim_counts(self):
         self.assertIsNotNone(self.results, self.raw)
         by_track = {x["trackFilter"]: x for x in self.results if "trackFilter" in x}
-        self.assertEqual(by_track["operations_research"]["shown"], 26)
-        self.assertEqual(by_track["operations_research"]["count"], "26 of 106 claims, in 21 papers")
-        self.assertEqual(by_track["theoretical_computer_science"]["shown"], 22)
-        self.assertEqual(by_track["theoretical_computer_science"]["count"], "22 of 106 claims, in 15 papers")
+        self.assertEqual(by_track["operations_research"]["shown"], 28)
+        self.assertEqual(by_track["operations_research"]["count"], "28 of 111 claims, in 22 papers")
+        self.assertEqual(by_track["theoretical_computer_science"]["shown"], 25)
+        self.assertEqual(by_track["theoretical_computer_science"]["count"], "25 of 111 claims, in 17 papers")
         self.assertEqual(by_track["mathematical_analysis"]["shown"], 9)
-        self.assertEqual(by_track["mathematical_analysis"]["count"], "9 of 106 claims, in 6 papers")
+        self.assertEqual(by_track["mathematical_analysis"]["count"], "9 of 111 claims, in 6 papers")
 
     def test_scholarly_abstract_and_full_text_precede_citation_panel_on_phone(self):
         self.assertIsNotNone(self.results, self.raw)
@@ -1490,7 +1490,7 @@ class ProductionTests(unittest.TestCase):
 
     def test_builds_from_the_published_channel_only(self):
         self.assertEqual(self.content.channel, "published")
-        self.assertEqual(set(self.content.records), {f"TA-2026-{i:03}" for i in range(1, 79)})
+        self.assertEqual(set(self.content.records), {f"TA-2026-{i:03}" for i in range(1, 82)})
         for rid in self.content.records:
             self.assertTrue((self.out / f"data/records/{rid}/v1.0.json").exists())
 
