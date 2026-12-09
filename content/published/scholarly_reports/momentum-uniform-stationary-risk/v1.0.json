@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-074",
+  "case_id": "TA-2026-074",
+  "case_version": "1.0",
+  "note_path": "technical-notes/momentum-uniform-stationary-risk/v1.0.pdf",
+  "title": "Stationary risk need not be linear uniformly in momentum",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "b452731a9ddb4b76d7f410c31342c6d9a156f289cb553d435c3e0fe8e814a2a5",
+  "reference_issue": "236"
+}

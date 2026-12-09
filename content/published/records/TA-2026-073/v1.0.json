@@ -1,0 +1,116 @@
+{
+  "public_id": "TA-2026-073",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "FedSMU: Communication-Efficient and Generalization-Enhanced Federated Learning through Symbolic Model Updates",
+  "headline": "FedSMU can stay fixed at a point with nonzero gradient",
+  "work": {
+    "authors": [
+      "Xinyi Lu",
+      "Hao Zhang",
+      "Chenglin Li",
+      "Weijia Lu",
+      "Zhifei Yang",
+      "Wenrui Dai",
+      "Xiaodong Zhang",
+      "Xiaofeng Ma",
+      "Can Zhang",
+      "Junni Zou",
+      "Hongkai Xiong"
+    ],
+    "title": "FedSMU: Communication-Efficient and Generalization-Enhanced Federated Learning through Symbolic Model Updates",
+    "venue": "Proceedings of the 42nd International Conference on Machine Learning, PMLR",
+    "year": 2025,
+    "doi": null,
+    "volume": "267",
+    "pages": "40903–40929",
+    "source_url": "https://proceedings.mlr.press/v267/lu25u.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 4.4, equation (3)",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF pp. 5–6, 13–18",
+      "gist": "A fixed zero trajectory has gradient 7/16 while the entire bound is 107733/256000.",
+      "statement": "FedSMU obeys the stated finite mean-gradient bound under the given global smoothness, variance, gradient and step-size conditions.",
+      "conditions": [
+        "Theorem 4.4 and Assumptions 4.1–4.3, full deterministic participation and admissible scalar parameters."
+      ],
+      "quantifiers": "FedSMU obeys the stated finite mean-gradient bound under the given global smoothness, variance, gradient and step-size conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The precise finite theorem is new to this audit. Generic nonstationarity under heterogeneous deterministic signs has prior examples."
+        ],
+        "status": "open",
+        "summary": "A fixed zero trajectory has gradient 7/16 while the entire bound is 107733/256000.",
+        "witness": "Use 256 scalar clients, half with Huber loss \\(H(x+1)\\) and half with \\(H(x-1)/8\\). All clients participate with deterministic gradients. Initialize the server and client momenta at zero.",
+        "argument": "Each step transmits equal numbers of opposing signs, so the server stays at zero. The mean gradient is \\(7/16\\). At the parameters given in the note the six bound terms sum to \\(107733/256000<7/16\\).",
+        "repair_note": "A convergence estimate needs a bound on the alignment between the aggregated signs and the objective gradient."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF pp. 5–6, 13–18",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "Prior deterministic sign-cancellation examples exist. This audit tests the entire published finite FedSMU bound."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "a29b7aea6d0c7225ed36c8a768f68b9860acb3d9d27f69750a8c005a14580896",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/fedsmu-finite-bound/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

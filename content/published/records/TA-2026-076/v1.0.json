@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-076",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Cost-optimal adaptive FEM with linearization and algebraic solver for semilinear elliptic PDEs",
+  "headline": "Residual stability needs control of lower-order reaction coefficients",
+  "work": {
+    "authors": [
+      "Maximilian Brunner",
+      "Dirk Praetorius",
+      "Julian Streitberger"
+    ],
+    "title": "Cost-optimal adaptive FEM with linearization and algebraic solver for semilinear elliptic PDEs",
+    "venue": "Numerische Mathematik",
+    "year": 2025,
+    "doi": "10.1007/s00211-025-01455-w",
+    "volume": "157",
+    "pages": "409–445"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 3, stability constant in (A1)",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "416–418",
+      "gist": "Bounded reaction coefficients satisfy the L² reading and keep all listed constants fixed, while the estimator stability constant diverges.",
+      "statement": "Under the specified semilinear model assumptions the estimator stability constant depends only on the listed parameters.",
+      "conditions": [
+        "RHS, ELL, CAR, MON, CGC, elementwise regularity and the stated conforming refinement."
+      ],
+      "quantifiers": "Under the specified semilinear model assumptions the estimator stability constant depends only on the listed parameters.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The finite truncations each can have a coefficient-dependent constant. The abstract convergence theorems assume the estimator axioms."
+        ],
+        "status": "open",
+        "summary": "Bounded reaction coefficients satisfy the L² reading and keep all listed constants fixed, while the estimator stability constant diverges.",
+        "witness": "Use unit diffusion on \\((0,1)\\) with a bounded reaction coefficient \\(\\min(x^{-2},m)\\) on the left half and zero elsewhere. Compare the initial linear hat with zero on a common element in two meshes.",
+        "argument": "The fine indicator squared is at least \\((\\sqrt m-12)/4\\), while the coarse indicator, functions, meshes and listed growth constants are fixed. Therefore the required stability constant diverges.",
+        "repair_note": "Control the lower-order reaction coefficient, for example through the lower-derivative growth bounds used by the cited predecessor."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "416–418",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "e1cdc21284842421122d392d1ecb51bd9c53b18200e62e2bf877776fbde2d0ac",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/semilinear-fem-residual-stability/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

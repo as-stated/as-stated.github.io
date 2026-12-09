@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: consensus-finite-horizon
+version: 1.0
+sha256: eb7b9e86dda431297ec5aa0ff5ebdb4929b6c1f673ee05021b41fb7cfb4ee2e8

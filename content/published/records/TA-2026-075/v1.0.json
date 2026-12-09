@@ -1,0 +1,150 @@
+{
+  "public_id": "TA-2026-075",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "On Learning Rates and Schrödinger Operators",
+  "headline": "Gibbs stationary risk can exceed every linear learning-rate bound",
+  "work": {
+    "authors": [
+      "Bin Shi",
+      "Weijie J. Su",
+      "Michael I. Jordan"
+    ],
+    "title": "On Learning Rates and Schrödinger Operators",
+    "venue": "Journal of Machine Learning Research",
+    "year": 2023,
+    "doi": null,
+    "volume": "24",
+    "pages": "1–53",
+    "source_url": "https://www.jmlr.org/papers/v24/20-364.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 5 (linear-risk clause)",
+      "kind": "proposition",
+      "role": "main",
+      "page": "9–12, 23",
+      "gist": "A single smooth objective with quadratic tails has wide plateaus around a flat unique minimum and unbounded stationary-risk-to-learning-rate ratios.",
+      "statement": "Under the stated smoothness, confinement and Villani hypotheses, stationary excess risk is at most a constant times the learning rate.",
+      "conditions": [
+        "Theorem 1 hypotheses. Proposition 5 does not add Morse or a nondegenerate minimum."
+      ],
+      "quantifiers": "Under the stated smoothness, confinement and Villani hypotheses, stationary excess risk is at most a constant times the learning rate.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Theorem 1 uses the actual stationary error. Strict monotonicity at positive temperature is unaffected."
+        ],
+        "status": "open",
+        "summary": "A single smooth objective with quadratic tails has wide plateaus around a flat unique minimum and unbounded stationary-risk-to-learning-rate ratios.",
+        "witness": "Use one smooth objective with near-zero plateaus of height \\(e^{-n^4}\\) over intervals of scale \\(e^{-n^2}\\), and exact quadratic tails.",
+        "argument": "At \\(s_n=2e^{-n^4}/(n+1/2)\\), the unnormalized mass of a broad plateau dominates that of the inner interval. The expected stationary excess divided by \\(s_n\\) tends to infinity.",
+        "repair_note": "An explicit uniform bound on the Gibbs normalizer ratio at temperatures s and 2s is equivalent to the linear risk bound."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "9–12, 23",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Lemma 14",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "23, 53",
+      "gist": "The quadratic f(x)=x²/2 gives Gibbs stationary excess risk s/4, with derivative 1/4.",
+      "statement": "The right derivative of stationary excess risk at learning rate zero equals zero.",
+      "conditions": [
+        "The assumptions of Proposition 5."
+      ],
+      "quantifiers": "The right derivative of stationary excess risk at learning rate zero equals zero.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "A public Pith review of preprint Lemma 5.6 had already flagged the normalization step but did not conclude the derivative was nonzero."
+        ],
+        "status": "open",
+        "summary": "The quadratic f(x)=x²/2 gives Gibbs stationary excess risk s/4, with derivative 1/4.",
+        "witness": "Take the strongly convex objective \\(f(x)=x^2/2\\).",
+        "argument": "The Gibbs law is Gaussian with variance \\(s/2\\). The expected excess risk is \\(s/4\\), with right derivative \\(1/4\\) at zero.",
+        "repair_note": "Differentiate under justified integrability for positive temperature and treat the zero-temperature limit separately."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "23, 53",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A prior public review questioned the proof normalization. The quadratic here proves a nonzero derivative."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "99c4f07a07ad5a6ec02033bb1fbdb256a039091edc8ce8219b687e8967452624",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/gibbs-stationary-learning-rate/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

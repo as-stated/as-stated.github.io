@@ -1,0 +1,148 @@
+{
+  "public_id": "TA-2026-074",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "On the Hyperparameters in Stochastic Gradient Descent with Momentum",
+  "headline": "Effective Gibbs temperature can defeat a momentum-uniform risk bound",
+  "work": {
+    "authors": [
+      "Bin Shi"
+    ],
+    "title": "On the Hyperparameters in Stochastic Gradient Descent with Momentum",
+    "venue": "Journal of Machine Learning Research",
+    "year": 2024,
+    "doi": null,
+    "volume": "25",
+    "pages": "1–40",
+    "source_url": "https://www.jmlr.org/papers/v25/22-1189.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 5 (linear-risk clause)",
+      "kind": "proposition",
+      "role": "main",
+      "page": "9–11, 22",
+      "gist": "One fixed smooth Morse objective with bounded Hessian gives an unbounded stationary-risk ratio at fixed learning rate as momentum approaches one.",
+      "statement": "Stationary excess risk is bounded by the effective temperature times a coefficient depending only on S and the objective.",
+      "conditions": [
+        "Smooth confining objective, Villani conditions, positive learning rate at most S, and momentum in (0,1)."
+      ],
+      "quantifiers": "Stationary excess risk is bounded by the effective temperature times a coefficient depending only on S and the objective.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The monotonicity statement and convergence using the actual stationary risk remain outside the witness."
+        ],
+        "status": "open",
+        "summary": "One fixed smooth Morse objective with bounded Hessian gives an unbounded stationary-risk ratio at fixed learning rate as momentum approaches one.",
+        "witness": "Use a fixed smooth Morse potential obtained by adding disjoint smooth steps of height \\(R_n^4\\) and width \\(R_n^2\\) to \\((1+x^2)^{3/4}-1\\), with \\(R_1=4\\) and \\(R_{n+1}=R_n^4\\).",
+        "argument": "A Gibbs-mass lower bound on the broad interval after each step shows that the expected energy divided by the chosen effective temperature tends to infinity. At any fixed positive learning rate those effective temperatures are realized by admissible momenta tending to one.",
+        "repair_note": "Control the effective Gibbs temperature and account for the local shape of the minimum."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "9–11, 22",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 3(a), equation (24)",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "14–15, 22",
+      "gist": "For the same objective, Gibbs initialization makes the transient term zero. The violation holds at both zero and one iteration.",
+      "statement": "The discrete expected excess risk admits the stated momentum-uniform bound with the same stationary-risk coefficient.",
+      "conditions": [
+        "Theorem 1 hypotheses plus global Lipschitz gradient and learning rate at most 1/L."
+      ],
+      "quantifiers": "The discrete expected excess risk admits the stated momentum-uniform bound with the same stationary-risk coefficient.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The example concerns the unbounded effective-temperature regime. No failure of Theorem 3(b) is asserted."
+        ],
+        "status": "open",
+        "summary": "For the same objective, Gibbs initialization makes the transient term zero. The violation holds at both zero and one iteration.",
+        "witness": "Initialize the same fixed objective with its kinetic Gibbs law at each effective temperature, with learning rate fixed and small enough for global smoothness.",
+        "argument": "The transient term of equation (24) vanishes. After the first iterate the expectation can decrease by at most the fixed smoothness coefficient times the effective temperature. The divergent ratio therefore contradicts the proposed finite-time bound.",
+        "repair_note": "Retain the actual stationary risk and account for any momentum dependence in the discrete approximation error."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "14–15, 22",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "b452731a9ddb4b76d7f410c31342c6d9a156f289cb553d435c3e0fe8e814a2a5",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/momentum-uniform-stationary-risk/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: gibbs-stationary-learning-rate
+version: 1.0
+sha256: 3ed632655a9dd0680ff84c73c860a4a3ba9dd36d15cab391be9a574969ec1383

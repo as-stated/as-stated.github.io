@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: semilinear-fem-residual-stability
+version: 1.0
+sha256: 90b5a949be35ae3460c984887a9a8c1811fcbf34c5a19d5fda02f1840326bf53

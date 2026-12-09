@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-076",
+  "case_id": "TA-2026-076",
+  "case_version": "1.0",
+  "note_path": "technical-notes/semilinear-fem-residual-stability/v1.0.pdf",
+  "title": "Reaction coefficients and residual stability in semilinear finite elements",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "e1cdc21284842421122d392d1ecb51bd9c53b18200e62e2bf877776fbde2d0ac"
+}

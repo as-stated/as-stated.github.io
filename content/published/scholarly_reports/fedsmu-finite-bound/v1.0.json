@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-073",
+  "case_id": "TA-2026-073",
+  "case_version": "1.0",
+  "note_path": "technical-notes/fedsmu-finite-bound/v1.0.pdf",
+  "title": "A nonstationary fixed trajectory for FedSMU",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "a29b7aea6d0c7225ed36c8a768f68b9860acb3d9d27f69750a8c005a14580896"
+}

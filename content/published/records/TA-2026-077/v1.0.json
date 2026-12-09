@@ -1,0 +1,106 @@
+{
+  "public_id": "TA-2026-077",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "A discrete Consensus-Based Global Optimization Method with Noisy Objective Function",
+  "headline": "Two particles can miss the stated consensus convergence horizon",
+  "work": {
+    "authors": [
+      "Stefania Bellavia",
+      "Greta Malaspina"
+    ],
+    "title": "A discrete Consensus-Based Global Optimization Method with Noisy Objective Function",
+    "venue": "Journal of Optimization Theory and Applications",
+    "year": 2025,
+    "doi": "10.1007/s10957-025-02704-6",
+    "volume": "206",
+    "pages": "20"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3.4, equations (55)–(58)",
+      "kind": "theorem",
+      "role": "main",
+      "page": "20–23",
+      "gist": "Two independent uniform initial particles and an exact oracle give a first failed control index of zero and the required occupancy. At the prescribed eighth iteration the expected squared error exceeds the stated tolerance for every positive weighting parameter.",
+      "statement": "Under the printed stopping-index and occupancy premises, the expected squared error meets the tolerance at the stated horizon and satisfies the stated geometric bound.",
+      "conditions": [
+        "Assumptions A1–A6, Lemma 3.10, stability factor less than one, the stated index conditions and nonempty occupancy at that index."
+      ],
+      "quantifiers": "Under the printed stopping-index and occupancy premises, the expected squared error meets the tolerance at the stated horizon and satisfies the stated geometric bound.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The smaller-radius occupancy premise suggested by the proof excludes this witness. The finding concerns the printed finite-horizon and geometric conclusions."
+        ],
+        "status": "open",
+        "summary": "Two independent uniform initial particles and an exact oracle give a first failed control index of zero and the required occupancy. At the prescribed eighth iteration the expected squared error exceeds the stated tolerance for every positive weighting parameter.",
+        "witness": "Use a bounded objective \\(f(x)=1/100+x^2/(1+x^2)\\), two independent uniform particles on \\([-1,1]\\), an exact oracle, and the parameters in the note.",
+        "argument": "The first consensus-control failure is at index zero, where occupancy of the allowed radius is sure. The prescribed horizon is eight. A rational Chebyshev estimate on the convex-combination event gives \\(\\mathbb E V_8\\ge 621/40000>1/100\\) for every positive \\(\\alpha\\).",
+        "repair_note": "The proof would need a hypothesis directly controlling occupancy of its smaller radius, and a corresponding unconditional horizon argument."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "20–23",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "c6b14713d2a1521a03cb4f5d7fdc38a61d18e326061015c70658f53b21f217bd",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/consensus-finite-horizon/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

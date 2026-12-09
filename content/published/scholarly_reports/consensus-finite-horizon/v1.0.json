@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-077",
+  "case_id": "TA-2026-077",
+  "case_version": "1.0",
+  "note_path": "technical-notes/consensus-finite-horizon/v1.0.pdf",
+  "title": "A finite-horizon counterexample for discrete consensus optimization",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "c6b14713d2a1521a03cb4f5d7fdc38a61d18e326061015c70658f53b21f217bd"
+}

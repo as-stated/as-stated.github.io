@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: discrete-uncertainty-and-lineality
+version: 1.0
+sha256: 40300b3bf3f0d4a70b6b773b2f03b2fd3bb079239e1b1c222aa9ce56dbf4b15e

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: fedsmu-finite-bound
+version: 1.0
+sha256: 040f71919e855c23d85828611d482c5b15dbf743562fca7d6b0b008af94c007c

@@ -1,0 +1,149 @@
+{
+  "public_id": "TA-2026-078",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Column generation in column-and-constraint generation for adjustable robust optimization with Interdiction-type linking Constraints",
+  "headline": "Discrete scenarios and lineality can defeat the robust reformulations",
+  "work": {
+    "authors": [
+      "Henri Lefebvre",
+      "Martin Schmidt",
+      "Johannes Thürauf"
+    ],
+    "title": "Column generation in column-and-constraint generation for adjustable robust optimization with Interdiction-type linking Constraints",
+    "venue": "Mathematical Programming Computation",
+    "year": 2026,
+    "doi": "10.1007/s12532-025-00300-3",
+    "volume": "18",
+    "pages": "259–296"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Equation (4), discrete branch",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "262–264",
+      "gist": "A three-scenario rational example has the unique robust optimizer x=0. The printed vertex-only model omits the middle worst scenario and uniquely chooses x=1.",
+      "statement": "Maximizing only over the extreme points of the uncertainty hull as in equation (4) preserves the adjustable robust optimization problem under the printed discrete assumptions.",
+      "conditions": [
+        "A finite discrete uncertainty set with rational extreme points, attained scenario minima, the printed linking constraints and a full-set adversarial oracle."
+      ],
+      "quantifiers": "Maximizing only over the extreme points of the uncertainty hull as in equation (4) preserves the adjustable robust optimization problem under the printed discrete assumptions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The full-set oracle in the printed algorithm recovers the missing scenario in this example. The polytope branch has its separate quasiconvexity condition."
+        ],
+        "status": "open",
+        "summary": "A three-scenario rational example has the unique robust optimizer x=0. The printed vertex-only model omits the middle worst scenario and uniquely chooses x=1.",
+        "witness": "Take \\(\\Xi=\\{0,1,2\\}\\), \\(x\\in\\{0,1\\}\\), cost \\(-x/2\\) and recourse points \\(e_1,e_2,e_3\\) with \\(0\\le y_1\\le1-x\\). Use recourse costs \\((0,\\xi,2-\\xi)\\).",
+        "argument": "At \\(x=1\\) the three recourse values are \\(0,1,0\\), while at \\(x=0\\) they are all zero. Removing the middle scenario changes the unique optimizer from zero to one.",
+        "repair_note": "Retain all discrete scenarios unless an independent extremality condition holds."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "262–264",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 1, equation (10e)",
+      "kind": "theorem",
+      "role": "main",
+      "page": "268–270",
+      "gist": "A recourse line with no extreme points makes the normalization in (10e) impossible even though model (9) is feasible with optimum zero.",
+      "statement": "Models (9) and (10) are equivalent under the printed alternative conditions on the scenario recourse hulls.",
+      "conditions": [
+        "An interdiction-type recourse set whose convex hull is closed, with one scenario and a bounded attained optimal value."
+      ],
+      "quantifiers": "Models (9) and (10) are equivalent under the printed alternative conditions on the scenario recourse hulls.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The witness concerns the representation with recourse lineality. It does not refute the separate closedness clause."
+        ],
+        "status": "open",
+        "summary": "A recourse line with no extreme points makes the normalization in (10e) impossible even though model (9) is feasible with optimum zero.",
+        "witness": "Use a singleton scenario and recourse line \\(Z=\\{(0,t):t\\in\\mathbb R\\}\\) with zero costs and the permitted first-coordinate linking constraint.",
+        "argument": "The closed recourse hull is feasible in model (9) and has no extreme point. A measure over its empty extreme-point set has mass zero, contrary to (10e) in model (10).",
+        "repair_note": "Account for lineality before using a point-and-ray representation."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "268–270",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c2",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "726ddff81c05f4f5acdf7f6a2fa67869ce4258cd88506d24a79524604b7c0ce5",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/discrete-uncertainty-and-lineality/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

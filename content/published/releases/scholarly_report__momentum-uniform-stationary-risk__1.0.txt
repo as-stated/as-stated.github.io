@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: momentum-uniform-stationary-risk
+version: 1.0
+sha256: 0151f72a463d7fb5443b767e9cd41069b951778669099827026fcbaca12f8ed8
