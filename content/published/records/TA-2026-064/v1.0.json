@@ -1,0 +1,106 @@
+{
+  "public_id": "TA-2026-064",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Computing local minimizers in polynomial optimization under genericity conditions",
+  "headline": "The GRALOM Hessian test misses a strict minimizer",
+  "work": {
+    "authors": [
+      "Vu Trung Hieu",
+      "Akiko Takeda"
+    ],
+    "title": "Computing local minimizers in polynomial optimization under genericity conditions",
+    "venue": "Journal of Global Optimization",
+    "year": 2025,
+    "volume": "92",
+    "pages": "909–932",
+    "doi": "10.1007/s10898-025-01500-w"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 4.1, Algorithm 3 and Proposition 4.1",
+      "kind": "theorem",
+      "role": "main",
+      "page": "923–926",
+      "gist": "A strict polynomial minimizer has nonsingular ambient Hessian and zero tangent curvature, so the printed filter discards it.",
+      "statement": "Given full constraint rank, a zero-dimensional gradient ideal and a nonsingular ambient Lagrangian Hessian, GRALOM identifies all local minimizers.",
+      "conditions": [
+        "Real polynomials, a nonempty equality variety, full constraint rank, a zero-dimensional gradient ideal and a nonsingular ambient Lagrangian Hessian."
+      ],
+      "quantifiers": "Given full constraint rank, a zero-dimensional gradient ideal and a nonsingular ambient Lagrangian Hessian, GRALOM identifies all local minimizers.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "A strict polynomial minimizer has nonsingular ambient Hessian and zero tangent curvature, so the printed filter discards it.",
+        "witness": "Minimize \\(x^4+xy\\) subject to \\(y=0\\). The constraint rank is one, the only complex stationary point is the origin, and the ambient Hessian has determinant \\(-1\\).",
+        "argument": "The objective on the constraint is \\(x^4\\), which has a strict minimum at the origin. The tangent is the first coordinate axis and its curvature is zero. The printed filter selects only strictly positive tangent curvature and rejects the unique stationary point.",
+        "not_claimed": [
+          "The bare existential matrix representation and the separate GRALOM+ objective comparison survive this example."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Assume nonsingularity of the reduced Hessian at the relevant stationary points."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "923–926",
+        "detail": "Checked the assumptions, the disputed statement, and the algorithm on the rendered publisher PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "db2defda1a04df4b524c650ccbde4fbeb027df7d4654c73868f6ba6748a3775f",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/gralom-reduced-hessian/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

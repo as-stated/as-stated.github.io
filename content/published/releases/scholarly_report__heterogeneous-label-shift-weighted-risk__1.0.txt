@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: heterogeneous-label-shift-weighted-risk
+version: 1.0
+sha256: e8b56ad9005721849031db9a3c505e742ace903cd2d64ed9f7d594f8921f5897

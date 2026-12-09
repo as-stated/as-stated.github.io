@@ -1,0 +1,147 @@
+{
+  "public_id": "TA-2026-063",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Graphs with Nonnegative Resistance Curvature",
+  "headline": "The inverse-resistance tests and the Hamiltonian-path count both admit counterexamples",
+  "work": {
+    "authors": [
+      "Karel Devriendt"
+    ],
+    "title": "Graphs with Nonnegative Resistance Curvature",
+    "venue": "Annals of Combinatorics",
+    "year": 2026,
+    "volume": "30",
+    "pages": "415–438",
+    "doi": "10.1007/s00026-025-00774-x"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 5.3, normalized inverse-resistance locus",
+      "kind": "theorem",
+      "role": "main",
+      "page": "418–420, 429–430",
+      "gist": "A normalized star inverse is excluded if diagonal nonedges are included; restricting to distinct vertices admits a spurious inverse with nonzero inverse diagonal.",
+      "statement": "The normalized inverse-resistance matrices are exactly the symmetric invertible matrices passing the printed edge and nonedge tests.",
+      "conditions": [
+        "Connected graph, strictly positive finite conductances, symmetric invertible ambient matrices and normalization against the sum of all entries."
+      ],
+      "quantifiers": "The normalized inverse-resistance matrices are exactly the symmetric invertible matrices passing the printed edge and nonedge tests.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "summary": "A normalized star inverse is excluded if diagonal nonedges are included; restricting to distinct vertices admits a spurious inverse with nonzero inverse diagonal.",
+        "witness": "On a star with three conductances equal to \\(3/2\\), take \\(q\\) to be the unit vector at the center and set \\(K=-L/2+qq^\\top\\). The sum of its entries is 1, and its edges and off-diagonal nonedges satisfy the printed tests.",
+        "argument": "The inverse has center diagonal 1, while any resistance matrix has zero diagonal. Including diagonal nonedges would instead exclude the actual normalized star inverse. The exact matrix products are given in the technical note.",
+        "not_claimed": [
+          "The finding concerns the journal characterization. The prior weighted inverse formula survives, and the exact scope of the cited thesis characterization remains unverified."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Apply the edge tests to distinct vertices and additionally require a hollow inverse."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "418–420, 429–430",
+        "detail": "The published PDF was retained and decisive definitions, assumptions and proof were checked on rendered pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact publisher statement, admissible witness and scope."
+        }
+      ],
+      "novelty": "A bounded publisher, title and identifier search found no correction addressing the exact statement."
+    },
+    {
+      "id": "c2",
+      "label": "Corollary 4.7, Hamiltonian-path count",
+      "kind": "corollary",
+      "role": "secondary",
+      "page": "418–422, 424–427",
+      "gist": "A triangle with an attached leaf meets the count with two independent path indicators, but the center of attachment has strictly negative resistance curvature for every positive conductance assignment.",
+      "statement": "A graph with the specified number of affinely independent Hamiltonian paths is resistance nonnegative.",
+      "conditions": [
+        "Affinely independent path indicators and the paper's biconnected-component count, which includes singleton edge blocks."
+      ],
+      "quantifiers": "A graph with the specified number of affinely independent Hamiltonian paths is resistance nonnegative.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "summary": "A triangle with an attached leaf meets the count with two independent path indicators, but the center of attachment has strictly negative resistance curvature for every positive conductance assignment.",
+        "witness": "A triangle with a pendant edge has two blocks and two affinely independent Hamiltonian paths, meeting the printed threshold of \\(4-2=2\\).",
+        "argument": "The spanning tree using both triangle edges at the attachment vertex and the pendant edge has positive probability \\(\\pi\\) under every positive conductance assignment. That tree has degree 3 at the attachment vertex; the other spanning trees have degree 2 there. The curvature is \\(-\\pi/2\\).",
+        "not_claimed": [
+          "This addresses the general count in Corollary 4.7. Increasing the sufficient count by one restores the full-dimensionality argument. Theorem 4.1 is used in the repair."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Use one more affinely independent Hamiltonian path to obtain a full-dimensional hull within the spanning-tree polytope."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "418–422, 424–427",
+        "detail": "The published PDF was retained and decisive definitions, assumptions and proof were checked on rendered pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact publisher statement, admissible witness and scope."
+        }
+      ],
+      "novelty": "A bounded publisher, title and identifier search found no correction addressing the exact statement."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "3a835f721b4a06f382cefdc6f8b382c3e752f500675811245b2cf6733172bfe5",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/inverse-resistance-and-path-count/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "Checked the published statement and exact counterexample in an independent AI review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "public_id": "TA-2026-061",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "game_theory",
+  "title": "Essentiality of degree r in cooperative games with transferable utility",
+  "headline": "A countered objection need not expand to a maximum-excess coalition",
+  "work": {
+    "authors": [
+      "Haoyu Wang"
+    ],
+    "title": "Essentiality of degree r in cooperative games with transferable utility",
+    "venue": "Review of Economic Design",
+    "year": 2026,
+    "volume": "30",
+    "pages": "355–376",
+    "doi": "10.1007/s10058-026-00399-3"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Appendix A.3, Lemma 3",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "357–359, 363–364, 373–374",
+      "gist": "A five-player game is 2-essential and the given counter meets every payment condition, but the coalition union has excess 3 while the maximum is 5. A replacement proof preserves Theorem 3.",
+      "statement": "If an essential player objects on a maximal-excess coalition and the objection is countered, the union is also a maximal-excess coalition supporting an expanded objection.",
+      "conditions": [
+        "An r-essential game under Definitions 1–3, a feasible imputation, and an admissible objection and counter under (7)–(12)."
+      ],
+      "quantifiers": "If an essential player objects on a maximal-excess coalition and the objection is countered, the union is also a maximal-excess coalition supporting an expanded objection.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "summary": "A five-player game is 2-essential and the given counter meets every payment condition, but the coalition union has excess 3 while the maximum is 5. A replacement proof preserves Theorem 3.",
+        "witness": "Take the sum of unanimity games on \\(\\{1,2\\}\\) and \\(\\{2,3\\}\\), of weights 1 and 4, and imputation \\((0,0,0,2,3)\\). On coalition \\(\\{1,2,3\\}\\), player 1 objects against 4 with payments \\((3,1,1)\\). Coalition \\(\\{2,3,4\\}\\) counters with \\((1,1,2)\\).",
+        "argument": "The maximum excess is 5 and the union has excess 3. The counter covers the two shared players' gains, which total 2. The paper's overlap step imposes a larger requirement than the definition of a counter. The note proves the core–bargaining-set equality with one feasible offer that defeats all possible counters.",
+        "not_claimed": [
+          "This is a false auxiliary lemma. The main equality of the core and bargaining set survives. The network application and the veto-count assertion are separate targets."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Choose an inclusion-maximal maximum-excess coalition and construct a single offer using increasing essential marginals."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "357–359, 363–364, 373–374",
+        "detail": "The published PDF was retained and decisive definitions, assumptions and proof were checked on rendered pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact publisher statement, admissible witness and scope."
+        }
+      ],
+      "novelty": "A bounded publisher, title and identifier search found no correction addressing the exact statement."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "efeb676896b3f86e05ee8919327a2b2707b8142db16fd1c7f768db5dbdd5a48a",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/essential-games-objection-expansion/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "Checked the published statement and exact counterexample in an independent AI review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

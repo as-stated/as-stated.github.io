@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-065",
+  "case_id": "TA-2026-065",
+  "case_version": "1.0",
+  "note_path": "technical-notes/hybrid-quadrature-error-certificate/v1.0.pdf",
+  "title": "A vanishing error indicator in adaptive hybrid quadrature",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "176eae724de097b19c0fb87629685a2be7c3e3f110f282f6c0022de34e4634f5",
+  "reference_issue": "2"
+}

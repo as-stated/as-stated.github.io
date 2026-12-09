@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-062",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Parameterized Streaming Algorithms for Topological Sorting",
+  "headline": "The printed streaming recurrence can miss all nontrivial components",
+  "work": {
+    "authors": [
+      "Ho-Lin Chen",
+      "Peng-Ting Lin",
+      "Meng-Tsung Tsai"
+    ],
+    "title": "Parameterized Streaming Algorithms for Topological Sorting",
+    "venue": "19th International Symposium on Algorithms and Data Structures (WADS 2025), LIPIcs",
+    "year": 2025,
+    "volume": "349",
+    "pages": "18:1–18:20",
+    "doi": "10.4230/lipics.wads.2025.18"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 7.2 and Lemma 21",
+      "kind": "lemma",
+      "role": "main",
+      "page": "18:14–18:15",
+      "gist": "For k=1 on a directed triangle every nonempty seed set gives singleton intersections in every edge order, while the true component contains three vertices.",
+      "statement": "For every sampled vertex the raw forward and backward k-pass sets intersect in its strongly connected component with the stated high probability.",
+      "conditions": [
+        "General directed graph in the insertion-only model; integer k in [n]; independent uniform draws; the update reads prior-pass sets."
+      ],
+      "quantifiers": "For every sampled vertex the raw forward and backward k-pass sets intersect in its strongly connected component with the stated high probability.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "summary": "For k=1 on a directed triangle every nonempty seed set gives singleton intersections in every edge order, while the true component contains three vertices.",
+        "witness": "Take \\(k=1\\) and the directed cycle \\(a\\to b\\to c\\to a\\). The rows for \\(a\\) are \\(\\{a,b\\}\\) and \\(\\{a,c\\}\\) in the forward and reversed stream, respectively.",
+        "argument": "The printed recurrence borrows only prior-round sets, which at the first round add no additional vertex. Every sampled vertex produces a singleton intersection in every stream order. A union of disjoint triangles gives arbitrarily large counterexamples.",
+        "not_claimed": [
+          "This refutes the printed recurrence guarantee in Lemma 21. A final transitive closure on seeds preserves Lemma 22's existential pass and space bounds."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Take the transitive closure on the sampled vertices and then union their stored rows. This uses no additional passes and preserves the stated space bound."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "18:14–18:15",
+        "detail": "The published PDF was retained and decisive definitions, assumptions and proof were checked on rendered pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact publisher statement, admissible witness and scope."
+        }
+      ],
+      "novelty": "A bounded publisher, title and identifier search found no correction addressing the exact statement."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "1841137c69e45ec36b904827b01b0cb6bf585dc0fbfe3776492934aa72a32f66",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/streaming-scc-transitive-closure/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "Checked the published statement and exact counterexample in an independent AI review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

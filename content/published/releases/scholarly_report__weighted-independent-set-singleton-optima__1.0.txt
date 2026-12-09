@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: weighted-independent-set-singleton-optima
+version: 1.0
+sha256: 0f4cbcf8363ff72e46854d4dd9c950861e88fd5963116ff45b59dcf910b409ca

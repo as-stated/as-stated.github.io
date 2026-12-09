@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: inverse-resistance-and-path-count
+version: 1.0
+sha256: e9199265b81349348bbde477ec706e43d760b00d34ef750a40486bb26d58682d

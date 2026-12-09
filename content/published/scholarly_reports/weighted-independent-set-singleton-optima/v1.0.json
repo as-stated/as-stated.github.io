@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-059",
+  "case_id": "TA-2026-059",
+  "case_version": "1.0",
+  "note_path": "technical-notes/weighted-independent-set-singleton-optima/v1.0.pdf",
+  "title": "Singleton optima in a weighted unit-disk graph algorithm",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "90c7f0e7288f42cae47113f7287dea65808a5a3d36d1184e1fd21fbbfc597c71"
+}

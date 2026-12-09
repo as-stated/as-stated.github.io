@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: exact-approaches-convex-adjustable-robust-optimization
+version: 2.0
+sha256: f528711eeba9d804be63d856c25843381a0e78f01c1c3f23a6920713cba14af1

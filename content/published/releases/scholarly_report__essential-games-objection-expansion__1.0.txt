@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: essential-games-objection-expansion
+version: 1.0
+sha256: b929117ab6ae498b485fd3307dc9292398007ebc3a95a5460b9bd4717f48b263

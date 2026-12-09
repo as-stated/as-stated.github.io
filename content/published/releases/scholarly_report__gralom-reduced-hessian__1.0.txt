@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: gralom-reduced-hessian
+version: 1.0
+sha256: 0c04f0c96ed4a29161dd75f4670a444e667ea509d419efd40b226fb955e55215

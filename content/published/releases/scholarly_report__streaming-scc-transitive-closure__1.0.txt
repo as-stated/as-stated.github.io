@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: streaming-scc-transitive-closure
+version: 1.0
+sha256: 47e46286391c5956fb3f9a75ef61b9df6c4c850afe477b144507c7c715484cdf

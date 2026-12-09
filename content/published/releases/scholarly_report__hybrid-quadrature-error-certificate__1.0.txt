@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: hybrid-quadrature-error-certificate
+version: 1.0
+sha256: 659091e03df9b07b4fc8deb39a100bf03484c70a3849e07b9a227dab1c80861d

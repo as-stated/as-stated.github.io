@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-063",
+  "case_id": "TA-2026-063",
+  "case_version": "1.0",
+  "note_path": "technical-notes/inverse-resistance-and-path-count/v1.0.pdf",
+  "title": "Two counterexamples in resistance curvature",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "3a835f721b4a06f382cefdc6f8b382c3e752f500675811245b2cf6733172bfe5"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-062",
+  "case_id": "TA-2026-062",
+  "case_version": "1.0",
+  "note_path": "technical-notes/streaming-scc-transitive-closure/v1.0.pdf",
+  "title": "Transitive closure in a streaming algorithm for strongly connected components",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "1841137c69e45ec36b904827b01b0cb6bf585dc0fbfe3776492934aa72a32f66"
+}

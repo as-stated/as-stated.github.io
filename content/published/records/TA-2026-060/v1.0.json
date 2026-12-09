@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-060",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Heterogeneous Label Shift: Theory and Algorithm",
+  "headline": "The label-shift bound fails on every sample of a two-label experiment",
+  "work": {
+    "authors": [
+      "Chao Xu",
+      "Xijia Tang",
+      "Chenping Hou"
+    ],
+    "title": "Heterogeneous Label Shift: Theory and Algorithm",
+    "venue": "Proceedings of the 42nd International Conference on Machine Learning, PMLR",
+    "year": 2025,
+    "volume": "267",
+    "pages": "69705–69724",
+    "doi": null,
+    "source_url": "https://proceedings.mlr.press/v267/xu25ab.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 4.3, equation (1)",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF pp. 3–5, 13–14",
+      "gist": "A two-label experiment with unit-bounded loss, exact alignment and perfect hard predictions violates the bound on every sample, both for true weights and for the estimator in equation (3).",
+      "statement": "The target and estimated weighted source empirical risks differ by at most the printed conditional error, weight error, complexity and concentration bound.",
+      "conditions": [
+        "IID source and target samples, bounded symmetric loss that is Lipschitz in Euclidean norm, and the risk and importance-weight definitions of Section 3."
+      ],
+      "quantifiers": "The target and estimated weighted source empirical risks differ by at most the printed conditional error, weight error, complexity and concentration bound.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "A two-label experiment with unit-bounded loss, exact alignment and perfect hard predictions violates the bound on every sample, both for true weights and for the estimator in equation (3).",
+        "witness": "Take 16 source observations, source probability \\(1/64\\) for label 2 and target probability \\(1/2\\). Use exact alignment, a singleton scorer with correct predictions and losses 0 and 1, and weights \\(w=(32/63,32)\\). The target risk is \\(1/2\\); the fixed-weight empirical risk is \\(2m\\), where \\(m\\) is the number of source observations with label 2.",
+        "argument": "Every possible \\(m\\) gives a gap of at least \\(1/2\\), above the printed concentration term at \\(\\delta=1/2\\). For equation (3), let the prior equal the stated numerical weights and take \\(\\lambda=(8\\cdot33)^2\\). Comparing with the feasible prior bounds the weight deviation by \\(1/8\\). The gap is then at least \\(3/8\\) on every sample, while the printed upper bound is strictly smaller.",
+        "not_claimed": [
+          "The result concerns equation (1) under the printed estimator normalization. It does not address the performance of the adaptation algorithm or a version using empirical normalization."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Concentrate the empirical risk at the fixed true weights using the weighted loss class and then bound the difference caused by estimating the weights."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF pp. 3–5, 13–14",
+        "detail": "The published PDF was retained and decisive definitions, assumptions and proof were checked on rendered pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact publisher statement, admissible witness and scope."
+        }
+      ],
+      "novelty": "A bounded publisher, title and identifier search found no correction addressing the exact statement."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "9531dd49da2ca3d482e77adaac854043d571dad4bc275a80e3ae649240b94625",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/heterogeneous-label-shift-weighted-risk/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "Checked the published statement and exact counterexample in an independent AI review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

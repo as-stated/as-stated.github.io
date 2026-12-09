@@ -1,0 +1,106 @@
+{
+  "public_id": "TA-2026-065",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "An adaptive hybrid quadrature scheme: Combining Simpson’s rule and Gaussian quadrature for enhanced numerical integration",
+  "headline": "Zero quadrature discrepancy can hide a nonzero error",
+  "work": {
+    "authors": [
+      "Abadi Abraha Asgedom",
+      "Yohannes Yirga Kefela"
+    ],
+    "title": "An adaptive hybrid quadrature scheme: Combining Simpson’s rule and Gaussian quadrature for enhanced numerical integration",
+    "venue": "PLOS ONE",
+    "year": 2026,
+    "volume": "21",
+    "pages": "e0335582",
+    "doi": "10.1371/journal.pone.0335582"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 2.6, Theorem 2.8 and Algorithm 1",
+      "kind": "theorem",
+      "role": "main",
+      "page": "4–7",
+      "gist": "A positive sextic has Simpson and Gaussian values 16/9 but integral 184/105. The algorithm accepts the full panel for every positive exact-arithmetic tolerance, with absolute error 8/315.",
+      "statement": "For the stated smoothness class, the Simpson–Gaussian discrepancy ensures the claimed bound on true Gaussian error and supports convergence under decreasing tolerance.",
+      "conditions": [
+        "A finite interval, a four-times continuously differentiable integrand and a positive requested tolerance."
+      ],
+      "quantifiers": "For the stated smoothness class, the Simpson–Gaussian discrepancy ensures the claimed bound on true Gaussian error and supports convergence under decreasing tolerance.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "summary": "A positive sextic has Simpson and Gaussian values 16/9 but integral 184/105. The algorithm accepts the full panel for every positive exact-arithmetic tolerance, with absolute error 8/315.",
+        "witness": "On \\([-1,1]\\), the positive polynomial \\(1+x^6-\\frac{4}{3}x^4\\) has integral \\(184/105\\). Simpson's rule and two-point Gauss–Legendre quadrature both give \\(16/9\\).",
+        "argument": "The printed stopping rule accepts the whole panel because its discrepancy is zero. The true absolute error is \\(8/315\\) for every positive tolerance in exact arithmetic. Perturbing the quartic coefficient gives positive discrepancies with arbitrarily large true-error ratios.",
+        "not_claimed": [
+          "The finding is specific to the finite-panel certificate and tolerance-driven printed algorithm. Classical shrinking-mesh error estimates and differently implemented benchmarks are outside this result."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "A rigorous certificate requires additional error information, such as a derivative norm together with a mesh bound."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "4–7",
+        "detail": "Checked the assumptions, the disputed statement, and the algorithm on the rendered publisher PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "176eae724de097b19c0fb87629685a2be7c3e3f110f282f6c0022de34e4634f5",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/hybrid-quadrature-error-certificate/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

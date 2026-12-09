@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-064",
+  "case_id": "TA-2026-064",
+  "case_version": "1.0",
+  "note_path": "technical-notes/gralom-reduced-hessian/v1.0.pdf",
+  "title": "A strict minimizer missed by the GRALOM Hessian test",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "db2defda1a04df4b524c650ccbde4fbeb027df7d4654c73868f6ba6748a3775f"
+}

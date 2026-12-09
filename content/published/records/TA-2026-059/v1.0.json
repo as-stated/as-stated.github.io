@@ -1,0 +1,106 @@
+{
+  "public_id": "TA-2026-059",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Dominating Set, Independent Set, Discrete k-Center, Dispersion, and Related Problems for Planar Points in Convex Position",
+  "headline": "The weighted return rule omits singleton optima",
+  "work": {
+    "authors": [
+      "Anastasiia Tkachenko",
+      "Haitao Wang"
+    ],
+    "title": "Dominating Set, Independent Set, Discrete k-Center, Dispersion, and Related Problems for Planar Points in Convex Position",
+    "venue": "42nd International Symposium on Theoretical Aspects of Computer Science (STACS 2025), LIPIcs",
+    "year": 2025,
+    "volume": "327",
+    "pages": "73:1–73:20",
+    "doi": "10.4230/LIPIcs.STACS.2025.73"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 17 and the final return in Section 5.1.1",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "73:13–15",
+      "gist": "The canonical-pair maximum excludes an optimal singleton.",
+      "statement": "The maximum of the canonical-pair scores gives the maximum weight of an independent set.",
+      "conditions": [
+        "Strictly positive vertex weights and planar points in convex position and general position. Adjacent vertices have distance at most 1."
+      ],
+      "quantifiers": "The formula applies to the unrestricted maximum-weight independent set.",
+      "result": {
+        "outcome": "defect_found",
+        "status": "open",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "summary": "The printed rule gives weight 5 on a triangle with optimal singleton weight 7.",
+        "witness": "Take \\(a=(0,0)\\), \\(b=(3/4,0)\\), \\(c=(-3/4,1/4)\\) with weights \\(7,2,3\\). The squared distances are \\(9/16\\), \\(10/16\\), and \\(37/16\\) for \\(ab,ac,bc\\) respectively.",
+        "argument": "The only canonical pair is \\(\\{b,c\\}\\) and it has no extension. Its score is 5. The singleton \\(\\{a\\}\\) has weight 7.",
+        "not_claimed": [
+          "The pair-extension recurrence and the fixed-size-three algorithms are outside this finding."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Compare the best pair score with the heaviest singleton. A linear scan preserves the stated asymptotic bounds."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "73:2–3, 73:6, 73:13–15",
+        "detail": "The publisher PDF was checked for definitions, general position, the pair formula and the printed return step."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session constructed a second strict triangle and checked the exact pair and singleton weights."
+        }
+      ],
+      "novelty": "A bounded search of the publisher record and targeted title, DOI and correction terms found no public correction addressing this finding."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "90c7f0e7288f42cae47113f7287dea65808a5a3d36d1184e1fd21fbbfc597c71",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/weighted-independent-set-singleton-optima/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact triangle and independent hostile review establish the singleton omission."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The finding remains Open."
+  }
+}
