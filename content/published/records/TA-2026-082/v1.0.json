@@ -1,0 +1,106 @@
+{
+  "public_id": "TA-2026-082",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mechanism_design",
+  "title": "Unidirectional incentive compatibility",
+  "headline": "Weak single crossing can permit increasing incentive-compatible quantities",
+  "work": {
+    "authors": [
+      "Daniel Krähmer",
+      "Roland Strausz"
+    ],
+    "title": "Unidirectional incentive compatibility",
+    "venue": "Journal of Economic Theory",
+    "year": 2025,
+    "doi": "10.1016/j.jet.2025.106051",
+    "volume": "228",
+    "pages": "106051"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 2 and its use in equation (9)",
+      "kind": "proposition",
+      "role": "main",
+      "page": "3–6, 14",
+      "gist": "The allocation rises strictly with type while every report gives the same rent. Equation (9) loses exactly 7/12 relative to the original bidirectional problem.",
+      "statement": "Bidirectional incentive compatibility requires nonincreasing quantities and the envelope identity.",
+      "conditions": [
+        "Compact types and quantities, weak increasing differences, and the weak reporting inequalities in equations (1) and (2)."
+      ],
+      "quantifiers": "Bidirectional incentive compatibility requires nonincreasing quantities and the envelope identity.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The envelope identity and the upward incentive compatibility characterization survive. Prior literature documents the role of indifference under weak crossing."
+        ],
+        "status": "open",
+        "summary": "The allocation rises strictly with type while every report gives the same rent. Equation (9) loses exactly 7/12 relative to the original bidirectional problem.",
+        "witness": "On uniform types \\([1,2]\\), take \\(c(x,\\theta)=7x^2+\\theta h(x)\\) with \\(h(x)=1-(1-x)^3\\) for \\(x\\le1\\) and \\(h(x)=1\\) for \\(x\\ge1\\). Set \\(v(x,\\theta)=14\\theta x\\), assign \\(x(r)=r\\) and pay \\(7r^2+2\\).",
+        "argument": "Every report gives the same rent \\(2-\\theta\\). The true optimal value is \\(43/3\\) in each reporting regime. The imposed nonincreasing quantity is optimally constant at \\(3/2\\), giving \\(55/4\\).",
+        "repair_note": "Strict increasing differences recover the monotonicity implication. Under weak crossing the characterization must allow reversals on cost-indifference rectangles."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "3–6, 14",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "eb2a1c96a2086fb79d1d10f4afabe713f663b40a9dfe056fafee599c9f6847f3",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/weak-crossing-bidirectional-ic/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

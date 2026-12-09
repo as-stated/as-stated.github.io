@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: weak-crossing-bidirectional-ic
+version: 1.0
+sha256: 7c9a858aa650d2f08177fb4bb16e18bde0411ab8cba0934aeb3b7a3b56c99109

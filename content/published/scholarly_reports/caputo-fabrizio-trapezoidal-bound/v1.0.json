@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-085",
+  "case_id": "TA-2026-085",
+  "case_version": "1.0",
+  "note_path": "technical-notes/caputo-fabrizio-trapezoidal-bound/v1.0.pdf",
+  "title": "A quartic counterexample to a fractional trapezoidal bound",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "ddbc70e89126eac2112723f3eb6f74b9a52e9123ba2a4ea89492525163ac3ea2"
+}

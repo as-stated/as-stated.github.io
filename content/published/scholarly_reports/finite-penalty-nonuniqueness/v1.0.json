@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-083",
+  "case_id": "TA-2026-083",
+  "case_version": "1.0",
+  "note_path": "technical-notes/finite-penalty-nonuniqueness/v1.0.pdf",
+  "title": "Five penalized solutions with a unique constrained solution",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "fc75bb99b6dc68837cd55804fa1632479f1ffefb26523ecdc92d99092966588a",
+  "reference_issue": "2"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-082",
+  "case_id": "TA-2026-082",
+  "case_version": "1.0",
+  "note_path": "technical-notes/weak-crossing-bidirectional-ic/v1.0.pdf",
+  "title": "Weak single crossing and bidirectional incentive compatibility",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "eb2a1c96a2086fb79d1d10f4afabe713f663b40a9dfe056fafee599c9f6847f3"
+}

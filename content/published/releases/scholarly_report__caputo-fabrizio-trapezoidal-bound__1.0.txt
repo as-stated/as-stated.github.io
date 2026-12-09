@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: caputo-fabrizio-trapezoidal-bound
+version: 1.0
+sha256: 1cfef858df0cdf29f621daaa07f9f5a361fd82a7812bfd68b9945d6f00b918ab

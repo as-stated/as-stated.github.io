@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: directed-switching-reset-orientation
+version: 1.0
+sha256: d732b09b7da313ee41c0f45e4caf56eb5e3dee332974c44cb7e5039f9cfa1b38

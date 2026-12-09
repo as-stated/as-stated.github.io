@@ -1,0 +1,109 @@
+{
+  "public_id": "TA-2026-085",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "A study of Hermite-Hadamard inequalities via Caputo-Fabrizio fractional integral operators using strongly (s, m)-convex functions in the second sense",
+  "headline": "A centered quartic violates the fractional trapezoidal bound",
+  "work": {
+    "authors": [
+      "Jie Li",
+      "Yong Lin",
+      "Serap Özcan",
+      "Muhammad Shoaib Saleem",
+      "Ahsan Fareed Shah"
+    ],
+    "title": "A study of Hermite-Hadamard inequalities via Caputo-Fabrizio fractional integral operators using strongly (s, m)-convex functions in the second sense",
+    "venue": "Journal of Inequalities and Applications",
+    "year": 2025,
+    "doi": "10.1186/s13660-025-03266-x",
+    "volume": "2025",
+    "pages": "17"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3.25, equation (3.34)",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "5–6, 17",
+      "gist": "A centered quartic gives left side 1/240 and right side −1/80, an exact violation of 1/60.",
+      "statement": "The printed normalized trapezoidal gap is at most the stated derivative bound with the strong-convexity correction.",
+      "conditions": [
+        "The stated twice-differentiable and convexity assumptions, even strengthened to strong convexity of the second derivative for s=m=1."
+      ],
+      "quantifiers": "The printed normalized trapezoidal gap is at most the stated derivative bound with the strong-convexity correction.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Both the normalization sign and the strong-convexity coefficient require changes. The witness is restricted to the specified fractional integral bound."
+        ],
+        "status": "open",
+        "summary": "A centered quartic gives left side 1/240 and right side −1/80, an exact violation of 1/60.",
+        "witness": "Use \\(W(x)=(x-1/2)^4/12\\) on \\([0,1]\\) with \\(s=m=c=1\\), \\(\\alpha=1/4\\), \\(i=1/2\\) and \\(\\beta\\equiv1\\).",
+        "argument": "Both fractional integrals equal \\(1/7680\\) and the point term vanishes. The printed inequality requires \\(1/240\\le-1/80\\).",
+        "repair_note": "Subtract the point term when recovering the ordinary integral and integrate the strong-convexity correction against the trapezoidal kernel."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5–6, 17",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "ddbc70e89126eac2112723f3eb6f74b9a52e9123ba2a4ea89492525163ac3ea2",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/caputo-fabrizio-trapezoidal-bound/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

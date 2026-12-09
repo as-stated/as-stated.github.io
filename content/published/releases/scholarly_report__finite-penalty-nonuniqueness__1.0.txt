@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: finite-penalty-nonuniqueness
+version: 1.0
+sha256: bc498a87d4012562de5e526fc0595b22819c9cd6184b79870ac2b3094d78c46d

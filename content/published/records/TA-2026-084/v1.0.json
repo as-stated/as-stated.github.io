@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-084",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Analysis of exponential stability and L1-gain performance of positive switched impulsive systems with all unstable subsystems",
+  "headline": "The directed stability test checks transitions in reverse",
+  "work": {
+    "authors": [
+      "Xiukun Zhang",
+      "Yuangong Sun",
+      "Xingao Zhu"
+    ],
+    "title": "Analysis of exponential stability and L1-gain performance of positive switched impulsive systems with all unstable subsystems",
+    "venue": "Nonlinear Analysis: Modelling and Control",
+    "year": 2025,
+    "doi": "10.15388/namc.2025.30.38319",
+    "volume": "30",
+    "pages": "157–175"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Remark 2, outgoing-switch restriction",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "159–163",
+      "gist": "An admissible directed cycle passes all the printed inequalities but a trajectory has 1-norm equal to exp(t) from the first reset onward.",
+      "statement": "The stability theorem's pairwise jump condition can be retained only on outgoing neighbors with the indices shown.",
+      "conditions": [
+        "Positive zero-input switched system with unstable Metzler flows, nonnegative resets and allowed dwell times."
+      ],
+      "quantifiers": "The stability theorem's pairwise jump condition can be retained only on outgoing neighbors with the indices shown.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The all-pairs condition includes the missing orientation and rejects the example."
+        ],
+        "status": "open",
+        "summary": "An admissible directed cycle passes all the printed inequalities but a trajectory has 1-norm equal to exp(t) from the first reset onward.",
+        "witness": "Switch along \\(1\\to2\\to3\\to1\\) at unit intervals with identity flows and resets \\(F_1=e_1e_2^{\\mathsf T}\\), \\(F_2=e_3e_1^{\\mathsf T}\\), \\(F_3=e_2e_3^{\\mathsf T}\\).",
+        "argument": "The positive weights in the note pass the printed jump and flow tests. Starting from \\((1,1,1)^{\\mathsf T}\\), each actual reset preserves the active coordinate; after the first reset the 1-norm is \\(e^t\\).",
+        "repair_note": "On edge \\(i\\to j\\), compare \\(p_{j0}^{\\mathsf T}F_j\\) with \\(\\rho p_{iL}^{\\mathsf T}\\)."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "159–163",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "037b177ade4fcc2f1d57d1726a224cdc5913475b44ce995bccf1a978f47173d2",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/directed-switching-reset-orientation/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

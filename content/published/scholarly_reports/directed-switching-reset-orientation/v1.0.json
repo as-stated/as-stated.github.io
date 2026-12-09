@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-084",
+  "case_id": "TA-2026-084",
+  "case_version": "1.0",
+  "note_path": "technical-notes/directed-switching-reset-orientation/v1.0.pdf",
+  "title": "Reset orientation in a directed switching stability test",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "037b177ade4fcc2f1d57d1726a224cdc5913475b44ce995bccf1a978f47173d2",
+  "reference_issue": "2"
+}

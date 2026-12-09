@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-083",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Convergence of a novel penalty method for quasi variational-hemivariational inequality with application",
+  "headline": "A unique constrained solution can have five finite-penalty solutions",
+  "work": {
+    "authors": [
+      "Stanisław Migórski",
+      "Sylwia Dudek",
+      "Yaojia Zhang"
+    ],
+    "title": "Convergence of a novel penalty method for quasi variational-hemivariational inequality with application",
+    "venue": "Nonlinear Differential Equations and Applications NoDEA",
+    "year": 2026,
+    "doi": "10.1007/s00030-025-01180-1",
+    "volume": "33",
+    "pages": "39"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Corollary 14, concluding finite-uniqueness assertion",
+      "kind": "corollary",
+      "role": "secondary",
+      "page": "5–7, 11, 14",
+      "gist": "A scalar example has a singleton constrained solution and exactly five solutions at its first penalized problem.",
+      "statement": "Uniqueness of the constrained solution implies uniqueness at every finite penalty in the sequence.",
+      "conditions": [
+        "Theorem 13 and Theorem 10 hypotheses, with the stated smallness condition and a sequence of positive penalties tending to zero."
+      ],
+      "quantifiers": "Uniqueness of the constrained solution implies uniqueness at every finite penalty in the sequence.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The displayed Kuratowski limit assertions hold in the example. The witness concerns the finite-uniqueness inference."
+        ],
+        "status": "open",
+        "summary": "A scalar example has a singleton constrained solution and exactly five solutions at its first penalized problem.",
+        "witness": "Use \\(C=\\mathbb R\\), \\(K(v)=\\{0\\}\\), identity maps \\(A,M\\), and \\(F(w)=\\{-4w/(1+w^2)\\}\\). Set the remaining terms to zero and take \\(\\lambda_n=1/n\\).",
+        "argument": "At \\(n=1\\), positive solutions are the positive roots of \\((u-1)(u^2+2u-1)=0\\), and the inequality is symmetric. Together with zero they give exactly five solutions. All later solution sets equal the constrained singleton.",
+        "repair_note": "Keep the limit conclusions and require separate monotonicity control for finite uniqueness."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5–7, 11, 14",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "fc75bb99b6dc68837cd55804fa1632479f1ffefb26523ecdc92d99092966588a",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/finite-penalty-nonuniqueness/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}
