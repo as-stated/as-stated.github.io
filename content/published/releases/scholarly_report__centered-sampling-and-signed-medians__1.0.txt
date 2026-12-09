@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: centered-sampling-and-signed-medians
+version: 1.0
+sha256: 2e5b43c547785cab32b7f6f0b8e6bb3c77350803a96f06c23f75bcdbd3e000ca

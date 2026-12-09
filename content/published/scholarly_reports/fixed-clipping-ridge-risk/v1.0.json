@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-107",
+  "case_id": "TA-2026-107",
+  "case_version": "1.0",
+  "note_path": "technical-notes/fixed-clipping-ridge-risk/v1.0.pdf",
+  "title": "Fixed clipping prevents vanishing prediction risk in Theorem 3.4",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "83200f985d4bc616ed655fd737c1dd138dd1abe14b4bf7bf4ce7335b9cdd3b5f"
+}

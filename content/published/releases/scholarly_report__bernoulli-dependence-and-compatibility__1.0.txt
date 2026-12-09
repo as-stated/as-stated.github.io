@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: bernoulli-dependence-and-compatibility
+version: 1.0
+sha256: b9875fc15012735f8374c7c6c54a7ec74d6ce548ad6f4f5bda52c8437780fece

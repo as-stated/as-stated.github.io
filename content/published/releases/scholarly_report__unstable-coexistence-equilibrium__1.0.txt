@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: unstable-coexistence-equilibrium
+version: 1.0
+sha256: ed29df885ec1d4fdf3e3a63b5f7b787651eeb10ce9c2b743e687b5843cc90b10

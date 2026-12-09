@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: adaptive-conformal-coverage
+version: 1.0
+sha256: 0d3adb6429f2db040b8919b7645993fba1f18971377cbd491b630be8d178b6a9

@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-112",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Dynamics analysis of two prey-predator models with Allee effect, spatial factors and anti-predator behavior in preys",
+  "headline": "An unstable coexistence equilibrium meets all three printed stability conditions",
+  "work": {
+    "authors": [
+      "Feng Lai",
+      "Yan Zhang",
+      "Shujing Gao",
+      "Shuixian Yan"
+    ],
+    "title": "Dynamics analysis of two prey-predator models with Allee effect, spatial factors and anti-predator behavior in preys",
+    "venue": "Advances in Continuous and Discrete Models",
+    "year": 2025,
+    "doi": "10.1186/s13662-025-03992-y",
+    "pages": "130",
+    "volume": "2025"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2.4, global stability of the autonomous coexistence equilibrium",
+      "kind": "theorem",
+      "role": "main",
+      "page": "Section 2.2, Theorem 2.4 and equations (1.5), (2.13)–(2.15)",
+      "gist": "The unique equilibrium has all four coordinates one tenth and satisfies all three strict margins. Its actual Jacobian trace is 30779/54450, giving instability.",
+      "statement": "The unique interior equilibrium of the autonomous model is globally asymptotically stable under the three printed coefficient inequalities.",
+      "conditions": [
+        "A unique strictly positive equilibrium, positive model parameters, admissible refuge and conversion fractions, and all three strict inequalities."
+      ],
+      "quantifiers": "The unique interior equilibrium of the autonomous model is globally asymptotically stable under the three printed coefficient inequalities.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The finding concerns autonomous coexistence. The nonautonomous extinction theorem has a separate published correction argument."
+        ],
+        "status": "open",
+        "summary": "The unique equilibrium has all four coordinates one tenth and satisfies all three strict margins. Its actual Jacobian trace is 30779/54450, giving instability.",
+        "witness": "Use the rational positive parameter set in the report. The only interior equilibrium is \\((1/10,1/10,1/10,1/10)\\).",
+        "argument": "The three printed margins are \\(193/200\\), \\(3/2000\\), and \\(772139/8000000\\), while the Jacobian of (1.5) has trace \\(30779/54450>0\\). Thus an eigenvalue has positive real part.",
+        "repair_note": "Retain the Holling denominator in the Lyapunov estimate. The printed comparison criterion admits an unstable equilibrium."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Section 2.2, Theorem 2.4 and equations (1.5), (2.13)–(2.15)",
+        "detail": "Checked the published claim, assumptions and decisive reasoning on the final publisher HTML, including model (1.5), Theorem 2.4 and its proof."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "The published discussion by Yue and Chen addresses the separate nonautonomous extinction theorem. A bounded correction search found no report of this autonomous coexistence counterexample."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "e3784d96d47e7eb1e63b0f1e13ed26d0941c330b931671d72af1050884e9daa9",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/unstable-coexistence-equilibrium/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

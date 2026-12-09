@@ -1,0 +1,150 @@
+{
+  "public_id": "TA-2026-111",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Concentration and moment inequalities for sums of independent heavy-tailed random matrices",
+  "headline": "Centered column sampling and signed medians can violate two matrix bounds",
+  "work": {
+    "authors": [
+      "Moritz Jirak",
+      "Stanislav Minsker",
+      "Yiqiu Shen",
+      "Martin Wahl"
+    ],
+    "title": "Concentration and moment inequalities for sums of independent heavy-tailed random matrices",
+    "venue": "Probability Theory and Related Fields",
+    "year": 2026,
+    "doi": "10.1007/s00440-025-01412-6",
+    "pages": "1917–1944",
+    "volume": "194"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Corollary 2, centered column-sampling inequality",
+      "kind": "corollary",
+      "role": "secondary",
+      "page": "1930, Section 3.1",
+      "gist": "For the identity matrix and success probability one minus the reciprocal of dimension, the expectation tends to a positive constant and the displayed bound tends to zero.",
+      "statement": "A universal constant gives the displayed bound for the expected squared centered sampling norm over all Bernoulli success probabilities.",
+      "conditions": [
+        "A deterministic self-adjoint matrix and an independent Bernoulli diagonal mask."
+      ],
+      "quantifiers": "A universal constant gives the displayed bound for the expected squared centered sampling norm over all Bernoulli success probabilities.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The uncentered first inequality is outside the witness."
+        ],
+        "status": "open",
+        "summary": "For the identity matrix and success probability one minus the reciprocal of dimension, the expectation tends to a positive constant and the displayed bound tends to zero.",
+        "witness": "Take \\(B=I_d\\) and a diagonal independent Bernoulli mask with success probability \\(\\delta=1-1/d\\).",
+        "argument": "The squared centered operator norm is \\(\\delta^2\\) if any column is omitted and \\((1-\\delta)^2\\) otherwise. Its expectation tends to \\(1-e^{-1}\\) while the proposed bound tends to zero.",
+        "repair_note": "For \\(\\delta>1/2\\), complement the mask before estimating the centered norm."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1930, Section 3.1",
+        "detail": "Checked the published claim, assumptions and decisive reasoning on the final publisher HTML, including the displayed assumptions and equations."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Proposition 1, nonsymmetric clause with a signed median",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "1921, Section 2.1, equations (3)–(4)",
+      "gist": "Independent scalar variables have norm-tail probability one while the displayed upper bound is smaller than one third.",
+      "statement": "The threshold using the maximum signed median controls the two-sided norm tail by the displayed symmetrized bounds.",
+      "conditions": [
+        "Independent centered self-adjoint summands and an admissible proxy for truncated second moments."
+      ],
+      "quantifiers": "The threshold using the maximum signed median controls the two-sided norm tail by the displayed symmetrized bounds.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The symmetric-input clause is outside the witness. Controlling both signs of the quadratic-form medians repairs the symmetrization premise."
+        ],
+        "status": "open",
+        "summary": "Independent scalar variables have norm-tail probability one while the displayed upper bound is smaller than one third.",
+        "witness": "Take \\(4096\\) independent scalar matrices \\(W_i=n^2B_i-1\\) with \\(B_i\\sim\\mathrm{Bernoulli}(n^{-2})\\), \\(U=1/2\\), \\(V_n^2=1\\), and \\(t=256\\).",
+        "argument": "The sum has signed median \\(-4096\\), but its norm is bigger than \\(12t\\) on every outcome. The stated upper bound is smaller than \\(1/3\\).",
+        "repair_note": "Control the medians of both signs of the quadratic form in the symmetrization step."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1921, Section 2.1, equations (3)–(4)",
+        "detail": "Checked the published claim, assumptions and decisive reasoning on the final publisher HTML, including the displayed assumptions and equations."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "f0eb071f8ebc65dfc137b67c13a19adaa5a21c55de82c6f98f361501ee5b3fdc",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/centered-sampling-and-signed-medians/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

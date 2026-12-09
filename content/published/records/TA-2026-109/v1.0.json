@@ -1,0 +1,147 @@
+{
+  "public_id": "TA-2026-109",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mechanism_design",
+  "title": "Approximately Optimal Mechanism Design for Competing Sellers",
+  "headline": "A tail term and undetermined transfers in a competing-seller model",
+  "work": {
+    "authors": [
+      "Brendan Lucier",
+      "Raghuvansh Raj Saxena"
+    ],
+    "title": "Approximately Optimal Mechanism Design for Competing Sellers",
+    "venue": "Proceedings of the 26th ACM Conference on Economics and Computation",
+    "year": 2025,
+    "doi": "10.1145/3736252.3742574",
+    "pages": "477"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 2.3, expected-revenue identity",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "designated full paper pp. 6–9",
+      "gist": "A regular distribution and posted price two give actual revenue one third and a virtual-welfare integral one twelfth.",
+      "statement": "Expected seller revenue equals the printed virtual-welfare integral.",
+      "conditions": [
+        "Continuous nonnegative values with an attained finite monopoly price and a proper pricing mechanism."
+      ],
+      "quantifiers": "Expected seller revenue equals the printed virtual-welfare integral.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The example has infinite ex ante buyer utility. The classical missing one-quarter boundary term repairs the identity here. Allocation monotonicity survives."
+        ],
+        "status": "open",
+        "summary": "A regular distribution and posted price two give actual revenue one third and a virtual-welfare integral one twelfth.",
+        "witness": "Use survival \\(S(v)=(v+4)/(4(v+1)^2)\\) and post price two.",
+        "argument": "The regular distribution has a unique finite monopoly price of two. Seller revenue is \\(1/3\\), and the virtual integral is \\(1/12\\) because the tail of \\(vS(v)\\) tends to \\(1/4\\).",
+        "repair_note": "Keep the boundary term, or justify its disappearance through a tail condition."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "designated full paper pp. 6–9",
+        "detail": "Checked the statements and assumptions on the rendered ACM proceedings-designated full paper."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "The mathematical boundary effect is classical. A bounded search found no public correction to this application."
+    },
+    {
+      "id": "c2",
+      "label": "Section 2, determinacy of equilibrium seller transfers",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "designated full paper pp. 6–8 and 12",
+      "gist": "Both orders yield expected allocations one half for each seller, with expected transfers one quarter and one half in opposite assignments.",
+      "statement": "The printed allocation-based tie priorities determine seller allocations and expected transfers.",
+      "conditions": [
+        "Proper pricing functions and the printed buyer optimization and priority rules."
+      ],
+      "quantifiers": "The printed allocation-based tie priorities determine seller allocations and expected transfers.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "A global tertiary order would select transfers. Both examples leave the main approximation results unrefuted."
+        ],
+        "status": "open",
+        "summary": "Both orders yield expected allocations one half for each seller, with expected transfers one quarter and one half in opposite assignments.",
+        "witness": "Values are uniform on \\([2,3]\\) and both sellers use pricing function \\(x^2\\).",
+        "argument": "Each order gives expected allocation \\(1/2\\) from each seller. The first seller receives \\(1/4\\) and the second \\(1/2\\), so the printed priorities do not determine transfers.",
+        "repair_note": "Specify a tertiary order rule globally."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "designated full paper pp. 6–8 and 12",
+        "detail": "Checked the statements and assumptions on the rendered ACM proceedings-designated full paper."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "44e1dc0c7009370bdd3edad2bbaf0f0b813ea678547cc3056e71821f978916af",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/competing-sellers-revenue-and-ties/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

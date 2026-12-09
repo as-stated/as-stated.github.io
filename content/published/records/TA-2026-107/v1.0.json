@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-107",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Decoupling Regularization and Privacy in Differentially Private Ridge Regression and ERM",
+  "headline": "Fixed clipping prevents vanishing ridge prediction risk",
+  "work": {
+    "authors": [
+      "Wanjie Wang",
+      "Tathagata Banerjee"
+    ],
+    "title": "Decoupling Regularization and Privacy in Differentially Private Ridge Regression and ERM",
+    "venue": "Proceedings of the 43rd International Conference on Machine Learning, PMLR",
+    "year": 2026,
+    "doi": null,
+    "pages": "124949–124968",
+    "volume": "306",
+    "source_url": "https://proceedings.mlr.press/v306/wang26f.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3.4, prediction-risk bound",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF pp. 5–6, 14–15",
+      "gist": "The scalar Gaussian witness has limiting risk at least 2401/10000. There is also a growing-dimensional sequence with positive limiting risk under the same fixed clipping radius.",
+      "statement": "With the stated fixed radii, the expected prediction risk has the displayed bound that vanishes in the low-dimensional regime.",
+      "conditions": [
+        "Gaussian covariates and the stated covariance proxy ordering, spectral bounds, clipping radii, stabilization and zero ridge penalty."
+      ],
+      "quantifiers": "With the stated fixed radii, the expected prediction risk has the displayed bound that vanishes in the low-dimensional regime.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The utility assertion fails. The witness supplies no failure of Algorithm 1 privacy."
+        ],
+        "status": "open",
+        "summary": "The scalar Gaussian witness has limiting risk at least 2401/10000. There is also a growing-dimensional sequence with positive limiting risk under the same fixed clipping radius.",
+        "witness": "Set \\(p=1\\) with the true covariance, regression coefficient \\(1/2\\), independent standard Gaussian errors and \\(R_x=R_y=1/10\\).",
+        "argument": "The clipped numerator after division by sample size has absolute value at most \\(1/100\\). The stabilization floor tends to one and the expected Gaussian perturbation tends to zero. Prediction risk has lower limit at least \\(2401/10000\\).",
+        "repair_note": "A vanishing-risk theorem needs control of the population clipping bias and of the smallest eigenvalue after clipping."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF pp. 5–6, 14–15",
+        "detail": "Checked the published claim, assumptions and decisive reasoning on the rendered proceedings pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "83200f985d4bc616ed655fd737c1dd138dd1abe14b4bf7bf4ce7335b9cdd3b5f",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/fixed-clipping-ridge-risk/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

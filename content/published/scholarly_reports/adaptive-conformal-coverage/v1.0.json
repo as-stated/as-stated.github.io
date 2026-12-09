@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-108",
+  "case_id": "TA-2026-108",
+  "case_version": "1.0",
+  "note_path": "technical-notes/adaptive-conformal-coverage/v1.0.pdf",
+  "title": "An adaptive conformal policy with persistent undercoverage",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "a733b831d8f6c79e5c507f6d041432d6846681a1a3aa3dcd5bb4f5ff6f1ee860"
+}

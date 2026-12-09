@@ -1,0 +1,112 @@
+{
+  "public_id": "TA-2026-108",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "CAP: Conformalized Abstention Policies for Context-Adaptive Risk Management for LLMs and VLMs",
+  "headline": "An adaptive conformal policy with persistent undercoverage",
+  "work": {
+    "authors": [
+      "Sina Tayebati",
+      "Divake Kumar",
+      "Nastaran Darabi",
+      "Dinithi Jayasuriya",
+      "Theja Tulabandhula",
+      "Ranganath Krishnan",
+      "Amit Ranjan Trivedi"
+    ],
+    "title": "CAP: Conformalized Abstention Policies for Context-Adaptive Risk Management for LLMs and VLMs",
+    "venue": "Proceedings of the 17th Asian Conference on Machine Learning, PMLR",
+    "year": 2025,
+    "doi": null,
+    "pages": "926–941",
+    "volume": "304",
+    "source_url": "https://proceedings.mlr.press/v304/tayebati26a.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 1, expected set coverage",
+      "kind": "proposition",
+      "role": "main",
+      "page": "PDF pp. 6–7 and supplement p. 2",
+      "gist": "The policy's exact set coverage is 37/64 at calibration size three and tends to one half. One minus the mean chosen risk level is five eighths.",
+      "statement": "With a fixed covariate policy and continuous conformal p-values, expected coverage is at least one minus the mean chosen level up to an inverse-sample-size remainder.",
+      "conditions": [
+        "Independent exchangeable observations, a fixed policy, an admissible HPS score and randomized continuous conformal ranks."
+      ],
+      "quantifiers": "With a fixed covariate policy and continuous conformal p-values, expected coverage is at least one minus the mean chosen level up to an inverse-sample-size remainder.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "This is the set-coverage calculation in Proposition 1. The separate fitted action gates and conditional-on-calibration concentration claim are outside its scope."
+        ],
+        "status": "open",
+        "summary": "The policy's exact set coverage is 37/64 at calibration size three and tends to one half. One minus the mean chosen risk level is five eighths.",
+        "witness": "Take uniform \\(X\\) with true-label score \\(X\\) and use levels \\(1/4\\) and \\(1/2\\) below and above \\(X=1/2\\). Randomize the conformal rank continuously.",
+        "argument": "The policy uses the maximum and median with three calibration scores and obtains coverage \\(37/64\\). Along the rank-grid sequence the thresholds tend to \\(3/4\\) and \\(1/2\\), so coverage tends to \\(1/2\\), short of \\(5/8\\).",
+        "repair_note": "Assume conditional superuniformity given the variables used to choose the level."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF pp. 6–7 and supplement p. 2",
+        "detail": "Checked the published claim, assumptions and decisive reasoning on the rendered proceedings pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "Earlier public discussion questioned the pointwise conditional argument. A bounded search found no matching published counterexample or correction to the mean guarantee tested here."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "a733b831d8f6c79e5c507f6d041432d6846681a1a3aa3dcd5bb4f5ff6f1ee860",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/adaptive-conformal-coverage/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

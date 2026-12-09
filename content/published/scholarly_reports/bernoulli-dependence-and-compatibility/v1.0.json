@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-110",
+  "case_id": "TA-2026-110",
+  "case_version": "1.0",
+  "note_path": "technical-notes/bernoulli-dependence-and-compatibility/v1.0.pdf",
+  "title": "Independence and compatibility in the trivariate Bernoulli model",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "42c61571e65105af8a00c048660dddc1d0c5d0fe0c79275ee576255037912ad6"
+}

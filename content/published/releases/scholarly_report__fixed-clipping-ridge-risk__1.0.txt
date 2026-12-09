@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: fixed-clipping-ridge-risk
+version: 1.0
+sha256: 7d9f8216e798b935d1974583634379e161406f033f1988e92443716794f5ad9f

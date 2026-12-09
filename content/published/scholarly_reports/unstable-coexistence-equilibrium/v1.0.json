@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-112",
+  "case_id": "TA-2026-112",
+  "case_version": "1.0",
+  "note_path": "technical-notes/unstable-coexistence-equilibrium/v1.0.pdf",
+  "title": "An unstable coexistence equilibrium in Theorem 2.4",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "e3784d96d47e7eb1e63b0f1e13ed26d0941c330b931671d72af1050884e9daa9"
+}

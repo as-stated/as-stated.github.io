@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: competing-sellers-revenue-and-ties
+version: 1.0
+sha256: 661f9edab793e74ac31c58719986f4a0be6d30e64d2ea6e2811d1a3c5cb2a160
