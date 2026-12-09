@@ -1,0 +1,106 @@
+{
+  "public_id": "TA-2026-117",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Delayed immune responses and heterogeneous exposure shape within-host viral dynamics",
+  "headline": "The upper face of a delayed invariant interval can point outward",
+  "work": {
+    "authors": [
+      "Abdelkarim Lamghari",
+      "Aissam Jebrane"
+    ],
+    "title": "Delayed immune responses and heterogeneous exposure shape within-host viral dynamics",
+    "venue": "Mathematical Biosciences and Engineering",
+    "year": 2026,
+    "doi": "10.3934/mbe.2026066",
+    "pages": "1799–1843",
+    "volume": "23"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 3.9, upper invariance of the history interval",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "1807, Assumptions 2–3 and Proposition 3.9",
+      "gist": "A history whose current value is one and delayed value one quarter gives outward right derivative one twentieth.",
+      "statement": "The closed interval of continuous histories is positively invariant under the stated balance condition.",
+      "conditions": [
+        "Continuous histories with values between zero and one, bounded monotone response and the stated forcing balance."
+      ],
+      "quantifiers": "The closed interval of continuous histories is positively invariant under the stated balance condition.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "none_proposed",
+        "not_claimed": [
+          "The finding is the formal upper-invariance statement. The lower face and other application claims remain separate."
+        ],
+        "status": "open",
+        "summary": "A history whose current value is one and delayed value one quarter gives outward right derivative one twentieth.",
+        "witness": "In the normalized scalar delay equation use a continuous admissible history whose current value is \\(1\\) and delayed value is \\(1/4\\). The response function and balance are given in the note.",
+        "argument": "The derivative at the upper face is \\(1/20>0\\). An upper bound on the response supplies a lower bound on the upper-face derivative because the term has a negative sign.",
+        "repair_note": "Check the inward-pointing condition for every admissible delayed history."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1807, Assumptions 2–3 and Proposition 3.9",
+        "detail": "Checked the published claim, assumptions and decisive reasoning on the retained final publisher sources."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "bed37d63b08165d29e753e895d9d49f5e958118980a711ed38b2fd72b84bad35",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/delayed-upper-invariance/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

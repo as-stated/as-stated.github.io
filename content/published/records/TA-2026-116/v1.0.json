@@ -1,0 +1,109 @@
+{
+  "public_id": "TA-2026-116",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Dynamical analysis of coronavirus disease with crowding effect, and vaccination: a study of third strain",
+  "headline": "The displayed state in Theorem 3 has a nonzero transfer residual",
+  "work": {
+    "authors": [
+      "Ali Raza",
+      "Muhammad Rafiq",
+      "Jan Awrejcewicz",
+      "Nauman Ahmed",
+      "Muhammad Mohsin"
+    ],
+    "title": "Dynamical analysis of coronavirus disease with crowding effect, and vaccination: a study of third strain",
+    "venue": "Nonlinear Dynamics",
+    "year": 2022,
+    "doi": "10.1007/s11071-021-07108-5",
+    "pages": "3963–3982",
+    "volume": "107"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 2.2 and Theorems 3 and 5, stationarity of the displayed state",
+      "kind": "theorem",
+      "role": "main",
+      "page": "Equation (1), Sections 2.2 and 2.5",
+      "gist": "The positive first coordinate transfers strictly positively into the empty third coordinate. This precludes stationarity.",
+      "statement": "The displayed point is an equilibrium of the printed autonomous system and is stable under the stated conditions.",
+      "conditions": [
+        "The printed state and equation (1), with positive transfer and recruitment."
+      ],
+      "quantifiers": "The displayed point is an equilibrium of the printed autonomous system and is stable under the stated conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "none_proposed",
+        "not_claimed": [
+          "The conclusion concerns stability of the displayed point only. The later fractional article has the same algebraic mismatch."
+        ],
+        "status": "open",
+        "summary": "The positive first coordinate transfers strictly positively into the empty third coordinate. This precludes stationarity.",
+        "witness": "Substitute the printed \\(C_1\\) into equation (1) for positive transfer.",
+        "argument": "The empty third coordinate has positive derivative \\(\\delta_2\\Lambda/(\\delta_2+\\mu)\\).",
+        "repair_note": "An equilibrium must satisfy all coordinate balances."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Equation (1), Sections 2.2 and 2.5",
+        "detail": "Checked the published claim, assumptions and decisive reasoning on the retained final publisher sources."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "cb31384ec38026803fbb3815d395057e6ec69ecedeceb6bad954fc4d918374fd",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/raza-equilibrium-residual/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-114",
+  "case_id": "TA-2026-114",
+  "case_version": "1.0",
+  "note_path": "technical-notes/uniform-limit-orbit-escape/v1.0.pdf",
+  "title": "Uniform map convergence does not prevent orbit escape",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "8221fcdbf80e0014d7ae0b42486e5f71e584a0d27997fe2132818048ae75851e",
+  "reference_issue": "3"
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: delayed-upper-invariance
+version: 1.0
+sha256: 9cb2af76a577db8d555b4560982d79ef4463d9e1a7860482d4b5b29986b22fc8

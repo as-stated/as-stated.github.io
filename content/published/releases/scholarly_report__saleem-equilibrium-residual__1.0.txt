@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: saleem-equilibrium-residual
+version: 1.0
+sha256: 48d6196bf129e3d0bc59ea51eac4dcd6f98de08f68b61e6eed5ecd10a1a72446

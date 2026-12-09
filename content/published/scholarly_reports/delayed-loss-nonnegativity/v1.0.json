@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-118",
+  "case_id": "TA-2026-118",
+  "case_version": "1.0",
+  "note_path": "technical-notes/delayed-loss-nonnegativity/v1.0.pdf",
+  "title": "A delayed loss can violate nonnegativity in Theorem 3.2",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "b66a84c86077f41c3a4d51655186fbab0457b38c43e7e88b87af79a617a56b6b"
+}

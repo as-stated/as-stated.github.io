@@ -1,0 +1,109 @@
+{
+  "public_id": "TA-2026-113",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Mitigating the Privacy–Utility Trade-off in Decentralized Federated Learning via f-Differential Privacy",
+  "headline": "A trade-off ordering can reverse after common Gaussian noise",
+  "work": {
+    "authors": [
+      "Xiang Li",
+      "Buxin Su",
+      "Chendi Wang",
+      "Qi Long",
+      "Weijie Su"
+    ],
+    "title": "Mitigating the Privacy–Utility Trade-off in Decentralized Federated Learning via f-Differential Privacy",
+    "venue": "Advances in Neural Information Processing Systems",
+    "year": 2025,
+    "doi": "10.52202/085713-5618",
+    "pages": "186788–186824",
+    "volume": "38"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Appendix D.3, Lemma D.3 Gaussian convolution comparison",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "PDF p. 19",
+      "gist": "Common invertible scaling preserves both original trade-off curves, but unit Gaussian convolution gives squared standardized shifts four fifths and one half, reversing the stated ordering.",
+      "statement": "The stated lower ordering of trade-off curves against a Gaussian reference pair persists after adding same-variance Gaussian noise.",
+      "conditions": [
+        "A Gaussian reference pair with equal variances and a candidate pair with the asserted ordering. Noise can be independent."
+      ],
+      "quantifiers": "The stated lower ordering of trade-off curves against a Gaussian reference pair persists after adding same-variance Gaussian noise.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "none_proposed",
+        "not_claimed": [
+          "The example concerns the abstract Gaussian comparison. It makes no determination about a deployed system or other privacy claims."
+        ],
+        "status": "open",
+        "summary": "Common invertible scaling preserves both original trade-off curves, but unit Gaussian convolution gives squared standardized shifts four fifths and one half, reversing the stated ordering.",
+        "witness": "Use reference laws \\(N(0,1),N(1,1)\\), and scale both by two for the candidate pair before adding independent unit Gaussian noise.",
+        "argument": "Scaling preserves the original trade-off curves. The two convolved experiments have squared standardized shifts \\(4/5\\) and \\(1/2\\), reversing the proposed comparison.",
+        "repair_note": "An ordering of the noisy experiments requires information about their common randomization or relative scales."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF p. 19",
+        "detail": "Checked the published claim, assumptions and decisive reasoning on the retained final publisher sources."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "31559770a19e63b29b1eaf104d97510dac7fd854214c42502214d6c5f2d54b04",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/gaussian-convolution-tradeoff/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

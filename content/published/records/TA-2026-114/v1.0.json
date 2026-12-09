@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-114",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "On the global stability of the discrete-time epidemic models: A new approach",
+  "headline": "Uniform map convergence does not prevent orbit escape",
+  "work": {
+    "authors": [
+      "Omaima Slimani",
+      "Bouchra Aylaj",
+      "Saber Elaydi"
+    ],
+    "title": "On the global stability of the discrete-time epidemic models: A new approach",
+    "venue": "Mathematical Biosciences and Engineering",
+    "year": 2026,
+    "doi": "10.3934/mbe.2026027",
+    "pages": "702–721",
+    "volume": "23"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2.1, global attraction by uniform convergence",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "705",
+      "gist": "A uniformly vanishing additive perturbation gives the exact orbit equal to the square root of time plus four, despite the limiting fixed point one attracting all nonnegative starts.",
+      "statement": "Every positive orbit converges to the globally asymptotically stable fixed point of the uniform limiting map.",
+      "conditions": [
+        "Continuous maps with a uniform limit and an interior globally asymptotically stable limiting fixed point."
+      ],
+      "quantifiers": "Every positive orbit converges to the globally asymptotically stable fixed point of the uniform limiting map.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "none_proposed",
+        "not_claimed": [
+          "This targets the statement printed in this article. Earlier cited theorems and particular population models are outside the finding."
+        ],
+        "status": "open",
+        "summary": "A uniformly vanishing additive perturbation gives the exact orbit equal to the square root of time plus four, despite the limiting fixed point one attracting all nonnegative starts.",
+        "witness": "Let \\(g(x)=x+(1-x)/(1+x^2)\\) and use vanishing additive perturbations that send \\(z_t=\\sqrt{t+4}\\) to \\(z_{t+1}\\).",
+        "argument": "The limit map moves every positive start toward \\(1\\) without crossing it. The nonautonomous trajectory started at \\(2\\) instead grows like \\(\\sqrt{t+4}\\).",
+        "repair_note": "The claimed transfer needs control of orbit escape, for example eventual compact containment in the attraction basin."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "705",
+        "detail": "Checked the published claim, assumptions and decisive reasoning on the retained final publisher sources."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "8221fcdbf80e0014d7ae0b42486e5f71e584a0d27997fe2132818048ae75851e",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/uniform-limit-orbit-escape/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

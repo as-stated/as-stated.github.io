@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-118",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "The effect of time delay on the dynamics of a fractional-order epidemic model",
+  "headline": "A delayed loss can violate nonnegativity in Theorem 3.2",
+  "work": {
+    "authors": [
+      "Wanqin Wu",
+      "Jianwen Zhou",
+      "Zhixiang Li",
+      "Xuewen Tan"
+    ],
+    "title": "The effect of time delay on the dynamics of a fractional-order epidemic model",
+    "venue": "Advances in Continuous and Discrete Models",
+    "year": 2025,
+    "doi": "10.1186/s13662-025-03868-1",
+    "pages": "9",
+    "volume": "2025"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3.2, nonnegativity for equation (2)",
+      "kind": "theorem",
+      "role": "main",
+      "page": "Equations (2)–(3) and Section 3.2",
+      "gist": "The first-delay-interval scalar comparison forces a coordinate to become negative despite all five initial histories being strictly positive.",
+      "statement": "The fractional-order delayed system has nonnegative solutions from positive initial coordinates.",
+      "conditions": [
+        "The stated delayed vector field, order one half, positive coefficients and continuous strictly positive histories agreeing with the printed point values."
+      ],
+      "quantifiers": "The fractional-order delayed system has nonnegative solutions from positive initial coordinates.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "none_proposed",
+        "not_claimed": [
+          "The example concerns formal nonnegativity of the delayed equation. Other stability targets remain outside the finding."
+        ],
+        "status": "open",
+        "summary": "The first-delay-interval scalar comparison forces a coordinate to become negative despite all five initial histories being strictly positive.",
+        "witness": "Use the half-order delayed equation and strictly positive constant histories with the stated initial values.",
+        "argument": "Under nonnegativity, the total is bounded on the first delay interval. The delayed loss then dominates the coordinate's input, and positive-resolvent comparison forces a negative value.",
+        "repair_note": "At a zero current coordinate, evaluate the delayed loss using the actual history."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Equations (2)–(3) and Section 3.2",
+        "detail": "Checked the published claim, assumptions and decisive reasoning on the retained final publisher sources."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "b66a84c86077f41c3a4d51655186fbab0457b38c43e7e88b87af79a617a56b6b",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/delayed-loss-nonnegativity/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

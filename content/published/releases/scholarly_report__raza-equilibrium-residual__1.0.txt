@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: raza-equilibrium-residual
+version: 1.0
+sha256: 7d47be2e39b48e871a1a9ec3f988f05543cd6eb0f922490933b9d37a7380a351

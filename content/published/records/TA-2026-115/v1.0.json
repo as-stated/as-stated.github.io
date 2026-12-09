@@ -1,0 +1,112 @@
+{
+  "public_id": "TA-2026-115",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Fractional epidemic model of coronavirus disease with vaccination and crowding effects",
+  "headline": "The displayed state in Theorem 4 is not stationary",
+  "work": {
+    "authors": [
+      "Suhail Saleem",
+      "Muhammad Rafiq",
+      "Nauman Ahmed",
+      "Muhammad Shoaib Arif",
+      "Ali Raza",
+      "Zafar Iqbal",
+      "Shafiullah Niazai",
+      "Ilyas Khan"
+    ],
+    "title": "Fractional epidemic model of coronavirus disease with vaccination and crowding effects",
+    "venue": "Scientific Reports",
+    "year": 2024,
+    "doi": "10.1038/s41598-024-58192-7",
+    "pages": "8157",
+    "volume": "14"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Equilibria and Theorems 4 and 6, stationarity of the displayed state",
+      "kind": "theorem",
+      "role": "main",
+      "page": "Equation (1), Equilibria, Theorems 4 and 6",
+      "gist": "Substitution in the third coordinate gives a strictly positive residual when the transfer from the positive first coordinate is positive.",
+      "statement": "The displayed point is an equilibrium of the printed fractional model and is stable under the stated conditions.",
+      "conditions": [
+        "The printed point and equation (1), with positive recruitment and transfer and a positive removal coefficient."
+      ],
+      "quantifiers": "The displayed point is an equilibrium of the printed fractional model and is stable under the stated conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "none_proposed",
+        "not_claimed": [
+          "The earlier ordinary-order paper has the same residual. The witness addresses stability only at the displayed state."
+        ],
+        "status": "open",
+        "summary": "Substitution in the third coordinate gives a strictly positive residual when the transfer from the positive first coordinate is positive.",
+        "witness": "Use the exact displayed state \\(C_0\\) in equation (1), with positive transfer from the first to the third coordinate.",
+        "argument": "The third derivative has residual \\(\\delta_2^\\alpha\\Lambda/(\\delta_2^\\alpha+\\mu^\\alpha)>0\\), which rules out a constant solution at that state.",
+        "repair_note": "Check every model equation before treating the displayed state as an equilibrium."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Equation (1), Equilibria, Theorems 4 and 6",
+        "detail": "Checked the published claim, assumptions and decisive reasoning on the retained final publisher sources."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "Raza et al. printed the same algebraic mismatch in the earlier ordinary-order model. A bounded correction search found no correction of the fractional article's displayed state."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "2be0b92eb5e9de645370183255e8012f7a3d1b7ff7328fa3fb75cc8123af4950",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/saleem-equilibrium-residual/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

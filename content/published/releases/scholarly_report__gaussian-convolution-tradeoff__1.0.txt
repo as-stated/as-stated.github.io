@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: gaussian-convolution-tradeoff
+version: 1.0
+sha256: 0a5c0afebbc003c8fadbf6ff598a5b7703a5033995e32c09207472e800e5506b

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: uniform-limit-orbit-escape
+version: 1.0
+sha256: 8462bcb444132e9c74734c8ab33df5cb71c403bbc90a482a027a5bf142f1cd82

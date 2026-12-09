@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-115",
+  "case_id": "TA-2026-115",
+  "case_version": "1.0",
+  "note_path": "technical-notes/saleem-equilibrium-residual/v1.0.pdf",
+  "title": "The displayed state in Theorem 4 is not stationary",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "2be0b92eb5e9de645370183255e8012f7a3d1b7ff7328fa3fb75cc8123af4950"
+}

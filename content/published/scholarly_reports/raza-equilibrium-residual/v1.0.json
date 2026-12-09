@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-116",
+  "case_id": "TA-2026-116",
+  "case_version": "1.0",
+  "note_path": "technical-notes/raza-equilibrium-residual/v1.0.pdf",
+  "title": "The displayed state in Theorem 3 has a nonzero transfer residual",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "cb31384ec38026803fbb3815d395057e6ec69ecedeceb6bad954fc4d918374fd"
+}

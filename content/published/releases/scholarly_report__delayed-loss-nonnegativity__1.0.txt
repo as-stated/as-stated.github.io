@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: delayed-loss-nonnegativity
+version: 1.0
+sha256: 60d84e4fb5294e3adf45bf2db94f6bdea2971ac9f79f234f15e83e960269b410
