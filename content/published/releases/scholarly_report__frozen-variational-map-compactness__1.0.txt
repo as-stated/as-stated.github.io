@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: frozen-variational-map-compactness
+version: 1.0
+sha256: 275b0208e739d66c05872f250b0b88a6b5f5bf69d440a6bd62e47ccc00ecf235

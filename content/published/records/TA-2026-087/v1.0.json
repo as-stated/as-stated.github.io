@@ -1,0 +1,106 @@
+{
+  "public_id": "TA-2026-087",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-09",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "A Quasi-Variational-Hemivariational Inequality for Incompressible Navier-Stokes System with Bingham Fluid",
+  "headline": "The frozen variational solution map need not be completely continuous",
+  "work": {
+    "title": "A Quasi-Variational-Hemivariational Inequality for Incompressible Navier-Stokes System with Bingham Fluid",
+    "authors": [
+      "Stanisław Migórski",
+      "Sylwia Dudek"
+    ],
+    "venue": "Set-Valued and Variational Analysis",
+    "year": 2024,
+    "doi": "10.1007/s11228-024-00717-3",
+    "volume": "32",
+    "pages": "14"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 3.5, complete continuity of the frozen map",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "5–8",
+      "gist": "The solution map is v divided by two. A weakly null orthonormal sequence has images of norm one half, and the row difference in (3.11) is one quarter.",
+      "statement": "The frozen solution map in Problem 3.4 is completely continuous under Assumption 3.2.",
+      "conditions": [
+        "Assumption 3.2, including weak Mosco continuity, strongly monotone A, the weak–strong row condition, and the strict smallness relation."
+      ],
+      "quantifiers": "The frozen solution map in Problem 3.4 is completely continuous under Assumption 3.2.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The example preserves unique auxiliary solvability and unfrozen existence. The same proof mechanism occurs in the later penalty paper."
+        ],
+        "status": "open",
+        "summary": "The solution map is v divided by two. A weakly null orthonormal sequence has images of norm one half, and the row difference in (3.11) is one quarter.",
+        "witness": "On \\(\\ell^2\\), use the identity operator, the whole space as constraint, and the row \\(\\varphi(v,z)=-\\langle v,z\\rangle/2\\). Set the other operators to zero.",
+        "argument": "The unique auxiliary solution is \\(v/2\\). A weakly null orthonormal sequence has images of norm \\(1/2\\), and the row difference in (3.11) equals \\(1/4\\).",
+        "repair_note": "A limit step of this form requires a bound that also applies when the second input converges only weakly."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5–8",
+        "detail": "Checked the printed claim, conditions and decisive steps on the rendered publisher pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-09",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact witness, the printed steps and scope against the version of record."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no public correction addressing this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-09",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "6635cc6d4b787c06a7cc2ff239945822a76e5565841d13377f9bfe879589daaf",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/frozen-variational-map-compactness/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "type": "audit",
+      "label": "An exact counterexample and separate hostile review established the scoped failure."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-09",
+      "change": "Initial Open finding with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

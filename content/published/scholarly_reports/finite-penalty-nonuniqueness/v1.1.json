@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-083",
+  "case_id": "TA-2026-083",
+  "case_version": "1.1",
+  "note_path": "technical-notes/finite-penalty-nonuniqueness/v1.1.pdf",
+  "title": "Finite-penalty uniqueness and frozen-map compactness",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.1",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "a4815a2282097f274cb4e27136d35d52612af8561ec9df982a0a43fca3c8b8d4",
+  "supersedes_note_version": "1.0",
+  "supersedes_report_edition": "1.0",
+  "reference_issue": "2"
+}

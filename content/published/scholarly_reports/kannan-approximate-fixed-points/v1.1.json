@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-067",
+  "case_id": "TA-2026-067",
+  "case_version": "1.1",
+  "note_path": "technical-notes/kannan-approximate-fixed-points/v1.1.pdf",
+  "title": "Fixed points and boundary regularity in a four-point Kannan theorem",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.1",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "dd2cacacb969175c0a6d208ebbc8991a2c694cb60f50ff73709541e3a6888821",
+  "supersedes_note_version": "1.0",
+  "supersedes_report_edition": "1.0",
+  "reference_issue": "5"
+}

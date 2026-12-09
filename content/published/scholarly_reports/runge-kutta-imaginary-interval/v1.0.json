@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-086",
+  "case_id": "TA-2026-086",
+  "case_version": "1.0",
+  "note_path": "technical-notes/runge-kutta-imaginary-interval/v1.0.pdf",
+  "title": "The local imaginary-axis test for Runge–Kutta stability",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "196c4a1d9f694474bf1dd8c515d9e02927a37f4e9477db04fa6f479115e0012b",
+  "reference_issue": "4"
+}

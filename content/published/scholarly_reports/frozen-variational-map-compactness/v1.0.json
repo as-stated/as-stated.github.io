@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-087",
+  "case_id": "TA-2026-087",
+  "case_version": "1.0",
+  "note_path": "technical-notes/frozen-variational-map-compactness/v1.0.pdf",
+  "title": "Weak convergence in a frozen variational inequality",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-09",
+  "public_release_date": "2026-12-09",
+  "access": "full_text_pdf",
+  "pdf_sha256": "6635cc6d4b787c06a7cc2ff239945822a76e5565841d13377f9bfe879589daaf"
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: kannan-approximate-fixed-points
+version: 1.1
+sha256: a61f1abdceaa5b23ebf3d85626e4248d78c2f16143b2a0bbbccf09dc5600cf27

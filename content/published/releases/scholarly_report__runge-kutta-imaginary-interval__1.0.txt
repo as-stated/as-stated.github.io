@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: runge-kutta-imaginary-interval
+version: 1.0
+sha256: 6bc9ff9e77a271f4abf5bee49dc39c9f8e4e1091baaa70327443d07fb343b540
