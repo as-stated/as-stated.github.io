@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-139",
+  "case_id": "TA-2026-139",
+  "case_version": "1.0",
+  "note_path": "technical-notes/calibrated-target-distance/v1.0.pdf",
+  "title": "Target distance can underestimate calibration error",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "6ebfdc78af9e690372a3e782a0afa4bf1fd42501c24d357314f454bdce0f0a6f"
+}

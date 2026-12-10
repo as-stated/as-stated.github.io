@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: perron-lyapunov-weight
+version: 1.0
+sha256: 85362747e4a624dbc8ecaa5704b20439672cb96f23097a7f5451c4282a254fb2

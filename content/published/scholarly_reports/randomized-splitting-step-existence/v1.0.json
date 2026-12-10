@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-124",
+  "case_id": "TA-2026-124",
+  "case_version": "1.0",
+  "note_path": "technical-notes/randomized-splitting-step-existence/v1.0.pdf",
+  "title": "Semicoercivity does not ensure existence of a randomized splitting step",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "401dee694bf125c73d52b9faa861b5cc023cf9c0e6aefd0f1f0c7ee543152406",
+  "reference_issue": "2"
+}

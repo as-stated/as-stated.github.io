@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: singleton-gap-concentration
+version: 1.0
+sha256: fd813c3c3a448865c3ba266b8689c526cde8cf027b8fbf212224d9bd509f9c98

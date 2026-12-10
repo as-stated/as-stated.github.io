@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: approval-scoring-contraction-and-continuity
+version: 1.0
+sha256: a756841d4f1f6a25a60dc5938d6ddf949a622c10c87bc812df9f431096710f1e

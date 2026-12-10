@@ -1,0 +1,146 @@
+{
+  "public_id": "TA-2026-146",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Distributionally robust optimization with multimodal decision-dependent ambiguity sets",
+  "headline": "Different mode supports can make pooled robust costs strictly larger",
+  "work": {
+    "authors": [
+      "Xian Yu",
+      "Beste Basciftci"
+    ],
+    "title": "Distributionally robust optimization with multimodal decision-dependent ambiguity sets",
+    "venue": "Mathematical Programming",
+    "year": 2026,
+    "doi": "10.1007/s10107-026-02337-1"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Remark 7 moment-model equality",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "PDF p. 23",
+      "gist": "Common first-moment bounds still give a strict gap when the modes have different supports.",
+      "statement": "The multimodal and pooled moment-based robust values coincide for fixed mode weights and identical mode moment bounds.",
+      "conditions": [
+        "Fixed mode weights with ρ=0, common moment bounds, decision-independent compact mode supports, and feasible finite recourse."
+      ],
+      "quantifiers": "For the compared multimodal and pooled moment models whenever the remark's fixed weights and common bounds hold.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "Common first-moment bounds still give a strict gap when the modes have different supports.",
+        "witness": "Use equal mode weights, supports \\([0,2]\\) and \\([1/2,3/2]\\), common mean bounds \\([9/10,11/10]\\), and recourse cost \\(\\max(0,\\xi-1)\\).",
+        "argument": "The endpoint chords bound the expectations and are attained by endpoint mixtures with mean \\(11/10\\). Their modal average is \\(17/40\\). The pooled optimum is \\(11/20\\) and uses a point outside the second support, giving a gap of \\(1/8\\).",
+        "not_claimed": [
+          "Theorem 10's comparison inequality, other reformulations, and empirical results."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "With common supports and the stated matched parameters, both modes and the pooled model share one convex ambiguity set."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF pp. 5–7, 10–11, 15–16 and 21–25.",
+        "detail": "Checked the claim, hypotheses and decisive steps in the publisher version."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the witness and its scope against the locked publisher version."
+        }
+      ],
+      "novelty": "A bounded search found no earlier public correction addressing the scoped finding."
+    },
+    {
+      "id": "c2",
+      "label": "Remark 8 Wasserstein-model equality",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "PDF p. 25",
+      "gist": "Common Wasserstein centers and radii still give a strict gap when the modes have different supports.",
+      "statement": "The multimodal and pooled Wasserstein robust values coincide for fixed mode weights and identical empirical distributions and radii.",
+      "conditions": [
+        "Fixed mode weights with ρ=0, common empirical distributions and radii, decision-independent compact mode supports, and feasible finite recourse."
+      ],
+      "quantifiers": "For the compared multimodal and pooled Wasserstein models whenever the remark's fixed weights, common centers and common radii hold.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "Common Wasserstein centers and radii still give a strict gap when the modes have different supports.",
+        "witness": "On the two intervals and with the recourse from the preceding claim, give each mode the same point sample at \\(1\\), \\(W_1\\) radius \\(1\\), and weight \\(1/2\\).",
+        "argument": "Every law supported on either interval lies within distance \\(1\\) of the sample at \\(1\\). The modal maxima are \\(1,1/2\\), giving \\(3/4\\), while the pooled maximum is \\(1\\). The pooled maximizing law places all mass at \\(2\\), outside the second support.",
+        "not_claimed": [
+          "Theorem 11's comparison inequality, the separate zero-radius lead, other reformulations, and empirical results."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "With common supports and the stated matched parameters, both modes and the pooled model share one convex ambiguity set."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF pp. 5–7, 10–11, 15–16 and 21–25.",
+        "detail": "Checked the claim, hypotheses and decisive steps in the publisher version."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the witness and its scope against the locked publisher version."
+        }
+      ],
+      "novelty": "A bounded search found no earlier public correction addressing the scoped finding."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "cf5248f03846cb1e2e46a0d17f4bc8d115a0d311b08618096d28a54b85956968",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/multimodal-dro-supports/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "A separate-session analysis checked the exact-source witness."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open finding with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review."
+  }
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: qprl-stationary-actor
+version: 1.0
+sha256: 1cfcb0bd0e1083028afe6a3ec071f62ecd31bf0f1ad1929b9d7979233ed18f0b

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: numerical-radius-exponent-range
+version: 1.0
+sha256: adfc550195a790478ff5e65f0500bf787dbf2ca18db2aa6d59f2b429cdb22894

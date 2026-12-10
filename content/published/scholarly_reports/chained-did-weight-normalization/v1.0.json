@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-134",
+  "case_id": "TA-2026-134",
+  "case_version": "1.0",
+  "note_path": "technical-notes/chained-did-weight-normalization/v1.0.pdf",
+  "title": "Control-weight normalization in chained difference-in-differences",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "ffde7bca44517c0e44c0c16770f04a547b25b703c4c6580cd52c6c9191e16d3f"
+}

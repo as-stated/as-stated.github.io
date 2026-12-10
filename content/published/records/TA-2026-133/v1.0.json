@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-133",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Statistical Inference for a Two‐Stage Adaptive Seamless Design Using Different Binary Endpoints",
+  "headline": "The conditional law changes when the control arm can stop the trial",
+  "work": {
+    "authors": [
+      "Ryota Ishii",
+      "Kenichi Takahashi",
+      "Kazushi Maruo",
+      "Masahiko Gosho"
+    ],
+    "title": "Statistical Inference for a Two‐Stage Adaptive Seamless Design Using Different Binary Endpoints",
+    "venue": "Statistics in Medicine",
+    "year": 2025,
+    "doi": "10.1002/sim.70003",
+    "volume": "44",
+    "pages": "e70003"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Sections 2.1–2.2, conditional law under the control-inclusive rule",
+      "kind": "proposition",
+      "role": "main",
+      "page": "§2.1 immediately after (1); §2.2 first two displays and (2)–(3)",
+      "gist": "In one positive-probability stratum the printed conditional upper tail is 3/140, while its true probability is 9/290.",
+      "statement": "Section 2.1 allows the control arm to take part in the interim comparison. Section 2.2 gives the selected-treatment response distribution conditional on the interim selection and response total.",
+      "conditions": [
+        "The stated tie rule and control-inclusive stopping rule are used with binary short- and long-term responses and fixed nuisance parameters."
+      ],
+      "quantifiers": "The claim is stated for every input satisfying the listed conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "No overall type-I error inflation, plug-in result or defect in the inaccessible 2022 predecessor is claimed. Treatment-only selection recovers the reviewed law."
+        ],
+        "status": "open",
+        "summary": "In one positive-probability stratum the printed conditional upper tail is 3/140, while its true probability is 9/290.",
+        "witness": "Use two arms with both response margins \\(1/2\\) and within-subject correlation \\(1/2\\). Condition on continuing the treatment arm and a combined long-term response total of four.",
+        "argument": "Selection depends on the first-stage control responses. Exact enumeration gives tail probability \\(9/290\\), whereas the displayed conditional law gives \\(3/140\\).",
+        "repair_note": "Condition on both arms’ first-stage long-term counts before evaluating the selection probability."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "§2.1 immediately after (1); §2.2 first two displays and (2)–(3)",
+        "detail": "Checked the published full text in XML and rendered MathML, plus the official supplement."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI review checked the exact witness and its assumptions against the published source."
+        }
+      ],
+      "novelty": "A bounded search found no prior public correction or report of this exact failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "8fc091653f7feede9b2f5c735f93dc873bf3d751979d4bcd60bbe1d88b910d91",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/control-inclusive-selection/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "An exact witness was checked against the published claim in a separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open release with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

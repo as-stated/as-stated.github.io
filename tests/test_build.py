@@ -1441,17 +1441,17 @@ class ProductionLayoutTests(LayoutTests):
         self.assertTrue(f["formVisible"])
         self.assertFalse(f["moreOpen"], "secondary filters should start collapsed on a phone")
         self.assertEqual(f["filter"], "construction")
-        self.assertEqual(f["shown"], 14)
+        self.assertEqual(f["shown"], 18)
 
     def test_new_track_filters_return_their_claim_counts(self):
         self.assertIsNotNone(self.results, self.raw)
         by_track = {x["trackFilter"]: x for x in self.results if "trackFilter" in x}
-        self.assertEqual(by_track["operations_research"]["shown"], 33)
-        self.assertEqual(by_track["operations_research"]["count"], "33 of 159 claims, in 26 papers")
-        self.assertEqual(by_track["theoretical_computer_science"]["shown"], 28)
-        self.assertEqual(by_track["theoretical_computer_science"]["count"], "28 of 159 claims, in 19 papers")
-        self.assertEqual(by_track["mathematical_analysis"]["shown"], 28)
-        self.assertEqual(by_track["mathematical_analysis"]["count"], "28 of 159 claims, in 22 papers")
+        self.assertEqual(by_track["operations_research"]["shown"], 38)
+        self.assertEqual(by_track["operations_research"]["count"], "38 of 202 claims, in 29 papers")
+        self.assertEqual(by_track["theoretical_computer_science"]["shown"], 34)
+        self.assertEqual(by_track["theoretical_computer_science"]["count"], "34 of 202 claims, in 25 papers")
+        self.assertEqual(by_track["mathematical_analysis"]["shown"], 48)
+        self.assertEqual(by_track["mathematical_analysis"]["count"], "48 of 202 claims, in 39 papers")
 
     def test_scholarly_abstract_and_full_text_precede_citation_panel_on_phone(self):
         self.assertIsNotNone(self.results, self.raw)
@@ -1490,7 +1490,8 @@ class ProductionTests(unittest.TestCase):
 
     def test_builds_from_the_published_channel_only(self):
         self.assertEqual(self.content.channel, "published")
-        self.assertEqual(set(self.content.records), {f"TA-2026-{i:03}" for i in range(1, 119)})
+        self.assertEqual(set(self.content.records),
+                         {f"TA-2026-{i:03}" for i in range(1, 159) if i not in {135, 152}})
         for rid in self.content.records:
             self.assertTrue((self.out / f"data/records/{rid}/v1.0.json").exists())
 
@@ -1588,7 +1589,7 @@ class ProductionTests(unittest.TestCase):
         self.assertIn('href="benchmark/"', home)
         self.assertIn("Reproducible mathematical results", home)
         self.assertNotIn("The controlled evaluation has not yet run", home)
-        self.assertEqual(page.count('class="benchmark-scope"'), 51)
+        self.assertEqual(page.count('class="benchmark-scope"'), 54)
         decoded = html_module.unescape(page)
         self.assertIn("Verification results", decoded)
         self.assertIn("Mathematical evidence", decoded)

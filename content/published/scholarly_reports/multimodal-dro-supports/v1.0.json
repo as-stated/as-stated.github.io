@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-146",
+  "case_id": "TA-2026-146",
+  "case_version": "1.0",
+  "note_path": "technical-notes/multimodal-dro-supports/v1.0.pdf",
+  "title": "Mode supports in multimodal distributionally robust optimization",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "cf5248f03846cb1e2e46a0d17f4bc8d115a0d311b08618096d28a54b85956968"
+}

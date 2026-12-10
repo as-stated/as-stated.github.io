@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-133",
+  "case_id": "TA-2026-133",
+  "case_version": "1.0",
+  "note_path": "technical-notes/control-inclusive-selection/v1.0.pdf",
+  "title": "Conditional inference after control-inclusive stopping",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "8fc091653f7feede9b2f5c735f93dc873bf3d751979d4bcd60bbe1d88b910d91",
+  "reference_issue": "6"
+}

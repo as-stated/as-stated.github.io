@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-148",
+  "case_id": "TA-2026-148",
+  "case_version": "1.0",
+  "note_path": "technical-notes/affine-reliability-cost/v1.0.pdf",
+  "title": "Affine reliability costs permit fully reliable disclosure",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "b6cb00047a41449ef6d0dba545a1ad95e63ad46b817090bb7afc7aab1f2291ec"
+}

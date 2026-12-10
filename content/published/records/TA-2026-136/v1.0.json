@@ -1,0 +1,159 @@
+{
+  "public_id": "TA-2026-136",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Enumerating Minimal Dominating Sets and Variants in Chordal Bipartite Graphs",
+  "headline": "The minimal-extension recipe misses mixed transversals",
+  "work": {
+    "authors": [
+      "Emanuel Castelo",
+      "Oscar Defrain",
+      "Guilherme C. M. Gomes"
+    ],
+    "title": "Enumerating Minimal Dominating Sets and Variants in Chordal Bipartite Graphs",
+    "venue": "19th International Symposium on Algorithms and Data Structures (WADS 2025)",
+    "year": 2025,
+    "doi": "10.4230/LIPIcs.WADS.2025.15",
+    "volume": "349",
+    "pages": "15:1–15:15"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 16 minimal-extension classification and derived recipe",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "Printed pp. 15:9–15:10",
+      "gist": "A four-cycle with an attached leaf yields two minimal transversals outside the four printed families.",
+      "statement": "Every minimal transversal of the nonempty extension hypergraph falls into one of the four stated families, giving the candidate recipe.",
+      "conditions": [
+        "Chordal bipartite graph, weak-simplicial prefix order, induced closed-neighborhood hypergraphs, minimal prefix transversal and stated parent construction."
+      ],
+      "quantifiers": "For every extension generated under the stated ordering and applicable source conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "A four-cycle with an attached leaf yields two minimal transversals outside the four printed families.",
+        "witness": "Take the graph with edges \\(rb,rc,qb,qc,rp\\) and the weak-simplicial prefix order \\(r,b,c,q,p\\). At the insertion of \\(q\\), the new hyperedges are \\(\\{q,b,c\\},\\{r,q,b\\},\\{r,q,c\\}\\).",
+        "argument": "The pairs \\(\\{r,b\\}\\) and \\(\\{r,c\\}\\) each hit all three edges and have private edges for both members. Each has the empty parent. The two vertices \\(b,c\\) are blue, and the distance-two vertex \\(r\\) is adjacent to both. Case 4 gives only \\(\\{r\\}\\), which misses the first edge.",
+        "not_claimed": [
+          "The existential complexity conclusions of Corollary 17 and Theorem 18.",
+          "Other domination variants, untested vertex orders or an implementation."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Include the mixed pairs and retain the existing minimality and parent checks. Their number is O(n²), preserving the complexity conclusion."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Printed pp. 15:5–15:10.",
+        "detail": "Checked the claim, hypotheses and decisive steps in the publisher version."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the witness and its scope against the locked publisher version."
+        }
+      ],
+      "novelty": "A bounded search found no earlier public correction addressing the scoped finding."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "4fea66a52fa80184534433ef8ea5a9bbdfbee55d8336c1e2ce05512699b54a9f",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/chordal-bipartite-minimal-extensions/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "A separate-session analysis checked the exact-source witness."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open finding with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "A five-vertex instance falls outside Lemma 16's four families",
+      "statement": "Lean checks the chordal bipartite graph, weak-simplicial prefix order, minimal extension and empty parent, and excludes the extension from each family on this instance.",
+      "fidelity": "A separate source-to-Lean review matched the finite predicates to the published definitions. The check covers the five-vertex witness.",
+      "source": {
+        "path": "lean-verification/2026-12-10/WADSFinite/Campaign/ChordalBipartiteExtension.lean",
+        "sha256": "2a01135a9f8ef7d066fb0ecd798f981c37fcbcaad91581623879e7f531f67047"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-10/WADSFinite/Campaign.lean",
+          "sha256": "74e8490e977c88f2743223f87810070b84e093b2fda9d11c84f0b8862aa3ad75"
+        },
+        {
+          "path": "lean-verification/2026-12-10/WADSFinite/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-10/WADSFinite/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-10/WADSFinite/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-10/WADSFinite/README.md",
+          "sha256": "e14c9e57ed87a8aa4369a2901aa25a3c976b42259f74b77e4cd4ac4be36001e2"
+        },
+        {
+          "path": "lean-verification/2026-12-10/WADSFinite/reproduce.ps1",
+          "sha256": "0a999c6cd99d0b1442c639a7d88a18683a82df8c9167a6b905502e1ef7590995"
+        },
+        {
+          "path": "lean-verification/2026-12-10/WADSFinite/VerificationResults.json",
+          "sha256": "4af4e97360a80b35b91c20670ee9df0bc7eba292f524b4d6d6bf6fbea2d3e74c"
+        },
+        {
+          "path": "lean-verification/2026-12-10/WADSFinite/WADSFinite-2026-12-10.zip",
+          "sha256": "78e56079d7f7fb82621b8f41e5b124902b72831f1698747b5fb1fd8e6bf2cc91"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-10"
+    }
+  ]
+}

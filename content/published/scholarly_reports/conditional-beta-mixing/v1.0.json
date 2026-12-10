@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-132",
+  "case_id": "TA-2026-132",
+  "case_version": "1.0",
+  "note_path": "technical-notes/conditional-beta-mixing/v1.0.pdf",
+  "title": "Conditioning on study totals can invalidate XRRmeta calibration",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "676e32c3b6703dbed6ff07f82a767faf296d7b8daf68e67ade814bc915fb8e9c",
+  "reference_issue": "1"
+}

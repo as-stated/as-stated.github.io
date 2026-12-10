@@ -1,0 +1,106 @@
+{
+  "public_id": "TA-2026-131",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "A family of stochastic pre-orders based on the usual stochastic order",
+  "headline": "A common quantile leaves the CDF crossing undetermined",
+  "work": {
+    "authors": [
+      "Francesco Buono",
+      "Maria Longobardi"
+    ],
+    "title": "A family of stochastic pre-orders based on the usual stochastic order",
+    "venue": "Annali di Matematica Pura ed Applicata (1923 -)",
+    "year": 2026,
+    "doi": "10.1007/s10231-026-01706-z",
+    "volume": "205",
+    "pages": "3293-3309"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 3.9(ii) and Proposition 4.1 crossing implications",
+      "kind": "proposition",
+      "role": "main",
+      "page": "3295–3299, 3301",
+      "gist": "Proposition 3.9(ii) and both implications in Proposition 4.1 fail for continuous distributions with a common quantile and one CDF sign change.",
+      "statement": "Proposition 3.9(ii) reverses the comparison after a decreasing transformation. Proposition 4.1 derives increasing-convex or increasing-concave order from the mean comparison.",
+      "conditions": [
+        "The CDFs have a common \\(3/4\\) quantile, agree below it and their difference has exactly one sign change after zero values are discarded."
+      ],
+      "quantifiers": "The claim is stated for every input satisfying the listed conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The counterexample concerns the printed crossing orientation and both Proposition 4.1 conclusions; it does not reject the preorder definition or correctly oriented variants."
+        ],
+        "status": "open",
+        "summary": "Proposition 3.9(ii) and both implications in Proposition 4.1 fail for continuous distributions with a common quantile and one CDF sign change.",
+        "witness": "Let \\(X\\) be uniform on \\((0,8)\\). Obtain the CDF of \\(Y\\) by adding a triangular tent of height \\(1/32\\) on \\((6,7)\\) and subtracting the same tent on \\((7,8)\\). Both densities are positive on \\((0,8)\\), and both means are 4.",
+        "argument": "For the decreasing transform \\(x\\mapsto 8-x\\), the transformed CDFs at \\(1/2\\) are \\(1/16\\) and \\(3/32\\) in the reverse of the claimed order. The stop-loss test and the increasing-concave truncation at 7 each violate the respective mean-dependent comparison by \\(1/64\\). Unequal tent heights also give a failure under each strict mean premise.",
+        "repair_note": "A crossing from nonnegative to nonpositive CDF difference suffices for the mean-dependent conclusions. The decreasing transformation also needs the relevant sign beyond the common quantile."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "3295–3299, 3301",
+        "detail": "Checked the statement, assumptions and decisive reasoning against the version of record."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI review checked the exact witness and its assumptions against the published source."
+        }
+      ],
+      "novelty": "A bounded search found no prior public correction or report of this exact failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "2d34b52ed8bf26b73c08c12f12034e5a68f943d1590ab2b0576f5bd95c3db757",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/quantile-preorder-crossing/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "An exact witness was checked against the published claim in a separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open release with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

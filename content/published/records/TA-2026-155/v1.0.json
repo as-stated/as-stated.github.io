@@ -1,0 +1,148 @@
+{
+  "public_id": "TA-2026-155",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "On unanimity bargaining with commitment",
+  "headline": "Strategy uniqueness and the state restriction in unanimity bargaining",
+  "work": {
+    "authors": [
+      "Ziqi Hang",
+      "Quan Wen"
+    ],
+    "title": "On unanimity bargaining with commitment",
+    "venue": "Economic Theory Bulletin",
+    "year": 2026,
+    "doi": "10.1007/s40505-026-00309-4",
+    "volume": "14",
+    "pages": "5"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 1, stationary equilibrium strategy uniqueness",
+      "kind": "proposition",
+      "role": "main",
+      "page": "pp. 4–8, especially §2, §3 and Proposition 1",
+      "gist": "Distinct stationary commitment strategies can support the same immediate allocation lottery.",
+      "statement": "Proposition 1 asserts a unique stationary Markov-perfect equilibrium.",
+      "conditions": [
+        "Section 3’s acceptability convention applies to all players, including the proposer."
+      ],
+      "quantifiers": "The claim is stated for every input satisfying the listed conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Identifying economically equivalent strategies removes this multiplicity. No multiple allocation lotteries are shown."
+        ],
+        "status": "open",
+        "summary": "Distinct stationary commitment strategies can support the same immediate allocation lottery.",
+        "witness": "Take two symmetric players, with discount, recognition and commitment success probabilities each \\(1/2\\). After a first-mover success at \\(3/4\\), the second mover can choose any commitment in \\([0,1/4]\\).",
+        "argument": "The first-mover optimum is unchanged across these continuation policies. Each policy satisfies the subgame conditions, and each produces the same equal-probability lottery over \\((3/4,1/4)\\) and \\((1/4,3/4)\\).",
+        "repair_note": "Identifying policies that differ only by nonbinding commitment actions removes this multiplicity."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "pp. 4–8, especially §2, §3 and Proposition 1",
+        "detail": "Checked the statement, assumptions and decisive reasoning against the version of record."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI review checked the exact witness and its assumptions against the published source."
+        }
+      ],
+      "novelty": "A bounded search found no prior public correction or report of this exact failure."
+    },
+    {
+      "id": "c2",
+      "label": "Proposition 1, existence under Section 2 raw-total strategy restriction",
+      "kind": "proposition",
+      "role": "main",
+      "page": "pp. 5–8, §2 and equations (1), (2) and (5)",
+      "gist": "A raw-total policy can fail to prescribe best responses in two subgames with the same predecessor total.",
+      "statement": "Proposition 1 asserts existence in the Section 2 strategy class, which restricts commitment choices to the predecessors’ raw realized total.",
+      "conditions": [
+        "Three players have equally likely commitment orders. Section 3’s all-player acceptability convention is used."
+      ],
+      "quantifiers": "The claim is stated for every input satisfying the listed conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The effective-total or full-vector strategy restriction removes this obstruction. No inefficient full-state equilibrium is asserted."
+        ],
+        "status": "open",
+        "summary": "A raw-total policy can fail to prescribe best responses in two subgames with the same predecessor total.",
+        "witness": "The histories \\((2/5,0)\\) and \\((1/5,1/5)\\) both have total \\(2/5\\). The first places a predecessor below a positive continuation threshold and the second does not.",
+        "argument": "The different effective thresholds leave distinct residual shares. The last mover must attempt the corresponding residual to maximize its payoff. A strategy depending only on the raw total cannot make both choices.",
+        "repair_note": "Allowing commitment choices to use the predecessors’ effective thresholds removes this obstruction."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "pp. 5–8, §2 and equations (1), (2) and (5)",
+        "detail": "Checked the statement, assumptions and decisive reasoning against the version of record."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI review checked the exact witness and its assumptions against the published source."
+        }
+      ],
+      "novelty": "A bounded search found no prior public correction or report of this exact failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "89a13e0d3bd1beda8f4d60262b0a34c518320b52821c916616e76309dafd6278",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/unanimity-bargaining-stationary-strategies/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "An exact witness was checked against the published claim in a separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open release with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

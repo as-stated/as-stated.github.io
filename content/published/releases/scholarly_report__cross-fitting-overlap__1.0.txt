@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: cross-fitting-overlap
+version: 1.0
+sha256: 13d0d2107c438e1893178c1f8c291aad67131d2850ed5a60b9ab2ec27bb70813

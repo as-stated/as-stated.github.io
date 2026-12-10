@@ -1,0 +1,5 @@
+# Pinned Lean source: finite Lemma 16 witness
+
+This bundle verifies a five-vertex chordal bipartite graph, its weak-simplicial order, the published induced-extension and parent rules, and a minimal extension missed by all four Lemma 16 families. It is a complete certificate for this finite counterexample. The general graph family and enumeration complexity are outside the formal statement. Source-to-Lean fidelity was reviewed separately from kernel acceptance.
+
+Lean 4.36.0 and Mathlib v4.36.0 at revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` are pinned in the bundle. Extract the ZIP and, with Elan, Lake and Git available, run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\reproduce.ps1` from the extracted directory. The runner checks source and pin hashes, pinned revisions, the full build, strict direct module checks and transitive axioms. It writes a fresh result outside the extracted bundle. The included `VerificationResults.json` is the preserved original successful run.

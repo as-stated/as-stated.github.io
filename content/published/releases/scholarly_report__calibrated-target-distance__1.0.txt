@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: calibrated-target-distance
+version: 1.0
+sha256: a51606e18ae0bffa8c260b96c78494d5cc3b4e8a466cdbea15ca7f10989f1348

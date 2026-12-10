@@ -1,0 +1,148 @@
+{
+  "public_id": "TA-2026-147",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Axiomatic analysis of approval-based scoring rules",
+  "headline": "Approval scoring can violate the stated contraction and continuity axioms",
+  "work": {
+    "authors": [
+      "Tuva Bardal",
+      "Ulle Endriss"
+    ],
+    "title": "Axiomatic analysis of approval-based scoring rules",
+    "venue": "Games and Economic Behavior",
+    "year": 2025,
+    "doi": "10.1016/j.geb.2025.07.004",
+    "volume": "153",
+    "pages": "345–358"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 13, decreasing weights and Weak Contraction",
+      "kind": "proposition",
+      "role": "main",
+      "page": "pp. 347–349, 352, 355–356",
+      "gist": "Weakly decreasing negative weights can remove a winner after contracting a ballot that still approves that winner.",
+      "statement": "Proposition 13 characterizes Weak Contraction of simple scoring rules by weak decrease of the weights.",
+      "conditions": [
+        "Definition 1 permits real weights and counts all candidates with maximal score as winners."
+      ],
+      "quantifiers": "The claim is stated for every input satisfying the listed conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "repair_proved",
+        "not_claimed": [
+          "Proposition 14 and rules with nonnegative decreasing active weights survive the local repair."
+        ],
+        "status": "open",
+        "summary": "Weakly decreasing negative weights can remove a winner after contracting a ballot that still approves that winner.",
+        "witness": "With two candidates use weights \\((-1,-1)\\). A ballot approving both creates a tie; contracting it to approval of one candidate makes that candidate lose.",
+        "argument": "An excluded candidate’s score rises when the removed approval has negative weight. A three-candidate example in the note uses only proper-subset ballots.",
+        "repair_note": "The exact condition is that the weights for proper nonempty ballots are nonnegative and weakly decreasing. The full-ballot weight can be normalized to zero."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "pp. 347–349, 352, 355–356",
+        "detail": "Checked the statement, assumptions and decisive reasoning against the version of record."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI review checked the exact witness and its assumptions against the published source."
+        }
+      ],
+      "novelty": "A bounded search found no prior public correction or report of this exact failure."
+    },
+    {
+      "id": "c2",
+      "label": "Axioms 4–5, Corollaries 8–9 and Theorem 15 alternatives",
+      "kind": "theorem",
+      "role": "main",
+      "page": "pp. 351, 353–354, 356",
+      "gist": "A size-approval rule can give a common winner in every separate electorate but leave an opponent winning every finite union with one additional ballot.",
+      "statement": "The scoring-rule directions of Corollaries 8–9 and the corresponding alternatives in Theorem 15 require Continuity or Overwhelming Majority under Axioms 4–5.",
+      "conditions": [
+        "The printed axioms allow pairwise disjoint finite electorates with the same winners and do not require identical ballot profiles."
+      ],
+      "quantifiers": "The claim is stated for every input satisfying the listed conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The Fishburn branches and the interpretation with fixed identical copies are outside the literal counterexample."
+        ],
+        "status": "open",
+        "summary": "A size-approval rule can give a common winner in every separate electorate but leave an opponent winning every finite union with one additional ballot.",
+        "witness": "For three candidates use weights \\(1,\\sqrt{2}-1,0\\). The electorates in the note give the same sole winner with margins \\((\\sqrt{2}-1)^{2j+1}\\), for \\(j\\ge0\\). Add one ballot for the opponent.",
+        "argument": "The margins sum to \\(1/2\\). Every finite prefix falls short of the one-point lead from the additional ballot.",
+        "repair_note": "If the electorates are identical copies, each positive winner-to-outsider margin grows linearly in the number of copies."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "pp. 351, 353–354, 356",
+        "detail": "Checked the statement, assumptions and decisive reasoning against the version of record."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI review checked the exact witness and its assumptions against the published source."
+        }
+      ],
+      "novelty": "A bounded search found no prior public correction or report of this exact failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "b1026d41f0c364e5732ff1a0d2e773944db6f60c0bcd7ea157668edf1a92df5f",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/approval-scoring-contraction-and-continuity/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "An exact witness was checked against the published claim in a separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open release with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

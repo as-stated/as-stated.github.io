@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: seasonal-impulse-period
+version: 1.0
+sha256: 77a3dd16c18433b91da52047649dc092188d93476ee0b0b6f2ad3a36cada4b54

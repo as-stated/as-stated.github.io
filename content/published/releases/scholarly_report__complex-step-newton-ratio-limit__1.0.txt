@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: complex-step-newton-ratio-limit
+version: 1.0
+sha256: 1a6ead71e8f54d5f1d9350f45535634e2aac4a4dc3fff5694b7e0f8f0cb0a278

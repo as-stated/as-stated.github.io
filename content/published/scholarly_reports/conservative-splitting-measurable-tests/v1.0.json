@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-125",
+  "case_id": "TA-2026-125",
+  "case_version": "1.0",
+  "note_path": "technical-notes/conservative-splitting-measurable-tests/v1.0.pdf",
+  "title": "A conservative splitting family need not mix measurable tests",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "062025330fa00875960522b49347fdfb97b4686910df73d50c2fc6d6d326851c",
+  "reference_issue": "2"
+}

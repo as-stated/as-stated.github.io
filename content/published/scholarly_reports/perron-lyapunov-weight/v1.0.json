@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-128",
+  "case_id": "TA-2026-128",
+  "case_version": "1.0",
+  "note_path": "technical-notes/perron-lyapunov-weight/v1.0.pdf",
+  "title": "A Perron Lyapunov weight that increases below threshold",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "5284f51c7a91cce69a1cd2287b920f54c8e7e7251a6d6df86dc5b8d49c8991f2"
+}

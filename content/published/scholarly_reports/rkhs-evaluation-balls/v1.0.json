@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-158",
+  "case_id": "TA-2026-158",
+  "case_version": "1.0",
+  "note_path": "technical-notes/rkhs-evaluation-balls/v1.0.pdf",
+  "title": "Evaluation balls in an RKHS generalization proof",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "68cda7c33e53a39a1ccfcb4f4a0e94ccd6659e2422be07468a42b3b1c161a239"
+}

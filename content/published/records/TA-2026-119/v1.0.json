@@ -1,0 +1,105 @@
+{
+  "public_id": "TA-2026-119",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "econometrics",
+  "title": "Structural bounds on group differences in treatment effects",
+  "headline": "An endpoint treatment-rate bound does not order selection bias",
+  "work": {
+    "authors": [
+      "John Gardner"
+    ],
+    "title": "Structural bounds on group differences in treatment effects",
+    "venue": "Empirical Economics",
+    "year": 2026,
+    "doi": "10.1007/s00181-026-02956-9",
+    "volume": "71",
+    "pages": "14"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 2, endpoint treatment-rate condition",
+      "kind": "proposition",
+      "role": "main",
+      "page": "pp. 9–10, 12, 14, 25–26, 29–32",
+      "gist": "The two groups have zero treatment effects, yet their selection biases reverse the ordering in Proposition 2.",
+      "statement": "Proposition 2 uses the treatment rate of one endpoint group and a covariance condition along the path to order the groups’ selection biases.",
+      "conditions": [
+        "The groups have the same ability distribution and unit scale, logistic enrollment, and continuously differentiable, strictly increasing potential outcomes."
+      ],
+      "quantifiers": "The claim is stated for every input satisfying the listed conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "This does not test the empirical applications. The uniform-along-path bound is verified within the additive fixed-scale subclass."
+        ],
+        "status": "open",
+        "summary": "The two groups have zero treatment effects, yet their selection biases reverse the ordering in Proposition 2.",
+        "witness": "Use a density concentrated in three narrow intervals, of half-width \\(10^{-8}\\), centered at abilities 3, 5 and 150 with masses \\(0.03,0.75,0.22\\). All four potential outcomes equal the same increasing curve. Set the enrollment parameters to \\(3/25\\) and 10 in the odds parameterization.",
+        "argument": "The low-group treatment rate is below \\(1/2\\), and the pathwise covariance has the required sign. All treatment effects are zero. The high-minus-low observed contrast exceeds \\(0.0037017\\), reversing the ordering in equation (5).",
+        "repair_note": "Requiring the treatment rate to stay at most one half throughout the path restores the comparison in this fixed-scale subclass."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "pp. 9–10, 12, 14, 25–26, 29–32",
+        "detail": "Checked the statement, assumptions and decisive reasoning against the version of record."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI review checked the exact witness and its assumptions against the published source."
+        }
+      ],
+      "novelty": "A bounded search found no prior public correction or report of this exact failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "e378a4db40bb67fcdc5cd6c03030f77d92424bc5fc09ad4076c58f8bdadc9df2",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/endpoint-treatment-rate/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "An exact witness was checked against the published claim in a separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open release with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

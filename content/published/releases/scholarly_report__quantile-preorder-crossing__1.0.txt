@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: quantile-preorder-crossing
+version: 1.0
+sha256: 61655d496ae6140ba29394625cbc5ee3040c37455ab4662662e17dd9615ea21b

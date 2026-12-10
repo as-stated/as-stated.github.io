@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: stable-qda-consistency
+version: 1.0
+sha256: 64af4adea2a5c6e6ad6b6669346f321a587971ddd807f7d768da9c91bf11504a

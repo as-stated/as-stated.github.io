@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-141",
+  "case_id": "TA-2026-141",
+  "case_version": "1.0",
+  "note_path": "technical-notes/schwarzian-neutral-boundary/v1.0.pdf",
+  "title": "A neutral two-cycle at the nonpositive Schwarzian boundary",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "5e6074341920478130a4172ef6695e97c92de366834161ce8e37fce1dec2074c"
+}

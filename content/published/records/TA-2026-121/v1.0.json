@@ -1,0 +1,163 @@
+{
+  "public_id": "TA-2026-121",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Attraction to equilibria in discrete population models with delayed feedbacks: stage-structure versus age-structure",
+  "headline": "A positive two-cycle defeats the printed global-attraction assertion",
+  "work": {
+    "authors": [
+      "Hassan A. El-Morshedy",
+      "Alfonso Ruiz-Herrera"
+    ],
+    "title": "Attraction to equilibria in discrete population models with delayed feedbacks: stage-structure versus age-structure",
+    "venue": "Journal of Mathematical Biology",
+    "year": 2025,
+    "doi": "10.1007/s00285-025-02200-5",
+    "volume": "90",
+    "pages": "40"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 4.2, model (4.2) global attraction",
+      "kind": "theorem",
+      "role": "main",
+      "page": "19–21, 25",
+      "gist": "The general delayed-feedback model admits a strictly positive orbit of period two under the stated hypotheses.",
+      "statement": "All strictly positive trajectories of model (4.2) converge to the positive equilibrium when recruitment meets the hypotheses and the origin is unstable.",
+      "conditions": [
+        "Bounded smooth strictly increasing recruitment with positive strictly decreasing per-capita term",
+        "Parameters in the printed ranges and instability in the escape sense of (4.3)"
+      ],
+      "quantifiers": "Universal over the described model (4.2) and its strictly positive trajectories.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Special model (4.1)",
+          "Permanence or the strict results of Section 3"
+        ],
+        "repair": "none_proposed",
+        "status": "open",
+        "summary": "The general delayed-feedback model admits a strictly positive orbit of period two under the stated hypotheses.",
+        "witness": "The juvenile and adult state alternates between (1, 3/16) and (2, 1/8).",
+        "argument": "Direct substitution verifies both steps. A weighted coordinate grows near the origin, meeting the specified escape condition, and an independent fixed-point calculation gives a positive equilibrium.",
+        "repair_note": "The counterexample identifies the need for a further condition on the general model to rule out this orbit."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "19–21, 25",
+        "detail": "The claim, assumptions and decisive reasoning were checked against the published PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact source, witness and scope."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no earlier correction of the scoped claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "4f5a1969ae5b456a7099af37bdbae5aeff76c284635b2feb33ab7bf7bd17fa4a",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/delayed-feedback-two-cycle/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "Source-checked audit with an exact witness."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open finding with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "A positive period-two orbit has no limit",
+      "statement": "The checked real-valued recurrence has a positive two-cycle, a positive equilibrium and escape from the stipulated neighborhood of zero.",
+      "fidelity": "Separate source review matched the printed parameter and recruitment conditions, local escape, equilibrium and universal convergence conclusion.",
+      "source": {
+        "path": "lean-verification/2026-12-10/Run14SourceWitnesses/Campaign/DelayedPopulationTwoCycle.lean",
+        "sha256": "08f6db6f9cc91cabe06a55733659ace9261427b37d456d06cea62ffc7faacd7c"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-10/Run14SourceWitnesses/Campaign/PerronScalarBalanced.lean",
+          "sha256": "695fa81a9f5f1cbdcaede8a1c9292a08212c0c3eca895836d6c4e3413cc79ca3"
+        },
+        {
+          "path": "lean-verification/2026-12-10/Run14SourceWitnesses/Campaign.lean",
+          "sha256": "a634c25a63d735e76ba64d1898a5df77629621bde6fabf7e2f077928e2abb171"
+        },
+        {
+          "path": "lean-verification/2026-12-10/Run14SourceWitnesses/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-10/Run14SourceWitnesses/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-10/Run14SourceWitnesses/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-10/Run14SourceWitnesses/README.md",
+          "sha256": "fd2cbc6926415656f8636ea354520fbb08cb9e6b0f17dd5dffe60baed9686439"
+        },
+        {
+          "path": "lean-verification/2026-12-10/Run14SourceWitnesses/reproduce.ps1",
+          "sha256": "0a999c6cd99d0b1442c639a7d88a18683a82df8c9167a6b905502e1ef7590995"
+        },
+        {
+          "path": "lean-verification/2026-12-10/Run14SourceWitnesses/Run14SourceWitnesses-2026-12-10.zip",
+          "sha256": "ce85d91b20e5dfa9d53e56cdff991feb76aaf24316189df99a718a8bc6e2ac60"
+        },
+        {
+          "path": "lean-verification/2026-12-10/Run14SourceWitnesses/VerificationResults.json",
+          "sha256": "cbc59d679ae5c523c7f230bc1a0a35ab6619a34494a45ed9d987c0134c0e08a1"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-10"
+    }
+  ]
+}

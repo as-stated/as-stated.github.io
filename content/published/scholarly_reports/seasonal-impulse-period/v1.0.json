@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-130",
+  "case_id": "TA-2026-130",
+  "case_version": "1.0",
+  "note_path": "technical-notes/seasonal-impulse-period/v1.0.pdf",
+  "title": "Seasonal jumps can exclude a release-periodic orbit",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "442f7efc9de2b9fabf4ac80edb5ebf8f7f9a9d3238bfe0ece48fab6f60659143"
+}

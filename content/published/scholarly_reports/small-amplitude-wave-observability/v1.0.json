@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-150",
+  "case_id": "TA-2026-150",
+  "case_version": "1.0",
+  "note_path": "technical-notes/small-amplitude-wave-observability/v1.0.pdf",
+  "title": "Small-amplitude obstruction to uniform wave observability",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "a7b84f99ba32816436e8029afaf8e271a18de614bf7bfa7cd7db8297cd2469da"
+}

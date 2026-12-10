@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-151",
+  "case_id": "TA-2026-151",
+  "case_version": "1.0",
+  "note_path": "technical-notes/kl-bandit-uniform-temperature/v1.0.pdf",
+  "title": "A uniform regret upper bound at small inverse temperature",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "b68b221904ae011c7665f6273414960719b5fb1a037445707808db04b4c6ffdf"
+}

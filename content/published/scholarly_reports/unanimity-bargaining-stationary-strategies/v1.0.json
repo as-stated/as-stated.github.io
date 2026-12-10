@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-155",
+  "case_id": "TA-2026-155",
+  "case_version": "1.0",
+  "note_path": "technical-notes/unanimity-bargaining-stationary-strategies/v1.0.pdf",
+  "title": "Stationary strategies in unanimity bargaining with commitment",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "89a13e0d3bd1beda8f4d60262b0a34c518320b52821c916616e76309dafd6278"
+}

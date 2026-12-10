@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: merhav-lag-normalization
+version: 1.0
+sha256: 5b4fdef95c208dd70c67225f6241207cb42cf6aef56a87cbd10ca1c8b0d57d47

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-145",
+  "case_id": "TA-2026-145",
+  "case_version": "1.0",
+  "note_path": "technical-notes/dc-surrogate-attainment/v1.0.pdf",
+  "title": "An unattained surrogate minimum in global DC optimization",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "369f7ce21a97e8fa1a62b263e62d5694d9050807f411635a84837daeb4d14cc8"
+}

@@ -1,0 +1,109 @@
+{
+  "public_id": "TA-2026-144",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Data-Driven Upper Confidence Bounds with Near-Optimal Regret for Heavy-Tailed Bandits",
+  "headline": "The published rank-confidence endpoint can undercover",
+  "work": {
+    "authors": [
+      "Ambrus Tamás",
+      "Szabolcs Szentpéteri",
+      "Balázs Csanád Csáji"
+    ],
+    "title": "Data-Driven Upper Confidence Bounds with Near-Optimal Regret for Heavy-Tailed Bandits",
+    "venue": "Proceedings of the 28th International Conference on Artificial Intelligence and Statistics, PMLR",
+    "year": 2025,
+    "volume": "258",
+    "pages": "2116–2124",
+    "source_url": "https://proceedings.mlr.press/v258/tamas25a.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemmas 2.5–2.6 and Algorithm 2, closed-form confidence inversion",
+      "kind": "lemma",
+      "role": "main",
+      "page": "PDF 3, 5–6, 12–13",
+      "gist": "At even block count, the threshold order in the printed inversion differs from the order required by the lower median.",
+      "statement": "The lower median of block thresholds yields the endpoint of the rank confidence region and produces the stated upper confidence bound.",
+      "conditions": [
+        "IID observations symmetric about the mean",
+        "Allowed even number of median-of-means blocks, independent Rademacher signs and independent uniform rank permutation"
+      ],
+      "quantifiers": "Universal over the published block sizes and rational significance choices.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Exact rank-test coverage in Theorem 2.4 and Corollary 2.4.1",
+          "A refutation of the bandit regret rate"
+        ],
+        "repair": "repair_proved",
+        "status": "open",
+        "summary": "At even block count, the threshold order in the printed inversion differs from the order required by the lower median.",
+        "witness": "Two symmetric binary observations suffice. The nominal coverage is one half, while the printed closed endpoint covers with probability one quarter.",
+        "argument": "The lower median of the statistics requires the upper median of the block thresholds for inversion at even block count. The printed persistent-tie convention also reverses the comparison.",
+        "repair_note": "Invert using the upper median of thresholds at even block count and count persistent ties using the actual rank comparison."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF 3, 5–6, 12–13",
+        "detail": "The claim, assumptions and decisive reasoning were checked against the published PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact source, witness and scope."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no earlier correction of the scoped claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "7bff430e9d352dbc0ad7afd45655bd3273f8c57dddd12f8739a384544f59c016",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/rmm-endpoint-undercoverage/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "Source-checked audit with an exact witness."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open finding with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review."
+  }
+}

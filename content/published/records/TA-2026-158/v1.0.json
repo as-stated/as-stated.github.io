@@ -1,0 +1,110 @@
+{
+  "public_id": "TA-2026-158",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Improving Generalization with Flat Hilbert Bayesian Inference",
+  "headline": "The RKHS proof reverses the evaluation-ball inclusion",
+  "work": {
+    "authors": [
+      "Tuan Truong",
+      "Quyen Tran",
+      "Ngoc-Quan Pham",
+      "Nhat Ho",
+      "Dinh Phung",
+      "Trung Le"
+    ],
+    "title": "Improving Generalization with Flat Hilbert Bayesian Inference",
+    "venue": "Proceedings of the 42nd International Conference on Machine Learning",
+    "year": 2025,
+    "volume": "267",
+    "pages": "60218–60237",
+    "source_url": "https://proceedings.mlr.press/v267/truong25b.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem A.4 proof, page 15 evaluation-ball maximization",
+      "kind": "proposition",
+      "role": "auxiliary",
+      "page": "pp. 5, 12, 14–15",
+      "gist": "The proof’s maximum over an evaluation ball can exceed its proposed upper bound from the RKHS unit ball.",
+      "statement": "On page 15, the proof of Theorem A.4 uses the RKHS-ball maximum to upper-bound the Euclidean evaluation-ball maximum.",
+      "conditions": [
+        "A bounded smooth kernel on a compact domain, two distinct evaluation points and a bounded Lipschitz loss are sufficient."
+      ],
+      "quantifiers": "The claim is stated for every input satisfying the listed conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "proof_invalid_statement_open",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Only the explicit proof inequality fails. The generalization conclusion of Theorem A.4/4.2 remains unrefuted, and neither the KL specialization nor experiments are assessed."
+        ],
+        "status": "open",
+        "summary": "The proof’s maximum over an evaluation ball can exceed its proposed upper bound from the RKHS unit ball.",
+        "witness": "Use a two-point Gram matrix with diagonal 1 and off-diagonal \\(1/2\\). The vector \\((3/4,-3/4)\\) lies in the stated evaluation ball and has contrast \\(3/2\\).",
+        "argument": "Its minimum squared RKHS interpolation norm is \\(9/4\\), while the RKHS unit ball permits contrast at most 1. A loss increasing in the contrast then reverses the claimed comparison.",
+        "repair_note": "The exact image of the RKHS ball is a Gram-matrix ellipsoid. The generalization conclusion of Theorem A.4/4.2 remains unrefuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "pp. 5, 12, 14–15",
+        "detail": "Checked the statement, assumptions and decisive reasoning against the version of record."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI review checked the exact witness and its assumptions against the published source."
+        }
+      ],
+      "novelty": "A bounded search found no prior public correction or report of this exact failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "68cda7c33e53a39a1ccfcb4f4a0e94ccd6659e2422be07468a42b3b1c161a239",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/rkhs-evaluation-balls/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "An exact witness was checked against the published claim in a separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open release with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

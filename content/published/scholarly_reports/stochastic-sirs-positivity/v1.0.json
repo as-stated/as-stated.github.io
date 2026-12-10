@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-127",
+  "case_id": "TA-2026-127",
+  "case_version": "1.0",
+  "note_path": "technical-notes/stochastic-sirs-positivity/v1.0.pdf",
+  "title": "Loss of positivity in a stochastic SIRS model",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "4ab3d7fc6f4c262585314fb1e278d6c67365ae4e5cade71197512f04c5e06039"
+}

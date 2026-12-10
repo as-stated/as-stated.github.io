@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: bilevel-local-search-follower-ties
+version: 1.0
+sha256: 787e300d91d047a1a8789586902c06bbae7ae47cb7697af527f265b35a062ab5

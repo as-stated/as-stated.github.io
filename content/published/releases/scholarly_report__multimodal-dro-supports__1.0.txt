@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: multimodal-dro-supports
+version: 1.0
+sha256: 85e738f0abed8cee3002c6221e12bde11d1d3751d7ddd2bfbf5a6bdad9a03368

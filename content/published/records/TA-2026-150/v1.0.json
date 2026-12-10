@@ -1,0 +1,154 @@
+{
+  "public_id": "TA-2026-150",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Exponential stabilization of perturbed wave equations with localized internal damping: Theory and numerical validation",
+  "headline": "Sublinear damping can prevent uniform wave observability",
+  "work": {
+    "authors": [
+      "Kalifa Lassana Barry",
+      "Karima Laoubi",
+      "Seda İğret Araz",
+      "Salah Boulaaras"
+    ],
+    "title": "Exponential stabilization of perturbed wave equations with localized internal damping: Theory and numerical validation",
+    "venue": "Networks and Heterogeneous Media",
+    "year": 2026,
+    "doi": "10.3934/nhm.2026068",
+    "volume": "21",
+    "pages": "1822–1865"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Uniform observability used for exponential stabilization",
+      "kind": "theorem",
+      "role": "main",
+      "page": "Printed pp. 1831–1833",
+      "gist": "Small-amplitude solutions retain asymptotically all their initial energy over any fixed observation interval.",
+      "statement": "The localized power-damped wave model obeys (4.7) with an observability constant uniform on the fixed energy ball, yielding uniform exponential stabilization in the global case.",
+      "conditions": [
+        "Wave system (1.1)/(4.2) with the stated dynamic boundary, collar geometry, coefficient, damping and subcriticality assumptions.",
+        "The stated dissipative perturbation and solution assumptions include zero perturbations, with the observation time chosen above the geometric threshold."
+      ],
+      "quantifiers": "For a fixed radius R, coefficients, geometry and qualifying observation time, the bound holds for all admitted solutions in (4.4).",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "Small-amplitude solutions retain asymptotically all their initial energy over any fixed observation interval.",
+        "witness": "Use a planar annulus with the outer collar and outer dynamic boundary damped by \\(\\operatorname{sgn}(s)|s|^{1/2}\\), zero perturbations, and initial data \\((\\epsilon\\psi,0)\\), where \\(\\psi\\) is a nonzero smooth-enough radial bump supported in the collar.",
+        "argument": "The energy identity bounds the collar displacement change in \\(L^{3/2}\\) by a constant times \\(\\epsilon^{4/3}\\). Pairing with \\(-\\Delta\\psi\\) shows that terminal energy divided by initial energy tends to one, while the dissipation ratio tends to zero. All these trajectories lie in one fixed energy ball, so (4.7) cannot hold uniformly there.",
+        "not_claimed": [
+          "The conditional equivalence in Theorem 4.1 or the conditional Proposition 4.2.",
+          "Trajectory-dependent finite-horizon bounds, per-trajectory long-time decay, existence or numerical experiments."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "The active linear power repairs (4.10)'s growth bound. The full stabilization proof would require a valid uniform observability argument on its resulting domain."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Printed pp. 1823–1824, 1827–1829 and 1831–1834.",
+        "detail": "Checked the claim, hypotheses and decisive steps in the publisher version."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the witness and its scope against the locked publisher version."
+        }
+      ],
+      "novelty": "A bounded search found no earlier public correction addressing the scoped finding."
+    },
+    {
+      "id": "c2",
+      "label": "Uniform use of Theorem 4.11 absorption",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "Printed pp. 1845–1849",
+      "gist": "The same family violates the uniform displacement estimate used in the exponential decay proof.",
+      "statement": "The absorption used to derive (4.7) bounds the time-integrated squared V1 norm by dissipation with one constant on the fixed energy ball.",
+      "conditions": [
+        "Theorem 4.11 invokes Lemma 4.8, including (4.17), with c₁=c₂=0 for the perturbation maps.",
+        "The uniform interpretation is the one used to absorb the term in (4.29), as required for (4.7)."
+      ],
+      "quantifiers": "For one fixed energy ball and qualifying observation time, its absorption constant is common to all admitted solutions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The same family violates the uniform displacement estimate used in the exponential decay proof.",
+        "witness": "Use the same annulus, sublinear damping and data \\((\\epsilon\\psi,0)\\) as in the observability claim.",
+        "argument": "Pairing the displacement bound with \\(\\psi\\) gives a positive lower bound of order \\(\\epsilon^2\\) for the time-integrated squared \\(V_1\\) norm. Dissipation is \\(o(\\epsilon^2)\\), so the constant in (4.31) cannot be chosen uniformly on the fixed ball.",
+        "not_claimed": [
+          "A trajectory-dependent interpretation of the literal constant statement.",
+          "A bound on states separated from the zero initial state, or a complete new decay theorem."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "A uniform absorption estimate requires assumptions preventing this obstruction, such as removing the demonstrated sublinear-growth setting. The example establishes the actual nonzero limit rather than a new uniform estimate."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Printed pp. 1823–1824, 1827–1829, 1838, 1845–1846 and 1848–1849.",
+        "detail": "Checked the claim, hypotheses and decisive steps in the publisher version."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the witness and its scope against the locked publisher version."
+        }
+      ],
+      "novelty": "A bounded search found no earlier public correction addressing the scoped finding."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 3,
+      "sha256": "a7b84f99ba32816436e8029afaf8e271a18de614bf7bfa7cd7db8297cd2469da",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/small-amplitude-wave-observability/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "A separate-session analysis checked the exact-source witness."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open finding with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review."
+  }
+}

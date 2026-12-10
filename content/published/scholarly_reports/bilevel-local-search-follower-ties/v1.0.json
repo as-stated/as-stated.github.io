@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-137",
+  "case_id": "TA-2026-137",
+  "case_version": "1.0",
+  "note_path": "technical-notes/bilevel-local-search-follower-ties/v1.0.pdf",
+  "title": "Follower ties in optimistic bilevel local search",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "901fcd3e7757d6c58c9cab9148558267a8d8f0277e8a22bc2c9a9b11663b6e0d"
+}

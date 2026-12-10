@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: dc-surrogate-attainment
+version: 1.0
+sha256: 10034982c99f0af16d48e7da56b01730d6314e5970a470cf09da36ab9c82c996

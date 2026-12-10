@@ -1,0 +1,114 @@
+{
+  "public_id": "TA-2026-149",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "High-probability Convergence Bounds for Online Nonlinear Stochastic Gradient Descent under Heavy-tailed Noise",
+  "headline": "The density-based alignment constants can exceed the clipping bound",
+  "work": {
+    "authors": [
+      "Aleksandar Armacki",
+      "Shuhua Yu",
+      "Pranay Sharma",
+      "Gauri Joshi",
+      "Dragana Bajović",
+      "Dušan Jakovetić",
+      "Soummya Kar"
+    ],
+    "title": "High-probability Convergence Bounds for Online Nonlinear Stochastic Gradient Descent under Heavy-tailed Noise",
+    "venue": "Proceedings of the 28th International Conference on Artificial Intelligence and Statistics, PMLR",
+    "year": 2025,
+    "volume": "258",
+    "pages": "1774–1782",
+    "source_url": "https://proceedings.mlr.press/v258/armacki25a.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma S3.3 constants and Theorem 1(2) numerical bound",
+      "kind": "lemma",
+      "role": "main",
+      "page": "PDF 4–6, 15–16",
+      "gist": "For a smooth Gaussian and unit clipping, the claimed lower bound on alignment exceeds its possible upper bound.",
+      "statement": "The explicit joint-nonlinearity alignment constants computed using the noise density at zero can be used in the finite bound of Theorem 1(2).",
+      "conditions": [
+        "Bounded joint nonlinearity meeting Assumption 1",
+        "IID symmetric noise with positive density near zero",
+        "Smooth, lower-bounded objective with a stationary point for Theorem 1(2)"
+      ],
+      "quantifiers": "For every admissible joint nonlinearity and noise and for the time and confidence range of Theorem 1(2).",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The corrected asymptotic convergence rate",
+          "The proof of existence for all possible alternate alignment constants"
+        ],
+        "repair": "repair_proved",
+        "status": "open",
+        "summary": "For a smooth Gaussian and unit clipping, the claimed lower bound on alignment exceeds its possible upper bound.",
+        "witness": "The smoothed clipped vector has norm at most one; the printed coefficients require alignment at least 2048 at a unit vector.",
+        "argument": "The same substitution makes the time-one squared-gradient bound less than one quarter, although the squared gradient is deterministically one.",
+        "repair_note": "A directional probability mass can replace the density-at-zero quantity in the cone estimate."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF 4–6, 15–16",
+        "detail": "The claim, assumptions and decisive reasoning were checked against the published PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact source, witness and scope."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no earlier correction of the scoped claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "4cf96438af1422fa09920501aa47ac1d96dbdd514813ddd2e9066da4770aad0c",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/nonlinear-sgd-density-constant/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "Source-checked audit with an exact witness."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open finding with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review."
+  }
+}

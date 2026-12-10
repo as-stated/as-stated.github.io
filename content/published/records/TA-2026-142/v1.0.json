@@ -1,0 +1,166 @@
+{
+  "public_id": "TA-2026-142",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "A Perron-Frobenius strong threshold theorem for (A, B, P, φ) balanced bilinear models",
+  "headline": "A trivial infected kernel can occur above the spectral threshold",
+  "work": {
+    "authors": [
+      "Rim Adenane",
+      "Florin Avram",
+      "Andrei-Dan Halanay",
+      "Andras Horvath",
+      "Sei Zhen Khong"
+    ],
+    "title": "A Perron-Frobenius strong threshold theorem for (A, B, P, φ) balanced bilinear models",
+    "venue": "Mathematical Biosciences and Engineering",
+    "year": 2026,
+    "doi": "10.3934/mbe.2026098",
+    "volume": "23",
+    "pages": "2720–2770"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 6(i), zero-uniqueness equivalence",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "2739",
+      "gist": "At a fixed susceptible value, the infected equation can have only the zero solution even with spectral radius two.",
+      "statement": "For fixed susceptible state, zero is the unique nonnegative infected solution exactly when the next-generation spectral radius is below one.",
+      "conditions": [
+        "Positive fixed susceptible coordinates",
+        "Regular infected block, irreducible reduced next-generation matrix and feasible balanced state"
+      ],
+      "quantifiers": "An equivalence asserted for admissible fixed susceptible states and their nonnegative infected solutions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The positive solution at the threshold",
+          "Full coupled equilibrium existence or stability"
+        ],
+        "repair": "repair_proved",
+        "status": "open",
+        "summary": "At a fixed susceptible value, the infected equation can have only the zero solution even with spectral radius two.",
+        "witness": "A one-compartment balanced model has disease-free susceptible level one and a nonempty positive infected slice at susceptible value 3/4.",
+        "argument": "The infected linear equation reduces to zero equals the infected coordinate. The positive singleton next-generation matrix has entry two.",
+        "repair_note": "For strictly positive susceptible states and irreducibility, the zero solution is unique precisely when the spectral radius differs from one."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "2739",
+        "detail": "The claim, assumptions and decisive reasoning were checked against the published PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact source, witness and scope."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no earlier correction of the scoped claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "811d67bcc5a9e60cfbc3060fd3419894d0bd66e91c0feba7c928fe6504f641a8",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/perron-zero-uniqueness/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "Source-checked audit with an exact witness."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open finding with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "The fixed-susceptible equation can have only the zero solution above threshold",
+      "statement": "The checked scalar balanced model has spectral radius two at the chosen susceptible value, with a trivial infected kernel.",
+      "fidelity": "Separate source review matched the matrix entries, positivity and fixed-susceptible equation. Existence of the ambient polynomial flow uses standard ODE theory.",
+      "source": {
+        "path": "lean-verification/2026-12-10/Run14SourceWitnesses/Campaign/PerronScalarBalanced.lean",
+        "sha256": "695fa81a9f5f1cbdcaede8a1c9292a08212c0c3eca895836d6c4e3413cc79ca3"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-10/Run14SourceWitnesses/Campaign/DelayedPopulationTwoCycle.lean",
+          "sha256": "08f6db6f9cc91cabe06a55733659ace9261427b37d456d06cea62ffc7faacd7c"
+        },
+        {
+          "path": "lean-verification/2026-12-10/Run14SourceWitnesses/Campaign.lean",
+          "sha256": "a634c25a63d735e76ba64d1898a5df77629621bde6fabf7e2f077928e2abb171"
+        },
+        {
+          "path": "lean-verification/2026-12-10/Run14SourceWitnesses/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-10/Run14SourceWitnesses/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-10/Run14SourceWitnesses/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-10/Run14SourceWitnesses/README.md",
+          "sha256": "fd2cbc6926415656f8636ea354520fbb08cb9e6b0f17dd5dffe60baed9686439"
+        },
+        {
+          "path": "lean-verification/2026-12-10/Run14SourceWitnesses/reproduce.ps1",
+          "sha256": "0a999c6cd99d0b1442c639a7d88a18683a82df8c9167a6b905502e1ef7590995"
+        },
+        {
+          "path": "lean-verification/2026-12-10/Run14SourceWitnesses/Run14SourceWitnesses-2026-12-10.zip",
+          "sha256": "ce85d91b20e5dfa9d53e56cdff991feb76aaf24316189df99a718a8bc6e2ac60"
+        },
+        {
+          "path": "lean-verification/2026-12-10/Run14SourceWitnesses/VerificationResults.json",
+          "sha256": "cbc59d679ae5c523c7f230bc1a0a35ab6619a34494a45ed9d987c0134c0e08a1"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-10"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-153",
+  "case_id": "TA-2026-153",
+  "case_version": "1.0",
+  "note_path": "technical-notes/qprl-stationary-actor/v1.0.pdf",
+  "title": "The QPRL update can preserve a suboptimal policy",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "15763a47e288d0ce1b37a761f6fc16d17504a38f74576c9f68c1948c435ad92b"
+}

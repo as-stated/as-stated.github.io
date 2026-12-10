@@ -1,0 +1,110 @@
+{
+  "public_id": "TA-2026-129",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "A mathematical model of TB transmission dynamics incorporating delays in funding and treatment programs",
+  "headline": "A positive history can lose positivity in the printed delayed TB model",
+  "work": {
+    "authors": [
+      "Verediana Machele Mbalilo",
+      "Farai Nyabadza",
+      "Siphokazi Princess Gatyeni"
+    ],
+    "title": "A mathematical model of TB transmission dynamics incorporating delays in funding and treatment programs",
+    "venue": "Mathematical Biosciences and Engineering",
+    "year": 2026,
+    "doi": "10.3934/mbe.2026103",
+    "volume": "23",
+    "pages": "2942–2997"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 1 and Lemma 2, positive history and invariance for (2.1)",
+      "kind": "lemma",
+      "role": "main",
+      "page": "2947, 2949–2951",
+      "gist": "A delayed outflow can remain positive as the current infectious stock approaches zero.",
+      "statement": "Each positive admissible history gives positive continuation of the delayed system and the printed feasible region is positively invariant.",
+      "conditions": [
+        "Strictly positive history on both delays",
+        "Population, funding and prevention history bounds in Lemma 2",
+        "Positive coefficients within the printed ranges"
+      ],
+      "quantifiers": "Universal over the printed class of positive histories and model parameters, throughout continuation.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Repository or numerical simulation behavior",
+          "Positivity with a modified history domain or delayed transfer"
+        ],
+        "repair": "none_proposed",
+        "status": "open",
+        "summary": "A delayed outflow can remain positive as the current infectious stock approaches zero.",
+        "witness": "The constant positive history satisfies the human-population bound and both auxiliary bounds.",
+        "argument": "During the first delay interval the delayed outflow remains constant. The infectious derivative stays below −19/10 up to exit, while the other coordinates stay positive.",
+        "repair_note": "Any positivity argument must control the delayed outflow relative to the current coordinate at its boundary."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "2947, 2949–2951",
+        "detail": "The claim, assumptions and decisive reasoning were checked against the published PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact source, witness and scope."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no earlier correction of the scoped claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "af0d369e7a90ca49b7276baca49b7a931c1b05379841a62ee3974789380b6646",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/delayed-tb-positivity/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "Source-checked audit with an exact witness."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open finding with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review."
+  }
+}

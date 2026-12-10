@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-147",
+  "case_id": "TA-2026-147",
+  "case_version": "1.0",
+  "note_path": "technical-notes/approval-scoring-contraction-and-continuity/v1.0.pdf",
+  "title": "Contraction and continuity for approval-based scoring rules",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "b1026d41f0c364e5732ff1a0d2e773944db6f60c0bcd7ea157668edf1a92df5f"
+}

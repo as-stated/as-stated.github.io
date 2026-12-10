@@ -1,0 +1,157 @@
+{
+    "status":  "passed",
+    "toolchain":  "leanprover/lean4:v4.36.0",
+    "mathlib_tag":  "v4.36.0",
+    "mathlib_revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "started_utc":  "2026-12-10T07:18:37.5217207Z",
+    "source_hashes":  [
+                          {
+                              "path":  "Campaign/ChordalBipartiteExtension.lean",
+                              "sha256":  "2a01135a9f8ef7d066fb0ecd798f981c37fcbcaad91581623879e7f531f67047"
+                          },
+                          {
+                              "path":  "Campaign.lean",
+                              "sha256":  "74e8490e977c88f2743223f87810070b84e093b2fda9d11c84f0b8862aa3ad75"
+                          }
+                      ],
+    "pin_hashes":  [
+                       {
+                           "path":  "lean-toolchain",
+                           "sha256":  "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+                       },
+                       {
+                           "path":  "lakefile.lean",
+                           "sha256":  "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+                       },
+                       {
+                           "path":  "lake-manifest.json",
+                           "sha256":  "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+                       }
+                   ],
+    "package_revisions_before":  [
+                                     {
+                                         "revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+                                         "name":  "mathlib"
+                                     },
+                                     {
+                                         "revision":  "054b228ce0ac61d767c6e71ba73a24728f191b72",
+                                         "name":  "plausible"
+                                     },
+                                     {
+                                         "revision":  "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+                                         "name":  "LeanSearchClient"
+                                     },
+                                     {
+                                         "revision":  "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+                                         "name":  "importGraph"
+                                     },
+                                     {
+                                         "revision":  "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+                                         "name":  "proofwidgets"
+                                     },
+                                     {
+                                         "revision":  "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+                                         "name":  "aesop"
+                                     },
+                                     {
+                                         "revision":  "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+                                         "name":  "Qq"
+                                     },
+                                     {
+                                         "revision":  "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+                                         "name":  "batteries"
+                                     },
+                                     {
+                                         "revision":  "50810f72af7618bee62fe9800dc26e806c188703",
+                                         "name":  "Cli"
+                                     }
+                                 ],
+    "package_revisions_after":  [
+                                    {
+                                        "revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+                                        "name":  "mathlib"
+                                    },
+                                    {
+                                        "revision":  "054b228ce0ac61d767c6e71ba73a24728f191b72",
+                                        "name":  "plausible"
+                                    },
+                                    {
+                                        "revision":  "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+                                        "name":  "LeanSearchClient"
+                                    },
+                                    {
+                                        "revision":  "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+                                        "name":  "importGraph"
+                                    },
+                                    {
+                                        "revision":  "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+                                        "name":  "proofwidgets"
+                                    },
+                                    {
+                                        "revision":  "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+                                        "name":  "aesop"
+                                    },
+                                    {
+                                        "revision":  "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+                                        "name":  "Qq"
+                                    },
+                                    {
+                                        "revision":  "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+                                        "name":  "batteries"
+                                    },
+                                    {
+                                        "revision":  "50810f72af7618bee62fe9800dc26e806c188703",
+                                        "name":  "Cli"
+                                    }
+                                ],
+    "reused_pinned_cache":  true,
+    "checks":  [
+                   {
+                       "command":  "lake env lean --version",
+                       "exit_code":  0,
+                       "elapsed_seconds":  7.566,
+                       "output":  "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+                   },
+                   {
+                       "command":  "lake --version",
+                       "exit_code":  0,
+                       "elapsed_seconds":  0.196,
+                       "output":  "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)"
+                   },
+                   {
+                       "command":  "lake build",
+                       "exit_code":  0,
+                       "elapsed_seconds":  29.17,
+                       "output":  "⚠ [1654/1658] Built Campaign.ChordalBipartiteExtension (12s)\nwarning: Campaign\\ChordalBipartiteExtension.lean: imports `Mathlib.Combinatorics.SimpleGraph.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ChordalBipartiteExtension.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ChordalBipartiteExtension.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ChordalBipartiteExtension.lean: imports `Mathlib.Data.Fintype.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/ChordalBipartiteExtension.lean:201:0: \u0027ChordalBipartiteExtension.adjacency_symmetric\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChordalBipartiteExtension.lean:202:0: \u0027ChordalBipartiteExtension.adjacency_irreflexive\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChordalBipartiteExtension.lean:203:0: \u0027ChordalBipartiteExtension.edge_crosses_partition\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChordalBipartiteExtension.lean:204:0: \u0027ChordalBipartiteExtension.graph_bipartite\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChordalBipartiteExtension.lean:205:0: \u0027ChordalBipartiteExtension.no_long_induced_cycle\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChordalBipartiteExtension.lean:206:0: \u0027ChordalBipartiteExtension.order_weak_simplicial\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChordalBipartiteExtension.lean:207:0: \u0027ChordalBipartiteExtension.critical_prefix_and_color_sets\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChordalBipartiteExtension.lean:208:0: \u0027ChordalBipartiteExtension.minimal_extension_and_parent\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChordalBipartiteExtension.lean:209:0: \u0027ChordalBipartiteExtension.four_families_excluded\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChordalBipartiteExtension.lean:210:0: \u0027ChordalBipartiteExtension.lemma16_counterexample\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChordalBipartiteExtension.lean:211:0: \u0027ChordalBipartiteExtension.lemma16_coverage_false\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [1655/1658] Ran Campaign.ChordalBipartiteExtension:irArts\nwarning: Campaign\\ChordalBipartiteExtension.lean: imports `Mathlib.Combinatorics.SimpleGraph.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ChordalBipartiteExtension.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ChordalBipartiteExtension.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ChordalBipartiteExtension.lean: imports `Mathlib.Data.Fintype.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n✔ [1656/1658] Built Campaign (11s)\nBuild completed successfully (1658 jobs)."
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/ChordalBipartiteExtension.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  16.883,
+                       "output":  "\u0027ChordalBipartiteExtension.adjacency_symmetric\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChordalBipartiteExtension.adjacency_irreflexive\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChordalBipartiteExtension.edge_crosses_partition\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChordalBipartiteExtension.graph_bipartite\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChordalBipartiteExtension.no_long_induced_cycle\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChordalBipartiteExtension.order_weak_simplicial\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChordalBipartiteExtension.critical_prefix_and_color_sets\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChordalBipartiteExtension.minimal_extension_and_parent\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChordalBipartiteExtension.four_families_excluded\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChordalBipartiteExtension.lemma16_counterexample\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChordalBipartiteExtension.lemma16_coverage_false\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  16.177,
+                       "output":  ""
+                   }
+               ],
+    "axiom_lines":  [
+                        "\u0027ChordalBipartiteExtension.adjacency_symmetric\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChordalBipartiteExtension.adjacency_irreflexive\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChordalBipartiteExtension.edge_crosses_partition\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChordalBipartiteExtension.graph_bipartite\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChordalBipartiteExtension.no_long_induced_cycle\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChordalBipartiteExtension.order_weak_simplicial\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChordalBipartiteExtension.critical_prefix_and_color_sets\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChordalBipartiteExtension.minimal_extension_and_parent\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChordalBipartiteExtension.four_families_excluded\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChordalBipartiteExtension.lemma16_counterexample\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChordalBipartiteExtension.lemma16_coverage_false\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                    ],
+    "lean_version":  "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "lake_version":  "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+    "elapsed_seconds":  72.923,
+    "finished_utc":  "2026-12-10T07:19:50.4303973Z"
+}

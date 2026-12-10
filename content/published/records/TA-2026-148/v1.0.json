@@ -1,0 +1,105 @@
+{
+  "public_id": "TA-2026-148",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Evidence design and voluntary disclosure",
+  "headline": "Affine reliability costs permit fully reliable disclosure at equality",
+  "work": {
+    "authors": [
+      "Denis Shishkin"
+    ],
+    "title": "Evidence design and voluntary disclosure",
+    "venue": "Journal of Economic Theory",
+    "year": 2026,
+    "doi": "10.1016/j.jet.2026.106163",
+    "volume": "234",
+    "pages": "106163"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 4(iii) and (v), weak marginal-cost bounds",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "pp. 3–7, 12–14, 23",
+      "gist": "One admissible affine cost yields full reliability and a disclosed test with a continuous component at both weak marginal-cost boundaries.",
+      "statement": "Proposition 4(iii) and (v) assert pass/fail disclosure equivalence and zero reliability under weak marginal-cost conditions.",
+      "conditions": [
+        "The sender chooses reliability privately at a differentiable convex cost independent of the test."
+      ],
+      "quantifiers": "The claim is stated for every input satisfying the listed conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "repair_proved",
+        "not_claimed": [
+          "The fixed-reliability results and welfare ordering are outside scope. Strict marginal-cost conditions exclude the respective failure."
+        ],
+        "status": "open",
+        "summary": "One admissible affine cost yields full reliability and a disclosed test with a continuous component at both weak marginal-cost boundaries.",
+        "witness": "Use a uniform state, receiver outside-option CDF \\(G(x)=(x+3x^2-2x^3)/2\\), and cost \\(C(r)=(1051/2048)r\\). Reveal below \\(1/4\\) and pool the upper states at posterior mean \\(5/8\\).",
+        "argument": "A convex majorant shows that the proposed test attains the largest feasible gross payoff. Full reliability is optimal with the affine cost and off-path silence belief concentrated at zero. The reliability cutoff is \\(8/9\\), and both weak conditions hold with equality. The disclosed law retains nonatomic mass \\(1/4\\).",
+        "repair_note": "Strict versions of the respective marginal-cost conditions exclude the equality cases."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "pp. 3–7, 12–14, 23",
+        "detail": "Checked the statement, assumptions and decisive reasoning against the version of record."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI review checked the exact witness and its assumptions against the published source."
+        }
+      ],
+      "novelty": "A bounded search found no prior public correction or report of this exact failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "b6cb00047a41449ef6d0dba545a1ad95e63ad46b817090bb7afc7aab1f2291ec",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/affine-reliability-cost/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "An exact witness was checked against the published claim in a separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open release with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

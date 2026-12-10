@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: control-inclusive-selection
+version: 1.0
+sha256: 26642c74333e9c80525ade46ee7a212848b8b1b51c230d9bfe4174b83cd818b7

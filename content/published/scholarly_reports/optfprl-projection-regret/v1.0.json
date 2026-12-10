@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-143",
+  "case_id": "TA-2026-143",
+  "case_version": "1.0",
+  "note_path": "technical-notes/optfprl-projection-regret/v1.0.pdf",
+  "title": "Euclidean projection can violate the OptFPRL regret bound",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "0fb7cfe5b882a8c497855fd21fc3fdf440d6b003080078b23b97da1483491d66"
+}

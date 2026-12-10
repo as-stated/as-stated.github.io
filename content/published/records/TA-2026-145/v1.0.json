@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-145",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "A truncated ε-subdifferential method for global DC optimization",
+  "headline": "A global DC search can require an unattained surrogate minimum",
+  "work": {
+    "authors": [
+      "Adil M. Bagirov",
+      "Kaisa Joki",
+      "Marko M. Mäkelä",
+      "Sona Taheri"
+    ],
+    "title": "A truncated ε-subdifferential method for global DC optimization",
+    "venue": "Journal of Global Optimization",
+    "year": 2026,
+    "doi": "10.1007/s10898-026-01627-4",
+    "volume": "95",
+    "pages": "927–965"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Algorithm 1 Step 5 and the finite-termination iteration",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "Printed p. 936",
+      "gist": "A permitted farthest-slope selection produces a surrogate with a finite, unattained infimum.",
+      "statement": "After the prescribed farthest slope is selected, an exact minimizer of the Step 5 surrogate is available to the algorithm used in the finite-termination argument.",
+      "conditions": [
+        "The finite convex DC components, bounded and globally attained objective, and finite critical value set used by Algorithm 1 and Theorem 4. The main witness also arises from the stated exact box penalty."
+      ],
+      "quantifiers": "For the admissible inputs and parameter choices of Algorithm 1 and the stated finite-termination result.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "A permitted farthest-slope selection produces a surrogate with a finite, unattained infimum.",
+        "witness": "Use \\(F_1(x)=\\sqrt{1+x^2}-17x/16+\\max(0,x-1,-x-1)/16\\) and \\(F_2(x)=\\max(-25x/16+15/16,-17x/16+31/32,0)\\). Start at the strict nonglobal local minimum \\(0\\) with subgradient tolerance \\(1\\).",
+        "argument": "The critical set is finite and the original objective attains its minimum. The unique farthest admissible slope is \\(0\\), so Step 5 must minimize \\(F_1+1/32\\) over the real line. This function is strictly decreasing toward \\(-1/32\\), with no minimizer.",
+        "not_claimed": [
+          "Theorem 3's improving-point result, the global optimality test, and TESGO experiments."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Use a guaranteed strict surrogate improvement followed by a nonincreasing local routine that returns a DC critical point to recover the finite-descent argument."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Printed pp. 928–936, especially pp. 928, 932 and 936.",
+        "detail": "Checked the claim, hypotheses and decisive steps in the publisher version."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the witness and its scope against the locked publisher version."
+        }
+      ],
+      "novelty": "A bounded search found no earlier public correction addressing the scoped finding."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "369f7ce21a97e8fa1a62b263e62d5694d9050807f411635a84837daeb4d14cc8",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/dc-surrogate-attainment/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "A separate-session analysis checked the exact-source witness."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open finding with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-157",
+  "case_id": "TA-2026-157",
+  "case_version": "1.0",
+  "note_path": "technical-notes/singleton-gap-concentration/v1.0.pdf",
+  "title": "A concentration counterexample under singleton gap independence",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "fc096408c36e0f51dd1796c40fcc2810a6d54e57c4f5917a9e6035a6a9745736"
+}

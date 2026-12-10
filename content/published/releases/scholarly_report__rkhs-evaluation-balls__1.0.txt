@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: rkhs-evaluation-balls
+version: 1.0
+sha256: 6daedff2d4001fc41d605607c9a2584ed46849d016dad96846fdac1db641908a

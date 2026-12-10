@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: entropy-regularizer-strict-convexity
+version: 1.0
+sha256: 89013dd6128277c0241ab61a4acfd15f9cf0d6f05aae56e36c4c5568de76cb6a

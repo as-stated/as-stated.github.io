@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: vaccination-imitation-stability-sign
+version: 1.0
+sha256: 1477804ae8a396c3d0388226548e425ababb84ee0007311eab3642a470e2ef3f

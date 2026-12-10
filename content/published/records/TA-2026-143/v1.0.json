@@ -1,0 +1,109 @@
+{
+  "public_id": "TA-2026-143",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "On the Dynamic Regret of Following the Regularized Leader: Optimism with History Pruning",
+  "headline": "Euclidean projection can violate the OptFPRL regret bound",
+  "work": {
+    "authors": [
+      "Naram Mhaisen",
+      "George Iosifidis"
+    ],
+    "title": "On the Dynamic Regret of Following the Regularized Leader: Optimism with History Pruning",
+    "venue": "Proceedings of the 42nd International Conference on Machine Learning, PMLR",
+    "year": 2025,
+    "volume": "267",
+    "pages": "43990–44016",
+    "source_url": "https://proceedings.mlr.press/v267/mhaisen25a.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3.1, Eq. (7), for Algorithm 1 lines 11–12",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF 2–3, 5–6, 9, 14, 17",
+      "gist": "The projected update may differ from the constrained minimizer used in the proof.",
+      "statement": "The projected OptFPRL Algorithm 1 satisfies the claimed dynamic regret bound under Settings 1 and the regularization rule (6).",
+      "conditions": [
+        "Compact convex domain bounded by R under the Euclidean norm",
+        "Convex Lipschitz losses and predictions",
+        "Feasible comparator path and the printed adaptive regularization"
+      ],
+      "quantifiers": "All horizons and comparator paths for the projected update of Algorithm 1.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The distinct exactly constrained Eq. (4) update",
+          "The restricted affine-prediction companion experiments"
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The projected update may differ from the constrained minimizer used in the proof.",
+        "witness": "A square decision set and two smooth globally Lipschitz convex losses give regret above 1/12 while the bound is below 277/20000.",
+        "argument": "The unconstrained solve followed by Euclidean projection returns a different point from the constrained optimum. With perfect predictions thereafter, the printed iterate remains fixed and the gap accumulates.",
+        "repair_note": "Use the actual constrained minimizer where the proof requires its normal-cone optimality condition."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF 2–3, 5–6, 9, 14, 17",
+        "detail": "The claim, assumptions and decisive reasoning were checked against the published PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact source, witness and scope."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no earlier correction of the scoped claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "0fb7cfe5b882a8c497855fd21fc3fdf440d6b003080078b23b97da1483491d66",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/optfprl-projection-regret/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "Source-checked audit with an exact witness."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open finding with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review."
+  }
+}

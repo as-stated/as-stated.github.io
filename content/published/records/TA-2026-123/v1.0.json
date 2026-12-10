@@ -1,0 +1,105 @@
+{
+  "public_id": "TA-2026-123",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Refinements and Generalizations of the Shannon Lower Bound via Extensions of the Kraft Inequality",
+  "headline": "A raw lag threshold changes the rate–distortion lower bound",
+  "work": {
+    "authors": [
+      "Neri Merhav"
+    ],
+    "title": "Refinements and Generalizations of the Shannon Lower Bound via Extensions of the Kraft Inequality",
+    "venue": "Entropy",
+    "year": 2026,
+    "doi": "10.3390/e28010076",
+    "volume": "28",
+    "pages": "76"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Equation (49) lag-constrained rate bound",
+      "kind": "application",
+      "role": "secondary",
+      "page": "3–4, 12–13",
+      "gist": "Equation (49) gives a strictly positive rate lower bound for a source and raw lag threshold admitting a sequence of one-bit block codes.",
+      "statement": "Equation (49) uses the same lag parameter as both a raw threshold in the constraint and a normalized correlation in the volume factor.",
+      "conditions": [
+        "The block code is uniquely decodable. Both the squared-error constraint with \\(D=16\\) and the lag constraint with raw threshold \\(\\theta=255/256\\) hold for every input."
+      ],
+      "quantifiers": "The claim is stated for every input satisfying the listed conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The classical Shannon lower bound, the general Kraft extension and other Section 5 statements are not refuted; rescaling the lag parameter repairs the normalization."
+        ],
+        "status": "open",
+        "summary": "Equation (49) gives a strictly positive rate lower bound for a source and raw lag threshold admitting a sequence of one-bit block codes.",
+        "witness": "Use independent source coordinates uniform on \\([2,4)\\) and quantize each real coordinate to an even integer with error in \\([2,4)\\). A prefix code assigns one bit to the all-zero reproduction and represents all other reproductions with codewords starting with the opposite bit.",
+        "argument": "The all-zero reproduction occurs almost surely, so the expected rate is \\(1/n\\). The differential entropy rate is one bit, and substituting the stated parameters in equation (49) gives a strictly positive lower bound.",
+        "repair_note": "For a raw lag threshold the entropy allowance uses \\(D-\\theta^2/D\\), obtained by using \\(\\theta/D\\) as the normalized correlation. The finding concerns equation (49)."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "3–4, 12–13",
+        "detail": "Checked the statement, assumptions and decisive reasoning against the version of record."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI review checked the exact witness and its assumptions against the published source."
+        }
+      ],
+      "novelty": "A bounded search found no prior public correction or report of this exact failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "260a6aa025a691e99ed2beed6379f0a9d3afd104c317afed1408c9d72a3e7cee",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/merhav-lag-normalization/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "An exact witness was checked against the published claim in a separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open release with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

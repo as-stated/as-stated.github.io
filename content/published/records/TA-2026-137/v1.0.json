@@ -1,0 +1,148 @@
+{
+  "public_id": "TA-2026-137",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "On local search in bilevel mixed-integer linear programming",
+  "headline": "Follower ties can invalidate optimistic bilevel local guarantees",
+  "work": {
+    "authors": [
+      "Eneko C. Clemente",
+      "Oleg A. Prokopyev"
+    ],
+    "title": "On local search in bilevel mixed-integer linear programming",
+    "venue": "Mathematical Programming",
+    "year": 2026,
+    "doi": "10.1007/s10107-026-02410-9"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 1 optimistic local-optimality bound",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF p. 14",
+      "gist": "Exact maximization of the follower's objective can leave a tie that changes the optimistic leader cost.",
+      "statement": "A weak approximate local optimum with respect to an oracle satisfying (8) obeys the stated optimistic local-optimality factor.",
+      "conditions": [
+        "The bilevel model and A1–A4 on PDF pp. 4–5, stated neighborhoods, follower approximation (8), and a weak approximate local optimum in Definitions 3–4.",
+        "Binary or continuous follower cases permit the stated gamma_2 equal to zero."
+      ],
+      "quantifiers": "For all admissible instances, approximate follower oracles and weak approximate local optima in the stated cases.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "Exact maximization of the follower's objective can leave a tie that changes the optimistic leader cost.",
+        "witness": "Use a binary leader \\(x\\), a follower with \\(y_1+y_2\\le1\\) and \\(y_1\\le x\\), follower payoff \\(y_1+y_2\\), and leader cost \\(x/2+y_1+2y_2\\). Let the oracle return \\((0,1)\\) at either leader point.",
+        "argument": "The optimistic costs at \\(0,1\\) are \\(2,3/2\\), while the oracle costs are \\(2,5/2\\). The oracle is primary-exact and the theorem imposes factor one when the approximation and proximity terms vanish. Its oracle-based local point \\(0\\) fails the optimistic comparison. Both binary and continuous followers give these costs.",
+        "not_claimed": [
+          "The weak guarantee of Theorem 5.",
+          "Symmetric leader and follower objectives, the general proximity results, and empirical results."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Require exact optimistic tie resolution in the exact-oracle case. A uniform bound on leader-cost error at every relevant oracle response gives the corresponding approximate comparison."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Main PDF pp. 4–5, 9–11, 14, 17–21 and 28. Official supplement S.M.1 pp. 1–2.",
+        "detail": "Checked the claim, hypotheses and decisive steps in the publisher version."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the witness and its scope against the locked publisher version."
+        }
+      ],
+      "novelty": "A bounded search found no earlier public correction addressing the scoped finding."
+    },
+    {
+      "id": "c2",
+      "label": "Corollary 2 guarantee for Algorithm 2",
+      "kind": "corollary",
+      "role": "secondary",
+      "page": "PDF pp. 21 and 28",
+      "gist": "Algorithm 2 stops at a point that exceeds the corollary's optimistic local bound.",
+      "statement": "Algorithm 2 returns an optimistic approximate local optimum for the binary case at its stated algorithmic approximation factor.",
+      "conditions": [
+        "The binary specialization of the bilevel model with A1–A4, stated approximation oracle and the prescribed scaling and local search."
+      ],
+      "quantifiers": "For admissible starting points and approximation parameters under Corollary 2.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "Algorithm 2 stops at a point that exceeds the corollary's optimistic local bound.",
+        "witness": "Use the binary follower from the preceding claim, start the algorithm at \\(0\\), and take \\(\\epsilon=1/4\\).",
+        "argument": "The ceiling scales preserve the costs and the binary improvement threshold is zero. The sole neighbor costs \\(5/2\\) under the oracle, so the algorithm returns the point of cost \\(2\\). The optimistic bound is \\((5/4)(3/2)=15/8\\), leaving a gap of \\(1/8\\).",
+        "not_claimed": [
+          "The weak guarantee of Theorem 5 and experimental or software performance."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "An optimistic exact oracle removes this tie failure. An approximate algorithmic guarantee requires a suitable secondary leader-cost bound."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Main PDF pp. 4–5, 9–11, 14, 17–21 and 28. Official supplement S.M.1 pp. 1–2.",
+        "detail": "Checked the claim, hypotheses and decisive steps in the publisher version."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the witness and its scope against the locked publisher version."
+        }
+      ],
+      "novelty": "A bounded search found no earlier public correction addressing the scoped finding."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "901fcd3e7757d6c58c9cab9148558267a8d8f0277e8a22bc2c9a9b11663b6e0d",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/bilevel-local-search-follower-ties/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "A separate-session analysis checked the exact-source witness."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open finding with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review."
+  }
+}

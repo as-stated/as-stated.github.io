@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: nonlinear-sgd-density-constant
+version: 1.0
+sha256: d830c3877de475b90d7fab429a6f5a6753f4274fb3f22105ee886348f47f3b17

@@ -1,0 +1,111 @@
+{
+  "public_id": "TA-2026-127",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Threshold dynamics and global stability of a SIRS epidemic model with information intervention and vaccination",
+  "headline": "The stochastic recovered coordinate can become negative",
+  "work": {
+    "authors": [
+      "Xiaoni Li",
+      "Qiang Li",
+      "Junxian Yang",
+      "Dongmei Fan",
+      "Hao Zhang"
+    ],
+    "title": "Threshold dynamics and global stability of a SIRS epidemic model with information intervention and vaccination",
+    "venue": "Mathematical Modelling and Control",
+    "year": 2026,
+    "doi": "10.3934/mmc.2026021",
+    "volume": "6",
+    "pages": "278–289"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3.1, stochastic model (1.2)",
+      "kind": "theorem",
+      "role": "main",
+      "page": "279, 282–283",
+      "gist": "The printed diffusion transfers mass into and out of the recovered coordinate, even at its zero boundary.",
+      "statement": "Solutions of the printed stochastic SIRS system from admissible positive data remain in its positive population and information domain almost surely.",
+      "conditions": [
+        "Positive model parameters and initial state inside the prescribed population and information bounds",
+        "Rank-one Itô noise as printed in (1.2)"
+      ],
+      "quantifiers": "Universal over admissible positive initial points and coefficients, with almost-sure domain invariance over time.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Stochastic orthant invariance under a different noise transfer",
+          "Deterministic threshold or stability results"
+        ],
+        "repair": "none_proposed",
+        "status": "open",
+        "summary": "The printed diffusion transfers mass into and out of the recovered coordinate, even at its zero boundary.",
+        "witness": "With positive rates and an interior initial state, a controlled path has negative recovered value by time 1/1000.",
+        "argument": "Smooth localization and the support theorem give positive probability to a tube whose terminal recovered coordinate remains strictly negative.",
+        "repair_note": "A positivity proof must account for the diffusion along the boundary of the positive orthant."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "279, 282–283",
+        "detail": "The claim, assumptions and decisive reasoning were checked against the published PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact source, witness and scope."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no earlier correction of the scoped claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "4ab3d7fc6f4c262585314fb1e278d6c67365ae4e5cade71197512f04c5e06039",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/stochastic-sirs-positivity/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "Source-checked audit with an exact witness."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open finding with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review."
+  }
+}

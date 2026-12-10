@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: schwarzian-neutral-boundary
+version: 1.0
+sha256: 298fac9f81ff868755b1029e25c953486481cad1fa1aaa536eb56dfd72cde1c4

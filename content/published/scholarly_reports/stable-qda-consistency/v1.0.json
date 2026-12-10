@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-156",
+  "case_id": "TA-2026-156",
+  "case_version": "1.0",
+  "note_path": "technical-notes/stable-qda-consistency/v1.0.pdf",
+  "title": "A population counterexample to Stable-QDA consistency",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "aa48812414948a3f2e76fbe4e163052ae27032494bfa09e6d15a3f474bd54134"
+}

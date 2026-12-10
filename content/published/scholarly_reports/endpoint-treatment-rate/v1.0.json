@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-119",
+  "case_id": "TA-2026-119",
+  "case_version": "1.0",
+  "note_path": "technical-notes/endpoint-treatment-rate/v1.0.pdf",
+  "title": "An endpoint treatment-rate condition does not establish a global selection-bias bound",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "e378a4db40bb67fcdc5cd6c03030f77d92424bc5fc09ad4076c58f8bdadc9df2",
+  "reference_issue": "2"
+}

@@ -1,0 +1,112 @@
+{
+  "public_id": "TA-2026-128",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "A Perron-Frobenius strong threshold theorem for (A, B, P, φ) balanced bilinear models",
+  "headline": "The stated Perron-weighted functional can increase below threshold",
+  "work": {
+    "authors": [
+      "Rim Adenane",
+      "Florin Avram",
+      "Andrei-Dan Halanay",
+      "Andras Horvath",
+      "Sei Zhen Khong"
+    ],
+    "title": "A Perron-Frobenius strong threshold theorem for (A, B, P, φ) balanced bilinear models",
+    "venue": "Mathematical Biosciences and Engineering",
+    "year": 2026,
+    "doi": "10.3934/mbe.2026098",
+    "volume": "23",
+    "pages": "2720–2770"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 13(3), Perron Lyapunov certificate",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "2758–2760",
+      "gist": "The stated Perron weight can give a positive derivative even when the next-generation spectral radius is one half.",
+      "statement": "The printed weight q=πV gives the asserted derivative identity and a decreasing Lyapunov functional below the reproduction threshold.",
+      "conditions": [
+        "Regular splitting J=F−V with irreducible Metzler J, F nonnegative and V a nonsingular M-matrix",
+        "Positive disease-free susceptible state and R₀<1",
+        "Positive Perron vector π and q=πV"
+      ],
+      "quantifiers": "Universal under the printed splitting and disease-free equilibrium hypotheses, including arbitrarily near the disease-free equilibrium.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Failure of the below-threshold disease-free behavior",
+          "Failure of the valid corrected weight πI"
+        ],
+        "repair": "repair_proved",
+        "status": "open",
+        "summary": "The stated Perron weight can give a positive derivative even when the next-generation spectral radius is one half.",
+        "witness": "A rank-one balanced example satisfies the two Perron relations and the regular splitting assumptions.",
+        "argument": "At an interior point the derivative is 127/200000, while the displayed identity gives −259/100000. The positive sign persists arbitrarily close to the disease-free equilibrium.",
+        "repair_note": "Using the original left Perron vector as the weight gives the corrected derivative identity."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "2758–2760",
+        "detail": "The claim, assumptions and decisive reasoning were checked against the published PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact source, witness and scope."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no earlier correction of the scoped claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "5284f51c7a91cce69a1cd2287b920f54c8e7e7251a6d6df86dc5b8d49c8991f2",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/perron-lyapunov-weight/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "Source-checked audit with an exact witness."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open finding with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review."
+  }
+}

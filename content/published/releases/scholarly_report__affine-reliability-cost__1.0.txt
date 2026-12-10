@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: affine-reliability-cost
+version: 1.0
+sha256: 778e134e893b9978e107d22e0aa393a3af1dc42a177a168de9eade5d193223fa

@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-126",
+  "case_id": "TA-2026-126",
+  "case_version": "1.0",
+  "note_path": "technical-notes/complex-step-newton-ratio-limit/v1.0.pdf",
+  "title": "Quadratic convergence need not have a limiting error ratio",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "c2044938a27609860fe854a346ed871402170d313076823553756775d6a11f82",
+  "reference_issue": "3"
+}

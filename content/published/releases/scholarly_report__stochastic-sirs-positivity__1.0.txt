@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: stochastic-sirs-positivity
+version: 1.0
+sha256: 68be74df87570cfee767a8303e6cfacb6ad8f15efcccd1287236b0067a194f5a

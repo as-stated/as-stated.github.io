@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: optfprl-projection-regret
+version: 1.0
+sha256: 5e5654d3d38c74dc1eecf4c270e891d312e9164304c665f58e877376463430dd

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: endpoint-treatment-rate
+version: 1.0
+sha256: 762ee32bd16fc2ecc5f84bb69042af666f8600e1f979a261f9f8d6cf0b4f96e8

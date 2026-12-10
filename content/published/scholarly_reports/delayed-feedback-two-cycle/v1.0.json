@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-121",
+  "case_id": "TA-2026-121",
+  "case_version": "1.0",
+  "note_path": "technical-notes/delayed-feedback-two-cycle/v1.0.pdf",
+  "title": "A positive two-cycle in a delayed-feedback population model",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "4f5a1969ae5b456a7099af37bdbae5aeff76c284635b2feb33ab7bf7bd17fa4a"
+}

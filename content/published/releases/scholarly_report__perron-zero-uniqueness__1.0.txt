@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: perron-zero-uniqueness
+version: 1.0
+sha256: 31073bda54a98b2948ea7f65f8a6066456c5ddbb30cbb2d2b45385278f69bbfa

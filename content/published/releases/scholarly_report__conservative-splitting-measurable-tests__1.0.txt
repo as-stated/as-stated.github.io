@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: conservative-splitting-measurable-tests
+version: 1.0
+sha256: 90102fff66736c7912b032250b445cf850a807bde64da433f1434002396d4daf

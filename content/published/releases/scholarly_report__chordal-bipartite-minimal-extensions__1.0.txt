@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: chordal-bipartite-minimal-extensions
+version: 1.0
+sha256: a6fa70933bfd4f032e9fe5c50de963e88ba0ec05b3b1e8e19ce0f17745143466

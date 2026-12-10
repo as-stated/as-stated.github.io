@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: conditional-beta-mixing
+version: 1.0
+sha256: 7b1645e2f86d5b0ae2ec379bc04786ac10271192ed75daa3ef0b33836e40a189

@@ -1,0 +1,109 @@
+{
+  "public_id": "TA-2026-153",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "QPRL: Learning Optimal Policies with Quasi-Potential Functions for Asymmetric Traversal",
+  "headline": "The printed QPRL update can preserve a suboptimal policy",
+  "work": {
+    "authors": [
+      "Jumman Hossain",
+      "Nirmalya Roy"
+    ],
+    "title": "QPRL: Learning Optimal Policies with Quasi-Potential Functions for Asymmetric Traversal",
+    "venue": "Proceedings of the 42nd International Conference on Machine Learning, PMLR",
+    "year": 2025,
+    "volume": "267",
+    "pages": "23828–23845",
+    "source_url": "https://proceedings.mlr.press/v267/hossain25a.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Algorithm 1 and Eqs. (7)–(8), Appendix C.1, Lemmas F.1–F.2",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "PDF 3, 5–6, 12–13, 15–16",
+      "gist": "Even with exact dynamics and full replay, the printed actor loss can stay constant in its action parameter.",
+      "statement": "The printed QPRL update optimizes policy toward the goal, the displayed undiscounted Bellman argument produces a unique fixed point, and the asserted directed-quasimetric properties hold.",
+      "conditions": [
+        "Finite deterministic asymmetric nonnegative traversal costs",
+        "Lipschitz potential and residual on the discrete state space",
+        "Printed gradient updates with admissible complete replay buffer"
+      ],
+      "quantifiers": "The printed algorithm and stated Bellman and quasimetric assertions across their admissible conventions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Any numerical experiments or variants with additional training terms",
+          "A theorem-level comparison under an unstated regret convention"
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "Even with exact dynamics and full replay, the printed actor loss can stay constant in its action parameter.",
+        "witness": "A three-state model with exact predictions and zero potential has a retained path of stopped discounted cost 3/2 and a direct path of cost one.",
+        "argument": "The fit and constraint gradients vanish, and the actor’s only action-dependent penalty is inactive. A separate zero-cost loop gives several fixed points of the printed undiscounted operator; asymmetric two-state distances contradict the two stated quasimetric properties.",
+        "repair_note": "An action-dependent successor-value objective changes the stationary actor mechanism. Discount restores the contraction in the Bellman example."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF 3, 5–6, 12–13, 15–16",
+        "detail": "The claim, assumptions and decisive reasoning were checked against the published PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact source, witness and scope."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no earlier correction of the scoped claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "15763a47e288d0ce1b37a761f6fc16d17504a38f74576c9f68c1948c435ad92b",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/qprl-stationary-actor/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "Source-checked audit with an exact witness."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open finding with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review."
+  }
+}

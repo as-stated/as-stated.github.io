@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: delayed-tb-positivity
+version: 1.0
+sha256: 254de0db082f4464dbb158820a499cdbf6374136d738f8afc1af1e64c732c03a

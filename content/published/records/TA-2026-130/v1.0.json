@@ -1,0 +1,110 @@
+{
+  "public_id": "TA-2026-130",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Impulsive Release Strategies for Wolbachia-Infected Mosquitoes Under Temperature-Induced Infection Loss",
+  "headline": "Seasonal jumps can rule out a release-periodic positive orbit",
+  "work": {
+    "authors": [
+      "Jéssica C. S. Alves",
+      "Christian E. Schaerer",
+      "Cláudia P. Ferreira"
+    ],
+    "title": "Impulsive Release Strategies for Wolbachia-Infected Mosquitoes Under Temperature-Induced Infection Loss",
+    "venue": "Bulletin of Mathematical Biology",
+    "year": 2026,
+    "doi": "10.1007/s11538-026-01761-w",
+    "volume": "88",
+    "pages": "190"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorems 5 and 7, release-periodic positive orbit",
+      "kind": "theorem",
+      "role": "main",
+      "page": "10–13, 15–19, 44–46",
+      "gist": "In the published equations, consecutive seasonal multipliers can differ even when the release spacing is fixed.",
+      "statement": "The scalar subsystem and the continued branch have a positive orbit of period equal to the release interval, including sufficiently small seasonal loss.",
+      "conditions": [
+        "Printed seasonal loss law and impulse times",
+        "Constant positive additive impulses",
+        "Strict zero-loss hypothesis of Theorem 7"
+      ],
+      "quantifiers": "Existence of a positive τ-periodic orbit under the printed schedules, including for all sufficiently small positive perturbations covered by Theorem 7.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Existence or stability at the common forcing period 2τ",
+          "Unperturbed results or real-world release performance"
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "In the published equations, consecutive seasonal multipliers can differ even when the release spacing is fixed.",
+        "witness": "The zero-loss model has a positive orbit with minimum one, above the theorem’s threshold of 3/4.",
+        "argument": "A positive orbit repeating after one release interval would repeat the same states before and after each loss jump, which requires equal multipliers. The stated phase gives two distinct multipliers.",
+        "repair_note": "Return maps may instead be composed over a common forcing period."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "10–13, 15–19, 44–46",
+        "detail": "The claim, assumptions and decisive reasoning were checked against the published PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact source, witness and scope."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no earlier correction of the scoped claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "442f7efc9de2b9fabf4ac80edb5ebf8f7f9a9d3238bfe0ece48fab6f60659143",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/seasonal-impulse-period/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "Source-checked audit with an exact witness."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open finding with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-131",
+  "case_id": "TA-2026-131",
+  "case_version": "1.0",
+  "note_path": "technical-notes/quantile-preorder-crossing/v1.0.pdf",
+  "title": "A common quantile does not locate a CDF crossing",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "2d34b52ed8bf26b73c08c12f12034e5a68f943d1590ab2b0576f5bd95c3db757",
+  "reference_issue": "6"
+}

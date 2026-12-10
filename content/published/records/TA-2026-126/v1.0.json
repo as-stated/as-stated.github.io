@@ -1,0 +1,105 @@
+{
+  "public_id": "TA-2026-126",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "The complex-step Newton method and its convergence",
+  "headline": "The quadratic error ratio can alternate in complex-step Newton",
+  "work": {
+    "authors": [
+      "Dimitrios Mitsotakis"
+    ],
+    "title": "The complex-step Newton method and its convergence",
+    "venue": "Numerische Mathematik",
+    "year": 2025,
+    "doi": "10.1007/s00211-025-01471-w",
+    "volume": "157",
+    "pages": "993-1021"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorems 2.2–2.3 limiting quadratic error ratios",
+      "kind": "theorem",
+      "role": "main",
+      "page": "1002, 1004–1008",
+      "gist": "The ratio limits stated in Theorems 2.2 and 2.3 can fail even with an exact complex-step Jacobian and local quadratic convergence.",
+      "statement": "Theorems 2.2 and 2.3 include limits for the ratio of successive error norms scaled by the square of the preceding error.",
+      "conditions": [
+        "The vector field is quadratic and analytic, its root has invertible Jacobian, and the initial point can be arbitrarily close to the root."
+      ],
+      "quantifiers": "The claim is stated for every input satisfying the listed conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Local quadratic convergence and its inequality bound survive; the nonexistence concerns the stronger asserted ratio limits, not the GMRES implementation."
+        ],
+        "status": "open",
+        "summary": "The ratio limits stated in Theorems 2.2 and 2.3 can fail even with an exact complex-step Jacobian and local quadratic convergence.",
+        "witness": "Set \\(F(x,y)=(x+y^2,y+2x^2)\\) and start at \\((t,0)\\) for \\(0<t<1/4\\). The complex-step Jacobian and directional products are exact for this quadratic map.",
+        "argument": "The Newton iterates alternate between the coordinate axes by \\((t,0)\\mapsto(0,2t^2)\\) and \\((0,s)\\mapsto(s^2,0)\\). The ratios are exactly 2 and 1 on alternating steps.",
+        "repair_note": "The local quadratic error inequality remains valid in this example. A ratio limit requires control of the asymptotic error directions."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1002, 1004–1008",
+        "detail": "Checked the statement, assumptions and decisive reasoning against the version of record."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI review checked the exact witness and its assumptions against the published source."
+        }
+      ],
+      "novelty": "A bounded search found no prior public correction or report of this exact failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "c2044938a27609860fe854a346ed871402170d313076823553756775d6a11f82",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/complex-step-newton-ratio-limit/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "An exact witness was checked against the published claim in a separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open release with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

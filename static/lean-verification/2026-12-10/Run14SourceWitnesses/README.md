@@ -1,0 +1,5 @@
+# Pinned Lean source: two model witnesses
+
+The delayed-population module proves an admissible positive two-cycle and failure of the published universal convergence conclusion. The Perron scalar module proves fixed-susceptible zero uniqueness at next-generation spectral radius two in an admissible singleton specialization. Ordinary smooth-field flow existence for the scalar model is an external mathematical bridge; the fixed-susceptible equation is checked directly. Source-to-Lean fidelity was reviewed separately from kernel acceptance.
+
+Lean 4.36.0 and Mathlib v4.36.0 at revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` are pinned in the bundle. Extract the ZIP and, with Elan, Lake and Git available, run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\reproduce.ps1` from the extracted directory. The runner checks source and pin hashes, pinned revisions, the full build, strict direct module checks and transitive axioms. It writes a fresh result outside the extracted bundle. The included `VerificationResults.json` is the preserved original successful run.

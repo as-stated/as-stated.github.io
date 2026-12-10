@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-123",
+  "case_id": "TA-2026-123",
+  "case_version": "1.0",
+  "note_path": "technical-notes/merhav-lag-normalization/v1.0.pdf",
+  "title": "A lag-correlation threshold in a rate–distortion bound requires normalization",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-10",
+  "public_release_date": "2026-12-10",
+  "access": "full_text_pdf",
+  "pdf_sha256": "260a6aa025a691e99ed2beed6379f0a9d3afd104c317afed1408c9d72a3e7cee",
+  "reference_issue": "1"
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: randomized-splitting-step-existence
+version: 1.0
+sha256: 2b23a813871e3995e5777670da4f2a69e0917a1f7a4e4c015b80e4d7ef8f56a7

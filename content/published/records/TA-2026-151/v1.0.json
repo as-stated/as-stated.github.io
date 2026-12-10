@@ -1,0 +1,111 @@
+{
+  "public_id": "TA-2026-151",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Near-Optimal Regret for KL-Regularized Multi-Armed Bandits",
+  "headline": "The stated bandit lower bound fails uniformly at small inverse temperature",
+  "work": {
+    "authors": [
+      "Kaixuan Ji",
+      "Qingyue Zhao",
+      "Heyang Zhao",
+      "Qiwei Di",
+      "Quanquan Gu"
+    ],
+    "title": "Near-Optimal Regret for KL-Regularized Multi-Armed Bandits",
+    "venue": "Proceedings of the 43rd International Conference on Machine Learning, PMLR",
+    "year": 2026,
+    "volume": "306",
+    "pages": "51669–51691",
+    "source_url": "https://proceedings.mlr.press/v306/ji26n.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 5.3, uniform lower-bound scale",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF 3–4, 6, 18–21",
+      "gist": "Always playing the reference law can yield smaller regret than the claimed minimax scale for admissible varying temperatures.",
+      "statement": "The displayed high-regularization minimax regret lower-bound scale holds with a constant uniform over all stated temperatures and horizons.",
+      "conditions": [
+        "K≥2, bounded arm means in [0,1], known reference policy and admitted sub-Gaussian observations",
+        "Inverse temperature 0<η≤√(T/K)"
+      ],
+      "quantifiers": "For every K, η and T in the claimed joint range, with a uniform positive multiplicative constant.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Fixed-temperature asymptotics with parameter-dependent constants or thresholds",
+          "The paper's upper bound or a sharp replacement minimax rate"
+        ],
+        "repair": "none_proposed",
+        "status": "open",
+        "summary": "Always playing the reference law can yield smaller regret than the claimed minimax scale for admissible varying temperatures.",
+        "witness": "For rewards in the unit interval, the reference policy has regret at most ηT/8 on every instance.",
+        "argument": "The Gibbs log-partition curvature is at most one quarter. At K=2 and η=2^(−T²), the ratio of this universal upper bound to the displayed lower-bound scale tends to zero.",
+        "repair_note": "A lower bound at fixed positive inverse temperature requires a separate admissible construction."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF 3–4, 6, 18–21",
+        "detail": "The claim, assumptions and decisive reasoning were checked against the published PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact source, witness and scope."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no earlier correction of the scoped claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "b68b221904ae011c7665f6273414960719b5fb1a037445707808db04b4c6ffdf",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/kl-bandit-uniform-temperature/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "Source-checked audit with an exact witness."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open finding with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review."
+  }
+}

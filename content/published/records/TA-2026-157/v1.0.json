@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-157",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Kernel Regression in Structured Non-IID Settings: Theory and Implications for Denoising Score Learning",
+  "headline": "Singleton gap independence does not give the stated concentration bound",
+  "work": {
+    "authors": [
+      "Dechen Zhang",
+      "Zhenmei Shi",
+      "Yi Zhang",
+      "Yingyu Liang",
+      "Difan Zou"
+    ],
+    "title": "Kernel Regression in Structured Non-IID Settings: Theory and Implications for Denoising Score Learning",
+    "venue": "Advances in Neural Information Processing Systems",
+    "year": 2025,
+    "doi": "10.52202/085713-1881",
+    "volume": "38"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 5.1 and Proposition D.2, singleton k-gap concentration",
+      "kind": "lemma",
+      "role": "auxiliary",
+      "page": "pp. 4, 9–10, 55–58",
+      "gist": "A finite scalar sequence meets the written gap-independence condition while its exponential moment exceeds the lemma’s bound.",
+      "statement": "Lemma 5.1 and Proposition D.2 give a concentration bound for the paper’s singleton gap-independence condition.",
+      "conditions": [
+        "Each variable is independent of the entire distant sigma-field. The centered operators are bounded scalars."
+      ],
+      "quantifiers": "The claim is stated for every input satisfying the listed conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The original independent-signal-block regression model, Theorems 4.1–4.4 and score-learning application are not refuted."
+        ],
+        "status": "open",
+        "summary": "A finite scalar sequence meets the written gap-independence condition while its exponential moment exceeds the lemma’s bound.",
+        "witness": "Use \\(2^{18}\\) blocks of size \\(2^{13}\\), with the first block zero. With probability \\(2^{-13}\\), each active block repeats its own fair sign. Otherwise all active entries are independent fair signs.",
+        "argument": "Each singleton remains independent of all distant variables, but whole blocks are dependent. At the admissible test value, the left side exceeds 113 and the right side is below 91.",
+        "repair_note": "A separated-block independence assumption removes this example. The original regression model already uses independent signal blocks."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "pp. 4, 9–10, 55–58",
+        "detail": "Checked the statement, assumptions and decisive reasoning against the version of record."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI review checked the exact witness and its assumptions against the published source."
+        }
+      ],
+      "novelty": "A bounded search found no prior public correction or report of this exact failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "fc096408c36e0f51dd1796c40fcc2810a6d54e57c4f5917a9e6035a6a9745736",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/singleton-gap-concentration/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "An exact witness was checked against the published claim in a separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open release with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

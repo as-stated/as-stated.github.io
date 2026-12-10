@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: small-amplitude-wave-observability
+version: 1.0
+sha256: 35804f80d34b21dbe09627693f1f73f47570aac840c91df49fc767675c612ca8

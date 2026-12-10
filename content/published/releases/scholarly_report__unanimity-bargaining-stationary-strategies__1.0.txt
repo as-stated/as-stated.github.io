@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: unanimity-bargaining-stationary-strategies
+version: 1.0
+sha256: 88100f0482c27d803ece491332a8c373dab3b19314052b71753df8d5ce4d1cbc

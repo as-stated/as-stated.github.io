@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: chained-did-weight-normalization
+version: 1.0
+sha256: f1823a0b85a535aacd3abeca44f4d2e6ecc216d76895d8bd2d16dd6bdff9307c

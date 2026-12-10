@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: rmm-endpoint-undercoverage
+version: 1.0
+sha256: 96e99a52f5e9898b003e59499327a5c444225985dd78ad3347df54c9a4952815

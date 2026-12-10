@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: kl-bandit-uniform-temperature
+version: 1.0
+sha256: bcd88502d5c562d66f5664b013c420369ba2afdd7991769eb8a9e6c4e7514ad0

@@ -1,0 +1,106 @@
+{
+  "public_id": "TA-2026-124",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "A randomized operator splitting scheme inspired by stochastic optimization methods",
+  "headline": "The abstract randomized splitting step can have no solution",
+  "work": {
+    "authors": [
+      "Monika Eisenmann",
+      "Tony Stillfjord"
+    ],
+    "title": "A randomized operator splitting scheme inspired by stochastic optimization methods",
+    "venue": "Numerische Mathematik",
+    "year": 2024,
+    "doi": "10.1007/s00211-024-01396-w",
+    "volume": "156",
+    "pages": "435-461"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 4.1 abstract step existence",
+      "kind": "lemma",
+      "role": "main",
+      "page": "438–445",
+      "gist": "The implicit step in Lemma 4.1 can have no solution in the required space even when the original deterministic problem has a smooth solution.",
+      "statement": "Lemma 4.1 asserts existence of a measurable implicit step in the selected space under Assumptions 2.1–2.5.",
+      "conditions": [
+        "The embedding is dense and continuous, the operator is semicoercive in the specified seminorm, and the sampled forcing is square integrable and unbiased."
+      ],
+      "quantifiers": "The claim is stated for every input satisfying the listed conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Uniqueness conditional on existence, error estimates and model-specific experiments are not challenged; stronger V-coercivity may repair existence."
+        ],
+        "status": "open",
+        "summary": "The implicit step in Lemma 4.1 can have no solution in the required space even when the original deterministic problem has a smooth solution.",
+        "witness": "Take \\(H=\\ell^2\\), the selected space \\(V=\\{v:\\sum_{k\\ge1}k^2v_k^2<\\infty\\}\\), the first-coordinate projection and seminorm \\(|v_1|\\), and forcing equal to an equiprobable sign times \\((0,1/2,1/3,\\ldots)\\). The deterministic solution is zero.",
+        "argument": "Testing the first step against the coordinate vectors forces \\(U_1=0\\) and \\(U_k=h\\xi/k\\) for \\(k\\ge2\\). For either sign and any positive \\(h\\), this vector lies in \\(H\\) and has infinite \\(V\\)-norm.",
+        "repair_note": "Coercivity in the full selected-space norm suffices for the surjectivity step. Measurability still needs a separate argument. The witness concerns abstract existence."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "438–445",
+        "detail": "Checked the statement, assumptions and decisive reasoning against the version of record."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI review checked the exact witness and its assumptions against the published source."
+        }
+      ],
+      "novelty": "A bounded search found no prior public correction or report of this exact failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "401dee694bf125c73d52b9faa861b5cc023cf9c0e6aefd0f1f0c7ee543152406",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/randomized-splitting-step-existence/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "An exact witness was checked against the published claim in a separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open release with the technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

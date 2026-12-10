@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: delayed-feedback-two-cycle
+version: 1.0
+sha256: 106eed058dbbceff9039bafd207d42d84afbf12e2e5c863583092e1a962d25cd

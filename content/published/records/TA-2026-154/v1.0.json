@@ -1,0 +1,110 @@
+{
+  "public_id": "TA-2026-154",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Convergence Theorems for Entropy-Regularized and Distributional Reinforcement Learning",
+  "headline": "Conditional entropy is not strictly convex on all joint laws",
+  "work": {
+    "authors": [
+      "Yash Jhaveri",
+      "Harley Wiltzer",
+      "Patrick Shafto",
+      "Marc G. Bellemare",
+      "David Meger"
+    ],
+    "title": "Convergence Theorems for Entropy-Regularized and Distributional Reinforcement Learning",
+    "venue": "Advances in Neural Information Processing Systems",
+    "year": 2025,
+    "doi": "10.52202/085713-1014",
+    "volume": "38"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 2.1 and footnote 2, ambient strict convexity",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "PDF 3, 17",
+      "gist": "Distinct full-support laws with the same conditional policy can have identical zero penalty throughout their mixture.",
+      "statement": "The relative-entropy regularizer is strictly convex on all joint state-action probability measures.",
+      "conditions": [
+        "Fixed reference conditional action policy",
+        "Any two joint probability measures in the stated ambient domain, including full-support finite examples"
+      ],
+      "quantifiers": "Universal strict convexity on the ambient joint space as explicitly distinguished from the occupancy restriction.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Fixed-discount occupancy uniqueness",
+          "Temperature-decoupling and distributional convergence theorems"
+        ],
+        "repair": "repair_proved",
+        "status": "open",
+        "summary": "Distinct full-support laws with the same conditional policy can have identical zero penalty throughout their mixture.",
+        "witness": "Use a uniform reference action policy and two distinct positive state marginals with that same conditional policy.",
+        "argument": "Both endpoints and their midpoint have zero conditional relative entropy. For a fixed discounted occupancy set, the common-policy case instead forces equal occupancy marginals by contraction.",
+        "repair_note": "Restrict the strict-convexity statement to the finite-valued domain of a fixed discounted occupancy set."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF 3, 17",
+        "detail": "The claim, assumptions and decisive reasoning were checked against the published PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact source, witness and scope."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no earlier correction of the scoped claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "fb8d06045c255f76e79c21ae22995ffe813f02c560cde31120239577abe8ab33",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/entropy-regularizer-strict-convexity/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "Source-checked audit with an exact witness."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open finding with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review."
+  }
+}

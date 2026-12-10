@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: neural-process-task-variation
+version: 1.0
+sha256: 27dba84e125dc89b9c29aa152772c1fc572d85bb42ed5f3337372516ed38757d
