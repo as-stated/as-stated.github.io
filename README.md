@@ -93,6 +93,11 @@ The governance page is maintained in render_governance in build.py and linked fr
   corrections live in each case's history instead.
 - `"benchmark": true` enables the Results page at the stable benchmark URL, with the current public claim inventory
   and the frozen formal-verification collection. The prospective evaluation design belongs in the research programme.
+  Its single Reproducibility archive link opens benchmark/reproducibility/, generated from the hash-validated
+  formal_checks of released records (including historical versions). Identical carried-forward scopes and shared
+  source ZIPs are deduplicated. Publish new bundles through the ordinary record and evidence release process;
+  never append individual bundle links or campaign-by-campaign reproduction paragraphs to the benchmark template.
+  The archive is not the frozen scientific benchmark selection; keep that selection and its counts independently reviewed.
 - `"request_verification": true` enables the claim-level author-request pilot and its neutral version-linked badge concept.
   It uses the existing contact route; it does not accept submissions or issue certificates automatically.
 

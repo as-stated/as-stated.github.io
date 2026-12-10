@@ -2313,6 +2313,79 @@ def benchmark_records(site):
     return records
 
 
+
+def reproduction_bundles(site):
+    """Index only hash-validated public record evidence, including historical versions."""
+    bundles = {}
+    for rid, versions in sorted(site.c.records.items()):
+        for rec in sorted(versions, key=lambda r: vkey(r["version"])):
+            for check in rec.get("formal_checks", []):
+                assets = check["reproduction"]
+                links = {name: next(a for a in assets if a["path"].endswith(suffix))
+                         for name, suffix in (("instructions", "/README.md"),
+                                              ("results", "/VerificationResults.json"),
+                                              ("source", ".zip"))}
+                key = links["source"]["path"]
+                entry = bundles.setdefault(key, {"links": links, "checks": {}})
+                _require(entry["links"] == links, "reproduction archive: inconsistent bundle identity")
+                # A carried-forward check is one archived scope, not another result.
+                identity = (rid, json.dumps(check, sort_keys=True, ensure_ascii=False))
+                entry["checks"][identity] = (rec, check)
+    for entry in bundles.values():
+        entry["checks"] = list(entry["checks"].values())
+        entry["date"] = max(c["checked_on"] for _, c in entry["checks"])
+    return sorted(bundles.values(), key=lambda e: (e["date"], e["links"]["source"]["path"]), reverse=True)
+
+
+def render_reproduction_archive(site):
+    page = "benchmark/reproducibility/index.html"
+    h = lambda t: site.href(page, t)
+    rows = []
+    for bundle in reproduction_bundles(site):
+        checks = bundle["checks"]
+        scopes = []
+        for rec, check in checks:
+            url = h(f"cases/{rec['public_id']}/v{rec['version']}/") + "#formal-checks"
+            scopes.append(f'<a href="{E(url)}">{E(check["label"])}</a> '
+                          f'<span class="small muted">({E(rec["public_id"])} v{E(rec["version"])})</span>')
+        if len(scopes) == 1:
+            scope = scopes[0]
+        else:
+            ncases = len({rec["public_id"] for rec, _ in checks})
+            label = f"{len(scopes)} checked scopes in {ncases} {'case' if ncases == 1 else 'cases'}"
+            scope = (f'<details><summary>{E(label)}</summary><ul>'
+                     + "".join(f"<li>{item}</li>" for item in scopes) + "</ul></details>")
+        links = bundle["links"]
+        results = json.loads((site.c.root / "static" / links["results"]["path"]).read_text(encoding="utf-8"))
+        commands = len(results["checks"])
+        elapsed = results.get("elapsed_seconds")
+        run_summary = f"{commands}/{commands} commands passed"
+        if isinstance(elapsed, (int, float)) and not isinstance(elapsed, bool):
+            run_summary += f"; {elapsed:g} s"
+        rows.append(f'<tr class="reproduction-bundle"><td>{E(bundle["date"])}</td>'
+                    f'<td>{scope}</td>'
+                    f'<td><a href="{E(h("static/" + links["instructions"]["path"]))}">Instructions</a></td>'
+                    f'<td><a href="{E(h("static/" + links["results"]["path"]))}">Build results</a>'
+                    f'<span class="small muted run-summary">{E(run_summary)}</span></td>'
+                    f'<td><a href="{E(h("static/" + links["source"]["path"]))}">Source ZIP</a></td></tr>')
+    body = f"""
+<div class="wrap page-head"><p class="eyebrow">Formal verification</p>
+  <h1>Reproducibility archive</h1>
+  <p class="lede">Pinned Lean source bundles, reproduction instructions and build results from published case records.</p>
+  <p><a href="{h('benchmark/')}">Back to verification results</a></p></div>
+<div class="wrap">
+  <p>{len(rows)} published bundles. Expand a grouped scope to find the individual results and their versioned case records. Historical evidence remains available through those versions.</p>
+  <div class="table-wrap"><table class="data rtable reproduction-archive">
+    <thead><tr><th scope="col">Checked</th><th scope="col">Scope</th><th scope="col">Instructions</th>
+      <th scope="col">Build results</th><th scope="col">Source</th></tr></thead>
+    <tbody>{''.join(rows)}</tbody>
+  </table></div>
+  <p class="note">Command counts and times describe the recorded runs, including their pinned environments and any cached dependencies. Lean checks the encoded statement; the linked case records describe the separate source-fidelity review and its limits.</p>
+</div>"""
+    site.add(page, layout(site, page, "Reproducibility archive", body, "benchmark/",
+                          "Published Lean reproduction bundles and versioned mathematical evidence", cls="benchmark"))
+
+
 def home_verification_link(site, page):
     if not page_on(site, "request_verification"):
         return ""
@@ -2334,7 +2407,7 @@ def home_benchmark_summary(site, page):
   <div class="benchmark-metrics">
     <div><strong>54</strong><span>Counterexample encodings</span></div>
     <div><strong>2</strong><span>Supplementary positive results</span></div>
-    <div><strong>5</strong><span>New December 10 claim certificates</span></div>
+    <div><strong>{len(reproduction_bundles(site))}</strong><span>Public reproduction bundles</span></div>
   </div>
 </section>"""
 
@@ -2375,40 +2448,9 @@ def render_benchmark(site):
   <p class="small"><a href="{h('cases/')}">Explore the case records</a> &middot; <a href="{h('methodology/')}#standard">Evidence standards</a></p></section>
 <section id="evidence"><h2>Formal verification</h2>
   <div class="benchmark-metrics"><div><strong>54</strong><span>Counterexample encodings</span></div>
-  <div><strong>2</strong><span>Supplementary positive results</span></div><div><strong>5</strong><span>New December 10 claim certificates</span></div></div>
-  <p>On 8 December 2026, the three pinned Lean 4.36.0 bundles passed all 45 commands with cached dependencies. Their recorded run times were 181.574, 152.027 and 109.601 seconds. The 5 December bundle passed 12/12 commands in a separate warm recheck.</p>
-  <p>On 9 December 2026, two pinned bundles passed all 18 commands with cached dependencies.</p>
-  <p>On 10 December 2026, four pinned bundles established five additional claim-scoped counterexample certificates. The WADS finite graph witness, delayed-population two-cycle, scalar Perron witness, vaccination equilibrium linearization and chained-DiD population witness each passed strict checks; source-to-Lean fidelity was reviewed separately. The general graph family, enumeration complexity and unrelated model conclusions are outside these certificates.</p>
-  <p><a href="{h('static/lean-verification/2026-12-10/WADSFinite/README.md')}">WADS finite reproduction instructions</a> &middot;
-  <a href="{h('static/lean-verification/2026-12-10/WADSFinite/VerificationResults.json')}">Build results</a> &middot;
-  <a href="{h('static/lean-verification/2026-12-10/WADSFinite/WADSFinite-2026-12-10.zip')}">Pinned source bundle</a></p>
-  <p><a href="{h('static/lean-verification/2026-12-10/Run14SourceWitnesses/README.md')}">Model-witness reproduction instructions</a> &middot;
-  <a href="{h('static/lean-verification/2026-12-10/Run14SourceWitnesses/VerificationResults.json')}">Build results</a> &middot;
-  <a href="{h('static/lean-verification/2026-12-10/Run14SourceWitnesses/Run14SourceWitnesses-2026-12-10.zip')}">Pinned source bundle</a></p>
-  <p><a href="{h('static/lean-verification/2026-12-10/ChainedDID/README.md')}">Chained-DiD reproduction instructions</a> &middot;
-  <a href="{h('static/lean-verification/2026-12-10/ChainedDID/VerificationResults.json')}">Build results</a> &middot;
-  <a href="{h('static/lean-verification/2026-12-10/ChainedDID/ChainedDID-2026-12-10.zip')}">Pinned source bundle</a></p>
-  <p><a href="{h('static/lean-verification/2026-12-10/VaccinationImitation/README.md')}">Vaccination-model reproduction instructions</a> &middot;
-  <a href="{h('static/lean-verification/2026-12-10/VaccinationImitation/VerificationResults.json')}">Build results</a> &middot;
-  <a href="{h('static/lean-verification/2026-12-10/VaccinationImitation/VaccinationImitation-2026-12-10.zip')}">Pinned source bundle</a></p>
-  <p><a href="{h('static/lean-verification/2026-12-09/December/README.md')}">December reproduction instructions</a> &middot;
-  <a href="{h('static/lean-verification/2026-12-09/December/VerificationResults.json')}">Build results</a> &middot;
-  <a href="{h('static/lean-verification/2026-12-09/December/lean-verification-2026-12-09-december.zip')}">Pinned source bundle</a></p>
-  <p><a href="{h('static/lean-verification/2026-12-09/Analysis/README.md')}">Analysis reproduction instructions</a> &middot;
-  <a href="{h('static/lean-verification/2026-12-09/Analysis/VerificationResults.json')}">Build results</a> &middot;
-  <a href="{h('static/lean-verification/2026-12-09/Analysis/lean-verification-2026-12-09-analysis.zip')}">Pinned source bundle</a></p>
-  <p><a href="{h('static/lean-verification/2026-12-08/README.md')}">December 8 reproduction instructions</a> &middot;
-  <a href="{h('static/lean-verification/2026-12-08/VerificationResults.json')}">Build results</a> &middot;
-  <a href="{h('static/lean-verification/2026-12-08/lean-verification-2026-12-08.zip')}">Pinned source bundle</a></p>
-  <p><a href="{h('static/lean-verification/2026-12-08/Supplement/README.md')}">Supplement reproduction instructions</a> &middot;
-  <a href="{h('static/lean-verification/2026-12-08/Supplement/VerificationResults.json')}">Supplement build results</a> &middot;
-  <a href="{h('static/lean-verification/2026-12-08/Supplement/lean-verification-2026-12-08-supplement.zip')}">Pinned supplement source bundle</a></p>
-  <p><a href="{h('static/lean-verification/2026-12-08/Dynamics/README.md')}">Dynamics reproduction instructions</a> &middot;
-  <a href="{h('static/lean-verification/2026-12-08/Dynamics/VerificationResults.json')}">Dynamics build results</a> &middot;
-  <a href="{h('static/lean-verification/2026-12-08/Dynamics/lean-verification-2026-12-08-dynamics.zip')}">Pinned dynamics source bundle</a></p>
-  <p><a href="{h('static/lean-verification/2026-12-05/README.md')}">December 5 reproduction instructions</a> &middot;
-  <a href="{h('static/lean-verification/2026-12-05/VerificationResults.json')}">Original public build results</a> &middot;
-  <a href="{h('static/lean-verification/2026-12-05/lean-verification-2026-12-05.zip')}">Pinned source bundle</a></p></section>
+  <div><strong>2</strong><span>Supplementary positive results</span></div><div><strong>{len(reproduction_bundles(site))}</strong><span>Public reproduction bundles</span></div></div>
+  <p>Each formal result links to its encoded statement, source-fidelity review and pinned reproduction materials. The recorded build results include command outcomes, axiom output and elapsed times.</p>
+  <p><a class="action-link" href="{h('benchmark/reproducibility/')}">Reproducibility archive</a></p></section>
 <section id="example"><h2>A concrete result: conditional variance</h2>
   <p>The conditional variance in this example is 4; the published formula gives 3. For one fixed true-one input, with p = 1/2, q = 1/4 and &epsilon; = log(3), the estimator X = 4Y &minus; 1 takes values &minus;1 and 3 with equal probability and has mean 1. The calculation is exact and reproduced in Lean.</p>
   <figure class="benchmark-figure"><a href="{h('static/benchmark/one-bit-counterexample.svg')}"><img src="{h('static/benchmark/one-bit-counterexample.svg')}" alt="Two outcomes minus one and three, each with probability one half; exact variance four versus printed variance three."></a>
@@ -4084,6 +4126,7 @@ def build(channel=None, out=None, pretty=False, denylist_file=None, root=ROOT, c
     render_governance(site)
     if page_on(site, "benchmark"):
         render_benchmark(site)
+        render_reproduction_archive(site)
     if page_on(site, "request_verification"):
         render_request_verification(site)
     render_scholarly_reports(site)

@@ -528,6 +528,19 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Times
 .benchmark-metrics span { display: block; font: .82rem/1.4 var(--sans); color: var(--ink-2); margin-top: .25rem; }
 .benchmark-scope { border-top: 1px solid var(--rule); padding: 1rem 0 .4rem; }
 .benchmark-scope h3 { margin: 0 0 .5rem; font-size: 1.08rem; }
+/* Reproducibility archive: one row per published source bundle. */
+.reproduction-archive { min-width: 36rem; }
+.reproduction-archive td:first-child { white-space: nowrap; }
+.reproduction-archive td:nth-child(2) { width: 45%; overflow-wrap: anywhere; }
+.reproduction-archive summary { cursor: pointer; }
+.reproduction-archive details ul { margin: .45rem 0; }
+.reproduction-archive .run-summary { display: block; margin-top: .25rem; }
+@media (max-width: 640px) {
+  table.reproduction-archive { min-width: 0; }
+  table.reproduction-archive tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 10px; }
+  .reproduction-archive td:nth-child(-n+2) { grid-column: 1 / -1; width: auto; }
+  .reproduction-archive td { min-width: 0; overflow-wrap: anywhere; }
+}
 .benchmark-figure { margin: 1.2rem 0; }
 .benchmark-figure img { display: block; width: 100%; height: auto; background: #fbfaf7; border: 1px solid var(--rule); }
 .benchmark-figure figcaption { font: .82rem/1.5 var(--sans); color: var(--muted); margin-top: .5rem; }

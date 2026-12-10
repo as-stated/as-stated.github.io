@@ -1382,7 +1382,7 @@ class LayoutTests(unittest.TestCase):
 class ProductionLayoutTests(LayoutTests):
     """Layout of the production build (published channel, optional pages off)."""
     PAGES = ['', 'cases/', 'cases/TA-2026-001/', 'cases/TA-2026-002/', 'cases/TA-2026-003/', 'cases/TA-2026-004/', 'cases/TA-2026-005/', 'cases/TA-2026-006/', 'cases/TA-2026-007/', 'cases/TA-2026-008/', 'cases/TA-2026-010/', 'cases/TA-2026-012/', 'cases/TA-2026-013/', 'cases/TA-2026-014/', 'cases/TA-2026-015/', 'cases/TA-2026-016/', 'cases/TA-2026-017/', 'cases/TA-2026-018/', 'cases/TA-2026-019/', 'cases/TA-2026-020/', 'cases/TA-2026-021/', 'cases/TA-2026-022/', 'cases/TA-2026-023/', 'cases/TA-2026-024/', 'cases/TA-2026-025/', 'cases/TA-2026-026/', 'cases/TA-2026-027/', 'cases/TA-2026-028/', 'methodology/', 'definitions/', 'about/', 'technical-reports/', 'technical-notes/tecp-candidate-pooling/', 'technical-notes/tecp-candidate-pooling/v1.0.html', '404.html', 'technical-notes/scop-lower-fcr-bound/', 'technical-notes/scop-lower-fcr-bound/v2.0.html', 'technical-notes/pathwise-best-response-spaces/', 'technical-notes/pathwise-best-response-spaces/v1.0.html']
-    PAGES += ["benchmark/", "request-verification/", "related-projects/", "governance/"]
+    PAGES += ["benchmark/", "benchmark/reproducibility/", "request-verification/", "related-projects/", "governance/"]
     PAGES += [f'technical-notes/{slug}/v{edition}.html' for slug, edition in (
         ('agentmixer', '1.1'), ('imperfect-synthetic-controls', '1.1'), ('paths-to-equilibrium', '1.1'),
         ('principal-strata-mediation', '1.1'), ('randomization-confidence-intervals', '1.1'),
@@ -1599,7 +1599,9 @@ class ProductionTests(unittest.TestCase):
         self.assertIn("Mathematical evidence", decoded)
         self.assertIn("Published claim records", page)
         self.assertIn("Confirmed findings", page)
-        self.assertIn("12/12", page)
+        self.assertEqual(page.count('href="../benchmark/reproducibility/"'), 1)
+        self.assertNotIn('static/lean-verification/', page)
+        self.assertIn("Public reproduction bundles", page)
         self.assertIn("q = 1/4 and \u03b5 = log(3), the estimator X = 4Y \u2212 1 takes values \u22121 and 3", decoded)
         self.assertNotIn(" ? ", decoded)
         self.assertNotIn("\ufffd", decoded)
@@ -1620,6 +1622,52 @@ class ProductionTests(unittest.TestCase):
             raw = asset.read_text(encoding="utf-8")
             self.assertNotRegex(raw, r'W-\d{4}|<script|<foreignObject|(?:href|src)="https?://')
             self.assertIn("As Stated benchmark v0.1", raw)
+
+    def test_reproduction_archive_lists_every_public_bundle_once(self):
+        page = (self.out / "benchmark/reproducibility/index.html").read_text(encoding="utf-8")
+        expected = {a["path"] for versions in self.content.records.values() for rec in versions
+                    for check in rec.get("formal_checks", []) for a in check["reproduction"]
+                    if a["path"].endswith((".zip", "/README.md", "/VerificationResults.json"))}
+        zips = {p for p in expected if p.endswith(".zip")}
+        self.assertEqual(page.count('class="reproduction-bundle"'), len(zips))
+        self.assertEqual(set(re.findall(r'href="([.]{2}/[.]{2}/static/lean-verification/[^"]+)"', page)),
+                         {"../../static/" + p for p in expected})
+        for p in expected:
+            self.assertEqual(page.count(f'href="../../static/{p}"'), 1, p)
+            self.assertTrue((self.out / "static" / p).is_file(), p)
+        self.assertIn('href="../../benchmark/"', page)
+        self.assertIn("12/12 commands passed", page)
+        self.assertIn("Historical evidence remains available", page)
+        self.assertIn('href="../../cases/TA-2026-055/v1.2/#formal-checks"', page)
+        self.assertIn("<details>", page)
+
+    def test_reproduction_archive_accepts_new_bundle_without_benchmark_edits(self):
+        # Exercise the index using released record shapes, including an unchanged later version
+        # and a future bundle not present in the pinned benchmark selection.
+        site = mock.Mock()
+        rec = copy.deepcopy(self.content.records["TA-2026-055"][-1])
+        check = rec["formal_checks"][0]
+        future = copy.deepcopy(rec)
+        future["public_id"] = "TA-2099-001"
+        future["version"] = "1.0"
+        new_check = future["formal_checks"][0]
+        new_check["checked_on"] = "2099-01-01"
+        for asset in [new_check["source"], *new_check["reproduction"]]:
+            asset["path"] = asset["path"].replace("2026-12-08", "2099-01-01")
+        earlier = copy.deepcopy(rec)
+        earlier["version"] = "1.1"
+        site.c.records = {rec["public_id"]: [earlier, rec], future["public_id"]: [future]}
+        bundles = build.reproduction_bundles(site)
+        self.assertEqual(len(bundles), 2)
+        self.assertEqual(bundles[0]["date"], "2099-01-01")
+        self.assertEqual(bundles[0]["checks"], [(future, new_check)])
+        self.assertEqual(bundles[1]["checks"], [(rec, check)])
+        # Historical-only bundles stay indexed even if a newer revision has no formal panel.
+        later = copy.deepcopy(rec)
+        later["version"] = "2.0"
+        later.pop("formal_checks")
+        site.c.records[rec["public_id"]].append(later)
+        self.assertEqual(build.reproduction_bundles(site)[1]["checks"], [(rec, check)])
 
     def test_request_verification_and_versioned_badge(self):
         home = (self.out / "index.html").read_text(encoding="utf-8")
