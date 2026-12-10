@@ -1,0 +1,167 @@
+{
+  "public_id": "TA-2026-134",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "econometrics",
+  "title": "The chained difference-in-differences",
+  "headline": "The displayed chained-DiD estimator can misnormalize control weights",
+  "work": {
+    "authors": [
+      "Christophe Bellégo",
+      "David Benatia",
+      "Vincent Dortet-Bernadet"
+    ],
+    "title": "The chained difference-in-differences",
+    "venue": "Journal of Econometrics",
+    "year": 2025,
+    "doi": "10.1016/j.jeconom.2024.105783",
+    "volume": "248",
+    "pages": "105783"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Official online appendix Proof 7, displayed estimator on p. 25",
+      "kind": "algorithm",
+      "role": "secondary",
+      "page": "official MMC S1 pp. 22–27, especially (54), (56) and p. 25",
+      "gist": "The official appendix’s estimator can give a nonzero chained treatment effect when both true links and all treatment effects are zero.",
+      "statement": "The proof display on page 25 of the official online appendix gives the control weighting for the rotating-panel estimator.",
+      "conditions": [
+        "The witness satisfies conditional parallel trends, conditional missing-trend independence, overlap and irreversible treatment, with correctly specified selection and observation probabilities."
+      ],
+      "quantifiers": "The claim is stated for every input satisfying the listed conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Only the pinned official supplement display is judged. Main-paper Corollary 1, software, repaired inference and empirical conclusions remain outside scope."
+        ],
+        "status": "open",
+        "summary": "The official appendix’s estimator can give a nonzero chained treatment effect when both true links and all treatment effects are zero.",
+        "witness": "Use three equally likely cohorts and two panel observation patterns. Each population trend equals 1, while the first pattern has probability \\(1/2\\) among the treated cohorts and \\(1/4\\) among never-treated units.",
+        "argument": "The printed control terms are 2 and \\(2/3\\), instead of 1 for each link. The implied treatment contrasts are \\(-1\\) and \\(1/3\\), summing to \\(-2/3\\).",
+        "repair_note": "The population control normalization already derived in Proof 6 gives the correct two link targets."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "official MMC S1 pp. 22–27, especially (54), (56) and p. 25",
+        "detail": "The exact formula was checked in the publisher’s official supplement, including the earlier population derivation. This finding concerns the appendix display."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI review checked the exact witness and its assumptions against the published source."
+        }
+      ],
+      "novelty": "A bounded search found no prior public correction or report of this exact failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "ffde7bca44517c0e44c0c16770f04a547b25b703c4c6580cd52c6c9191e16d3f",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/chained-did-weight-normalization/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "An exact witness was checked against the published claim in a separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open release with the technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-10",
+      "change": "Added the Lean certificate for the finite population witness and its separate source-to-Lean review."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "The printed chained-DiD weights give a nonzero effect in a zero-effect population",
+      "statement": "In the finite rotating panel, the page 25 population plug-in gives minus one and one third for the two links. The chained estimate is minus two thirds and the target is zero.",
+      "fidelity": "A separate source-to-Lean review checked the official appendix's weights, independent rotation samples, observed cohort labels and zero target. The certificate concerns the population plug-in equality.",
+      "source": {
+        "path": "lean-verification/2026-12-10/ChainedDID/Campaign/ChainedDID.lean",
+        "sha256": "1ed47c7513851b1ae94ac2c6ac89269a46b0a3ed204e5a1a1efd3924ad9855ff"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-10/ChainedDID/Campaign/ChainedDIDSampling.lean",
+          "sha256": "d8fa320c3d4527cc0360e089de8c08e609d690b0609c014c059d2f3d14b7c90d"
+        },
+        {
+          "path": "lean-verification/2026-12-10/ChainedDID/Campaign.lean",
+          "sha256": "2238565f489d6bec6e592ae445341c3af91101c6019771107b2ac0932cf8d256"
+        },
+        {
+          "path": "lean-verification/2026-12-10/ChainedDID/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-10/ChainedDID/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-10/ChainedDID/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-10/ChainedDID/VerificationResults.json",
+          "sha256": "cdfadaf2c1d94843fe84949b9907b58b5643782b4de5f139ff236ece362cd01a"
+        },
+        {
+          "path": "lean-verification/2026-12-10/ChainedDID/reproduce.ps1",
+          "sha256": "0a999c6cd99d0b1442c639a7d88a18683a82df8c9167a6b905502e1ef7590995"
+        },
+        {
+          "path": "lean-verification/2026-12-10/ChainedDID/README.md",
+          "sha256": "eb6060548e4390a6bc34aa5255c6629008a01040e90e0707b6959a3e1bdf0fab"
+        },
+        {
+          "path": "lean-verification/2026-12-10/ChainedDID/ChainedDID-2026-12-10.zip",
+          "sha256": "f5f252e8cb9375652e783a2be29bc0fdd535965a6e9dce6d04941787ed2784bd"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-10"
+    }
+  ]
+}

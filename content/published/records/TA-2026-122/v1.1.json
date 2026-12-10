@@ -1,0 +1,172 @@
+{
+  "public_id": "TA-2026-122",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-10",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Imitation dynamics in vaccination under partial and temporary immune protection",
+  "headline": "An upper interior equilibrium is unstable despite the stated margin",
+  "work": {
+    "authors": [
+      "Paulo Doutor",
+      "Ricardo Castelhano",
+      "Maria do Céu Soares",
+      "Bob Kooi",
+      "Paula Patricio"
+    ],
+    "title": "Imitation dynamics in vaccination under partial and temporary immune protection",
+    "venue": "Mathematical Biosciences and Engineering",
+    "year": 2026,
+    "doi": "10.3934/mbe.2026048",
+    "volume": "23",
+    "pages": "1315–1339"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Equation (3.7), upper interior-equilibrium stability",
+      "kind": "application",
+      "role": "secondary",
+      "page": "1321, 1325–1326",
+      "gist": "The constant term in the printed characteristic polynomial has the opposite sign from the direct Jacobian calculation.",
+      "statement": "The upper-root interior equilibrium is stable when the displayed Hurwitz margin is positive.",
+      "conditions": [
+        "Model (2.5) with an interior state and feasible simple upper root",
+        "Parameters in stated ranges with 0<σ<1"
+      ],
+      "quantifiers": "For feasible upper-root interior equilibria that pass the displayed test.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Boundary equilibria or numerical continuation and chaos claims",
+          "Any separate claim about lower-root stability"
+        ],
+        "repair": "repair_proved",
+        "status": "open",
+        "summary": "The constant term in the printed characteristic polynomial has the opposite sign from the direct Jacobian calculation.",
+        "witness": "The example gives a strictly interior upper-root equilibrium with state coordinates (1/6, 1/2, 1/2).",
+        "argument": "The printed Hurwitz margin is 3453/512. The actual cubic is negative at zero and positive at 1/100, so it has a positive real eigenvalue.",
+        "repair_note": "The corrected constant term has sign opposite the derivative of the interior equilibrium quadratic at its root."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1321, 1325–1326",
+        "detail": "The claim, assumptions and decisive reasoning were checked against the published PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact source, witness and scope."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no earlier correction of the scoped claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "cb5ed772856d0d8bb2f4cf9515fbbcacec6166a8aef98c013d49d315824c0fd5",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/vaccination-imitation-stability-sign/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "Source-checked audit with an exact witness."
+    },
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "The linked Lean source passed the pinned build and strict proof checks."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open finding with technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-10",
+      "change": "Added Lean verification for the exact upper-equilibrium Jacobian witness."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "A feasible upper equilibrium has a positive real eigenvalue",
+      "statement": "Lean verifies that the encoded equilibrium passes the printed stability test and that its model-derived Jacobian has a positive real eigenvalue.",
+      "fidelity": "A separate AI source-to-Lean review checked the model, equilibrium and criterion against the publisher version. The nonlinear instability implication uses the classical linearization theorem.",
+      "source": {
+        "path": "lean-verification/2026-12-10/VaccinationImitation/Campaign/VaccinationImitation.lean",
+        "sha256": "9649f89c14ffd48463064fddb7fc4ac1575e6dcd562b56d03c328332db1c1b29"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-10/VaccinationImitation/Campaign.lean",
+          "sha256": "df6f2cc1cdbf117357d096186029a5e5ce2bcd11d09efcebef270958ba4f228e"
+        },
+        {
+          "path": "lean-verification/2026-12-10/VaccinationImitation/README.md",
+          "sha256": "100b34160dc85e121ea2b0b91e7021678002293a10ad5b109dacdbddf3b67655"
+        },
+        {
+          "path": "lean-verification/2026-12-10/VaccinationImitation/VaccinationImitation-2026-12-10.zip",
+          "sha256": "1aa08f09a3d53c9302cd8bf0e6aa6ac4682220ee41ae003a49e3f41f2dea3465"
+        },
+        {
+          "path": "lean-verification/2026-12-10/VaccinationImitation/VerificationResults.json",
+          "sha256": "ee0f2c2d21bf12f62de95dab6502ce2326fac83da1aa5589fb326d76ce70fda2"
+        },
+        {
+          "path": "lean-verification/2026-12-10/VaccinationImitation/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-10/VaccinationImitation/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-10/VaccinationImitation/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-10/VaccinationImitation/reproduce.ps1",
+          "sha256": "6184732a4824decf58f6b71349d0975253a9f47cb909b4c1b9b04463d9558855"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-10"
+    }
+  ]
+}

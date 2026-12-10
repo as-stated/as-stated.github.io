@@ -2293,6 +2293,8 @@ BENCHMARK_RELEASES = (
     ("TA-2026-110", "1.1"),
     ("TA-2026-114", "1.1"),
     ("TA-2026-121", "1.0"),
+    ("TA-2026-122", "1.1"),
+    ("TA-2026-134", "1.1"),
     ("TA-2026-136", "1.0"),
     ("TA-2026-142", "1.0"),
 )
@@ -2304,7 +2306,7 @@ def benchmark_records(site):
         rec = next((r for r in site.c.records.get(rid, []) if r["version"] == version), None)
         _require(rec is not None, f"benchmark: missing released record {rid} v{version}")
         records.append(rec)
-    _require(sum(c["role"] == "counterexample" for r in records for c in r.get("formal_checks", [])) == 52,
+    _require(sum(c["role"] == "counterexample" for r in records for c in r.get("formal_checks", [])) == 54,
              "benchmark: unexpected counterexample scope count")
     _require(sum(c["role"] == "supplementary_theorem" for r in records for c in r.get("formal_checks", [])) == 2,
              "benchmark: unexpected supplementary scope count")
@@ -2330,9 +2332,9 @@ def home_benchmark_summary(site, page):
     <a class="more" href="{site.href(page, 'benchmark/')}">Explore the results</a></div>
   <p class="sec-lede">Our public Lean collection contains counterexamples and positive mathematical results. Each is accompanied by source code and a pinned reproduction environment.</p>
   <div class="benchmark-metrics">
-    <div><strong>52</strong><span>Counterexample encodings</span></div>
+    <div><strong>54</strong><span>Counterexample encodings</span></div>
     <div><strong>2</strong><span>Supplementary positive results</span></div>
-    <div><strong>3</strong><span>New December 10 claim certificates</span></div>
+    <div><strong>5</strong><span>New December 10 claim certificates</span></div>
   </div>
 </section>"""
 
@@ -2372,17 +2374,23 @@ def render_benchmark(site):
   <ul class="result-bars" aria-label="Current published claim outcomes">{bars}</ul>
   <p class="small"><a href="{h('cases/')}">Explore the case records</a> &middot; <a href="{h('methodology/')}#standard">Evidence standards</a></p></section>
 <section id="evidence"><h2>Formal verification</h2>
-  <div class="benchmark-metrics"><div><strong>52</strong><span>Counterexample encodings</span></div>
-  <div><strong>2</strong><span>Supplementary positive results</span></div><div><strong>3</strong><span>New December 10 claim certificates</span></div></div>
+  <div class="benchmark-metrics"><div><strong>54</strong><span>Counterexample encodings</span></div>
+  <div><strong>2</strong><span>Supplementary positive results</span></div><div><strong>5</strong><span>New December 10 claim certificates</span></div></div>
   <p>On 8 December 2026, the three pinned Lean 4.36.0 bundles passed all 45 commands with cached dependencies. Their recorded run times were 181.574, 152.027 and 109.601 seconds. The 5 December bundle passed 12/12 commands in a separate warm recheck.</p>
   <p>On 9 December 2026, two pinned bundles passed all 18 commands with cached dependencies.</p>
-  <p>On 10 December 2026, two pinned bundles established three additional claim-scoped finite or scalar counterexample certificates. The WADS finite graph witness, delayed-population two-cycle and scalar Perron witness each passed strict checks; source-to-Lean fidelity was reviewed separately. The general graph family, enumeration complexity and unrelated model conclusions are outside these certificates.</p>
+  <p>On 10 December 2026, four pinned bundles established five additional claim-scoped counterexample certificates. The WADS finite graph witness, delayed-population two-cycle, scalar Perron witness, vaccination equilibrium linearization and chained-DiD population witness each passed strict checks; source-to-Lean fidelity was reviewed separately. The general graph family, enumeration complexity and unrelated model conclusions are outside these certificates.</p>
   <p><a href="{h('static/lean-verification/2026-12-10/WADSFinite/README.md')}">WADS finite reproduction instructions</a> &middot;
   <a href="{h('static/lean-verification/2026-12-10/WADSFinite/VerificationResults.json')}">Build results</a> &middot;
   <a href="{h('static/lean-verification/2026-12-10/WADSFinite/WADSFinite-2026-12-10.zip')}">Pinned source bundle</a></p>
   <p><a href="{h('static/lean-verification/2026-12-10/Run14SourceWitnesses/README.md')}">Model-witness reproduction instructions</a> &middot;
   <a href="{h('static/lean-verification/2026-12-10/Run14SourceWitnesses/VerificationResults.json')}">Build results</a> &middot;
   <a href="{h('static/lean-verification/2026-12-10/Run14SourceWitnesses/Run14SourceWitnesses-2026-12-10.zip')}">Pinned source bundle</a></p>
+  <p><a href="{h('static/lean-verification/2026-12-10/ChainedDID/README.md')}">Chained-DiD reproduction instructions</a> &middot;
+  <a href="{h('static/lean-verification/2026-12-10/ChainedDID/VerificationResults.json')}">Build results</a> &middot;
+  <a href="{h('static/lean-verification/2026-12-10/ChainedDID/ChainedDID-2026-12-10.zip')}">Pinned source bundle</a></p>
+  <p><a href="{h('static/lean-verification/2026-12-10/VaccinationImitation/README.md')}">Vaccination-model reproduction instructions</a> &middot;
+  <a href="{h('static/lean-verification/2026-12-10/VaccinationImitation/VerificationResults.json')}">Build results</a> &middot;
+  <a href="{h('static/lean-verification/2026-12-10/VaccinationImitation/VaccinationImitation-2026-12-10.zip')}">Pinned source bundle</a></p>
   <p><a href="{h('static/lean-verification/2026-12-09/December/README.md')}">December reproduction instructions</a> &middot;
   <a href="{h('static/lean-verification/2026-12-09/December/VerificationResults.json')}">Build results</a> &middot;
   <a href="{h('static/lean-verification/2026-12-09/December/lean-verification-2026-12-09-december.zip')}">Pinned source bundle</a></p>

@@ -1,0 +1,183 @@
+{
+    "status":  "passed",
+    "toolchain":  "leanprover/lean4:v4.36.0",
+    "mathlib_tag":  "v4.36.0",
+    "mathlib_revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "started_utc":  "2026-12-10T08:02:02.9743942Z",
+    "source_hashes":  [
+                          {
+                              "path":  "Campaign/ChainedDID.lean",
+                              "sha256":  "1ed47c7513851b1ae94ac2c6ac89269a46b0a3ed204e5a1a1efd3924ad9855ff"
+                          },
+                          {
+                              "path":  "Campaign/ChainedDIDSampling.lean",
+                              "sha256":  "d8fa320c3d4527cc0360e089de8c08e609d690b0609c014c059d2f3d14b7c90d"
+                          },
+                          {
+                              "path":  "Campaign.lean",
+                              "sha256":  "2238565f489d6bec6e592ae445341c3af91101c6019771107b2ac0932cf8d256"
+                          }
+                      ],
+    "pin_hashes":  [
+                       {
+                           "path":  "lean-toolchain",
+                           "sha256":  "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+                       },
+                       {
+                           "path":  "lakefile.lean",
+                           "sha256":  "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+                       },
+                       {
+                           "path":  "lake-manifest.json",
+                           "sha256":  "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+                       }
+                   ],
+    "package_revisions_before":  [
+                                     {
+                                         "revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+                                         "name":  "mathlib"
+                                     },
+                                     {
+                                         "revision":  "054b228ce0ac61d767c6e71ba73a24728f191b72",
+                                         "name":  "plausible"
+                                     },
+                                     {
+                                         "revision":  "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+                                         "name":  "LeanSearchClient"
+                                     },
+                                     {
+                                         "revision":  "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+                                         "name":  "importGraph"
+                                     },
+                                     {
+                                         "revision":  "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+                                         "name":  "proofwidgets"
+                                     },
+                                     {
+                                         "revision":  "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+                                         "name":  "aesop"
+                                     },
+                                     {
+                                         "revision":  "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+                                         "name":  "Qq"
+                                     },
+                                     {
+                                         "revision":  "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+                                         "name":  "batteries"
+                                     },
+                                     {
+                                         "revision":  "50810f72af7618bee62fe9800dc26e806c188703",
+                                         "name":  "Cli"
+                                     }
+                                 ],
+    "package_revisions_after":  [
+                                    {
+                                        "revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+                                        "name":  "mathlib"
+                                    },
+                                    {
+                                        "revision":  "054b228ce0ac61d767c6e71ba73a24728f191b72",
+                                        "name":  "plausible"
+                                    },
+                                    {
+                                        "revision":  "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+                                        "name":  "LeanSearchClient"
+                                    },
+                                    {
+                                        "revision":  "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+                                        "name":  "importGraph"
+                                    },
+                                    {
+                                        "revision":  "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+                                        "name":  "proofwidgets"
+                                    },
+                                    {
+                                        "revision":  "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+                                        "name":  "aesop"
+                                    },
+                                    {
+                                        "revision":  "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+                                        "name":  "Qq"
+                                    },
+                                    {
+                                        "revision":  "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+                                        "name":  "batteries"
+                                    },
+                                    {
+                                        "revision":  "50810f72af7618bee62fe9800dc26e806c188703",
+                                        "name":  "Cli"
+                                    }
+                                ],
+    "reused_pinned_cache":  true,
+    "checks":  [
+                   {
+                       "command":  "lake env lean --version",
+                       "exit_code":  0,
+                       "elapsed_seconds":  7.766,
+                       "output":  "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+                   },
+                   {
+                       "command":  "lake --version",
+                       "exit_code":  0,
+                       "elapsed_seconds":  0.178,
+                       "output":  "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)"
+                   },
+                   {
+                       "command":  "lake build",
+                       "exit_code":  0,
+                       "elapsed_seconds":  65.921,
+                       "output":  "⚠ [3984/3990] Built Campaign.ChainedDID (23s)\nwarning: Campaign\\ChainedDID.lean: imports `Mathlib.Algebra.Order.Field.Rat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ChainedDID.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ChainedDID.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ChainedDID.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ChainedDID.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ChainedDID.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign/ChainedDID.lean:348:0: \u0027ChainedDID.joint_law\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDID.lean:349:0: \u0027ChainedDID.treatment_and_rotation\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDID.lean:350:0: \u0027ChainedDID.mixture_is_population\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDID.lean:351:0: \u0027ChainedDID.cell_trends\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDID.lean:352:0: \u0027ChainedDID.observed_probabilities\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDID.lean:353:0: \u0027ChainedDID.third_cohort_probabilities\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDID.lean:354:0: \u0027ChainedDID.interior_logit_fit\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDID.lean:355:0: \u0027ChainedDID.information_positive\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDID.lean:356:0: \u0027ChainedDID.weighted_trend\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDID.lean:357:0: \u0027ChainedDID.conditional_cell_mean\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDID.lean:358:0: \u0027ChainedDID.normalization\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDID.lean:359:0: \u0027ChainedDID.identification_cancellation\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDID.lean:360:0: \u0027ChainedDID.treated_trend\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDID.lean:361:0: \u0027ChainedDID.control_trends\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDID.lean:362:0: \u0027ChainedDID.att_zero\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDID.lean:363:0: \u0027ChainedDID.appendix_counterexample\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [3985/3990] Ran Campaign.ChainedDID:irArts\nwarning: Campaign\\ChainedDID.lean: imports `Mathlib.Algebra.Order.Field.Rat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ChainedDID.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ChainedDID.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ChainedDID.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ChainedDID.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign\\ChainedDID.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nℹ [3986/3990] Built Campaign.ChainedDIDSampling (19s)\ninfo: Campaign/ChainedDIDSampling.lean:163:0: \u0027ChainedDID.expect_mul_const\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDIDSampling.lean:164:0: \u0027ChainedDID.row_mul_const\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDIDSampling.lean:165:0: \u0027ChainedDID.row_law\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDIDSampling.lean:166:0: \u0027ChainedDID.twoSum_nonnegative\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDIDSampling.lean:167:0: \u0027ChainedDID.row_nonnegative\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDIDSampling.lean:168:0: \u0027ChainedDID.sample_normalized\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDIDSampling.lean:169:0: \u0027ChainedDID.sample_nonnegative\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDIDSampling.lean:170:0: \u0027ChainedDID.sample_mul_const\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDIDSampling.lean:171:0: \u0027ChainedDID.independent_draws\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDIDSampling.lean:172:0: \u0027ChainedDID.observed_pairs_and_labels\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign/ChainedDIDSampling.lean:173:0: \u0027ChainedDID.identifiable_group_share\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n✔ [3988/3990] Built Campaign (15s)\nBuild completed successfully (3990 jobs)."
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/ChainedDID.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  31.806,
+                       "output":  "\u0027ChainedDID.joint_law\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.treatment_and_rotation\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.mixture_is_population\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.cell_trends\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.observed_probabilities\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.third_cohort_probabilities\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.interior_logit_fit\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.information_positive\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.weighted_trend\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.conditional_cell_mean\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.normalization\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.identification_cancellation\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.treated_trend\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.control_trends\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.att_zero\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.appendix_counterexample\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign/ChainedDIDSampling.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  26.127,
+                       "output":  "\u0027ChainedDID.expect_mul_const\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.row_mul_const\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.row_law\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.twoSum_nonnegative\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.row_nonnegative\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.sample_normalized\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.sample_nonnegative\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.sample_mul_const\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.independent_draws\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.observed_pairs_and_labels\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027ChainedDID.identifiable_group_share\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  21.005,
+                       "output":  ""
+                   }
+               ],
+    "axiom_lines":  [
+                        "\u0027ChainedDID.joint_law\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.treatment_and_rotation\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.mixture_is_population\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.cell_trends\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.observed_probabilities\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.third_cohort_probabilities\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.interior_logit_fit\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.information_positive\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.weighted_trend\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.conditional_cell_mean\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.normalization\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.identification_cancellation\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.treated_trend\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.control_trends\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.att_zero\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.appendix_counterexample\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.expect_mul_const\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.row_mul_const\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.row_law\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.twoSum_nonnegative\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.row_nonnegative\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.sample_normalized\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.sample_nonnegative\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.sample_mul_const\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.independent_draws\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.observed_pairs_and_labels\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027ChainedDID.identifiable_group_share\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                    ],
+    "lean_version":  "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "lake_version":  "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+    "elapsed_seconds":  155.804,
+    "finished_utc":  "2026-12-10T08:04:38.7561134Z"
+}
