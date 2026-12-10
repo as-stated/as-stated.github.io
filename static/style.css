@@ -104,6 +104,8 @@ li { margin: .25em 0; }
 .gov-contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: .6rem 1rem; padding: 1.15rem 0; }
 .gov-contact p { margin: 0; color: var(--ink-2); }
+.gov-contact-copy { flex: 1 1 32rem; min-width: 0; }
+.gov-contact-copy p + p { margin-top: .3rem; }
 .governance-link { display: inline-block; font: 600 .9rem/1.4 var(--sans); padding: .55rem .9rem;
   border: 1px solid var(--accent); border-radius: 3px; color: var(--accent); text-decoration: none; }
 .governance-link:hover { background: var(--accent-wash); color: var(--accent-2); }

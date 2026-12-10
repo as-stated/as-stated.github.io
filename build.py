@@ -3593,7 +3593,10 @@ def render_governance(site):
 <figcaption>Research directions are open to collaboration; they are not separate departments or appointments.</figcaption>
 </figure>
 <div class="gov-contact">
-<p>Help shape or lead a research direction.</p>
+<div class="gov-contact-copy">
+<p><strong>Research collaboration: two places available</strong></p>
+<p class="small">We welcome researchers interested in mathematical verification and formalisation. Up to two eligible academic collaborators can receive complimentary ChatGPT Plus access through OpenAI's <a href="https://help.openai.com/en/articles/20001406-chatgpt-for-academic-researchers">Academic Researchers programme</a> for the remaining award period.</p>
+</div>
 <a class="governance-link gov-email" href="{E(GOVERNANCE_CONTACT_HREF)}">Get in touch</a>
 </div>
 <details class="gov-policy">
