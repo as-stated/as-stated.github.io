@@ -1,0 +1,5 @@
+# Run 29 six-point Lean certificate
+
+The pinned Lean 4.36.0 source checks the six-point finite metric witness against the synchronous branch of Păcurar's Theorem 4.7(1), *Fixed Point Theory* 26 (2025), DOI `10.24193/fpt-ro.2025.1.16`. It proves the metric, covering, first return, cyclic inclusions, contraction comparisons, absence of a fixed point of `f`, and two distinct fixed points of `f²` for the encoded witness. Completeness of the finite metric, the reverse contraction orientations, and the source-to-Lean interpretation are reviewed separately in the private source-fidelity record; they are not all Lean declarations. No general theorem or asynchronous claim is proved by this bundle.
+
+Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\reproduce.ps1` from the extracted bundle. The runner verifies source and pin hashes, checks the exact pinned dependencies, builds the full target, runs a direct strict Lean check and audits declaration axioms. It writes a fresh result under LocalAppData outside the source bundle. Do not run `lake update` or treat an AI fidelity review as human verification.

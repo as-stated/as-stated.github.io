@@ -1,0 +1,157 @@
+{
+  "public_id": "TA-2026-171",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Asynchronous r-cyclic contractions on metric spaces",
+  "headline": "A contractive iterate need not give the original map a fixed point",
+  "work": {
+    "authors": [
+      "Mihaela Păcurar"
+    ],
+    "title": "Asynchronous r-cyclic contractions on metric spaces",
+    "venue": "Fixed Point Theory",
+    "year": 2025,
+    "doi": "10.24193/fpt-ro.2025.1.16",
+    "volume": "26",
+    "pages": "247–260"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 4.7(1) synchronous iterate fixed point",
+      "kind": "theorem",
+      "role": "main",
+      "page": "258",
+      "gist": "The noncoprime synchronous cyclic-contraction hypotheses ensure a fixed point of f itself.",
+      "statement": "The noncoprime synchronous cyclic-contraction hypotheses ensure a fixed point of f itself.",
+      "conditions": [
+        "Six-point finite metric; first positive return of the covering set; synchronous 2-step contraction."
+      ],
+      "quantifiers": "The noncoprime synchronous cyclic-contraction hypotheses ensure a fixed point of f itself.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The asynchronous condition fails on this witness; uniqueness of the iterate fixed point would repair the implication."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The noncoprime synchronous cyclic-contraction hypotheses ensure a fixed point of f itself.",
+        "witness": "Two three-point copies are swapped by f; f squared has two fixed points and satisfies the 1/2 contraction comparisons, but f has no fixed point.",
+        "argument": "Two three-point copies are swapped by f; f squared has two fixed points and satisfies the 1/2 contraction comparisons, but f has no fixed point.",
+        "repair_note": "The asynchronous condition fails on this witness; uniqueness of the iterate fixed point would repair the implication."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "258",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "327f76b3f1cfc1b9a2ddcc3c37252d024c1acccf408f9aa66ecb5422921ef8ea",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/cyclic-contractive-iterate-fixed-point/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-12",
+      "change": "Added a pinned Lean check of the finite six-point witness and its separately reviewed source fidelity."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "Finite six-point synchronous cyclic-contraction witness",
+      "statement": "The pinned Lean source checks the finite metric, covering, first positive return, synchronous half-contraction, absence of an f fixed point, and two distinct f² fixed points. The analytic completeness and reverse-orientation bridges are reviewed separately.",
+      "fidelity": "A separate source-to-Lean review checked the published Theorem 4.7(1) hypotheses and finite witness. Lean checks the encoded statement; it does not establish the full general theorem or the asynchronous condition.",
+      "source": {
+        "path": "lean-verification/2026-12-12/Run29Six/Campaign.lean",
+        "sha256": "ff13cc8b8ff49f82c3395f7d12d8c687fea3e376a27538d2396630dc8530fa4b"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-12/Run29Six/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-12/Run29Six/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-12/Run29Six/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-12/Run29Six/VerificationResults.json",
+          "sha256": "2e35ff1933cf7d393e87583835bd43acdcfec6f4dbd004c1b3e78c647071bb21"
+        },
+        {
+          "path": "lean-verification/2026-12-12/Run29Six/reproduce.ps1",
+          "sha256": "4f466d6e5e918baa3d05af8592a28d9029c5e5dc1afee31e9662236695f26810"
+        },
+        {
+          "path": "lean-verification/2026-12-12/Run29Six/README.md",
+          "sha256": "87a50c6df2668f3517a3776d88b2ef88df984fa3a8b07c2b063dd5f8c78a9863"
+        },
+        {
+          "path": "lean-verification/2026-12-12/Run29Six/Run29Six-2026-12-12.zip",
+          "sha256": "8a0ac9531ef2208cd84169f70b2427517ce446fa3b389761a22df952e04b5d85"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-12"
+    }
+  ]
+}
