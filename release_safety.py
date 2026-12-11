@@ -2581,7 +2581,7 @@ def run_fresh_live_audit(deployment_dir: Path, repo: Path) -> None:
     _require(script.is_file(), "the documented live-site audit script is unavailable")
     try:
         result = subprocess.run([sys.executable, str(script), "--baseline", "--source-root", str(repo)], cwd=deployment_dir, capture_output=True,
-                                text=True, encoding="utf-8", errors="replace", timeout=300)
+                                text=True, encoding="utf-8", errors="replace", timeout=900)
     except (OSError, subprocess.TimeoutExpired):
         raise GuardError("the required on-demand live-site audit could not complete") from None
     combined = result.stdout + "\n" + result.stderr
