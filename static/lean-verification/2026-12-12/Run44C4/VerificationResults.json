@@ -1,0 +1,140 @@
+{
+    "status":  "passed",
+    "toolchain":  "leanprover/lean4:v4.36.0",
+    "mathlib_tag":  "v4.36.0",
+    "mathlib_revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "started_utc":  "2026-12-11T22:14:57.5249061Z",
+    "source_hashes":  [
+                          {
+                              "path":  "Campaign.lean",
+                              "sha256":  "89c4031ffbc0784aa3573eedffb2b0928c463f45d6f632c425b84f9e77640b53"
+                          }
+                      ],
+    "pin_hashes":  [
+                       {
+                           "path":  "lean-toolchain",
+                           "sha256":  "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+                       },
+                       {
+                           "path":  "lakefile.lean",
+                           "sha256":  "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+                       },
+                       {
+                           "path":  "lake-manifest.json",
+                           "sha256":  "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+                       }
+                   ],
+    "package_revisions_before":  [
+                                     {
+                                         "revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+                                         "name":  "mathlib"
+                                     },
+                                     {
+                                         "revision":  "054b228ce0ac61d767c6e71ba73a24728f191b72",
+                                         "name":  "plausible"
+                                     },
+                                     {
+                                         "revision":  "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+                                         "name":  "LeanSearchClient"
+                                     },
+                                     {
+                                         "revision":  "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+                                         "name":  "importGraph"
+                                     },
+                                     {
+                                         "revision":  "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+                                         "name":  "proofwidgets"
+                                     },
+                                     {
+                                         "revision":  "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+                                         "name":  "aesop"
+                                     },
+                                     {
+                                         "revision":  "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+                                         "name":  "Qq"
+                                     },
+                                     {
+                                         "revision":  "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+                                         "name":  "batteries"
+                                     },
+                                     {
+                                         "revision":  "50810f72af7618bee62fe9800dc26e806c188703",
+                                         "name":  "Cli"
+                                     }
+                                 ],
+    "package_revisions_after":  [
+                                    {
+                                        "revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+                                        "name":  "mathlib"
+                                    },
+                                    {
+                                        "revision":  "054b228ce0ac61d767c6e71ba73a24728f191b72",
+                                        "name":  "plausible"
+                                    },
+                                    {
+                                        "revision":  "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+                                        "name":  "LeanSearchClient"
+                                    },
+                                    {
+                                        "revision":  "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+                                        "name":  "importGraph"
+                                    },
+                                    {
+                                        "revision":  "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+                                        "name":  "proofwidgets"
+                                    },
+                                    {
+                                        "revision":  "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+                                        "name":  "aesop"
+                                    },
+                                    {
+                                        "revision":  "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+                                        "name":  "Qq"
+                                    },
+                                    {
+                                        "revision":  "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+                                        "name":  "batteries"
+                                    },
+                                    {
+                                        "revision":  "50810f72af7618bee62fe9800dc26e806c188703",
+                                        "name":  "Cli"
+                                    }
+                                ],
+    "reused_pinned_cache":  true,
+    "checks":  [
+                   {
+                       "command":  "lake env lean --version",
+                       "exit_code":  0,
+                       "elapsed_seconds":  7.01,
+                       "output":  "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+                   },
+                   {
+                       "command":  "lake --version",
+                       "exit_code":  0,
+                       "elapsed_seconds":  0.169,
+                       "output":  "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)"
+                   },
+                   {
+                       "command":  "lake build",
+                       "exit_code":  0,
+                       "elapsed_seconds":  16.684,
+                       "output":  "⚠ [1664/1666] Built Campaign (11s)\nwarning: Campaign.lean: imports `Mathlib.Combinatorics.SimpleGraph.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign.lean: imports `Mathlib.Data.Fintype.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Campaign.lean:44:0: \u0027Run44C4.all_is_maximal_two_plex\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign.lean:47:0: \u0027Run44C4.all_not_one_defective\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign.lean:51:0: \u0027Run44C4.every_triple_is_maximal_one_defective\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign.lean:55:0: \u0027Run44C4.every_triple_not_maximal_two_plex\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [1665/1666] Ran Campaign:irArts\nwarning: Campaign.lean: imports `Mathlib.Combinatorics.SimpleGraph.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign.lean: imports `Mathlib.Data.Fintype.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Campaign.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (1666 jobs)."
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  15.957,
+                       "output":  "\u0027Run44C4.all_is_maximal_two_plex\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027Run44C4.all_not_one_defective\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027Run44C4.every_triple_is_maximal_one_defective\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027Run44C4.every_triple_not_maximal_two_plex\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   }
+               ],
+    "axiom_lines":  [
+                        "\u0027Run44C4.all_is_maximal_two_plex\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027Run44C4.all_not_one_defective\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027Run44C4.every_triple_is_maximal_one_defective\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027Run44C4.every_triple_not_maximal_two_plex\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                    ],
+    "lean_version":  "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "lake_version":  "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+    "elapsed_seconds":  42.611,
+    "finished_utc":  "2026-12-11T22:15:40.1367496Z"
+}

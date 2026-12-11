@@ -1,0 +1,141 @@
+{
+    "status":  "passed",
+    "toolchain":  "leanprover/lean4:v4.36.0",
+    "mathlib_tag":  "v4.36.0",
+    "mathlib_revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "started_utc":  "2026-12-11T22:08:53.7273345Z",
+    "source_hashes":  [
+                          {
+                              "path":  "Campaign.lean",
+                              "sha256":  "22dbe34f1a01ae6999b3ca902602f67fe5ce4f43cb3af9cf8a7e5822d660252b"
+                          }
+                      ],
+    "pin_hashes":  [
+                       {
+                           "path":  "lean-toolchain",
+                           "sha256":  "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+                       },
+                       {
+                           "path":  "lakefile.lean",
+                           "sha256":  "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+                       },
+                       {
+                           "path":  "lake-manifest.json",
+                           "sha256":  "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+                       }
+                   ],
+    "package_revisions_before":  [
+                                     {
+                                         "revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+                                         "name":  "mathlib"
+                                     },
+                                     {
+                                         "revision":  "054b228ce0ac61d767c6e71ba73a24728f191b72",
+                                         "name":  "plausible"
+                                     },
+                                     {
+                                         "revision":  "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+                                         "name":  "LeanSearchClient"
+                                     },
+                                     {
+                                         "revision":  "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+                                         "name":  "importGraph"
+                                     },
+                                     {
+                                         "revision":  "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+                                         "name":  "proofwidgets"
+                                     },
+                                     {
+                                         "revision":  "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+                                         "name":  "aesop"
+                                     },
+                                     {
+                                         "revision":  "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+                                         "name":  "Qq"
+                                     },
+                                     {
+                                         "revision":  "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+                                         "name":  "batteries"
+                                     },
+                                     {
+                                         "revision":  "50810f72af7618bee62fe9800dc26e806c188703",
+                                         "name":  "Cli"
+                                     }
+                                 ],
+    "package_revisions_after":  [
+                                    {
+                                        "revision":  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+                                        "name":  "mathlib"
+                                    },
+                                    {
+                                        "revision":  "054b228ce0ac61d767c6e71ba73a24728f191b72",
+                                        "name":  "plausible"
+                                    },
+                                    {
+                                        "revision":  "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+                                        "name":  "LeanSearchClient"
+                                    },
+                                    {
+                                        "revision":  "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+                                        "name":  "importGraph"
+                                    },
+                                    {
+                                        "revision":  "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+                                        "name":  "proofwidgets"
+                                    },
+                                    {
+                                        "revision":  "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+                                        "name":  "aesop"
+                                    },
+                                    {
+                                        "revision":  "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+                                        "name":  "Qq"
+                                    },
+                                    {
+                                        "revision":  "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+                                        "name":  "batteries"
+                                    },
+                                    {
+                                        "revision":  "50810f72af7618bee62fe9800dc26e806c188703",
+                                        "name":  "Cli"
+                                    }
+                                ],
+    "reused_pinned_cache":  true,
+    "checks":  [
+                   {
+                       "command":  "lake env lean --version",
+                       "exit_code":  0,
+                       "elapsed_seconds":  2.737,
+                       "output":  "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+                   },
+                   {
+                       "command":  "lake --version",
+                       "exit_code":  0,
+                       "elapsed_seconds":  0.082,
+                       "output":  "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)"
+                   },
+                   {
+                       "command":  "lake build",
+                       "exit_code":  0,
+                       "elapsed_seconds":  8.828,
+                       "output":  "ℹ [3118/3120] Built Campaign (5.5s)\ninfo: Campaign.lean:18:0: \u0027_private.Campaign.0.Run30Scalar.dw_squared_two\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign.lean:22:0: \u0027_private.Campaign.0.Run30Scalar.beta_is_seventeen\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Campaign.lean:31:0: \u0027_private.Campaign.0.Run30Scalar.sixth_power_of_dw_is_eight_thousand\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Campaign.lean:36:0: \u0027_private.Campaign.0.Run30Scalar.printed_right_is_four_thousand_three_hundred_fifty_two\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Campaign.lean:43:0: \u0027_private.Campaign.0.Run30Scalar.printed_inequality_fails\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\nBuild completed successfully (3120 jobs)."
+                   },
+                   {
+                       "command":  "lake env lean -DwarningAsError=true Campaign.lean",
+                       "exit_code":  0,
+                       "elapsed_seconds":  7.476,
+                       "output":  "\u0027_private.Campaign.0.Run30Scalar.dw_squared_two\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027_private.Campaign.0.Run30Scalar.beta_is_seventeen\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027_private.Campaign.0.Run30Scalar.sixth_power_of_dw_is_eight_thousand\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\u0027_private.Campaign.0.Run30Scalar.printed_right_is_four_thousand_three_hundred_fifty_two\u0027 depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\u0027_private.Campaign.0.Run30Scalar.printed_inequality_fails\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                   }
+               ],
+    "axiom_lines":  [
+                        "\u0027_private.Campaign.0.Run30Scalar.dw_squared_two\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027_private.Campaign.0.Run30Scalar.beta_is_seventeen\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027_private.Campaign.0.Run30Scalar.sixth_power_of_dw_is_eight_thousand\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027_private.Campaign.0.Run30Scalar.printed_right_is_four_thousand_three_hundred_fifty_two\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]",
+                        "\u0027_private.Campaign.0.Run30Scalar.printed_inequality_fails\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]"
+                    ],
+    "lean_version":  "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "lake_version":  "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+    "elapsed_seconds":  20.518,
+    "finished_utc":  "2026-12-11T22:09:14.2455300Z"
+}

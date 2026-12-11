@@ -1,0 +1,159 @@
+{
+  "public_id": "TA-2026-164",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Davis–Wielandt radius inequalities for products of Hilbert space operators",
+  "headline": "The printed product bound has the wrong power placement",
+  "work": {
+    "authors": [
+      "Xiaomei Dong",
+      "Yuzhen Guo",
+      "Deyu Wu"
+    ],
+    "title": "Davis–Wielandt radius inequalities for products of Hilbert space operators",
+    "venue": "Operators and Matrices",
+    "year": 2025,
+    "doi": "10.7153/oam-2025-19-15",
+    "volume": "19",
+    "pages": "221–234"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2.1 equation (2.2) power placement",
+      "kind": "theorem",
+      "role": "main",
+      "page": "222, 224",
+      "gist": "The displayed Davis–Wielandt product bound with squared compressed f^{2p} and g^{2p} terms holds for all p≥1.",
+      "statement": "The displayed Davis–Wielandt product bound with squared compressed f^{2p} and g^{2p} terms holds for all p≥1.",
+      "conditions": [
+        "Bounded A,B with |A|B=B*|A|; continuous nonnegative f,g with fg=t; real p≥1."
+      ],
+      "quantifiers": "The displayed Davis–Wielandt product bound with squared compressed f^{2p} and g^{2p} terms holds for all p≥1.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The proof uses a different placement of the 2p power; this witness does not refute that repaired inequality."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The displayed Davis–Wielandt product bound with squared compressed f^{2p} and g^{2p} terms holds for all p≥1.",
+        "witness": "A=I2, B=2I2, f=g=sqrt(t), p=3 give dw^6(AB)=8000 but the printed right side 4352.",
+        "argument": "A=I2, B=2I2, f=g=sqrt(t), p=3 give dw^6(AB)=8000 but the printed right side 4352.",
+        "repair_note": "The proof uses a different placement of the 2p power; this witness does not refute that repaired inequality."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "222, 224",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-11",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "fa4bdb2f39bcbdb37b05ae0ead05e50ff566955e687e03ce726fa4836c6e89a2",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/davis-wielandt-product-exponents/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-12",
+      "change": "Added a pinned Lean check of the exact finite witness with separately reviewed source fidelity."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "Exact scalar violation of the printed operator inequality",
+      "statement": "For the admissible one-dimensional specialization A=I, B=2I, p=3 and f=g=square root, Lean checks the printed equation (2.2) has left side 8000 and right side 4352.",
+      "fidelity": "A separate source-to-Lean review checked the final equation, scalar admissibility and operator reduction. Lean checks the exact scalar arithmetic, not the full operator theorem or a repaired proof-body inequality.",
+      "source": {
+        "path": "lean-verification/2026-12-12/Run30Scalar/Campaign.lean",
+        "sha256": "22dbe34f1a01ae6999b3ca902602f67fe5ce4f43cb3af9cf8a7e5822d660252b"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-12/Run30Scalar/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-12/Run30Scalar/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-12/Run30Scalar/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-12/Run30Scalar/VerificationResults.json",
+          "sha256": "4ccb0b0fd4d4289e8c1159b114be8258c6e1bf08fa7aa815efd86f48bcc18b51"
+        },
+        {
+          "path": "lean-verification/2026-12-12/Run30Scalar/reproduce.ps1",
+          "sha256": "4f466d6e5e918baa3d05af8592a28d9029c5e5dc1afee31e9662236695f26810"
+        },
+        {
+          "path": "lean-verification/2026-12-12/Run30Scalar/README.md",
+          "sha256": "c184a3ff7d56515634fdea86fe1cbef8a8345cf80c05351cbc3fe82d86897eed"
+        },
+        {
+          "path": "lean-verification/2026-12-12/Run30Scalar/Run30Scalar-2026-12-12.zip",
+          "sha256": "5d4a9f0da18a18c9617067a691e06582db5ce99d3df76699e870bec93f994969"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-12"
+    }
+  ]
+}
