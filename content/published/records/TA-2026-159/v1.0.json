@@ -1,0 +1,148 @@
+{
+  "public_id": "TA-2026-159",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Efficient Enumeration of k-Plexes and k-Defective Cliques",
+  "headline": "Quadratic 2-plex output and a defective-clique filtering failure",
+  "work": {
+    "authors": [
+      "Mohamed Jiddou",
+      "George Manoussakis"
+    ],
+    "title": "Efficient Enumeration of k-Plexes and k-Defective Cliques",
+    "venue": "20th International Symposium on Parameterized and Exact Computation",
+    "year": 2025,
+    "doi": "10.4230/LIPIcs.IPEC.2025.22",
+    "volume": "358",
+    "pages": "22:1–22:16"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 23 linear total listing time for maximal 2-plexes",
+      "kind": "theorem",
+      "role": "main",
+      "page": "22:5, 22:13–14",
+      "gist": "All maximal 2-plexes of an undirected n-vertex graph of constant degeneracy can be explicitly listed in O(n) total time.",
+      "statement": "All maximal 2-plexes of an undirected n-vertex graph of constant degeneracy can be explicitly listed in O(n) total time.",
+      "conditions": [
+        "Finite simple undirected graph; inclusion-maximal 2-plex; constant degeneracy; individual solution listing."
+      ],
+      "quantifiers": "All maximal 2-plexes of an undirected n-vertex graph of constant degeneracy can be explicitly listed in O(n) total time.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "A compact family representation is a different output task; no optimal general replacement bound is proved."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "All maximal 2-plexes of an undirected n-vertex graph of constant degeneracy can be explicitly listed in O(n) total time.",
+        "witness": "K_{1,r} has degeneracy one and exactly r(r−1)/2 maximal 2-plexes; K_{2,r} has degeneracy two and the same count.",
+        "argument": "K_{1,r} has degeneracy one and exactly r(r−1)/2 maximal 2-plexes; K_{2,r} has degeneracy two and the same count.",
+        "repair_note": "A compact family representation is a different output task; no optimal general replacement bound is proved."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "22:5, 22:13–14",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-11",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 18 proof adaptation of Algorithm 2",
+      "kind": "algorithm",
+      "role": "secondary",
+      "page": "22:5, 22:9, 22:12",
+      "gist": "The specified adaptation of Algorithm 2, filtering maximal (k+1)-plexes after suffix insertion, enumerates all maximal k-defective cliques of size at least k+2.",
+      "statement": "The specified adaptation of Algorithm 2, filtering maximal (k+1)-plexes after suffix insertion, enumerates all maximal k-defective cliques of size at least k+2.",
+      "conditions": [
+        "Finite simple graph; positive defect budget; the exact Algorithm 2 candidate and suffix ordering."
+      ],
+      "quantifiers": "The specified adaptation of Algorithm 2, filtering maximal (k+1)-plexes after suffix insertion, enumerates all maximal k-defective cliques of size at least k+2.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The existential Theorem 18 time bound is not refuted; an alternative algorithm may attain it."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The specified adaptation of Algorithm 2, filtering maximal (k+1)-plexes after suffix insertion, enumerates all maximal k-defective cliques of size at least k+2.",
+        "witness": "C4 at k=1 has four maximal one-defective triples, while the specified adaptation emits none; K4 at k=2 also misses its size-four target under the printed threshold.",
+        "argument": "C4 at k=1 has four maximal one-defective triples, while the specified adaptation emits none; K4 at k=2 also misses its size-four target under the printed threshold.",
+        "repair_note": "The existential Theorem 18 time bound is not refuted; an alternative algorithm may attain it."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "22:5, 22:9, 22:12",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-11",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "42cd52d379153cd85bc3bb3d18722bdca4bd50c3d274af7510f438e58386c28f",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/k-plex-output-and-defective-clique-filter/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

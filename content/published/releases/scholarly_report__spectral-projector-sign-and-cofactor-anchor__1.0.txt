@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: spectral-projector-sign-and-cofactor-anchor
+version: 1.0
+sha256: 86cf64827e0ccc91d8062deecbc47a28038ceb3af3c6abac56b91e315df68cc0

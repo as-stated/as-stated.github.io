@@ -1,0 +1,150 @@
+{
+  "public_id": "TA-2026-167",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "econometrics",
+  "title": "Design-robust two-way-fixed-effects regression for panel data",
+  "headline": "A remainder rate and a coverage hypothesis in design-robust panel regression",
+  "work": {
+    "authors": [
+      "Dmitry Arkhangelsky",
+      "Guido W. Imbens",
+      "Lei Lei",
+      "Xiaoyun Luo"
+    ],
+    "title": "Design-robust two-way-fixed-effects regression for panel data",
+    "venue": "Quantitative Economics",
+    "year": 2024,
+    "doi": "10.3982/QE1962",
+    "volume": "15",
+    "pages": "999–1034"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2.2 printed remainder exponent",
+      "kind": "theorem",
+      "role": "main",
+      "page": "1010, PDF 13",
+      "gist": "The stated design-robust expansion has remainder O_P(n^(1/2−2q)), including q=1 for independent units.",
+      "statement": "The stated design-robust expansion has remainder O_P(n^(1/2−2q)), including q=1 for independent units.",
+      "conditions": [
+        "Two periods; independent Bernoulli assignment; known design; bounded outcomes; q=1."
+      ],
+      "quantifiers": "The stated design-robust expansion has remainder O_P(n^(1/2−2q)), including q=1 for independent units.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Supplementary Theorem A.2 gives a weaker rate compatible with this example; consistency is not refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The stated design-robust expansion has remainder O_P(n^(1/2−2q)), including q=1 for independent units.",
+        "witness": "An alternating bounded-outcome design has an exact remainder whose square-root-n multiple has a nondegenerate difference-of-squares limit, contradicting the printed n^(−3/2) order.",
+        "argument": "An alternating bounded-outcome design has an exact remainder whose square-root-n multiple has a nondegenerate difference-of-squares limit, contradicting the printed n^(−3/2) order.",
+        "repair_note": "Supplementary Theorem A.2 gives a weaker rate compatible with this example; consistency is not refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1010, PDF 13",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 2.3 main-text Wald coverage assumptions",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "1011–1012, PDF 14–15",
+      "gist": "The main-text bounded-second-moment, independent-unit and positive-average-variance assumptions suffice for asymptotic Wald coverage.",
+      "statement": "The main-text bounded-second-moment, independent-unit and positive-average-variance assumptions suffice for asymptotic Wald coverage.",
+      "conditions": [
+        "Independent nonidentical units; uniform second moments; positive average influence variance; displayed main-text assumptions."
+      ],
+      "quantifiers": "The main-text bounded-second-moment, independent-unit and positive-average-variance assumptions suffice for asymptotic Wald coverage.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Footnote 3 and supplementary Assumption A.4/Theorem A.5 impose stronger regularity and are not refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The main-text bounded-second-moment, independent-unit and positive-average-variance assumptions suffice for asymptotic Wald coverage.",
+        "witness": "With independent rare spikes Y_i2(1)=1+i C_i−1/i, C_i Bernoulli(i^(−2)), the target is one but the interval coverage tends to zero.",
+        "argument": "With independent rare spikes Y_i2(1)=1+i C_i−1/i, C_i Bernoulli(i^(−2)), the target is one but the interval coverage tends to zero.",
+        "repair_note": "Footnote 3 and supplementary Assumption A.4/Theorem A.5 impose stronger regularity and are not refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1011–1012, PDF 14–15",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "16b6c20105bada15edabbdebf6dc66d7997e436759f2896aa9146b7e6c96a47e",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/panel-regression-remainder-and-coverage/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

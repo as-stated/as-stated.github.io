@@ -1,0 +1,232 @@
+{
+  "public_id": "TA-2026-160",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Supermodular and directionally convex comparison results for general factor models",
+  "headline": "Counterexamples in factor-copula comparison and characterization",
+  "work": {
+    "authors": [
+      "Jonathan Ansari",
+      "Ludger Rüschendorf"
+    ],
+    "title": "Supermodular and directionally convex comparison results for general factor models",
+    "venue": "Journal of Multivariate Analysis",
+    "year": 2024,
+    "doi": "10.1016/j.jmva.2023.105264",
+    "volume": "201",
+    "pages": "105264"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 1 componentwise-convex supermodular comparison",
+      "kind": "theorem",
+      "role": "main",
+      "page": "3–6, Appendix D",
+      "gist": "A continuous family of componentwise convex copulas satisfying Assumption 1 upgrades the stated CIS lower-orthant comparison of factor pairs to supermodular order.",
+      "statement": "A continuous family of componentwise convex copulas satisfying Assumption 1 upgrades the stated CIS lower-orthant comparison of factor pairs to supermodular order.",
+      "conditions": [
+        "Dimension three; smooth copulas; common uniform factor; D^i and E^i CIS; D^i lower-orthant below E^i; Assumption 1."
+      ],
+      "quantifiers": "A continuous family of componentwise convex copulas satisfying Assumption 1 upgrades the stated CIS lower-orthant comparison of factor pairs to supermodular order.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The lower-orthant comparison survives this witness; conditional independence and Theorem 3(ii) are not assessed."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "A continuous family of componentwise convex copulas satisfying Assumption 1 upgrades the stated CIS lower-orthant comparison of factor pairs to supermodular order.",
+        "witness": "An FGM first pair and a smooth componentwise-convex three-copula give upper-orthant probabilities 816/6144 for X and 815/6144 for Y at the midpoint, reversing supermodular order.",
+        "argument": "An FGM first pair and a smooth componentwise-convex three-copula give upper-orthant probabilities 816/6144 for X and 815/6144 for Y at the midpoint, reversing supermodular order.",
+        "repair_note": "The lower-orthant comparison survives this witness; conditional independence and Theorem 3(ii) are not assessed."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "3–6, Appendix D",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-11",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c2",
+      "label": "Corollary 1 survival-copula convexity equivalence",
+      "kind": "corollary",
+      "role": "secondary",
+      "page": "6",
+      "gist": "A copula is componentwise convex if and only if its survival copula is componentwise convex.",
+      "statement": "A copula is componentwise convex if and only if its survival copula is componentwise convex.",
+      "conditions": [
+        "Three-dimensional copula on the unit cube; the paper’s componentwise convexity definition."
+      ],
+      "quantifiers": "A copula is componentwise convex if and only if its survival copula is componentwise convex.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The bivariate equivalence is not challenged."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "A copula is componentwise convex if and only if its survival copula is componentwise convex.",
+        "witness": "B(u)=product u_i−(1/2)product u_i(1−u_i) is componentwise convex, while its survival copula has strictly negative coordinate second derivatives in the interior.",
+        "argument": "B(u)=product u_i−(1/2)product u_i(1−u_i) is componentwise convex, while its survival copula has strictly negative coordinate second derivatives in the interior.",
+        "repair_note": "The bivariate equivalence is not challenged."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "6",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-11",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c3",
+      "label": "Lemma 3 signed-grid common-copula stochastic order",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "14–15",
+      "gist": "For bounded signed grid distribution functions with a common copula, lower-orthant order implies the reverse stochastic order.",
+      "statement": "For bounded signed grid distribution functions with a common copula, lower-orthant order implies the reverse stochastic order.",
+      "conditions": [
+        "Signed mass one on the printed 3-by-3 grid; both generating functions in [0,1]; common exact copula; lower-orthant order."
+      ],
+      "quantifiers": "For bounded signed grid distribution functions with a common copula, lower-orthant order implies the reverse stochastic order.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The ordinary-probability Proposition 3 survives; this failure invalidates a finite appendix inference but does not by itself refute the limiting Theorem 5 conclusion."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "For bounded signed grid distribution functions with a common copula, lower-orthant order implies the reverse stochastic order.",
+        "witness": "Signed masses r⊗r and s⊗r, r=(1,−1,1), s=(1,0,0), share the product copula and satisfy F≤G but an increasing indicator has signed expectations 0 and 1; the printed positive regularization forces negative copula rectangle mass −1/10.",
+        "argument": "Signed masses r⊗r and s⊗r, r=(1,−1,1), s=(1,0,0), share the product copula and satisfy F≤G but an increasing indicator has signed expectations 0 and 1; the printed positive regularization forces negative copula rectangle mass −1/10.",
+        "repair_note": "The ordinary-probability Proposition 3 survives; this failure invalidates a finite appendix inference but does not by itself refute the limiting Theorem 5 conclusion."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "14–15",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-11",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c4",
+      "label": "Equation (12) reverse conditional-independence characterization",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "5",
+      "gist": "For a specified joint law, equality of the unconditional factor-product distribution and the observed joint distribution implies conditional independence given the factor.",
+      "statement": "For a specified joint law, equality of the unconditional factor-product distribution and the observed joint distribution implies conditional independence given the factor.",
+      "conditions": [
+        "Continuous uniform marginals and factor; pair copulas of each variable with the factor are independence; fixed joint law."
+      ],
+      "quantifiers": "For a specified joint law, equality of the unconditional factor-product distribution and the observed joint distribution implies conditional independence given the factor.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The forward implication and existential coupling reading survive. The same FGM mechanism and failure of an independence converse were already published by Spanhel and Kurz (2016); no novelty is claimed for that witness."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "For a specified joint law, equality of the unconditional factor-product distribution and the observed joint distribution implies conditional independence given the factor.",
+        "witness": "The smooth positive density 1+(1/2)(1−2x)(1−2y)(1−2z) has independent bivariate margins and the required product identity, but conditional dependence for almost every z.",
+        "argument": "The smooth positive density 1+(1/2)(1−2x)(1−2y)(1−2z) has independent bivariate margins and the required product identity, but conditional dependence for almost every z.",
+        "repair_note": "The forward implication and existential coupling reading survive. The same FGM mechanism and failure of an independence converse were already published by Spanhel and Kurz (2016); no novelty is claimed for that witness."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-11",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.1",
+      "pages": 2,
+      "sha256": "6e63b0c5c426438e3514cd5b132486ddc35f3ee47dc42ac08db74f02f2b6a237",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/factor-copula-supermodular-comparison/v1.1.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

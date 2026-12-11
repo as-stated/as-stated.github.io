@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-172",
+  "case_id": "TA-2026-172",
+  "case_version": "1.0",
+  "note_path": "technical-notes/set-valued-convex-contraction-continuity/v1.0.pdf",
+  "title": "A set-valued contraction needs the continuity used in its fixed-point proof",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "f03214f13bcfe4650d0641e915cf068b3b87b70c184a9435894b8e00fe949d3e"
+}

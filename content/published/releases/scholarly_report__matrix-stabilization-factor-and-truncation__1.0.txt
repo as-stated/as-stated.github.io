@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: matrix-stabilization-factor-and-truncation
+version: 1.0
+sha256: f08e95c2c9704601e9f41e752c88cd37986fabd910a2340a71902c34bf0f9a07

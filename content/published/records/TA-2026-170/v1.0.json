@@ -1,0 +1,150 @@
+{
+  "public_id": "TA-2026-170",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "The iterated Golub–Kahan–Tikhonov method",
+  "headline": "Two failed regularization-parameter existence conditions",
+  "work": {
+    "authors": [
+      "D. Bianchi",
+      "M. Donatelli",
+      "D. Furchi",
+      "L. Reichel"
+    ],
+    "title": "The iterated Golub–Kahan–Tikhonov method",
+    "venue": "BIT Numerical Mathematics",
+    "year": 2026,
+    "doi": "10.1007/s10543-026-01114-y",
+    "volume": "66",
+    "pages": "article 18"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Equation 17 non-strict parameter endpoint",
+      "kind": "proposition",
+      "role": "main",
+      "page": "13–14",
+      "gist": "A finite positive parameter exists when the threshold satisfies the printed non-strict upper endpoint.",
+      "statement": "A finite positive parameter exists when the threshold satisfies the printed non-strict upper endpoint.",
+      "conditions": [
+        "One nonbreaking Golub–Kahan step; positive lower threshold; intended dimensionally valid Equation 16."
+      ],
+      "quantifiers": "A finite positive parameter exists when the threshold satisfies the printed non-strict upper endpoint.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The VOR Equation 16 has a separate dimensional typo repaired in arXiv v2; later results conditional on an existing parameter are not refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "A finite positive parameter exists when the threshold satisfies the printed non-strict upper endpoint.",
+        "witness": "An exact first-step bidiagonal column (2,1) transpose makes the target equal 4/5, while the defining function is strictly less than 4/5 at every finite positive parameter.",
+        "argument": "An exact first-step bidiagonal column (2,1) transpose makes the target equal 4/5, while the defining function is strictly less than 4/5 at every finite positive parameter.",
+        "repair_note": "The VOR Equation 16 has a separate dimensional typo repaired in arXiv v2; later results conditional on an existing parameter are not refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "13–14",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c2",
+      "label": "Appendix A.1 parameter existence under A.23",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "24",
+      "gist": "The printed strict bound A.23 suffices to produce a positive solution of Equation A.22.",
+      "statement": "The printed strict bound A.23 suffices to produce a positive solution of Equation A.22.",
+      "conditions": [
+        "Compact diagonal operator; admissible finite-dimensional projection and data; printed Appendix A.1 hypotheses."
+      ],
+      "quantifiers": "The printed strict bound A.23 suffices to produce a positive solution of Equation A.22.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Appendix A.2 range equality excludes this example; Proposition A.1 assumes parameter existence."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The printed strict bound A.23 suffices to produce a positive solution of Equation A.22.",
+        "witness": "An irreducible noise component of norm 1/4 outside the projected range makes the left side of A.22 strictly exceed the target 1/16 for every positive parameter despite A.23.",
+        "argument": "An irreducible noise component of norm 1/4 outside the projected range makes the left side of A.22 strictly exceed the target 1/16 for every positive parameter despite A.23.",
+        "repair_note": "Appendix A.2 range equality excludes this example; Proposition A.1 assumes parameter existence."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "24",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "c336ec04c06c5e41ee563215b973efdbc89241a81f70586ca9c8c45862a364fc",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/iterated-golub-kahan-parameter-existence/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

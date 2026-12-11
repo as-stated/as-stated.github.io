@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-161",
+  "case_id": "TA-2026-161",
+  "case_version": "1.0",
+  "note_path": "technical-notes/reynolds-network-stabilizer-invariance/v1.0.pdf",
+  "title": "An unrestricted Reynolds-network layer need not be equivariant",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "d2f3a316de8054eb9ca5596736c5cd075ddb8dd8e58322405c6de32bcf195e59"
+}

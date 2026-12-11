@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: competing-risk-pseudo-observation-censoring
+version: 1.0
+sha256: fce38115c84d4bf4c2d7aa39b5479b754676247d9dbc827ace98b39c47bc617f

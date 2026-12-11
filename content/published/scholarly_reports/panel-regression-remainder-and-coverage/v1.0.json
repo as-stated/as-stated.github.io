@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-167",
+  "case_id": "TA-2026-167",
+  "case_version": "1.0",
+  "note_path": "technical-notes/panel-regression-remainder-and-coverage/v1.0.pdf",
+  "title": "A remainder rate and a coverage hypothesis in design-robust panel regression",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "16b6c20105bada15edabbdebf6dc66d7997e436759f2896aa9146b7e6c96a47e"
+}

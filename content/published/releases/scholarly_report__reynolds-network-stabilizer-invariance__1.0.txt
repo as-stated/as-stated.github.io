@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: reynolds-network-stabilizer-invariance
+version: 1.0
+sha256: 9b646a6a90eb268a4051cdb5aad0861ed3a7242f9fd1a6cacdb849110ad082ef

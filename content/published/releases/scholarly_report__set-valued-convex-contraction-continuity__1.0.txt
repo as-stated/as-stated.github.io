@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: set-valued-convex-contraction-continuity
+version: 1.0
+sha256: d2b4e13f7f366fb0a519ad715c6c3368e1f84b053ede53a3e4d09c894c3fe9f9

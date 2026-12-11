@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: numerical-radius-function-bounds
+version: 1.0
+sha256: da075223244526d8da37dfb0ed0e8d9580f29c0d21e8290edcbea220d89d578c

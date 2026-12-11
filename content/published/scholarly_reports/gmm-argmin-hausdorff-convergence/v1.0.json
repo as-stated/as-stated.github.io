@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-168",
+  "case_id": "TA-2026-168",
+  "case_version": "1.0",
+  "note_path": "technical-notes/gmm-argmin-hausdorff-convergence/v1.0.pdf",
+  "title": "A full GMM argmin need not converge in Hausdorff distance",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "d3c3603e830008f7c815d396c2c2a8824cc1711842f9d5e719689d95200ba0e0"
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: cyclic-contractive-iterate-fixed-point
+version: 1.0
+sha256: 3fa00cb25e7e55622686aa5157b5d5b55141144c162b76713cae203ba60f4228

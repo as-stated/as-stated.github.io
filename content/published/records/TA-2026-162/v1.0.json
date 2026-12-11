@@ -1,0 +1,147 @@
+{
+  "public_id": "TA-2026-162",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Eigenvector components of symmetric, graph-related matrices",
+  "headline": "Two coordinate formulas for graph eigenvectors require corrections",
+  "work": {
+    "authors": [
+      "Piet Van Mieghem"
+    ],
+    "title": "Eigenvector components of symmetric, graph-related matrices",
+    "venue": "Linear Algebra and its Applications",
+    "year": 2024,
+    "doi": "10.1016/j.laa.2024.03.035",
+    "volume": "692",
+    "pages": "91–134"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3 equations (22)–(23) repeated-eigenvalue alternatives",
+      "kind": "theorem",
+      "role": "main",
+      "page": "103, 125",
+      "gist": "The two displayed ordered-minor alternatives equal the sum of squared eigenvector components for every repeated eigenvalue.",
+      "statement": "The two displayed ordered-minor alternatives equal the sum of squared eigenvector components for every repeated eigenvalue.",
+      "conditions": [
+        "Real symmetric matrix; eigenvalue multiplicity greater than one; intended distinct successive deletion convention."
+      ],
+      "quantifiers": "The two displayed ordered-minor alternatives equal the sum of squared eigenvector components for every repeated eigenvalue.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The paper’s projector formula (20) is correct on this witness; known prior derivative identities supply a repair."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The two displayed ordered-minor alternatives equal the sum of squared eigenvector components for every repeated eigenvalue.",
+        "witness": "On the connected graph K3 at eigenvalue −1, both printed formulas give −2/3 but the projector diagonal is 2/3.",
+        "argument": "On the connected graph K3 at eigenvalue −1, both printed formulas give −2/3 but the projector diagonal is 2/3.",
+        "repair_note": "The paper’s projector formula (20) is correct on this witness; known prior derivative identities supply a repair."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "103, 125",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-11",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 2 arbitrary cofactor anchor",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "94, 116–120",
+      "gist": "For every anchor index m, the displayed normalized cofactor row gives a unit eigenvector at a simple eigenvalue.",
+      "statement": "For every anchor index m, the displayed normalized cofactor row gives a unit eigenvector at a simple eigenvalue.",
+      "conditions": [
+        "Real symmetric matrix; simple eigenvalue; any anchor index as printed."
+      ],
+      "quantifiers": "For every anchor index m, the displayed normalized cofactor row gives a unit eigenvector at a simple eigenvalue.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Choosing an anchor with nonzero eigenvector coordinate repairs the construction, up to global sign."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "For every anchor index m, the displayed normalized cofactor row gives a unit eigenvector at a simple eigenvalue.",
+        "witness": "For the P3 adjacency matrix at simple eigenvalue zero, the permitted middle anchor has all cofactor numerators and both denominators zero.",
+        "argument": "For the P3 adjacency matrix at simple eigenvalue zero, the permitted middle anchor has all cofactor numerators and both denominators zero.",
+        "repair_note": "Choosing an anchor with nonzero eigenvector coordinate repairs the construction, up to global sign."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "94, 116–120",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-11",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "5d474922ed14640d8bafa07c44b09938c73b708e3520e79d4871add4310d5e47",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/spectral-projector-sign-and-cofactor-anchor/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

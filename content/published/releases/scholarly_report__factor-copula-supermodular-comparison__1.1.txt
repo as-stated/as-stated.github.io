@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: factor-copula-supermodular-comparison
+version: 1.1
+sha256: eade1c87449cfcf9696842a7981c914829d8fe47a33c8d3dbabb6e6b780b0797

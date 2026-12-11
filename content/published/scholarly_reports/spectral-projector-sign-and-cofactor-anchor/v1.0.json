@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-162",
+  "case_id": "TA-2026-162",
+  "case_version": "1.0",
+  "note_path": "technical-notes/spectral-projector-sign-and-cofactor-anchor/v1.0.pdf",
+  "title": "Two coordinate formulas for graph eigenvectors require corrections",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "5d474922ed14640d8bafa07c44b09938c73b708e3520e79d4871add4310d5e47"
+}

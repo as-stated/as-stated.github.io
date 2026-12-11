@@ -1,0 +1,105 @@
+{
+  "public_id": "TA-2026-171",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Asynchronous r-cyclic contractions on metric spaces",
+  "headline": "A contractive iterate need not give the original map a fixed point",
+  "work": {
+    "authors": [
+      "Mihaela Păcurar"
+    ],
+    "title": "Asynchronous r-cyclic contractions on metric spaces",
+    "venue": "Fixed Point Theory",
+    "year": 2025,
+    "doi": "10.24193/fpt-ro.2025.1.16",
+    "volume": "26",
+    "pages": "247–260"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 4.7(1) synchronous iterate fixed point",
+      "kind": "theorem",
+      "role": "main",
+      "page": "258",
+      "gist": "The noncoprime synchronous cyclic-contraction hypotheses ensure a fixed point of f itself.",
+      "statement": "The noncoprime synchronous cyclic-contraction hypotheses ensure a fixed point of f itself.",
+      "conditions": [
+        "Six-point finite metric; first positive return of the covering set; synchronous 2-step contraction."
+      ],
+      "quantifiers": "The noncoprime synchronous cyclic-contraction hypotheses ensure a fixed point of f itself.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The asynchronous condition fails on this witness; uniqueness of the iterate fixed point would repair the implication."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The noncoprime synchronous cyclic-contraction hypotheses ensure a fixed point of f itself.",
+        "witness": "Two three-point copies are swapped by f; f squared has two fixed points and satisfies the 1/2 contraction comparisons, but f has no fixed point.",
+        "argument": "Two three-point copies are swapped by f; f squared has two fixed points and satisfies the 1/2 contraction comparisons, but f has no fixed point.",
+        "repair_note": "The asynchronous condition fails on this witness; uniqueness of the iterate fixed point would repair the implication."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "258",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "327f76b3f1cfc1b9a2ddcc3c37252d024c1acccf408f9aa66ecb5422921ef8ea",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/cyclic-contractive-iterate-fixed-point/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: runge-kutta-convolution-stiff-decay
+version: 1.0
+sha256: 0c3a78a321c699e66ca04e85b0c74802cdb0ab6a538556db75e62045ea35db53

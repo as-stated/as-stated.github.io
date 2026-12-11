@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: record
+id: TA-2026-173
+version: 1.0
+sha256: b1a7a1be503f3ba95bba092a436762b49c2943ac99ef3cec3417fe8c0a9f3d29

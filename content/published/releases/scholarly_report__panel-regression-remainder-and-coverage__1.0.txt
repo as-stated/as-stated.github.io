@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: panel-regression-remainder-and-coverage
+version: 1.0
+sha256: fbf99dc496e46f1bded21f98dcc1a6913274b5309efb4f1fe99297f71a28ffe2

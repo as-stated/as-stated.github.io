@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-166",
+  "case_id": "TA-2026-166",
+  "case_version": "1.0",
+  "note_path": "technical-notes/competing-risk-pseudo-observation-censoring/v1.0.pdf",
+  "title": "A censoring condition does not ensure the asserted doubly robust limit",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "6850969204af3caa861c81c2088d3c1e243dc545d667f51318dfe2a8d23c9f11"
+}

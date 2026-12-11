@@ -1,0 +1,105 @@
+{
+  "public_id": "TA-2026-168",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "econometrics",
+  "title": "On GMM Inference: Partial Identification, Identification Strength, and Nonstandard Asymptotics",
+  "headline": "A full GMM argmin need not converge in Hausdorff distance",
+  "work": {
+    "authors": [
+      "D. S. Poskitt"
+    ],
+    "title": "On GMM Inference: Partial Identification, Identification Strength, and Nonstandard Asymptotics",
+    "venue": "Econometric Theory",
+    "year": 2024,
+    "doi": "10.1017/S0266466623000221",
+    "volume": "40",
+    "pages": "875–925"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3.2 full argmin Hausdorff convergence",
+      "kind": "theorem",
+      "role": "main",
+      "page": "888; supplement 3–4",
+      "gist": "The entire exact sample argmin converges in two-sided Hausdorff distance to the population argmin set under Assumptions 2.1–2.3.",
+      "statement": "The entire exact sample argmin converges in two-sided Hausdorff distance to the population argmin set under Assumptions 2.1–2.3.",
+      "conditions": [
+        "Compact rectangle parameter space; rank-one population Jacobian; uniformly convergent bounded sample moments and derivatives."
+      ],
+      "quantifiers": "The entire exact sample argmin converges in two-sided Hausdorff distance to the population argmin set under Assumptions 2.1–2.3.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "General flat-minimum phenomena predate this paper; later inference statements are not adjudicated."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The entire exact sample argmin converges in two-sided Hausdorff distance to the population argmin set under Assumptions 2.1–2.3.",
+        "witness": "An admissible GMM model has population argmin {0}×[−1,1] but almost surely singleton sample argmin {(Ubar,0)}, so reverse directed distance is at least one.",
+        "argument": "An admissible GMM model has population argmin {0}×[−1,1] but almost surely singleton sample argmin {(Ubar,0)}, so reverse directed distance is at least one.",
+        "repair_note": "General flat-minimum phenomena predate this paper; later inference statements are not adjudicated."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "888; supplement 3–4",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "d3c3603e830008f7c815d396c2c2a8824cc1711842f9d5e719689d95200ba0e0",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/gmm-argmin-hausdorff-convergence/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

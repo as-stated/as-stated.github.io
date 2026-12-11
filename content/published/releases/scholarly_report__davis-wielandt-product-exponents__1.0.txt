@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: davis-wielandt-product-exponents
+version: 1.0
+sha256: 2a63378d75977a5dbf7465762c2d760ab58ec497fb7ec0f8270221cb284aa1d1

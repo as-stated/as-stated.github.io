@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-163",
+  "case_id": "TA-2026-163",
+  "case_version": "1.0",
+  "note_path": "technical-notes/numerical-radius-function-bounds/v1.0.pdf",
+  "title": "Two numerical-radius bounds fail under their function hypotheses",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "c0d3b89611dc03332ae1ed738f0a0bf04b4fa5dfce340c003056892fb628320f"
+}

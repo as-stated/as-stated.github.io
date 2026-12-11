@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-165",
+  "case_id": "TA-2026-165",
+  "case_version": "1.0",
+  "note_path": "technical-notes/pard-disconnected-generation-prefix/v1.0.pdf",
+  "title": "PARD's structural order can start with disconnected blocks",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "ac180afb966eaa4e154664c3ae8995260f2b1d4ed524893ec352d494c0d896e8"
+}

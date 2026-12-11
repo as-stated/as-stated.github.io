@@ -1,0 +1,148 @@
+{
+  "public_id": "TA-2026-163",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Some generalizations of numerical radii inequalities",
+  "headline": "Two numerical-radius bounds fail under their function hypotheses",
+  "work": {
+    "authors": [
+      "Yonghui Ren",
+      "Mohamed Amine Ighachane"
+    ],
+    "title": "Some generalizations of numerical radii inequalities",
+    "venue": "Operators and Matrices",
+    "year": 2025,
+    "doi": "10.7153/oam-2025-19-32",
+    "volume": "19",
+    "pages": "495–510"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 8 concave-function numerical-radius bound",
+      "kind": "theorem",
+      "role": "main",
+      "page": "506–507",
+      "gist": "For every bounded operator, the average operator norm of f of the two generalized Cartesian absolute parts is at most f of its numerical radius.",
+      "statement": "For every bounded operator, the average operator norm of f of the two generalized Cartesian absolute parts is at most f of its numerical radius.",
+      "conditions": [
+        "Complex Hilbert space; lambda on unit circle; increasing concave f; ordinary Cartesian choice lambda=1 permitted."
+      ],
+      "quantifiers": "For every bounded operator, the average operator norm of f of the two generalized Cartesian absolute parts is at most f of its numerical radius.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The same false inequality appears earlier in Yang (2021); it is one repeated mathematical issue, not a separate new discovery. A smaller coefficient repairs f(t)=t."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "For every bounded operator, the average operator norm of f of the two generalized Cartesian absolute parts is at most f of its numerical radius.",
+        "witness": "For the nilpotent 2-by-2 shift and f(t)=t, the printed inequality becomes 1/sqrt(2) ≤ 1/2; an invertible strictly accretive variant also fails.",
+        "argument": "For the nilpotent 2-by-2 shift and f(t)=t, the printed inequality becomes 1/sqrt(2) ≤ 1/2; an invertible strictly accretive variant also fails.",
+        "repair_note": "The same false inequality appears earlier in Yang (2021); it is one repeated mathematical issue, not a separate new discovery. A smaller coefficient repairs f(t)=t."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "506–507",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-11",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 5 convex-function numerical-radius extension",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "503–504",
+      "gist": "The displayed numerical-radius upper bound holds for every increasing convex function under the stated domain and chi conditions.",
+      "statement": "The displayed numerical-radius upper bound holds for every increasing convex function under the stated domain and chi conditions.",
+      "conditions": [
+        "A bounded operator; increasing convex positive f; chi(alpha) in [1/2,1]."
+      ],
+      "quantifiers": "The displayed numerical-radius upper bound holds for every increasing convex function under the stated domain and chi conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "An added f(0)=0 condition supports the needed midpoint comparison; other bounds have distinct hypotheses."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The displayed numerical-radius upper bound holds for every increasing convex function under the stated domain and chi conditions.",
+        "witness": "A=I2, chi=1/2 and f(t)=(t+2)^2/9 make the printed bound 1 ≤ 17/18.",
+        "argument": "A=I2, chi=1/2 and f(t)=(t+2)^2/9 make the printed bound 1 ≤ 17/18.",
+        "repair_note": "An added f(0)=0 condition supports the needed midpoint comparison; other bounds have distinct hypotheses."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "503–504",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-11",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "c0d3b89611dc03332ae1ed738f0a0bf04b4fa5dfce340c003056892fb628320f",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/numerical-radius-function-bounds/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

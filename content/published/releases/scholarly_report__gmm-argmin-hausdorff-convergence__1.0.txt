@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: gmm-argmin-hausdorff-convergence
+version: 1.0
+sha256: 5790a31bd056efe479b7c9aa703ced21014dd6566218613ca25b39210767c816

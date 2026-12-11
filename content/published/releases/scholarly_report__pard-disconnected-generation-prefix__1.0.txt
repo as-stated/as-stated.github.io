@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: pard-disconnected-generation-prefix
+version: 1.0
+sha256: bd6d29a41455d2bd470d82e18c8fb5b3f2c313bc6f23c0d9c9652b6b9f308984

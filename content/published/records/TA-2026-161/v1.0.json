@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-161",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Invariant and Equivariant Reynolds Networks",
+  "headline": "An unrestricted Reynolds-network layer need not be equivariant",
+  "work": {
+    "authors": [
+      "Akiyoshi Sannai",
+      "Makoto Kawano",
+      "Wataru Kumagai"
+    ],
+    "title": "Invariant and Equivariant Reynolds Networks",
+    "venue": "Journal of Machine Learning Research",
+    "year": 2024,
+    "volume": "25",
+    "pages": "1–36",
+    "source_url": "https://jmlr.org/papers/volume25/22-0891/22-0891.pdf"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Definition 11 unrestricted equivariant Reynolds-network class",
+      "kind": "definition",
+      "role": "secondary",
+      "page": "6, 9, 13–14",
+      "gist": "Every network admitted by the unrestricted MLP clause of Definition 11 is permutation-equivariant.",
+      "statement": "Every network admitted by the unrestricted MLP clause of Definition 11 is permutation-equivariant.",
+      "conditions": [
+        "n=3, input/output tensor order two, one channel, full projection, canonical H_1=C_3, arbitrary MLP prefunction."
+      ],
+      "quantifiers": "Every network admitted by the unrestricted MLP clause of Definition 11 is permutation-equivariant.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "definition_defect",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Theorem 3 already requires stabilizer invariance and Theorem 12 is existential; neither is refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "Every network admitted by the unrestricted MLP clause of Definition 11 is permutation-equivariant.",
+        "witness": "N(A)=A_12 on the path 1–2–3 yields diag(1,1,0)/3, moved by a permutation that fixes the input.",
+        "argument": "N(A)=A_12 on the path 1–2–3 yields diag(1,1,0)/3, moved by a permutation that fixes the input.",
+        "repair_note": "Theorem 3 already requires stabilizer invariance and Theorem 12 is existential; neither is refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "6, 9, 13–14",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-11",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "d2f3a316de8054eb9ca5596736c5cd075ddb8dd8e58322405c6de32bcf195e59",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/reynolds-network-stabilizer-invariance/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

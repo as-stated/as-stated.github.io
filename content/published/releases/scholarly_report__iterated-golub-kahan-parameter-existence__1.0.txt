@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: iterated-golub-kahan-parameter-existence
+version: 1.0
+sha256: edbe8e33ce175b36a18921dfb4cb3b8af67cb0928bfeee1dd917b0f13b777dfb

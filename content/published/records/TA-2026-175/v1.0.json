@@ -1,0 +1,189 @@
+{
+  "public_id": "TA-2026-175",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Runge–Kutta generalized convolution quadrature for sectorial problems",
+  "headline": "Stiff decay is needed for the stated Runge–Kutta convolution bounds",
+  "work": {
+    "authors": [
+      "Jing Guo",
+      "Maria López-Fernández"
+    ],
+    "title": "Runge–Kutta generalized convolution quadrature for sectorial problems",
+    "venue": "IMA Journal of Numerical Analysis",
+    "year": 2026,
+    "doi": "10.1093/imanum/drag128",
+    "pages": "article drag128"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 11 stiff-decay bound",
+      "kind": "lemma",
+      "role": "main",
+      "page": "8–9",
+      "gist": "The printed Runge–Kutta assumptions imply strict negative-axis decay of the stability function.",
+      "statement": "The printed Runge–Kutta assumptions imply strict negative-axis decay of the stability function.",
+      "conditions": [
+        "Two-stage A-stable stiffly accurate trapezoidal tableau allowed by Assumption 2."
+      ],
+      "quantifiers": "The printed Runge–Kutta assumptions imply strict negative-axis decay of the stability function.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "A stronger stiff-decay assumption may repair this lemma; later convergence is not assessed."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The printed Runge–Kutta assumptions imply strict negative-axis decay of the stability function.",
+        "witness": "Its stability function (1+z/2)/(1−z/2) has absolute value approaching one on the negative axis, contradicting every proposed reciprocal-linear decay bound.",
+        "argument": "Its stability function (1+z/2)/(1−z/2) has absolute value approaching one on the negative axis, contradicting every proposed reciprocal-linear decay bound.",
+        "repair_note": "A stronger stiff-decay assumption may repair this lemma; later convergence is not assessed."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "8–9",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c2",
+      "label": "Lemma 12 and Theorem 13 mesh-uniform bounds",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "9–11",
+      "gist": "The printed assumptions imply uniform weight and output estimates, including the final-time O(h) bound.",
+      "statement": "The printed assumptions imply uniform weight and output estimates, including the final-time O(h) bound.",
+      "conditions": [
+        "Uniform mesh; fractional kernel z^(−1/4); smooth first-interval forcing; admissible trapezoidal tableau."
+      ],
+      "quantifiers": "The printed assumptions imply uniform weight and output estimates, including the final-time O(h) bound.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The paper’s later convergence theorems and implementation are not adjudicated; a complete repaired theorem is not certified."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The printed assumptions imply uniform weight and output estimates, including the final-time O(h) bound.",
+        "witness": "For odd N on the uniform N-step mesh the exact positive integral gives output at least c N^(−1/2), contradicting O(N^(−1)); a separate two-step example refutes the weight bound.",
+        "argument": "For odd N on the uniform N-step mesh the exact positive integral gives output at least c N^(−1/2), contradicting O(N^(−1)); a separate two-step example refutes the weight bound.",
+        "repair_note": "The paper’s later convergence theorems and implementation are not adjudicated; a complete repaired theorem is not certified."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "9–11",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c3",
+      "label": "Section 3 stage-matrix diagonalizability inference",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "8",
+      "gist": "The stated stability assumptions force the stage matrix to be diagonalizable.",
+      "statement": "The stated stability assumptions force the stage matrix to be diagonalizable.",
+      "conditions": [
+        "Stiffly accurate permitted representation with L-stable R(z)=1/(1−z)."
+      ],
+      "quantifiers": "The stated stability assumptions force the stage matrix to be diagonalizable.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "proof_invalid_statement_open",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "An analogous inference appears in a 2016 predecessor; this does not by itself refute a later theorem."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The stated stability assumptions force the stage matrix to be diagonalizable.",
+        "witness": "The matrix [[3/2,−1/2],[1/2,1/2]] has a nontrivial Jordan block at eigenvalue one although its tableau gives that L-stable R.",
+        "argument": "The matrix [[3/2,−1/2],[1/2,1/2]] has a nontrivial Jordan block at eigenvalue one although its tableau gives that L-stable R.",
+        "repair_note": "An analogous inference appears in a 2016 predecessor; this does not by itself refute a later theorem."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "8",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "c38788397ab3692f6f29a6551bf6a6916fc71f1ca175ed35efd7804285b9a9be",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/runge-kutta-convolution-stiff-decay/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

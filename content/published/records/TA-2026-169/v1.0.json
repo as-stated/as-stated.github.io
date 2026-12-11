@@ -1,0 +1,190 @@
+{
+  "public_id": "TA-2026-169",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Stabilization of a matrix via a low-rank-adaptive ODE",
+  "headline": "Factor-flow and rank-truncation errors in matrix stabilization",
+  "work": {
+    "authors": [
+      "Nicola Guglielmi",
+      "Simone Sicilia"
+    ],
+    "title": "Stabilization of a matrix via a low-rank-adaptive ODE",
+    "venue": "BIT Numerical Mathematics",
+    "year": 2024,
+    "doi": "10.1007/s10543-024-01039-4",
+    "volume": "64",
+    "pages": "article 38"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Equation 3.1 factor-flow sign",
+      "kind": "proposition",
+      "role": "main",
+      "page": "5–6",
+      "gist": "The displayed positive-sign V factor equation is equivalent to the negative-gradient matrix flow in Equation 2.2.",
+      "statement": "The displayed positive-sign V factor equation is equivalent to the negative-gradient matrix flow in Equation 2.2.",
+      "conditions": [
+        "Rank-one factorization; printed gauge; simple perturbed eigenvalues."
+      ],
+      "quantifiers": "The displayed positive-sign V factor equation is equivalent to the negative-gradient matrix flow in Equation 2.2.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The later L-step and linked implementation use the correct descent sign; numerical results are not refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The displayed positive-sign V factor equation is equivalent to the negative-gradient matrix flow in Equation 2.2.",
+        "witness": "An exact 2-by-2 tangent example gives E-dot_12=+3/4 and objective derivative +9/16 for the printed factor field, versus −3/4 and −9/16 for the full flow.",
+        "argument": "An exact 2-by-2 tangent example gives E-dot_12=+3/4 and objective derivative +9/16 for the printed factor field, versus −3/4 and −9/16 for the full flow.",
+        "repair_note": "The later L-step and linked implementation use the correct descent sign; numerical results are not refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5–6",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c2",
+      "label": "Step 4 linked rank-truncation tolerance",
+      "kind": "algorithm",
+      "role": "secondary",
+      "page": "7, linked MATLAB InnerIter_UA.m",
+      "gist": "The linked rank-adaptive truncation discards singular values with total norm at most the stated rank tolerance.",
+      "statement": "The linked rank-adaptive truncation discards singular values with total norm at most the stated rank tolerance.",
+      "conditions": [
+        "Pinned public MATLAB commit; reached full-rank augmented core; ranktol=1/20."
+      ],
+      "quantifiers": "The linked rank-adaptive truncation discards singular values with total norm at most the stated rank tolerance.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "This is a code-versus-stated-budget discrepancy, not an observed failure of paper figures or a MATLAB runtime result."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The linked rank-adaptive truncation discards singular values with total norm at most the stated rank tolerance.",
+        "witness": "The reached rational 2-by-2 core has second singular value greater than 1/20, yet the pre-addition loop discards it while retaining rank one.",
+        "argument": "The reached rational 2-by-2 core has second singular value greater than 1/20, yet the pre-addition loop discards it while retaining rank one.",
+        "repair_note": "This is a code-versus-stated-budget discrepancy, not an observed failure of paper figures or a MATLAB runtime result."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "7, linked MATLAB InnerIter_UA.m",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c3",
+      "label": "Lemma 2.3 normalized tangent gradient",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "5",
+      "gist": "The normalized tangent-gradient identity applies whenever the full ambient gradient is nonzero.",
+      "statement": "The normalized tangent-gradient identity applies whenever the full ambient gradient is nonzero.",
+      "conditions": [
+        "Rank-one manifold; simple perturbed spectrum; nonzero ambient gradient."
+      ],
+      "quantifiers": "The normalized tangent-gradient identity applies whenever the full ambient gradient is nonzero.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "A nonzero projected-gradient qualification repairs the normalized identity; the unnormalized flow is stationary."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The normalized tangent-gradient identity applies whenever the full ambient gradient is nonzero.",
+        "witness": "For diagonal A and E=−e1e1 transpose, the ambient gradient is nonzero but its tangent projection vanishes, so no positive scalar times a unit tangent minimizer equals it.",
+        "argument": "For diagonal A and E=−e1e1 transpose, the ambient gradient is nonzero but its tangent projection vanishes, so no positive scalar times a unit tangent minimizer equals it.",
+        "repair_note": "A nonzero projected-gradient qualification repairs the normalized identity; the unnormalized flow is stationary."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "0679c5275f8d66da51c6f8a088bc5a2d8f3be361736d5cb100859e7362b61821",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/matrix-stabilization-factor-and-truncation/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

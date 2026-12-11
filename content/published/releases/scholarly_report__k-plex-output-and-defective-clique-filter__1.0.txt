@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: k-plex-output-and-defective-clique-filter
+version: 1.0
+sha256: 10e3e6b43cbdd0379ee9b1d1d6a448fb93d1ea75119a09072a39ea9e988763ee

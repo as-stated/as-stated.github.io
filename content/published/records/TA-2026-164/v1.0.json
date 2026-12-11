@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-164",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Davis–Wielandt radius inequalities for products of Hilbert space operators",
+  "headline": "The printed product bound has the wrong power placement",
+  "work": {
+    "authors": [
+      "Xiaomei Dong",
+      "Yuzhen Guo",
+      "Deyu Wu"
+    ],
+    "title": "Davis–Wielandt radius inequalities for products of Hilbert space operators",
+    "venue": "Operators and Matrices",
+    "year": 2025,
+    "doi": "10.7153/oam-2025-19-15",
+    "volume": "19",
+    "pages": "221–234"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2.1 equation (2.2) power placement",
+      "kind": "theorem",
+      "role": "main",
+      "page": "222, 224",
+      "gist": "The displayed Davis–Wielandt product bound with squared compressed f^{2p} and g^{2p} terms holds for all p≥1.",
+      "statement": "The displayed Davis–Wielandt product bound with squared compressed f^{2p} and g^{2p} terms holds for all p≥1.",
+      "conditions": [
+        "Bounded A,B with |A|B=B*|A|; continuous nonnegative f,g with fg=t; real p≥1."
+      ],
+      "quantifiers": "The displayed Davis–Wielandt product bound with squared compressed f^{2p} and g^{2p} terms holds for all p≥1.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The proof uses a different placement of the 2p power; this witness does not refute that repaired inequality."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The displayed Davis–Wielandt product bound with squared compressed f^{2p} and g^{2p} terms holds for all p≥1.",
+        "witness": "A=I2, B=2I2, f=g=sqrt(t), p=3 give dw^6(AB)=8000 but the printed right side 4352.",
+        "argument": "A=I2, B=2I2, f=g=sqrt(t), p=3 give dw^6(AB)=8000 but the printed right side 4352.",
+        "repair_note": "The proof uses a different placement of the 2p power; this witness does not refute that repaired inequality."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "222, 224",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-11",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "fa4bdb2f39bcbdb37b05ae0ead05e50ff566955e687e03ce726fa4836c6e89a2",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/davis-wielandt-product-exponents/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

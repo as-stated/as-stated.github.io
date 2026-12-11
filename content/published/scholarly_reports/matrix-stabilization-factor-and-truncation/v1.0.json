@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-169",
+  "case_id": "TA-2026-169",
+  "case_version": "1.0",
+  "note_path": "technical-notes/matrix-stabilization-factor-and-truncation/v1.0.pdf",
+  "title": "Factor-flow and rank-truncation errors in matrix stabilization",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "0679c5275f8d66da51c6f8a088bc5a2d8f3be361736d5cb100859e7362b61821"
+}
