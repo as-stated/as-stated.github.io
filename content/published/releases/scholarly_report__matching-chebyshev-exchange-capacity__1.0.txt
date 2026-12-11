@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: matching-chebyshev-exchange-capacity
+version: 1.0
+sha256: 7e670da345d4f5a492a51dc569965578e9f8b87e8ebee2e9d53edf5027f285de

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: adaptive-welfare-finite-grid-regret
+version: 1.0
+sha256: 4b35bf7c971dada5e5bcd2d8802289b0b87a41307e379cb4c1ac80c1543853ce

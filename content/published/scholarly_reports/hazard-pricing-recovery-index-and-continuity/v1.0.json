@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-174",
+  "case_id": "TA-2026-174",
+  "case_version": "1.0",
+  "note_path": "technical-notes/hazard-pricing-recovery-index-and-continuity/v1.0.pdf",
+  "title": "Recovery indexing and right-continuity in hazard-process option pricing",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "c272a485a338d1e9901b90a5c720ef49e2dbea138b8b1948e0d19ae3fd4e7738"
+}

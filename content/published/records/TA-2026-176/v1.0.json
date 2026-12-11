@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-176",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "matching_social_choice",
+  "title": "Market design with distributional objectives: Efficiency, incentives, and property rights",
+  "headline": "Capacity constraints defeat a Chebyshev-distance exchange lemma",
+  "work": {
+    "authors": [
+      "Isa E. Hafalir",
+      "Fuhito Kojima",
+      "M. Bumin Yenmez"
+    ],
+    "title": "Market design with distributional objectives: Efficiency, incentives, and property rights",
+    "venue": "Journal of Economic Theory",
+    "year": 2025,
+    "doi": "10.1016/j.jet.2025.106099",
+    "volume": "230",
+    "pages": "106099"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 1 M-convex goal sufficiency for Chebyshev pseudo M-natural concavity",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "6–9, Appendix D pp. 17–18",
+      "gist": "M-convexity of the goal set suffices for pseudo M-natural concavity of the negative Chebyshev-distance objective on the capacity-constrained distribution domain.",
+      "statement": "M-convexity of the goal set suffices for pseudo M-natural concavity of the negative Chebyshev-distance objective on the capacity-constrained distribution domain.",
+      "conditions": [
+        "Two schools, two types, capacity two at each school; both evaluated distributions fill all seats and have identical type totals; the two-point goal set is M-convex."
+      ],
+      "quantifiers": "M-convexity of the goal set suffices for pseudo M-natural concavity of the negative Chebyshev-distance objective on the capacity-constrained distribution domain.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The converse of Lemma 1, the main theorem under actual pseudo M-natural concavity, and unrelated mechanism conclusions are not refuted. The hierarchy footnote inherits only the Chebyshev sufficiency error."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "M-convexity of the goal set suffices for pseudo M-natural concavity of the negative Chebyshev-distance objective on the capacity-constrained distribution domain.",
+        "witness": "The exact four-coordinate exchange check leaves no feasible improving exchange: the dummy and one coordinate overfill capacity, while the remaining feasible exchange lowers an objective from −1 to −2.",
+        "argument": "The exact four-coordinate exchange check leaves no feasible improving exchange: the dummy and one coordinate overfill capacity, while the remaining feasible exchange lowers an objective from −1 to −2.",
+        "repair_note": "The converse of Lemma 1, the main theorem under actual pseudo M-natural concavity, and unrelated mechanism conclusions are not refuted. The hierarchy footnote inherits only the Chebyshev sufficiency error."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "6–9, Appendix D pp. 17–18",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "9636d6556487dde5168d7f1c1a91cf649e8015b4df4612d19f1d1c7cd5c6bc07",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/matching-chebyshev-exchange-capacity/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

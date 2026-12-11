@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-177",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "econometrics",
+  "title": "Adaptive maximization of social welfare",
+  "headline": "A finite-grid counterexample to a social-welfare regret bound",
+  "work": {
+    "authors": [
+      "Nicolò Cesa-Bianchi",
+      "Roberto Colomboni",
+      "Maximilian Kasy"
+    ],
+    "title": "Adaptive maximization of social welfare",
+    "venue": "Econometrica",
+    "year": 2025,
+    "doi": "10.3982/ECTA22351",
+    "volume": "93",
+    "pages": "1073–1104"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2 equation (10) finite-sample regret bound",
+      "kind": "theorem",
+      "role": "main",
+      "page": "1083–1084, Appendix A.2 p. 1099",
+      "gist": "Under the stated parameter condition, the finite-sample regret against the best constant continuous tax is bounded by equation (10) for every valuation sequence.",
+      "statement": "Under the stated parameter condition, the finite-sample regret against the best constant continuous tax is bounded by equation (10) for every valuation sequence.",
+      "conditions": [
+        "K=1, T=100000, λ=1/4, γ=1/100, η=1/10000, and every valuation v_i=1/2; (K+1)η<γ."
+      ],
+      "quantifiers": "Under the stated parameter condition, the finite-sample regret against the best constant continuous tax is bounded by equation (10) for every valuation sequence.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The later asymptotic order is not refuted after a sufficient T/K discretization allowance. The separate online supplement and software are not assessed; the same finite-bound defect carries to the i.i.d. corollary."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "Under the stated parameter condition, the finite-sample regret against the best constant continuous tax is bounded by equation (10) for every valuation sequence.",
+        "witness": "Every grid-supported path has regret at least 37500, whereas the printed bound is 26000+135(e−2)+10000 log 2≈33028.44; the actual algorithm has expected regret 43750.",
+        "argument": "Every grid-supported path has regret at least 37500, whereas the printed bound is 26000+135(e−2)+10000 log 2≈33028.44; the actual algorithm has expected regret 43750.",
+        "repair_note": "The later asymptotic order is not refuted after a sufficient T/K discretization allowance. The separate online supplement and software are not assessed; the same finite-bound defect carries to the i.i.d. corollary."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1083–1084, Appendix A.2 p. 1099",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "a1ede986a21860bd1280c6c13a2f14533b959d5376a4b21c1d277c712f1d8cc2",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/adaptive-welfare-finite-grid-regret/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

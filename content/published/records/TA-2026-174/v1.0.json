@@ -1,0 +1,149 @@
+{
+  "public_id": "TA-2026-174",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Vulnerable European and American options in a hazard-process model",
+  "headline": "Recovery indexing and right-continuity in hazard-process option pricing",
+  "work": {
+    "authors": [
+      "Libo Li",
+      "Ruyi Liu",
+      "Marek Rutkowski"
+    ],
+    "title": "Vulnerable European and American options in a hazard-process model",
+    "venue": "Finance and Stochastics",
+    "year": 2026,
+    "doi": "10.1007/s00780-026-00590-y",
+    "volume": "30",
+    "pages": "553–596"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Corollary 3.13 recovery term index",
+      "kind": "corollary",
+      "role": "secondary",
+      "page": "573",
+      "gist": "The displayed future-time pricing integral uses the recovery factor indexed at valuation time t.",
+      "statement": "The displayed future-time pricing integral uses the recovery factor indexed at valuation time t.",
+      "conditions": [
+        "Complete Brownian market, independent rate-one exponential default, horizon one, zero terminal payoff and continuous bounded recovery R_s=s."
+      ],
+      "quantifiers": "The displayed future-time pricing integral uses the recovery factor indexed at valuation time t.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Replacing the displayed R_t by R_s repairs the expression; Proposition 3.11 already has the process integral. The underlying preceding pricing result is not refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The displayed future-time pricing integral uses the recovery factor indexed at valuation time t.",
+        "witness": "The reduced equation yields V_0=1−2/e, whereas the literal displayed R_t formula gives V_0=0.",
+        "argument": "The reduced equation yields V_0=1−2/e, whereas the literal displayed R_t formula gives V_0=0.",
+        "repair_note": "Replacing the displayed R_t by R_s repairs the expression; Proposition 3.11 already has the process integral. The underlying preceding pricing result is not refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "573",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 3.16 stopping representation without right-continuity",
+      "kind": "theorem",
+      "role": "main",
+      "page": "576",
+      "gist": "The stated upper price equals the stopping value under the theorem’s explicit standing assumptions, without a right-continuity condition on recovery.",
+      "statement": "The stated upper price equals the stopping value under the theorem’s explicit standing assumptions, without a right-continuity condition on recovery.",
+      "conditions": [
+        "Complete Brownian market with independent continuous exponential default and bounded optional predictable right-upper-semicontinuous recovery R_t=1 at t=1/2 and zero otherwise."
+      ],
+      "quantifiers": "The stated upper price equals the stopping value under the theorem’s explicit standing assumptions, without a right-continuity condition on recovery.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Importing the nearby right-continuity hypothesis excludes the witness; the strengthened theorem is not refuted. No implementation or empirical claim is assessed."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The stated upper price equals the stopping value under the theorem’s explicit standing assumptions, without a right-continuity condition on recovery.",
+        "witness": "Every equivalent-measure default payoff and each clock-integrated penalized equation gives zero, while stopping at t=1/2 is admissible and gives value one.",
+        "argument": "Every equivalent-measure default payoff and each clock-integrated penalized equation gives zero, while stopping at t=1/2 is admissible and gives value one.",
+        "repair_note": "Importing the nearby right-continuity hypothesis excludes the witness; the strengthened theorem is not refuted. No implementation or empirical claim is assessed."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "576",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "c272a485a338d1e9901b90a5c720ef49e2dbea138b8b1948e0d19ae3fd4e7738",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/hazard-pricing-recovery-index-and-continuity/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

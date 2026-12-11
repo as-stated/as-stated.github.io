@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: hazard-pricing-recovery-index-and-continuity
+version: 1.0
+sha256: a4e7ae0ff43f5f65254d1b3319ce350c6f5318c41ae54a4f60020160748674ae
