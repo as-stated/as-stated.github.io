@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: softmax-gjcr-joint-stability
+version: 1.0
+sha256: 714074109622ea3dd190210f91d2285fa63070fc7eff28c488c2dc60d921fd36

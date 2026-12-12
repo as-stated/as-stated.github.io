@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: dependent-rounding-support
+version: 1.0
+sha256: 6fb94ad9ed49e091d1b2315b1ce7baab0b22db30fab01fd566eb5bc7a6067258

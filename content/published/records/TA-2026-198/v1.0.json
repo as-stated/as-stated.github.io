@@ -1,0 +1,149 @@
+{
+  "public_id": "TA-2026-198",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "A two-group epidemic model with heterogeneity in cognitive effects",
+  "headline": "Two limits of a two-group epidemic threshold analysis",
+  "work": {
+    "authors": [
+      "Zehan Liu",
+      "Daoxin Qiu",
+      "Shengqiang Liu"
+    ],
+    "title": "A two-group epidemic model with heterogeneity in cognitive effects",
+    "venue": "Mathematical Biosciences and Engineering",
+    "year": 2025,
+    "doi": "10.3934/mbe.2025040",
+    "volume": "22",
+    "pages": "1109–1139"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3.1 positive invariance of the displayed region",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "1112–1114",
+      "gist": "The region with only a combined human-population cap and the stated media cap is positively invariant for every initial condition in it.",
+      "statement": "The region with only a combined human-population cap and the stated media cap is positively invariant for every initial condition in it.",
+      "conditions": [
+        "Nonnegative model rates; initial state in the displayed combined-cap region."
+      ],
+      "quantifiers": "The region with only a combined human-population cap and the stated media cap is positively invariant for every initial condition in it.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Separate groupwise initial caps or a larger media cap repair this invariant-region step. Nonnegativity and eventual boundedness are not refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "An allowed boundary state has outward media derivative one eighth, so the displayed region is not invariant.",
+        "witness": "At a positive state with human sum 15/8<2 and media at its cap 3, the exact media derivative is 1/8>0, so the flow exits immediately.",
+        "argument": "At a positive state with human sum 15/8<2 and media at its cap 3, the exact media derivative is 1/8>0, so the flow exits immediately.",
+        "repair_note": "Separate groupwise initial caps or a larger media cap repair this invariant-region step. Nonnegativity and eventual boundedness are not refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1112–1114",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 3.4 supercritical all-group persistence",
+      "kind": "theorem",
+      "role": "main",
+      "page": "1118–1120",
+      "gist": "Above the paper's reproduction threshold, the special two-group model has a positive uniform lower limit for both infection coordinates for all interior starts.",
+      "statement": "Above the paper's reproduction threshold, the special two-group model has a positive uniform lower limit for both infection coordinates for all interior starts.",
+      "conditions": [
+        "Published nonnegative rate domain, including one-way transmission; both infections initially positive and both group totals below their individual caps."
+      ],
+      "quantifiers": "Above the paper's reproduction threshold, the special two-group model has a positive uniform lower limit for both infection coordinates for all interior starts.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The isolated iff wording may be definitional; the preceding threshold inference and final componentwise liminf conclusion fail. Positive incoming transmission excludes this witness; a broader repaired theorem is not proved."
+        ],
+        "repair": "none_proposed",
+        "status": "open",
+        "summary": "An allowed one-way transmission model is supercritical, yet group-two infection decays to zero.",
+        "witness": "With beta21=0, corrected spectral radius 2>1 and a strictly positive initial state, I2(t) is at most e^(−t)/4 and tends to zero; the proof's strict boundary derivative vanishes.",
+        "argument": "With beta21=0, corrected spectral radius 2>1 and a strictly positive initial state, I2(t) is at most e^(−t)/4 and tends to zero; the proof's strict boundary derivative vanishes.",
+        "repair_note": "The isolated iff wording may be definitional; the preceding threshold inference and final componentwise liminf conclusion fail. Positive incoming transmission excludes this witness; a broader repaired theorem is not proved."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1118–1120",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "da79a3d64e0a260abd4051bcaa0e739367953978da9f5c2f3b1b477eb7ad2d33",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/two-group-epidemic-invariance-persistence/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

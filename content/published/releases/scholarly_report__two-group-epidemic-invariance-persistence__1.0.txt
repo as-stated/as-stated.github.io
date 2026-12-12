@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: two-group-epidemic-invariance-persistence
+version: 1.0
+sha256: 2064d9c8bb7e48d0393b67e4bcc261218e16744993739d341b77bc7ef6b3806e

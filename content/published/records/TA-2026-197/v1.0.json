@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-197",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Cost Preserving Dependent Rounding for Allocation Problems",
+  "headline": "The convex support counts in dependent rounding",
+  "work": {
+    "authors": [
+      "Lars Rohwedder",
+      "Arman Rouhani",
+      "Leo Wennmann"
+    ],
+    "title": "Cost Preserving Dependent Rounding for Allocation Problems",
+    "venue": "LIPIcs ICALP 2025",
+    "year": 2025,
+    "doi": "10.4230/LIPIcs.ICALP.2025.127",
+    "volume": "334",
+    "pages": "127:1–127:20"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemmas 4 and 8 convex support counts",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "127:6, 127:9–10",
+      "gist": "Lemma 4 uses at most k integral sets to meet k exact local equalities with its cost and fractional-degree conditions; Lemma 8 represents x with at most |E| degree-preserving sets.",
+      "statement": "Lemma 4 uses at most k integral sets to meet k exact local equalities with its cost and fractional-degree conditions; Lemma 8 represents x with at most |E| degree-preserving sets.",
+      "conditions": [
+        "Connected bipartite graph, positive costs, permitted local constraint vectors and exact equality requirements; k=2 in Lemma 4."
+      ],
+      "quantifiers": "Lemma 4 uses at most k integral sets to meet k exact local equalities with its cost and fractional-degree conditions; Lemma 8 represents x with at most |E| degree-preserving sets.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Replacing convex counts by k+1 and |E|+1 repairs this local support error; the 2k fractional-degree and original dyadic scale can remain. TreeMerge and the final approximation theorem are not refuted or fully verified."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The convex-support counts in Lemmas 4 and 8 each need one additional integral set.",
+        "witness": "On K_(3,3), x_e=1/3 and two first-row edge equalities require three perfect matchings, not two. On a two-edge star, x=(1/3,1/3) needs three simplex vertices, not |E|=2. Both generalize to the stated count plus one.",
+        "argument": "On K_(3,3), x_e=1/3 and two first-row edge equalities require three perfect matchings, not two. On a two-edge star, x=(1/3,1/3) needs three simplex vertices, not |E|=2. Both generalize to the stated count plus one.",
+        "repair_note": "Replacing convex counts by k+1 and |E|+1 repairs this local support error; the 2k fractional-degree and original dyadic scale can remain. TreeMerge and the final approximation theorem are not refuted or fully verified."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "127:6, 127:9–10",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "174db6b323ffa58745f1d777cc2fe1e6e7287556b7bce4d0004d027d0307abdc",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/dependent-rounding-support/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-198",
+  "case_id": "TA-2026-198",
+  "case_version": "1.0",
+  "note_path": "technical-notes/two-group-epidemic-invariance-persistence/v1.0.pdf",
+  "title": "Two limits of a two-group epidemic threshold analysis",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "da79a3d64e0a260abd4051bcaa0e739367953978da9f5c2f3b1b477eb7ad2d33"
+}

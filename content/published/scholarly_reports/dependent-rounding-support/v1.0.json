@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-197",
+  "case_id": "TA-2026-197",
+  "case_version": "1.0",
+  "note_path": "technical-notes/dependent-rounding-support/v1.0.pdf",
+  "title": "The convex support counts in dependent rounding",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "174db6b323ffa58745f1d777cc2fe1e6e7287556b7bce4d0004d027d0307abdc"
+}

@@ -1,0 +1,106 @@
+{
+  "public_id": "TA-2026-196",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Robust Committee Voting, or The Other Side of Representation",
+  "headline": "A representation threshold defeats joint committee stability",
+  "work": {
+    "authors": [
+      "Guido Kehne",
+      "Ulrich Schmidt-Kraepelin",
+      "Konstantin Sornat"
+    ],
+    "title": "Robust Committee Voting, or The Other Side of Representation",
+    "venue": "Proceedings of the 26th ACM Conference on Economics and Computation",
+    "year": 2025,
+    "doi": "10.1145/3736252.3742676",
+    "pages": "1131–1151"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3.10 and Corollary 3.11 joint stability bound",
+      "kind": "theorem",
+      "role": "main",
+      "page": "1139–1143",
+      "gist": "A universal log(k)log(n)Delta/n bound controls the total-variation distance of the Softmax-GJCR output sequence and its committee under one added approval.",
+      "statement": "A universal log(k)log(n)Delta/n bound controls the total-variation distance of the Softmax-GJCR output sequence and its committee under one added approval.",
+      "conditions": [
+        "Algorithm 2 as printed; finite candidate sets without an n-independent cap; k=2 and Delta=1 allowed."
+      ],
+      "quantifiers": "A universal log(k)log(n)Delta/n bound controls the total-variation distance of the Softmax-GJCR output sequence and its committee under one added approval.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Optional uniform padding removes this witness for the padded committee law but not the printed unpadded algorithm or sequence theorem. Candidate continuity, monotonicity and EJR+ are not refuted."
+        ],
+        "repair": "none_proposed",
+        "status": "open",
+        "summary": "A one-approval profile changes both output laws by total variation approaching one half, although the printed bound tends to zero.",
+        "witness": "For n=3t and q=n² alternatives, one added approval changes both output laws by TV 1/(1+(3t)^(2/t)), tending to 1/2 while the printed bound tends to zero; the shared-prefix eligible sets differ in q candidates.",
+        "argument": "For n=3t and q=n² alternatives, one added approval changes both output laws by TV 1/(1+(3t)^(2/t)), tending to 1/2 while the printed bound tends to zero; the shared-prefix eligible sets differ in q candidates.",
+        "repair_note": "Optional uniform padding removes this witness for the padded committee law but not the printed unpadded algorithm or sequence theorem. Candidate continuity, monotonicity and EJR+ are not refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1139–1143",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "fb87ec4b517eb6a0b384c6c510e4a3734e275020151491dff97b943ebb87a30d",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/softmax-gjcr-joint-stability/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}
