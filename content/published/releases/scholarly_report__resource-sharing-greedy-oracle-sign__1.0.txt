@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: resource-sharing-greedy-oracle-sign
+version: 1.0
+sha256: 02ccc2bc7d8ac9b1f9d278014a61856d5232f1d080c91e420cf5b663a8301579

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: capped-distortion-risk-formulas
+version: 1.0
+sha256: 7140cd4856bd4882e0240deb9dd0c3efeaa0f9f07a8b022cc5776f0af4f983c9

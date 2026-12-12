@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-180",
+  "case_id": "TA-2026-180",
+  "case_version": "1.0",
+  "note_path": "technical-notes/strip-minimizer-interface-factor/v1.0.pdf",
+  "title": "An interface factor in a printed incompressible strip minimizer",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "1c9ade88c644687bfa3256ce0bba4b4f123312a72b55c0e186b5c085612ba3b3"
+}

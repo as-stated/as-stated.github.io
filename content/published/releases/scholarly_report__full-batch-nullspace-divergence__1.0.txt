@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: full-batch-nullspace-divergence
+version: 1.0
+sha256: 870cf98c2b7840d4e2623c1ab1450459e15dbd2c8c88336c60455b4c22b1e620

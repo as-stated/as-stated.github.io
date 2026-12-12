@@ -1,0 +1,233 @@
+{
+  "public_id": "TA-2026-178",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Worst-case distortion risk measures of transformed losses with uncertain distributions lying in Wasserstein balls",
+  "headline": "Four formula limits in Wasserstein robust distortion risk",
+  "work": {
+    "authors": [
+      "Jun Cai",
+      "Fangda Liu",
+      "Mingren Yin"
+    ],
+    "title": "Worst-case distortion risk measures of transformed losses with uncertain distributions lying in Wasserstein balls",
+    "venue": "ASTIN Bulletin",
+    "year": 2026,
+    "doi": "10.1017/asb.2025.10074",
+    "volume": "56",
+    "pages": "270–294"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3.3 equation (3.23) limited-loss value",
+      "kind": "theorem",
+      "role": "main",
+      "page": "278–279",
+      "gist": "The displayed equation gives the worst-case capped-loss distortion risk under a Wasserstein ball.",
+      "statement": "The displayed equation gives the worst-case capped-loss distortion risk under a Wasserstein ball.",
+      "conditions": [
+        "Atomic reference law at zero and two; cap one; W1 radius one quarter; expectation or strictly increasing distortion weight."
+      ],
+      "quantifiers": "The displayed equation gives the worst-case capped-loss distortion risk under a Wasserstein ball.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The optimizer construction (3.22) survives this witness; the value formula requires a capped baseline and weighted increment."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The displayed equation gives the worst-case capped-loss distortion risk under a Wasserstein ball.",
+        "witness": "The exact optimum is 3/4 for expectation (15/16 for weight 2u), while the displayed branches give 1 or 5/4.",
+        "argument": "The exact optimum is 3/4 for expectation (15/16 for weight 2u), while the displayed branches give 1 or 5/4.",
+        "repair_note": "The optimizer construction (3.22) survives this witness; the value formula requires a capped baseline and weighted increment."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "278–279",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c2",
+      "label": "Corollary 3.7(1) equation (3.30) shifted plateau",
+      "kind": "corollary",
+      "role": "secondary",
+      "page": "281, 292–294",
+      "gist": "The displayed shifted quantile has the asserted maximizing value for capped excess loss.",
+      "statement": "The displayed shifted quantile has the asserted maximizing value for capped excess loss.",
+      "conditions": [
+        "Reference masses one half at zero and four; deductible one, cap two, W1 radius one quarter, k=1."
+      ],
+      "quantifiers": "The displayed shifted quantile has the asserted maximizing value for capped excess loss.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The plateau should be the cap in shifted coordinates; no code behavior or complete k=2 corollary is inferred."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The displayed shifted quantile has the asserted maximizing value for capped excess loss.",
+        "witness": "The printed shifted plateau yields 13/12 whereas a feasible exact optimizer gives the global maximum 7/6.",
+        "argument": "The printed shifted plateau yields 13/12 whereas a feasible exact optimizer gives the global maximum 7/6.",
+        "repair_note": "The plateau should be the cap in shifted coordinates; no code behavior or complete k=2 corollary is inferred."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "281, 292–294",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c3",
+      "label": "Theorem 3.4 equations (3.24)–(3.25) endpoint and baseline",
+      "kind": "theorem",
+      "role": "main",
+      "page": "278–279, 292",
+      "gist": "The printed optimizer shape and uncapped-reference value formula give the worst-case capped loss under W2.",
+      "statement": "The printed optimizer shape and uncapped-reference value formula give the worst-case capped loss under W2.",
+      "conditions": [
+        "Finite atomic reference law; cap one; k=2; the specified W2 balls."
+      ],
+      "quantifiers": "The printed optimizer shape and uncapped-reference value formula give the worst-case capped loss under W2.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Including the endpoint and using a capped baseline are local repairs; no complete repaired theorem is proved."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The printed optimizer shape and uncapped-reference value formula give the worst-case capped loss under W2.",
+        "witness": "An exact endpoint optimum is 3/4 without the required positive plateau, and the value formula gives 5/4; an interior optimum is 7/8 while the printed formula gives 11/8.",
+        "argument": "An exact endpoint optimum is 3/4 without the required positive plateau, and the value formula gives 5/4; an interior optimum is 7/8 while the printed formula gives 11/8.",
+        "repair_note": "Including the endpoint and using a capped baseline are local repairs; no complete repaired theorem is proved."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "278–279, 292",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c4",
+      "label": "Theorem 3.1(i) endpoint continuity assertion",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "274, 290",
+      "gist": "The auxiliary objective H is continuous at the endpoint beta=1 for k=1.",
+      "statement": "The auxiliary objective H is continuous at the endpoint beta=1 for k=1.",
+      "conditions": [
+        "Reference masses one half at zero and two; deductible one, W1 radius one quarter, expectation weight."
+      ],
+      "quantifiers": "The auxiliary objective H is continuous at the endpoint beta=1 for k=1.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The stop-loss maximum survives and occurs at beta=1/2; this refutes only the auxiliary continuity step."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The auxiliary objective H is continuous at the endpoint beta=1 for k=1.",
+        "witness": "The exact left limit of H at one is 1/4, whereas H(1)=0.",
+        "argument": "The exact left limit of H at one is 1/4, whereas H(1)=0.",
+        "repair_note": "The stop-loss maximum survives and occurs at beta=1/2; this refutes only the auxiliary continuity step."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "274, 290",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "c148b3095563fb2ea0e85d5330fdd7ef6b34932dbb5153e70af3c7ab0a5e1d40",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/capped-distortion-risk-formulas/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

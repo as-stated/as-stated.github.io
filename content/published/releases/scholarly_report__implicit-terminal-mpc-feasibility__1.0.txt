@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: implicit-terminal-mpc-feasibility
+version: 1.0
+sha256: a23ea077448abd8ca34fe5c946210b434ed51ca596e037fe429688f9cb60ed04

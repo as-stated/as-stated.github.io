@@ -1,0 +1,106 @@
+{
+  "public_id": "TA-2026-179",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Exact Mean Square Linear Stability Analysis for SGD",
+  "headline": "The full-batch endpoint of an SGD nullspace-divergence criterion",
+  "work": {
+    "authors": [
+      "Rotem Mulayoff",
+      "Tomer Michaeli"
+    ],
+    "title": "Exact Mean Square Linear Stability Analysis for SGD",
+    "venue": "Proceedings of the Thirty Seventh Conference on Learning Theory",
+    "year": 2024,
+    "volume": "247",
+    "pages": "3915–3969",
+    "source_url": "https://proceedings.mlr.press/v247/mulayoff24a.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 11(1) full-batch nullspace divergence criterion",
+      "kind": "theorem",
+      "role": "main",
+      "page": "Theorem 11(1), Appendix B.9 Eq. (117)",
+      "gist": "Nonzero individual projected gradients imply divergent mean-square linearized SGD nullspace motion for every admitted batch size.",
+      "statement": "Nonzero individual projected gradients imply divergent mean-square linearized SGD nullspace motion for every admitted batch size.",
+      "conditions": [
+        "Smooth nonnegative convex losses at a regular minimum; batch size B=n=2; positive stable step size."
+      ],
+      "quantifiers": "Nonzero individual projected gradients imply divergent mean-square linearized SGD nullspace motion for every admitted batch size.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Eq. (117) retains the zero finite-population sampling-variance factor; no claim about smaller batches or nonlinear SGD."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "Nonzero individual projected gradients imply divergent mean-square linearized SGD nullspace motion for every admitted batch size.",
+        "witness": "Losses x²/2+y⁴±y+1 have projected gradient squares summing to two, yet the full-batch null coordinate stays at 1/10 and its squared distance is 1/100.",
+        "argument": "Losses x²/2+y⁴±y+1 have projected gradient squares summing to two, yet the full-batch null coordinate stays at 1/10 and its squared distance is 1/100.",
+        "repair_note": "Eq. (117) retains the zero finite-population sampling-variance factor; no claim about smaller batches or nonlinear SGD."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Theorem 11(1), Appendix B.9 Eq. (117)",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "bc2a9e4dfdd54e58e97b05202f22422248e4a29c2433a92a1c41c5111e47c352",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/full-batch-nullspace-divergence/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "public_id": "TA-2026-181",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Online Multi-player Resource-Sharing Games with Bandit Feedback",
+  "headline": "A greedy oracle that selects the smallest resource decrease",
+  "work": {
+    "authors": [
+      "Mevan Wijewardena",
+      "Michael J. Neely"
+    ],
+    "title": "Online Multi-player Resource-Sharing Games with Bandit Feedback",
+    "venue": "Dynamic Games and Applications",
+    "year": 2026,
+    "doi": "10.1007/s13235-025-00676-w",
+    "volume": "16",
+    "pages": "1472–1507"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Algorithm 3 greedy minimizer and Eq. (35)",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "Algorithm 3 line 3; Algorithm 1 line 9; Eq. (35)",
+      "gist": "The printed argmin of nonnegative marginal decreases minimizes the resource-sharing objective and supports Eq. (35).",
+      "statement": "The printed argmin of nonnegative marginal decreases minimizes the resource-sharing objective and supports Eq. (35).",
+      "conditions": [
+        "Two players, two resource levels, r=1, p=(1/2,1/2), F=(4,3); admissible first post-exploration UCB history."
+      ],
+      "quantifiers": "The printed argmin of nonnegative marginal decreases minimizes the resource-sharing objective and supports Eq. (35).",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Changing argmin to argmax repairs this greedy oracle; the long-run rate under the corrected oracle and actual software are not assessed."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The printed argmin of nonnegative marginal decreases minimizes the resource-sharing objective and supports Eq. (35).",
+        "witness": "The printed rule returns value 11/4 instead of the minimum 5/2, and the reached Eq. (35) requires the false 11/4≤5/2.",
+        "argument": "The printed rule returns value 11/4 instead of the minimum 5/2, and the reached Eq. (35) requires the false 11/4≤5/2.",
+        "repair_note": "Changing argmin to argmax repairs this greedy oracle; the long-run rate under the corrected oracle and actual software are not assessed."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Algorithm 3 line 3; Algorithm 1 line 9; Eq. (35)",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "46fc2344076fea7c9e611553dc34cf62e546f544cc5785c79d9ef9d1133b3a6b",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/resource-sharing-greedy-oracle-sign/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

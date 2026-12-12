@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-180",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "New applications of Hadamard-in-the-mean inequalities to incompressible variational problems",
+  "headline": "An interface factor in a printed incompressible strip minimizer",
+  "work": {
+    "authors": [
+      "Jonathan J. Bevan",
+      "Martin Kružík",
+      "Jan Valdman"
+    ],
+    "title": "New applications of Hadamard-in-the-mean inequalities to incompressible variational problems",
+    "venue": "Calculus of Variations and Partial Differential Equations",
+    "year": 2025,
+    "doi": "10.1007/s00526-025-03119-x",
+    "volume": "64",
+    "pages": "article 259"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 3.9 printed strip minimizer",
+      "kind": "proposition",
+      "role": "main",
+      "page": "16–18",
+      "gist": "The specified outer-strip columns construct an energy minimizer with the prescribed Jacobian and trace.",
+      "statement": "The specified outer-strip columns construct an energy minimizer with the prescribed Jacobian and trace.",
+      "conditions": [
+        "Printed piecewise affine construction with f=(1,0,-1), xi=0 and eta=e1, including its coercivity and interface assumptions."
+      ],
+      "quantifiers": "The specified outer-strip columns construct an energy minimizer with the prescribed Jacobian and trace.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The interface half-difference repairs a different map; the general stationarity-to-minimization implication is not refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The specified outer-strip columns construct an energy minimizer with the prescribed Jacobian and trace.",
+        "witness": "A same-boundary same-Jacobian Lipschitz competitor lowers the energy by 919/6300; a positive-Jacobian bi-Lipschitz perturbation has derivative −12/35.",
+        "argument": "A same-boundary same-Jacobian Lipschitz competitor lowers the energy by 919/6300; a positive-Jacobian bi-Lipschitz perturbation has derivative −12/35.",
+        "repair_note": "The interface half-difference repairs a different map; the general stationarity-to-minimization implication is not refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "16–18",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "1c9ade88c644687bfa3256ce0bba4b4f123312a72b55c0e186b5c085612ba3b3",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/strip-minimizer-interface-factor/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

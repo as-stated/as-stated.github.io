@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-178",
+  "case_id": "TA-2026-178",
+  "case_version": "1.0",
+  "note_path": "technical-notes/capped-distortion-risk-formulas/v1.0.pdf",
+  "title": "Four formula limits in Wasserstein robust distortion risk",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "c148b3095563fb2ea0e85d5330fdd7ef6b34932dbb5153e70af3c7ab0a5e1d40"
+}

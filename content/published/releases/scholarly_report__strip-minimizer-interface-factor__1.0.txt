@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: strip-minimizer-interface-factor
+version: 1.0
+sha256: e774829dfd2b39af2e77a38f99f1395d827583159c2bc0242abbba86e3a9e19d

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-182",
+  "case_id": "TA-2026-182",
+  "case_version": "1.0",
+  "note_path": "technical-notes/relu-log-angle-and-variance/v1.0.pdf",
+  "title": "A collapse atom and a variance coefficient in ReLU angle dynamics",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "be979cca67322421207424a594896642c6e3bebf5fd17fcc6e554bd0e7e04ab9"
+}

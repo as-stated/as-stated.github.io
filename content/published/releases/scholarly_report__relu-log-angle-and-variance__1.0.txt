@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: relu-log-angle-and-variance
+version: 1.0
+sha256: 3f606bbb836d37964d77c22ab24b99ab24f20f15e50c25f4db6fb12901c745c9

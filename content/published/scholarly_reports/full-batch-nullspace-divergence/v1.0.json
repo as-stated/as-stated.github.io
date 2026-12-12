@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-179",
+  "case_id": "TA-2026-179",
+  "case_version": "1.0",
+  "note_path": "technical-notes/full-batch-nullspace-divergence/v1.0.pdf",
+  "title": "The full-batch endpoint of an SGD nullspace-divergence criterion",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "bc2a9e4dfdd54e58e97b05202f22422248e4a29c2433a92a1c41c5111e47c352"
+}

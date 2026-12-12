@@ -1,0 +1,148 @@
+{
+  "public_id": "TA-2026-182",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Depth Degeneracy in Neural Networks: Vanishing Angles in Fully Connected ReLU Networks on Initialization",
+  "headline": "A collapse atom and a variance coefficient in ReLU angle dynamics",
+  "work": {
+    "authors": [
+      "Cameron Jakub",
+      "Mihai Nica"
+    ],
+    "title": "Depth Degeneracy in Neural Networks: Vanishing Angles in Fully Connected ReLU Networks on Initialization",
+    "venue": "Journal of Machine Learning Research",
+    "year": 2024,
+    "volume": "25",
+    "pages": "1–45",
+    "source_url": "https://jmlr.org/papers/volume25/23-0350/23-0350.pdf"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 1 and Lemma 13 finite log moments",
+      "kind": "theorem",
+      "role": "main",
+      "page": "4–5, 23–24",
+      "gist": "The conditional log-squared-sine angle and normalized norm-product logarithm have finite moment expansions at positive current angle.",
+      "statement": "The conditional log-squared-sine angle and normalized norm-product logarithm have finite moment expansions at positive current angle.",
+      "conditions": [
+        "Independent Gaussian ReLU layers, finite width n≥2, orthogonal current nonzero outputs occurring with positive probability."
+      ],
+      "quantifiers": "The conditional log-squared-sine angle and normalized norm-product logarithm have finite moment expansions at positive current angle.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "A separately clipped or noncollinearity-conditioned approximation may hold; exponential rarity does not give ordinary finite moments."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The conditional log-squared-sine angle and normalized norm-product logarithm have finite moment expansions at positive current angle.",
+        "witness": "A live collinearity sign chamber has probability n4^-n and makes log sine squared equal −∞; the normalized norm product has a separate zero atom 2^(1−n)−4^-n.",
+        "argument": "A live collinearity sign chamber has probability n4^-n and makes log sine squared equal −∞; the normalized norm product has a separate zero atom 2^(1−n)−4^-n.",
+        "repair_note": "A separately clipped or noncollinearity-conditioned approximation may hold; exponential rarity does not give ordinary finite moments."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "4–5, 23–24",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c2",
+      "label": "Equation (21) and Appendix A.8 norm-product variance",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "12–13, 31",
+      "gist": "The leading coefficient of the normalized squared-output-norm product variance is 4(J_2,2+1)/n.",
+      "statement": "The leading coefficient of the normalized squared-output-norm product variance is 4(J_2,2+1)/n.",
+      "conditions": [
+        "Orthogonal current nonzero representations; independent Gaussian ReLU weights; finite width n≥2."
+      ],
+      "quantifiers": "The leading coefficient of the normalized squared-output-norm product variance is 4(J_2,2+1)/n.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The theorem coefficient functions already contain the corrected contribution; no propagation of this separate arithmetic error is claimed."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The leading coefficient of the normalized squared-output-norm product variance is 4(J_2,2+1)/n.",
+        "witness": "Exact variance is 10/n+25/n², versus the printed 5/n+25/n²; general-angle leading coefficient is 8(J_2,2+1)/n.",
+        "argument": "Exact variance is 10/n+25/n², versus the printed 5/n+25/n²; general-angle leading coefficient is 8(J_2,2+1)/n.",
+        "repair_note": "The theorem coefficient functions already contain the corrected contribution; no propagation of this separate arithmetic error is claimed."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "12–13, 31",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "be979cca67322421207424a594896642c6e3bebf5fd17fcc6e554bd0e7e04ab9",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/relu-log-angle-and-variance/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "public_id": "TA-2026-183",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Model predictive control for tracking with implicit invariant sets",
+  "headline": "An MPC problem with no feasible successor",
+  "work": {
+    "authors": [
+      "Irene Luque",
+      "Paula Chanfreut",
+      "Daniel Limón",
+      "José M. Maestre"
+    ],
+    "title": "Model predictive control for tracking with implicit invariant sets",
+    "venue": "Automatica",
+    "year": 2025,
+    "doi": "10.1016/j.automatica.2025.112436",
+    "volume": "179",
+    "pages": "112436"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3 recursive feasibility of printed problem (30)",
+      "kind": "theorem",
+      "role": "main",
+      "page": "4–5",
+      "gist": "Feasibility of problem (30) at one instant implies feasibility at every subsequent instant under receding-horizon implementation.",
+      "statement": "Feasibility of problem (30) at one instant implies feasibility at every subsequent instant under receding-horizon implementation.",
+      "conditions": [
+        "Controllable two-state plant, positive Lyapunov weights, convex polytopic boxes, N=tilde M=1, lambda=1/2 and valid terminal-horizon condition (26)."
+      ],
+      "quantifiers": "Feasibility of problem (30) at one instant implies feasibility at every subsequent instant under receding-horizon implementation.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Adding the missing terminal endpoint input constraint changes the feasible domain; corrected convergence and simulations are not assessed."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "Feasibility of problem (30) at one instant implies feasibility at every subsequent instant under receding-horizon implementation.",
+        "witness": "At x0=(7/4,0), every feasible first control u0∈[3/4,1] gives next required terminal input at most −4/3 outside U.",
+        "argument": "At x0=(7/4,0), every feasible first control u0∈[3/4,1] gives next required terminal input at most −4/3 outside U.",
+        "repair_note": "Adding the missing terminal endpoint input constraint changes the feasible domain; corrected convergence and simulations are not assessed."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "4–5",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 2 equivalence for Cartesian-product set (27)",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "3–4",
+      "gist": "Membership in literal set (27) is equivalent to a trajectory satisfying the coupled constraints in (28).",
+      "statement": "Membership in literal set (27) is equivalent to a trajectory satisfying the coupled constraints in (28).",
+      "conditions": [
+        "Scalar stable system A=B=1, K=−1/2, admissible boxes, lambda=1/2, tilde M=1 and the printed Lyapunov condition."
+      ],
+      "quantifiers": "Membership in literal set (27) is equivalent to a trajectory satisfying the coupled constraints in (28).",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Replacing the product by the coupled set repairs this local equivalence; it is distinct from the recursive-feasibility counterexample."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "Membership in literal set (27) is equivalent to a trajectory satisfying the coupled constraints in (28).",
+        "witness": "The point (xN,theta)=(-3/2,3/4) lies in the invariant product of (27), but its first coupled feedback input is 9/8>1.",
+        "argument": "The point (xN,theta)=(-3/2,3/4) lies in the invariant product of (27), but its first coupled feedback input is 9/8>1.",
+        "repair_note": "Replacing the product by the coupled set repairs this local equivalence; it is distinct from the recursive-feasibility counterexample."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "3–4",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "0d2207d73574f3bab75d9ad8d59c4d85ca05cfc2ab5dae0b948b9078dbb9c60d",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/implicit-terminal-mpc-feasibility/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

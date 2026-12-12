@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-183",
+  "case_id": "TA-2026-183",
+  "case_version": "1.0",
+  "note_path": "technical-notes/implicit-terminal-mpc-feasibility/v1.0.pdf",
+  "title": "An MPC problem with no feasible successor",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "0d2207d73574f3bab75d9ad8d59c4d85ca05cfc2ab5dae0b948b9078dbb9c60d"
+}
