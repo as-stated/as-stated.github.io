@@ -1221,6 +1221,54 @@ class FormalCheckAssetTests(unittest.TestCase):
     def test_matching_versioned_assets_are_accepted(self):
         build.validate_formal_checks(self.record, "TA-2026-001", "1.0", self.static)
 
+    def test_pinned_lean_core_bundle_is_accepted_without_mathlib(self):
+        prefix = PurePosixPath("lean-verification/2026-12-13/CoreOnly")
+        files = {
+            "Campaign.lean": b"theorem witness : True := by trivial\n",
+            "lakefile.lean": b"import Lake\nopen Lake DSL\npackage coreOnly where\n",
+            "lake-manifest.json": b'{"name":"coreOnly","packages":[]}\n',
+            "lean-toolchain": b"leanprover/lean4:v4.36.0\n",
+            "README.md": b"Run the pinned Lean checks.\n",
+            "reproduce.ps1": b"Write-Output 'Reproduce'\n",
+        }
+        digests = {name: build.sha256_bytes(content) for name, content in files.items()}
+        files["VerificationResults.json"] = json.dumps({
+            "toolchain": "Lean 4.36.0", "build_exit_code": 0, "strict_exit_code": 0,
+            "axiom_dependencies": "none_for_all_five_lemmas", "dependencies": [],
+            "file_hashes": {name: digests[name] for name in
+                            ("Campaign.lean", "lakefile.lean", "lake-manifest.json", "lean-toolchain")},
+        }).encode()
+
+        def install(contents):
+            assets = []
+            for name, content in contents.items():
+                target = self.static.joinpath(*(prefix / name).parts)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(content)
+                assets.append({"path": (prefix / name).as_posix(), "sha256": build.sha256_bytes(content)})
+            archive_path = self.static.joinpath(*(prefix / "core-only.zip").parts)
+            with zipfile.ZipFile(archive_path, "w") as archive:
+                for name, content in sorted(contents.items()):
+                    archive.writestr(name, content)
+            assets.append({"path": (prefix / "core-only.zip").as_posix(),
+                           "sha256": build.sha256_bytes(archive_path.read_bytes())})
+            source = next(item for item in assets if item["path"].endswith("/Campaign.lean"))
+            check = {**self.check, "source": source,
+                     "reproduction": [item for item in assets if item != source], "mathlib": "none"}
+            return {"claims": self.record["claims"], "formal_checks": [check]}
+
+        record = install(files)
+        build.validate_formal_checks(record, "TA-2026-001", "1.1", self.static)
+
+        files["lake-manifest.json"] = b'{"name":"coreOnly","packages":[{"name":"mathlib"}]}\n'
+        manifest_digest = build.sha256_bytes(files["lake-manifest.json"])
+        result = json.loads(files["VerificationResults.json"])
+        result["file_hashes"]["lake-manifest.json"] = manifest_digest
+        files["VerificationResults.json"] = json.dumps(result).encode()
+        record = install(files)
+        with self.assertRaisesRegex(build.BuildError, "empty dependency manifest"):
+            build.validate_formal_checks(record, "TA-2026-001", "1.1", self.static)
+
     def test_changed_asset_hash_is_refused(self):
         target = self.static.joinpath(*PurePosixPath(self.paths["source"]).parts)
         target.write_bytes(b"changed source bytes\n")

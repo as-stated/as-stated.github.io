@@ -750,9 +750,10 @@ def validate_formal_checks(rec, rid, version, static_root=None):
                  isinstance(check.get("statement"), str) and check["statement"].strip() and
                  isinstance(check.get("fidelity"), str) and check["fidelity"].strip(),
                  f"{label}: label, encoded statement and fidelity note are required")
+        core_only = check.get("mathlib") == "none"
         _require(check.get("toolchain") == "leanprover/lean4:v4.36.0" and
-                 check.get("mathlib") == "v4.36.0",
-                 f"{label}: toolchain and Mathlib pins must match the checked pilot")
+                 check.get("mathlib") in {"v4.36.0", "none"},
+                 f"{label}: toolchain and dependency pin must match a checked Lean format")
         _require(check.get("result") == "passed" and
                  re.fullmatch(r"\d{4}-\d{2}-\d{2}", check.get("checked_on", "")) is not None,
                  f"{label}: a successful check date is required")
@@ -783,24 +784,37 @@ def validate_formal_checks(rec, rid, version, static_root=None):
             run = json.loads(results_path.read_text(encoding="utf-8"))
         except (OSError, UnicodeDecodeError, json.JSONDecodeError):
             raise BuildError(f"{label}: linked machine results are not valid UTF-8 JSON") from None
-        _require(isinstance(run, dict) and run.get("status") == "passed" and
-                 run.get("toolchain") == "leanprover/lean4:v4.36.0" and
-                 run.get("mathlib_tag") == "v4.36.0" and
-                 run.get("mathlib_revision") == FORMAL_MATHLIB_REVISION and
-                 isinstance(run.get("lean_version"), str) and
-                 run["lean_version"].startswith("Lean (version 4.36.0,") and
-                 isinstance(run.get("lake_version"), str) and
-                 run["lake_version"].startswith("Lake version 5.0.0"),
-                 f"{label}: linked machine results do not record the pinned successful Lean and Mathlib run")
-        run_checks = run.get("checks")
-        _require(isinstance(run_checks, list) and run_checks and
-                 all(isinstance(item, dict) and type(item.get("exit_code")) is int and item["exit_code"] == 0
-                     for item in run_checks),
-                 f"{label}: every linked machine check must have exit code 0")
-        source_items = run.get("source_hashes")
-        pin_items = run.get("pin_hashes")
-        _require(isinstance(source_items, list) and source_items and isinstance(pin_items, list) and pin_items,
-                 f"{label}: linked machine results need source and pin hashes")
+        _require(isinstance(run, dict), f"{label}: linked machine results must be an object")
+        if core_only:
+            _require(run.get("toolchain") == "Lean 4.36.0" and
+                     type(run.get("build_exit_code")) is int and run["build_exit_code"] == 0 and
+                     type(run.get("strict_exit_code")) is int and run["strict_exit_code"] == 0 and
+                     run.get("axiom_dependencies") == "none_for_all_five_lemmas" and
+                     run.get("dependencies") == [] and
+                     isinstance(run.get("file_hashes"), dict),
+                     f"{label}: linked Lean-core results must record pinned successful checks and no dependencies")
+            declared_sources = {"Campaign.lean"}
+        else:
+            _require(run.get("status") == "passed" and
+                     run.get("toolchain") == "leanprover/lean4:v4.36.0" and
+                     run.get("mathlib_tag") == "v4.36.0" and
+                     run.get("mathlib_revision") == FORMAL_MATHLIB_REVISION and
+                     isinstance(run.get("lean_version"), str) and
+                     run["lean_version"].startswith("Lean (version 4.36.0,") and
+                     isinstance(run.get("lake_version"), str) and
+                     run["lake_version"].startswith("Lake version 5.0.0"),
+                     f"{label}: linked machine results do not record the pinned successful Lean and Mathlib run")
+            run_checks = run.get("checks")
+            _require(isinstance(run_checks, list) and run_checks and
+                     all(isinstance(item, dict) and type(item.get("exit_code")) is int and item["exit_code"] == 0
+                         for item in run_checks),
+                     f"{label}: every linked machine check must have exit code 0")
+            source_items = run.get("source_hashes")
+            pin_items = run.get("pin_hashes")
+            _require(isinstance(source_items, list) and source_items and isinstance(pin_items, list) and pin_items,
+                     f"{label}: linked machine results need source and pin hashes")
+            declared_sources = {item.get("path") for item in source_items
+                                if isinstance(item, dict) and isinstance(item.get("path"), str)}
 
         # Published collections can keep independent bundles under one date.
         # Original nested bundles recorded date-relative paths. New runners
@@ -810,8 +824,6 @@ def validate_formal_checks(rec, rid, version, static_root=None):
         bundle_prefix = results_dir + "/" if results_dir else ""
         _require(all(path.startswith(bundle_prefix) for path in asset_hashes),
                  f"{label}: all assets must stay inside the result file's bundle directory")
-        declared_sources = {item.get("path") for item in source_items
-                            if isinstance(item, dict) and isinstance(item.get("path"), str)}
         relative_offset = len(bundle_prefix) if source_relative not in declared_sources else 0
         source_relative = source_relative[relative_offset:]
         asset_hashes = {path[relative_offset:]: digest for path, digest in asset_hashes.items()}
@@ -832,8 +844,26 @@ def validate_formal_checks(rec, rid, version, static_root=None):
                 inventory[item["path"]] = item["sha256"]
             return inventory
 
-        source_inventory = verify_inventory(source_items, "source")
-        pin_inventory = verify_inventory(pin_items, "pin")
+        if core_only:
+            expected = {"Campaign.lean", "lakefile.lean", "lake-manifest.json", "lean-toolchain"}
+            file_hashes = run["file_hashes"]
+            _require(set(file_hashes) == expected and
+                     all(isinstance(digest, str) and SHA256_RE.fullmatch(digest)
+                         for digest in file_hashes.values()),
+                     f"{label}: Lean-core input hash inventory is incomplete")
+            source_inventory = {"Campaign.lean": file_hashes["Campaign.lean"]}
+            pin_inventory = {name: file_hashes[name] for name in expected - {"Campaign.lean"}}
+            manifest_rel = results_rel.rpartition("/")[0] + "/lake-manifest.json"
+            manifest_path = Path(static_root or ROOT / "static").joinpath(*PurePosixPath(manifest_rel).parts)
+            try:
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                raise BuildError(f"{label}: Lean-core dependency manifest is unreadable") from None
+            _require(isinstance(manifest, dict) and manifest.get("packages") == [],
+                     f"{label}: Lean-core bundle must have an empty dependency manifest")
+        else:
+            source_inventory = verify_inventory(source_items, "source")
+            pin_inventory = verify_inventory(pin_items, "pin")
         source_assets = {path: digest for path, digest in asset_hashes.items()
                          if path.lower().endswith(".lean") and not path.lower().endswith("lakefile.lean")}
         pin_assets = {path: digest for path, digest in asset_hashes.items()
@@ -862,15 +892,16 @@ def validate_formal_checks(rec, rid, version, static_root=None):
             raise
         except (OSError, ValueError, zipfile.BadZipFile, RuntimeError):
             raise BuildError(f"{label}: source bundle ZIP could not be validated") from None
-        package_revisions = run.get("package_revisions_before")
-        package_revisions_after = run.get("package_revisions_after")
-        _require(isinstance(package_revisions, list) and all(isinstance(item, dict) for item in package_revisions) and
-                 isinstance(package_revisions_after, list) and all(isinstance(item, dict) for item in package_revisions_after) and
-                 package_revisions_after == package_revisions,
-                 f"{label}: linked machine results have a malformed dependency revision inventory")
-        package_mathlib = [item for item in package_revisions if item.get("name") == "mathlib"]
-        _require(len(package_mathlib) == 1 and package_mathlib[0].get("revision") == FORMAL_MATHLIB_REVISION,
-                 f"{label}: linked machine results do not bind the Mathlib package commit")
+        if not core_only:
+            package_revisions = run.get("package_revisions_before")
+            package_revisions_after = run.get("package_revisions_after")
+            _require(isinstance(package_revisions, list) and all(isinstance(item, dict) for item in package_revisions) and
+                     isinstance(package_revisions_after, list) and all(isinstance(item, dict) for item in package_revisions_after) and
+                     package_revisions_after == package_revisions,
+                     f"{label}: linked machine results have a malformed dependency revision inventory")
+            package_mathlib = [item for item in package_revisions if item.get("name") == "mathlib"]
+            _require(len(package_mathlib) == 1 and package_mathlib[0].get("revision") == FORMAL_MATHLIB_REVISION,
+                     f"{label}: linked machine results do not bind the Mathlib package commit")
         key = (claim_id, check["role"], check["label"])
         _require(key not in seen, f"{where}: duplicate formal check")
         seen.add(key)
@@ -2357,7 +2388,8 @@ def render_reproduction_archive(site):
                      + "".join(f"<li>{item}</li>" for item in scopes) + "</ul></details>")
         links = bundle["links"]
         results = json.loads((site.c.root / "static" / links["results"]["path"]).read_text(encoding="utf-8"))
-        commands = len(results["checks"])
+        commands = (len(results["checks"]) if "checks" in results else
+                    sum(name in results for name in ("build_exit_code", "strict_exit_code")))
         elapsed = results.get("elapsed_seconds")
         run_summary = f"{commands}/{commands} commands passed"
         if isinstance(elapsed, (int, float)) and not isinstance(elapsed, bool):
@@ -2741,8 +2773,9 @@ def render_formal_checks(site, page, rec):
             (claim["id"] for claim in rec.get("claims", []) if claim.get("role") == "main"), None)
         related_claim_html = (f'<p>Separate from <a href="#{E(related_claim)}">case claim {E(related_claim)}</a>.</p>'
                               if check["role"] == "supplementary_theorem" and related_claim else "")
+        dependency_label = "Lean core; no external packages" if check["mathlib"] == "none" else "Mathlib v4.36.0"
         cards.append(f'''<article class="formal-check">
-  <p class="formal-check-meta">{E(role)} · Lean check passed on {E(check["checked_on"])} · Lean 4.36.0 · Mathlib v4.36.0</p>
+  <p class="formal-check-meta">{E(role)} · Lean check passed on {E(check["checked_on"])} · Lean 4.36.0 · {E(dependency_label)}</p>
   <h3>{E(check["label"])}</h3>
   <p><strong>Encoded target:</strong> {E(check["statement"])}</p>
   <p><strong>Source-to-Lean fidelity:</strong> {E(check["fidelity"])}</p>

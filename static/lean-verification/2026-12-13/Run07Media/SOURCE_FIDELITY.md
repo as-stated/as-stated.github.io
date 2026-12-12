@@ -1,0 +1,7 @@
+# Run 07 media-face certificate: source fidelity
+
+Source: Liu, Qiu and Liu, *Mathematical Biosciences and Engineering* 22(5) (2025), 1109–1139, DOI 10.3934/mbe.2025040, final publisher PDF SHA-256 `1abeba69a3a269a80e43127fabafe471d01c0a4d48ad6e731d1fb5dff71e96da`. Theorem 3.1 on printed pp. 1112–1114 calls the region with combined human cap `(Lambda1+Lambda2)/d` and media cap `(mu1 Lambda1+mu2 Lambda2)/(tau d)` positively invariant. The media equation is `M' = mu1 I1 + mu2 I2 - tau M`. These source elements were rendered and checked in the Run 07 final-source review.
+
+`Campaign.lean` uses the source parameters `Lambda1=Lambda2=d=tau=1`, `mu1=2`, `mu2=1`. It multiplies each state coordinate by eight: `(S1,I1,S2,I2,M)=(1,12,1,1,24)/8`. Its integer lemmas prove all state and used parameters positive, total human state `15/8<2`, media exactly at cap `3`, and eight times the printed media derivative `2·12+1−24=1>0`. This is the exact Run 07 R07-C1 witness. Other model parameters, positive in the source review, do not enter the media equation or cap arithmetic.
+
+The Lean certificate establishes the finite arithmetic witness only. Smooth ODE local existence and the inference that a strictly positive derivative at an upper boundary exits the region are external mathematical bridges. It does not formalize all of Theorem 3.1, the Run 07 R07-C3 persistence counterexample, or any empirical result. The five named lemmas compile under Lean 4.36.0 and each reports no axiom dependencies.

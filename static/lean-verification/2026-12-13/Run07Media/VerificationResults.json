@@ -1,0 +1,19 @@
+{
+  "toolchain": "Lean 4.36.0",
+  "build_command": "lake build",
+  "strict_command": "lake env lean -DwarningAsError=true Campaign.lean",
+  "build_exit_code": 0,
+  "strict_exit_code": 0,
+  "file_hashes": {
+    "Campaign.lean": "6ac3e9f72d097dedfe82c626121c178550df0ba7279a04ffe893bf7ebdab35b0",
+    "lakefile.lean": "da54579b8d5e8124584f93f4315d2bcfe5aec500c05b1332fb7df5ee02acfba3",
+    "lake-manifest.json": "9629a582aa649495fbc28d118f772c549740ee13b3375e5bc881df2292c84e8c",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  "build_stdout_sha256": "f3782dba159ec76f6e4294d88e77c2d094a423ca497bec54b057d558b887241f",
+  "strict_stdout_sha256": "f856acd2668c58190ce2955deecd5e2314f1fffe3f3001a7a9da912c47005512",
+  "axiom_dependencies": "none_for_all_five_lemmas",
+  "dependencies": [],
+  "scope": "integer_scaled_arithmetic_for_run07_R07_C1_media_face_initial_witness_only",
+  "source_pdf_sha256": "1abeba69a3a269a80e43127fabafe471d01c0a4d48ad6e731d1fb5dff71e96da"
+}
