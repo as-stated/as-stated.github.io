@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-188",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Stability of Difference Equations with Interspecific Density Dependence, Competition, and Maturation Delays",
+  "headline": "A missing juvenile survival factor in a delay-model equilibrium",
+  "work": {
+    "authors": [
+      "Geoffrey R. Hosack",
+      "Maud El-Hachem",
+      "Nicholas J. Beeton"
+    ],
+    "title": "Stability of Difference Equations with Interspecific Density Dependence, Competition, and Maturation Delays",
+    "venue": "Bulletin of Mathematical Biology",
+    "year": 2025,
+    "doi": "10.1007/s11538-025-01515-0",
+    "volume": "87",
+    "pages": "article 137"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Single-species equilibrium and threshold survival product",
+      "kind": "proposition",
+      "role": "main",
+      "page": "4–5, 10–11",
+      "gist": "The printed single-species threshold and positive equilibrium follow from the model recurrence with its juvenile survival definition.",
+      "statement": "The printed single-species threshold and positive equilibrium follow from the model recurrence with its juvenile survival definition.",
+      "conditions": [
+        "Source-admissible δ=1, λ=q=A11=1, σ0=1/4 and adult survival σ1=1/2."
+      ],
+      "quantifiers": "The printed single-species threshold and positive equilibrium follow from the model recurrence with its juvenile survival definition.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Starting the product at age zero repairs this local display; no multispecies theorem or code failure is inferred."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The printed single-species threshold and positive equilibrium follow from the model recurrence with its juvenile survival definition.",
+        "witness": "The printed product starts at age one and predicts equilibrium one; the actual recurrence maps that history to 5/8 and every nonnegative history tends to extinction.",
+        "argument": "The printed product starts at age one and predicts equilibrium one; the actual recurrence maps that history to 5/8 and every nonnegative history tends to extinction.",
+        "repair_note": "Starting the product at age zero repairs this local display; no multispecies theorem or code failure is inferred."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "4–5, 10–11",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "023b09bce5f1b3a8f4c5275f6147616ecaccf56d042ca383723041f4b6d1e342",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/juvenile-survival-threshold-index/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

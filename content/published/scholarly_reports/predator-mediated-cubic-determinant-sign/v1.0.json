@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-189",
+  "case_id": "TA-2026-189",
+  "case_version": "1.0",
+  "note_path": "technical-notes/predator-mediated-cubic-determinant-sign/v1.0.pdf",
+  "title": "The determinant sign in a predator-mediated stability cubic",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "a8f9b92e0ccde6a2a1fc536d2afd19533a8f1a82dd3ad1a9b3780134989aacb9"
+}

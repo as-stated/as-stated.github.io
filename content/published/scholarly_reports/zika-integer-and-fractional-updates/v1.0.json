@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-185",
+  "case_id": "TA-2026-185",
+  "case_version": "1.0",
+  "note_path": "technical-notes/zika-integer-and-fractional-updates/v1.0.pdf",
+  "title": "Two nonequivalent printed updates in a Zika difference scheme",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "afe3b2c02d242e458bb8eda0a63be7d43ac36095bc78a566f837b106fe533d00"
+}

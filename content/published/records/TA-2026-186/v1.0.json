@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-186",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Hopf bifurcation in an age-structured predator–prey system with Beddington–DeAngelis functional response and constant harvesting",
+  "headline": "Constant harvesting and a global positive-cone semiflow",
+  "work": {
+    "authors": [
+      "San-Xing Wu",
+      "Zhi-Cheng Wang",
+      "Shigui Ruan"
+    ],
+    "title": "Hopf bifurcation in an age-structured predator–prey system with Beddington–DeAngelis functional response and constant harvesting",
+    "venue": "Journal of Mathematical Biology",
+    "year": 2024,
+    "doi": "10.1007/s00285-024-02070-3",
+    "volume": "88",
+    "pages": "article 56"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2.1 global nonnegative semiflow",
+      "kind": "theorem",
+      "role": "main",
+      "page": "5–9",
+      "gist": "The printed integrated Cauchy problem generates a nonnegative continuous semiflow for every nonnegative L1 age profile under the stated constant harvesting.",
+      "statement": "The printed integrated Cauchy problem generates a nonnegative continuous semiflow for every nonnegative L1 age profile under the stated constant harvesting.",
+      "conditions": [
+        "Positive model parameters with constant prey harvesting M=1/4; the all-nonnegative L1 domain explicitly quantified in the theorem."
+      ],
+      "quantifiers": "The printed integrated Cauchy problem generates a nonnegative continuous semiflow for every nonnegative L1 age profile under the stated constant harvesting.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "A restricted viable domain or harvest vanishing at zero changes the model; no Hopf or numerical-orbit result is refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The printed integrated Cauchy problem generates a nonnegative continuous semiflow for every nonnegative L1 age profile under the stated constant harvesting.",
+        "witness": "The zero profile has prey-mass derivative −1/4; strictly positive profiles e^(−a)/8 imply V(t)≤(2−e^t)/8<0 for t>log 2, impossible for a cone-valued solution.",
+        "argument": "The zero profile has prey-mass derivative −1/4; strictly positive profiles e^(−a)/8 imply V(t)≤(2−e^t)/8<0 for t>log 2, impossible for a cone-valued solution.",
+        "repair_note": "A restricted viable domain or harvest vanishing at zero changes the model; no Hopf or numerical-orbit result is refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5–9",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "4377b9bd44e248a5a2769577fb6084f57d7bd98c7f3caf8cd6ea904bb6733249",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/harvested-age-structured-semiflow/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

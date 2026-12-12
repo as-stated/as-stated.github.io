@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-187",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Population dynamics of a stoichiometric aquatic tri-trophic level model with fear effect",
+  "headline": "A missing feasibility condition for a tri-trophic equilibrium",
+  "work": {
+    "authors": [
+      "Pingping Cong",
+      "Meng Fan",
+      "Xingfu Zou"
+    ],
+    "title": "Population dynamics of a stoichiometric aquatic tri-trophic level model with fear effect",
+    "venue": "Mathematical Biosciences",
+    "year": 2024,
+    "doi": "10.1016/j.mbs.2023.109130",
+    "volume": "368",
+    "pages": "109130"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3.5 biological boundary equilibrium existence",
+      "kind": "theorem",
+      "role": "main",
+      "page": "4–6",
+      "gist": "The strict mortality premise ensures a positive biological boundary equilibrium with phytoplankton, quota and zooplankton coordinates.",
+      "statement": "The strict mortality premise ensures a positive biological boundary equilibrium with phytoplankton, quota and zooplankton coordinates.",
+      "conditions": [
+        "Positive paper-admissible parameters with the exact construction in the source-locked report and final typeset article."
+      ],
+      "quantifiers": "The strict mortality premise ensures a positive biological boundary equilibrium with phytoplankton, quota and zooplankton coordinates.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "An unrestricted real algebraic root exists; the missing condition concerns biological feasibility only. Publisher PDF byte identity was unavailable for the author-hosted final typeset source."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The strict mortality premise ensures a positive biological boundary equilibrium with phytoplankton, quota and zooplankton coordinates.",
+        "witness": "The premise holds and the nutrient/quota root is positive, but the forced phytoplankton level is 10 and its per-capita surplus is negative for every nonnegative zooplankton value, so the algebraic zooplankton coordinate is negative.",
+        "argument": "The premise holds and the nutrient/quota root is positive, but the forced phytoplankton level is 10 and its per-capita surplus is negative for every nonnegative zooplankton value, so the algebraic zooplankton coordinate is negative.",
+        "repair_note": "An unrestricted real algebraic root exists; the missing condition concerns biological feasibility only. Publisher PDF byte identity was unavailable for the author-hosted final typeset source."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "4–6",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "3f9ef77e87526d41492dd809b82ea7f5abde1e634f17482c4a0b5c82529856c2",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/stoichiometric-equilibrium-feasibility/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

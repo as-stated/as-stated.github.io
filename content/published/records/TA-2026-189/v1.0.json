@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-189",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Effects and biological consequences of the predator-mediated apparent competition I: ODE models",
+  "headline": "The determinant sign in a predator-mediated stability cubic",
+  "work": {
+    "authors": [
+      "Yuan Lou",
+      "Weirun Tao",
+      "Zhi-An Wang"
+    ],
+    "title": "Effects and biological consequences of the predator-mediated apparent competition I: ODE models",
+    "venue": "Journal of Mathematical Biology",
+    "year": 2025,
+    "doi": "10.1007/s00285-025-02286-x",
+    "volume": "91",
+    "pages": "article 47"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Equation (3.1) characteristic cubic constant sign",
+      "kind": "proposition",
+      "role": "main",
+      "page": "10–11",
+      "gist": "The displayed monic characteristic polynomial has constant coefficient equal to det J.",
+      "statement": "The displayed monic characteristic polynomial has constant coefficient equal to det J.",
+      "conditions": [
+        "Positive symmetric equilibrium (u,v,w)=(2,2,1) under source-admissible parameters."
+      ],
+      "quantifiers": "The displayed monic characteristic polynomial has constant coefficient equal to det J.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The monic constant is −det J; the separate global stability conclusion survives this example."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The displayed monic characteristic polynomial has constant coefficient equal to det J.",
+        "witness": "The actual Jacobian has det J=−16/243 and eigenvalues −4/9, −2/9±2sqrt(2)i/9; the printed cubic has a positive real root while the actual equilibrium is stable.",
+        "argument": "The actual Jacobian has det J=−16/243 and eigenvalues −4/9, −2/9±2sqrt(2)i/9; the printed cubic has a positive real root while the actual equilibrium is stable.",
+        "repair_note": "The monic constant is −det J; the separate global stability conclusion survives this example."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "10–11",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "a8f9b92e0ccde6a2a1fc536d2afd19533a8f1a82dd3ad1a9b3780134989aacb9",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/predator-mediated-cubic-determinant-sign/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

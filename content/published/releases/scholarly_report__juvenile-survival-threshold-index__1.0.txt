@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: juvenile-survival-threshold-index
+version: 1.0
+sha256: 459598b8cd4500b21dd583289df29cc3ad4aafde751fb366354d2b4929e25c05

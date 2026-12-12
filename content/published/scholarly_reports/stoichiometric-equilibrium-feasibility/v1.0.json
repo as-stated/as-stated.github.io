@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-187",
+  "case_id": "TA-2026-187",
+  "case_version": "1.0",
+  "note_path": "technical-notes/stoichiometric-equilibrium-feasibility/v1.0.pdf",
+  "title": "A missing feasibility condition for a tri-trophic equilibrium",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "3f9ef77e87526d41492dd809b82ea7f5abde1e634f17482c4a0b5c82529856c2"
+}

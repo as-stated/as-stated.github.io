@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-184",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Numerical and graphical simulation of the non-linear fractional dynamical system of bone mineralization",
+  "headline": "Incompatible initial data in a fractional bone model",
+  "work": {
+    "authors": [
+      "Ritu Agarwal",
+      "Pooja Airan",
+      "Mohammad Sajid"
+    ],
+    "title": "Numerical and graphical simulation of the non-linear fractional dynamical system of bone mineralization",
+    "venue": "Mathematical Biosciences and Engineering",
+    "year": 2024,
+    "doi": "10.3934/mbe.2024227",
+    "volume": "21",
+    "pages": "5138–5163"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorems 3.1–3.2 Caputo–Fabrizio initial-value existence",
+      "kind": "theorem",
+      "role": "main",
+      "page": "5139, 5142–5146",
+      "gist": "The published Caputo–Fabrizio bone model admits the asserted H1 solution with the printed positive initial values under the smallness conditions.",
+      "statement": "The published Caputo–Fabrizio bone model admits the asserted H1 solution with the printed positive initial values under the smallness conditions.",
+      "conditions": [
+        "Caputo–Fabrizio derivative as defined in (1.3); the exact admissible positive constants satisfying both theorem certificates."
+      ],
+      "quantifiers": "The published Caputo–Fabrizio bone model admits the asserted H1 solution with the printed positive initial values under the smallness conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "This is the model-specific initial compatibility failure, an instance of known nonsingular-kernel mathematics; the separate stability claim is unresolved and no general priority is claimed."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The published Caputo–Fabrizio bone model admits the asserted H1 solution with the printed positive initial values under the smallness conditions.",
+        "witness": "Every H1 Caputo–Fabrizio derivative tends to zero at the initial time, while the first model equation tends to −1/2; the printed exponential begins at 4/5 rather than one and has residual (2/5)e^(−t).",
+        "argument": "Every H1 Caputo–Fabrizio derivative tends to zero at the initial time, while the first model equation tends to −1/2; the printed exponential begins at 4/5 rather than one and has residual (2/5)e^(−t).",
+        "repair_note": "This is the model-specific initial compatibility failure, an instance of known nonsingular-kernel mathematics; the separate stability claim is unresolved and no general priority is claimed."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5139, 5142–5146",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "60ea94604b0000e07924e7b3b2654ce52f85182066ca77bd78cd568b9569b93e",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/bone-cf-initial-compatibility/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: predator-mediated-cubic-determinant-sign
+version: 1.0
+sha256: f2c91d9c19cc0a0a288a891d01029ea09d706476836c48dc09e4f39d88cdbb5f

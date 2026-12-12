@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: zika-integer-and-fractional-updates
+version: 1.0
+sha256: 7dcdc6065c8253f848cdc675ec04fba609fa5b4674423e9c3072728ebe5a8a43

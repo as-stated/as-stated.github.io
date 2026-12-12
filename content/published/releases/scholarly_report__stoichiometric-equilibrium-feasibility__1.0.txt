@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: stoichiometric-equilibrium-feasibility
+version: 1.0
+sha256: c367c66fae79e0ba79dc5b6da2194eebaeb61c947151e9d7bcda4674123c71a3

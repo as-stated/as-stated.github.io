@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-188",
+  "case_id": "TA-2026-188",
+  "case_version": "1.0",
+  "note_path": "technical-notes/juvenile-survival-threshold-index/v1.0.pdf",
+  "title": "A missing juvenile survival factor in a delay-model equilibrium",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "023b09bce5f1b3a8f4c5275f6147616ecaccf56d042ca383723041f4b6d1e342"
+}

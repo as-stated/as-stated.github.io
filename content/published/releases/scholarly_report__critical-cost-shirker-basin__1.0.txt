@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: critical-cost-shirker-basin
+version: 1.0
+sha256: 1e91c97b1dc0234ed7ea53d68505fe3b6d092a92309c3dcce1be434e53d6be75

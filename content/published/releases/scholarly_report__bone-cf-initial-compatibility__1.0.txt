@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: bone-cf-initial-compatibility
+version: 1.0
+sha256: 6e88aea1ac20b14b257444a7111759bf21a97bf5dd5f3aaa6eacc26c3f14e333

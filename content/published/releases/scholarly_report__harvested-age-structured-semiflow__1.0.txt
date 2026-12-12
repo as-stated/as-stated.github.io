@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: harvested-age-structured-semiflow
+version: 1.0
+sha256: ceb953920650e290c09629ca1241c8bf32e200880670493683d05502b5431635

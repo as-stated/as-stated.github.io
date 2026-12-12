@@ -1,0 +1,149 @@
+{
+  "public_id": "TA-2026-185",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "A nonstandard finite difference scheme for a time-fractional model of Zika virus transmission",
+  "headline": "Two nonequivalent printed updates in a Zika difference scheme",
+  "work": {
+    "authors": [
+      "Maghnia Hamou Maamar",
+      "Matthias Ehrhardt",
+      "Louiza Tabharit"
+    ],
+    "title": "A nonstandard finite difference scheme for a time-fractional model of Zika virus transmission",
+    "venue": "Mathematical Biosciences and Engineering",
+    "year": 2024,
+    "doi": "10.3934/mbe.2024039",
+    "volume": "21",
+    "pages": "924–962"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Equation (4.8) exposed-human update",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "942–944",
+      "gist": "The printed exposed-human explicit update (4.8) is algebraically equivalent to the implicit row of (4.7).",
+      "statement": "The printed exposed-human explicit update (4.8) is algebraically equivalent to the implicit row of (4.7).",
+      "conditions": [
+        "Strictly positive initial compartments, rates and step in the source model."
+      ],
+      "quantifiers": "The printed exposed-human explicit update (4.8) is algebraically equivalent to the implicit row of (4.7).",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Deleting the repeated factor repairs this printed row; no figure or software implementation failure is inferred."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The printed exposed-human explicit update (4.8) is algebraically equivalent to the implicit row of (4.7).",
+        "witness": "Solving (4.7) gives one infection coefficient q, whereas (4.8) prints q squared; an exact step yields 3/16 versus 7/24 and the literal row has residual 5/16.",
+        "argument": "Solving (4.7) gives one infection coefficient q, whereas (4.8) prints q squared; an exact step yields 3/16 versus 7/24 and the literal row has residual 5/16.",
+        "repair_note": "Deleting the repeated factor repairs this printed row; no figure or software implementation failure is inferred."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "942–944",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c2",
+      "label": "Equation (4.17) exposed-vector memory upper index",
+      "kind": "algorithm",
+      "role": "secondary",
+      "page": "944–946, 962",
+      "gist": "The exposed-vector current-step formula (4.17) follows from the printed fractional memory equation (4.16).",
+      "statement": "The exposed-vector current-step formula (4.17) follows from the printed fractional memory equation (4.16).",
+      "conditions": [
+        "L1 fractional memory with alpha=1/2 and positive compartments; n=1 within the printed range."
+      ],
+      "quantifiers": "The exposed-vector current-step formula (4.17) follows from the printed fractional memory equation (4.16).",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The memory sum should end at n−1; the literal scalar update is solvable and continuous-model or code behavior is outside scope."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The exposed-vector current-step formula (4.17) follows from the printed fractional memory equation (4.16).",
+        "witness": "The literal (4.17) retains the current memory index after isolating the nth increment; an exact second-step calculation differs by (1−d)(A−1)E_v^1/[A(A+1)]>0.",
+        "argument": "The literal (4.17) retains the current memory index after isolating the nth increment; an exact second-step calculation differs by (1−d)(A−1)E_v^1/[A(A+1)]>0.",
+        "repair_note": "The memory sum should end at n−1; the literal scalar update is solvable and continuous-model or code behavior is outside scope."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "944–946, 962",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "afe3b2c02d242e458bb8eda0a63be7d43ac36095bc78a566f837b106fe533d00",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/zika-integer-and-fractional-updates/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}
