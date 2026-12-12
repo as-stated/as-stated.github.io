@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_tag": "v4.36.0",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lake_version": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+  "checks": [
+    {
+      "exit_code": 0,
+      "command": "lake build"
+    },
+    {
+      "exit_code": 0,
+      "command": "lake env lean -DwarningAsError=true Campaign.lean"
+    }
+  ],
+  "source_hashes": [
+    {
+      "sha256": "3e8ba0113c6c2d41900f3fde50432d895027831e6f974d96137e47614cd13568",
+      "path": "Campaign.lean"
+    }
+  ],
+  "pin_hashes": [
+    {
+      "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96",
+      "path": "lean-toolchain"
+    },
+    {
+      "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c",
+      "path": "lakefile.lean"
+    },
+    {
+      "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791",
+      "path": "lake-manifest.json"
+    }
+  ],
+  "package_revisions_before": [
+    {
+      "name": "mathlib",
+      "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    },
+    {
+      "name": "plausible",
+      "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+    },
+    {
+      "name": "LeanSearchClient",
+      "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+    },
+    {
+      "name": "importGraph",
+      "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+    },
+    {
+      "name": "proofwidgets",
+      "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+    },
+    {
+      "name": "aesop",
+      "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+    },
+    {
+      "name": "Qq",
+      "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+    },
+    {
+      "name": "batteries",
+      "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+    },
+    {
+      "name": "Cli",
+      "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+    }
+  ],
+  "package_revisions_after": [
+    {
+      "name": "mathlib",
+      "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    },
+    {
+      "name": "plausible",
+      "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+    },
+    {
+      "name": "LeanSearchClient",
+      "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+    },
+    {
+      "name": "importGraph",
+      "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+    },
+    {
+      "name": "proofwidgets",
+      "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+    },
+    {
+      "name": "aesop",
+      "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+    },
+    {
+      "name": "Qq",
+      "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+    },
+    {
+      "name": "batteries",
+      "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+    },
+    {
+      "name": "Cli",
+      "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+    }
+  ],
+  "file_hashes": {
+    "lakefile.lean": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c",
+    "lean-toolchain": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96",
+    "Campaign.lean": "3e8ba0113c6c2d41900f3fde50432d895027831e6f974d96137e47614cd13568",
+    "lake-manifest.json": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+  },
+  "scope": "Scaled Run 45 upper-layer parity counterexample to the printed signed-coordinate action. Full symmetry-group classification and source-to-formal bridge are outside this certificate."
+}

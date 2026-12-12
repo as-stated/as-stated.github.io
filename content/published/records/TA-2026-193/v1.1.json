@@ -1,0 +1,162 @@
+{
+  "public_id": "TA-2026-193",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Variations on Five-Dimensional Sphere Packings",
+  "headline": "Symmetries of a five-dimensional kissing configuration",
+  "work": {
+    "authors": [
+      "Henry Cohn",
+      "Isaac Rajagopal"
+    ],
+    "title": "Variations on Five-Dimensional Sphere Packings",
+    "venue": "Discrete & Computational Geometry",
+    "year": 2026,
+    "doi": "10.1007/s00454-026-00841-x",
+    "volume": "76",
+    "pages": "1660–1678"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Paragraph after Theorem 2.1 L5 coordinate symmetries",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "1662–1665",
+      "gist": "The 384 symmetries of the displayed L5 configuration are the signed coordinate permutations fixing its fifth coordinate.",
+      "statement": "The 384 symmetries of the displayed L5 configuration are the signed coordinate permutations fixing its fifth coordinate.",
+      "conditions": [
+        "The exact forty points of printed L5, including the upper odd-parity half-sign layer and lower axial layer."
+      ],
+      "quantifiers": "The 384 symmetries of the displayed L5 configuration are the signed coordinate permutations fixing its fifth coordinate.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The group order 384 and abstract B4 type are correct; the error is a local coordinate-action description. Theorem 2.1 and later packing classification are not refuted; the order was known previously."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The 384 symmetries of the displayed L5 configuration are the signed coordinate permutations fixing its fifth coordinate.",
+        "witness": "The permitted first-coordinate sign flip sends (−1/2,1/2,1/2,1/2,1) to the absent all-positive upper vector. Only 192 of those coordinate maps preserve L5; an orthogonal involution supplies the other 192.",
+        "argument": "The permitted first-coordinate sign flip sends (−1/2,1/2,1/2,1/2,1) to the absent all-positive upper vector. Only 192 of those coordinate maps preserve L5; an orthogonal involution supplies the other 192.",
+        "repair_note": "The group order 384 and abstract B4 type are correct; the error is a local coordinate-action description. Theorem 2.1 and later packing classification are not refuted; the order was known previously."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1662–1665",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "6c02e78b69f8e1c15d60213f079f699ca4ee11ec44023a23294af048d222d283",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/five-dimensional-kissing-symmetries/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-12",
+      "change": "Added a pinned Lean check of the signed-coordinate upper-layer witness with separately reviewed source fidelity."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "Signed-coordinate flip of the L5 upper layer",
+      "statement": "Lean checks that the printed upper-layer point (-1/2,1/2,1/2,1/2,1), scaled by two, has odd sign parity, while a first-coordinate sign flip fixes the fifth coordinate and leaves that layer.",
+      "fidelity": "A separate source-to-Lean review checked the coordinate scaling, the printed upper-layer parity and the map allowed by the printed description. Lean proves the finite point and parity facts; the full L5 set, group order and Theorem 2.1 are outside the encoding.",
+      "source": {
+        "path": "lean-verification/2026-12-12/Run45Symmetry/Campaign.lean",
+        "sha256": "3e8ba0113c6c2d41900f3fde50432d895027831e6f974d96137e47614cd13568"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-12/Run45Symmetry/lean-toolchain",
+          "sha256": "098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96"
+        },
+        {
+          "path": "lean-verification/2026-12-12/Run45Symmetry/lakefile.lean",
+          "sha256": "7b320e8e22e3a573bdb4e3e9463adeef04ad87707d172da5360f1467de9a946c"
+        },
+        {
+          "path": "lean-verification/2026-12-12/Run45Symmetry/lake-manifest.json",
+          "sha256": "57a6385429efd876be29c5b0e77353737d2fa952f64f4ac07e026016a2eca791"
+        },
+        {
+          "path": "lean-verification/2026-12-12/Run45Symmetry/SOURCE_FIDELITY.md",
+          "sha256": "47e729a3d1b5fdfc546a93a35ab446e62deb733c8edde541f599bc4b5a979b9b"
+        },
+        {
+          "path": "lean-verification/2026-12-12/Run45Symmetry/VerificationResults.json",
+          "sha256": "b831eae9ce3067b5835b2055d35d7615c72257291fb5b7a0737291530818a6dd"
+        },
+        {
+          "path": "lean-verification/2026-12-12/Run45Symmetry/reproduce.ps1",
+          "sha256": "45cec99b1a00c475a210735b20123e378f0328ea1c27018cb88f7a5b15965909"
+        },
+        {
+          "path": "lean-verification/2026-12-12/Run45Symmetry/README.md",
+          "sha256": "c413de2481c8ae2a27367d6720b65a036c7f1720eaa309223ed4cdbc1cac7a75"
+        },
+        {
+          "path": "lean-verification/2026-12-12/Run45Symmetry/Run45Symmetry-public-2026-12-12.zip",
+          "sha256": "82f408d13720c9aa5a6a3c3929759e19ab750b1f730499793943f9176e4e2ea9"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0",
+      "result": "passed",
+      "checked_on": "2026-12-12"
+    }
+  ]
+}
