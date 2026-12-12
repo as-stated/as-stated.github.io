@@ -1,0 +1,106 @@
+{
+  "public_id": "TA-2026-193",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Variations on Five-Dimensional Sphere Packings",
+  "headline": "Symmetries of a five-dimensional kissing configuration",
+  "work": {
+    "authors": [
+      "Henry Cohn",
+      "Isaac Rajagopal"
+    ],
+    "title": "Variations on Five-Dimensional Sphere Packings",
+    "venue": "Discrete & Computational Geometry",
+    "year": 2026,
+    "doi": "10.1007/s00454-026-00841-x",
+    "volume": "76",
+    "pages": "1660–1678"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Paragraph after Theorem 2.1 L5 coordinate symmetries",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "1662–1665",
+      "gist": "The 384 symmetries of the displayed L5 configuration are the signed coordinate permutations fixing its fifth coordinate.",
+      "statement": "The 384 symmetries of the displayed L5 configuration are the signed coordinate permutations fixing its fifth coordinate.",
+      "conditions": [
+        "The exact forty points of printed L5, including the upper odd-parity half-sign layer and lower axial layer."
+      ],
+      "quantifiers": "The 384 symmetries of the displayed L5 configuration are the signed coordinate permutations fixing its fifth coordinate.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The group order 384 and abstract B4 type are correct; the error is a local coordinate-action description. Theorem 2.1 and later packing classification are not refuted; the order was known previously."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The 384 symmetries of the displayed L5 configuration are the signed coordinate permutations fixing its fifth coordinate.",
+        "witness": "The permitted first-coordinate sign flip sends (−1/2,1/2,1/2,1/2,1) to the absent all-positive upper vector. Only 192 of those coordinate maps preserve L5; an orthogonal involution supplies the other 192.",
+        "argument": "The permitted first-coordinate sign flip sends (−1/2,1/2,1/2,1/2,1) to the absent all-positive upper vector. Only 192 of those coordinate maps preserve L5; an orthogonal involution supplies the other 192.",
+        "repair_note": "The group order 384 and abstract B4 type are correct; the error is a local coordinate-action description. Theorem 2.1 and later packing classification are not refuted; the order was known previously."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1662–1665",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "6c02e78b69f8e1c15d60213f079f699ca4ee11ec44023a23294af048d222d283",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/five-dimensional-kissing-symmetries/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

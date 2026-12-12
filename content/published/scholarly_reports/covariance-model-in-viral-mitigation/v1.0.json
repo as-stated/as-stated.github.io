@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-191",
+  "case_id": "TA-2026-191",
+  "case_version": "1.0",
+  "note_path": "technical-notes/covariance-model-in-viral-mitigation/v1.0.pdf",
+  "title": "A covariance specification in a data-driven viral-mitigation example",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "9a824d948670097fed43a4cbe96331417ce9097953146fcb923249fdbf4278c6"
+}

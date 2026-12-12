@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: five-dimensional-kissing-symmetries
+version: 1.0
+sha256: 8d0e12dfc12b3672d7c0d9e2174e0e8680d93045a9ab61e0f5ede49b4914be38

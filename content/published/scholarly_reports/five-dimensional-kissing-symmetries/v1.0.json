@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-193",
+  "case_id": "TA-2026-193",
+  "case_version": "1.0",
+  "note_path": "technical-notes/five-dimensional-kissing-symmetries/v1.0.pdf",
+  "title": "Symmetries of a five-dimensional kissing configuration",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "6c02e78b69f8e1c15d60213f079f699ca4ee11ec44023a23294af048d222d283"
+}

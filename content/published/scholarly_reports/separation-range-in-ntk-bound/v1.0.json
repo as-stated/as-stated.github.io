@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-192",
+  "case_id": "TA-2026-192",
+  "case_version": "1.0",
+  "note_path": "technical-notes/separation-range-in-ntk-bound/v1.0.pdf",
+  "title": "A separation-range failure in a neural tangent kernel bound",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "eafec004cb28e963333598542557688264e0d3b37f8ec5ec034021cbef5bc860"
+}

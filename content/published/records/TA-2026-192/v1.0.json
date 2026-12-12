@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-192",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Bounds for the smallest eigenvalue of the NTK for arbitrary spherical data of arbitrary dimension",
+  "headline": "A separation-range failure in a neural tangent kernel bound",
+  "work": {
+    "authors": [
+      "Kedar Karhadkar",
+      "Michael Murray",
+      "Guido Montúfar"
+    ],
+    "title": "Bounds for the smallest eigenvalue of the NTK for arbitrary spherical data of arbitrary dimension",
+    "venue": "Advances in Neural Information Processing Systems",
+    "year": 2024,
+    "doi": "10.52202/079017-4387",
+    "volume": "37",
+    "pages": "paper f9af936fc42039578ace655a82d928aa"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 1 separation-dependent minimum-NTK lower bound",
+      "kind": "theorem",
+      "role": "main",
+      "page": "2, 4, 35–36",
+      "gist": "Theorem 1 gives a universal high-probability positive minimum empirical NTK eigenvalue lower bound for every certified projective separation delta in (0,sqrt(2)).",
+      "statement": "Theorem 1 gives a universal high-probability positive minimum empirical NTK eigenvalue lower bound for every certified projective separation delta in (0,sqrt(2)).",
+      "conditions": [
+        "d=16, n=2, epsilon=1/4, two unit points at projective distance 6/5, delta prime=6/5, delta_k=2^((1−1/k)/4), width m=k."
+      ],
+      "quantifiers": "Theorem 1 gives a universal high-probability positive minimum empirical NTK eigenvalue lower bound for every certified projective separation delta in (0,sqrt(2)).",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "A cap at delta<=1/2 avoids this failure; a later population-bound formulation already uses that cap. No priority is claimed for capping, and the repaired theorem is outside this finding."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "Theorem 1 gives a universal high-probability positive minimum empirical NTK eigenvalue lower bound for every certified projective separation delta in (0,sqrt(2)).",
+        "witness": "The printed denominator becomes 1/k and lambda_k=k^3 delta_k^2 diverges, while E trace K=2 at every width; Markov bounds the lower-bound success probability by 1/(c lambda_k), tending to zero. The simultaneous upper bound also makes the event empty.",
+        "argument": "The printed denominator becomes 1/k and lambda_k=k^3 delta_k^2 diverges, while E trace K=2 at every width; Markov bounds the lower-bound success probability by 1/(c lambda_k), tending to zero. The simultaneous upper bound also makes the event empty.",
+        "repair_note": "A cap at delta<=1/2 avoids this failure; a later population-bound formulation already uses that cap. No priority is claimed for capping, and the repaired theorem is outside this finding."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "2, 4, 35–36",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "eafec004cb28e963333598542557688264e0d3b37f8ec5ec034021cbef5bc860",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/separation-range-in-ntk-bound/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

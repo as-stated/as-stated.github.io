@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-191",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Data-driven stabilization of switched and constrained linear systems",
+  "headline": "A covariance specification in a data-driven viral-mitigation example",
+  "work": {
+    "authors": [
+      "Mattia Bianchi",
+      "Sergio Grammatico",
+      "Jorge Cortés"
+    ],
+    "title": "Data-driven stabilization of switched and constrained linear systems",
+    "venue": "Automatica",
+    "year": 2025,
+    "doi": "10.1016/j.automatica.2024.111974",
+    "volume": "171",
+    "pages": "111974"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 7.4 covariance encoding and condition (C2)",
+      "kind": "example",
+      "role": "main",
+      "page": "3, 5, 11",
+      "gist": "The printed Section 7.4 noise blocks encode the stated sample-covariance upper bound under Assumption 1 and permit the claimed (C2) synthesis certificates.",
+      "statement": "The printed Section 7.4 noise blocks encode the stated sample-covariance upper bound under Assumption 1 and permit the claimed (C2) synthesis certificates.",
+      "conditions": [
+        "T=50 disturbance samples; Phi_11=I/50, Phi_12=0 and printed Phi_22=I−11^T/T; alpha_i>=0, gamma_i>0 and P_i positive definite as in (C2)."
+      ],
+      "quantifiers": "The printed Section 7.4 noise blocks encode the stated sample-covariance upper bound under Assumption 1 and permit the claimed (C2) synthesis certificates.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "A projected-data repair with a T-by-(T−1) orthonormal centering basis exactly preserves the covariance-compatible plant set. Main theorems under Assumption 1 and actual numerical implementation are not refuted; prior negative-centering mathematics is known."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The printed Section 7.4 noise blocks encode the stated sample-covariance upper bound under Assumption 1 and permit the claimed (C2) synthesis certificates.",
+        "witness": "The printed positive-semidefinite centering block accepts every W; alternating plus/minus unit columns violate the covariance bound. Its negative (C2) diagonal block forces the nonzero −gamma_i P_i cross block to vanish, so no exact certificate exists.",
+        "argument": "The printed positive-semidefinite centering block accepts every W; alternating plus/minus unit columns violate the covariance bound. Its negative (C2) diagonal block forces the nonzero −gamma_i P_i cross block to vanish, so no exact certificate exists.",
+        "repair_note": "A projected-data repair with a T-by-(T−1) orthonormal centering basis exactly preserves the covariance-compatible plant set. Main theorems under Assumption 1 and actual numerical implementation are not refuted; prior negative-centering mathematics is known."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "3, 5, 11",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "9a824d948670097fed43a4cbe96331417ce9097953146fcb923249fdbf4278c6",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/covariance-model-in-viral-mitigation/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

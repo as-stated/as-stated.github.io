@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: covariance-model-in-viral-mitigation
+version: 1.0
+sha256: cef4c2e8cb549f2472c038e8ce1e3caea0d30ebc047cc6e21f4d8f15706eeabe

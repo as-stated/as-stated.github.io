@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: separation-range-in-ntk-bound
+version: 1.0
+sha256: 8e6712f1be28fa7169154465f9103d244608afd242e72f982be9ceb53b92227a
