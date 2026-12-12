@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: uniform-noise-kernel-example
+version: 1.0
+sha256: a96202b777fb31ece20be2c4fd1460f0759c767f8d1f30db027154d45cba4ce7

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-203",
+  "case_id": "TA-2026-203",
+  "case_version": "1.0",
+  "note_path": "technical-notes/hamiltonian-pooled-mgf/v1.0.pdf",
+  "title": "A pooled-moment inequality in a Hamiltonian bound",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-13",
+  "public_release_date": "2026-12-13",
+  "access": "full_text_pdf",
+  "pdf_sha256": "46594735e321e0db64f3dc15391ef6115439fd1fed6ff4adaf39efbf35f98d86"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-202",
+  "case_id": "TA-2026-202",
+  "case_version": "1.0",
+  "note_path": "technical-notes/quadratic-stability-bias/v1.0.pdf",
+  "title": "A one-sample counterexample to a quadratic stability bias",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-13",
+  "public_release_date": "2026-12-13",
+  "access": "full_text_pdf",
+  "pdf_sha256": "e82031f6e9f1cdadd03580f88499f245c776f4bdbff66b387fd178b39f420a6f"
+}

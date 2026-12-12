@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-204",
+  "case_id": "TA-2026-204",
+  "case_version": "1.0",
+  "note_path": "technical-notes/uniform-noise-kernel-example/v1.0.pdf",
+  "title": "The uniform-noise kernel in a quasi-stationary Markov-chain example",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-13",
+  "public_release_date": "2026-12-13",
+  "access": "full_text_pdf",
+  "pdf_sha256": "5624d8c32802c9ecb42eac5cd12adc2f2a645c80947df1e4223e68e000228af0"
+}

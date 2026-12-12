@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: pac-bayes-set-functional-sample-size
+version: 1.0
+sha256: a57dade2da9b6d20868827b85caf20b8e51d3db73debd0d831a73956d9085d72

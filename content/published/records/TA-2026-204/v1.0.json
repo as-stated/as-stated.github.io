@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-204",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-13",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Existence and uniqueness of quasi-stationary and quasi-ergodic measures for absorbing Markov chains: A Banach lattice approach",
+  "headline": "The uniform-noise kernel in a quasi-stationary Markov-chain example",
+  "work": {
+    "authors": [
+      "Matheus M. Castro",
+      "Jeroen S. W. Lamb",
+      "Guillermo Olicón-Méndez",
+      "Martin Rasmussen"
+    ],
+    "title": "Existence and uniqueness of quasi-stationary and quasi-ergodic measures for absorbing Markov chains: A Banach lattice approach",
+    "venue": "Stochastic Processes and their Applications",
+    "year": 2024,
+    "doi": "10.1016/j.spa.2024.104364",
+    "volume": "173",
+    "pages": "104364"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Example 2.6 second uniform-noise kernel integral",
+      "kind": "example",
+      "role": "secondary",
+      "page": "5",
+      "gist": "The displayed second integral with an interval-length denominator and state-interval indicator equals the uniform-noise transition kernel given by the first integral.",
+      "statement": "The displayed second integral with an interval-length denominator and state-interval indicator equals the uniform-noise transition kernel given by the first integral.",
+      "conditions": [
+        "Increasing homeomorphism with unique prescribed endpoints and outward inequalities; uniform noise on the printed interval; Borel A contained in the state interval."
+      ],
+      "quantifiers": "The displayed second integral with an interval-length denominator and state-interval indicator equals the uniform-noise transition kernel given by the first integral.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The first integral is the correct kernel. The intended chain and principal theorems are not refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The displayed second integral with an interval-length denominator and state-interval indicator equals the uniform-noise transition kernel given by the first integral.",
+        "witness": "For T(x)=2x, epsilon=1, x=0 and A=M=[-1,1], the first integral is 1 but the second is 1/2. A length-one M witness gives 1/8 versus zero, isolating the indicator error.",
+        "argument": "For T(x)=2x, epsilon=1, x=0 and A=M=[-1,1], the first integral is 1 but the second is 1/2. A length-one M witness gives 1/8 versus zero, isolating the indicator error.",
+        "repair_note": "The first integral is the correct kernel. The intended chain and principal theorems are not refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-13",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-13",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "5624d8c32802c9ecb42eac5cd12adc2f2a645c80947df1e4223e68e000228af0",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/uniform-noise-kernel-example/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-13",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-13",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

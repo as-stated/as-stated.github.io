@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: momentum-initial-velocity
+version: 1.0
+sha256: 06017e658cc7fe6d0956e1cbc0f16fb90ee8dbc9568eb7a5410d95122bf10c1a

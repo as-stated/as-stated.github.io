@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-200",
+  "case_id": "TA-2026-200",
+  "case_version": "1.0",
+  "note_path": "technical-notes/pac-bayes-set-functional-sample-size/v1.0.pdf",
+  "title": "A missing variance scale in a general PAC-Bayesian bound",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-13",
+  "public_release_date": "2026-12-13",
+  "access": "full_text_pdf",
+  "pdf_sha256": "74c2b44c9e225c199a27e0d415a45eafbc09f92ac9d873d998759f23c4c7e31f"
+}

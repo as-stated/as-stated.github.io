@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: median-regression-stability
+version: 1.0
+sha256: 7bc3c741cfe19902a0d089ed79e6fb3c99714e76026fe21de45bbbb3ac263a7a

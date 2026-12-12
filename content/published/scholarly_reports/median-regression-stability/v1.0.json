@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-201",
+  "case_id": "TA-2026-201",
+  "case_version": "1.0",
+  "note_path": "technical-notes/median-regression-stability/v1.0.pdf",
+  "title": "A median counterexample to a fast stability application",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-13",
+  "public_release_date": "2026-12-13",
+  "access": "full_text_pdf",
+  "pdf_sha256": "1cee3d89b4ccc4c0900699e1fd6cb561b3628375d0245bae88574f7f8530f236"
+}

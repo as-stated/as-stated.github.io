@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-206",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-13",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Extreme and statistical properties of eigenvalue indices of simple connected graphs",
+  "headline": "The smallest case in a bipartite-edge spectrum",
+  "work": {
+    "authors": [
+      "Soňa Pavlíková",
+      "Daniel Ševčovič",
+      "Jozef Širáň"
+    ],
+    "title": "Extreme and statistical properties of eigenvalue indices of simple connected graphs",
+    "venue": "Discrete Mathematics",
+    "year": 2024,
+    "doi": "10.1016/j.disc.2023.113635",
+    "volume": "347",
+    "pages": "113635"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 4 strict spectral ordering at m=2",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "1, 6",
+      "gist": "For every K_(m,m) with one added edge inside a part, the three cubic roots obey lambda3<-1<0<lambda2<lambda1, and lambda2 is the least positive eigenvalue.",
+      "statement": "For every K_(m,m) with one added edge inside a part, the three cubic roots obey lambda3<-1<0<lambda2<lambda1, and lambda2 is the least positive eigenvalue.",
+      "conditions": [
+        "Simple connected graph K_(m,m) with one edge added inside the first part; m=2 is permitted by the printed finite statement."
+      ],
+      "quantifiers": "For every K_(m,m) with one added edge inside a part, the three cubic roots obey lambda3<-1<0<lambda2<lambda1, and lambda2 is the least positive eigenvalue.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The polynomial factorization and multiset count survive. Restricting the strict order to m>=3 repairs the endpoint and leaves the asymptotic limits intact."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "For every K_(m,m) with one added edge inside a part, the three cubic roots obey lambda3<-1<0<lambda2<lambda1, and lambda2 is the least positive eigenvalue.",
+        "witness": "At m=2 the graph K4 minus one edge has characteristic polynomial t(t+1)(t^2-t-4); the middle cubic root is zero, not positive.",
+        "argument": "At m=2 the graph K4 minus one edge has characteristic polynomial t(t+1)(t^2-t-4); the middle cubic root is zero, not positive.",
+        "repair_note": "The polynomial factorization and multiset count survive. Restricting the strict order to m>=3 repairs the endpoint and leaves the asymptotic limits intact."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1, 6",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-13",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-13",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "140c946b06ffa33c3334108ddbe9436b0c5ceef359454726a7edb3ec0afb9ce6",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/bipartite-edge-endpoint/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-13",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-13",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

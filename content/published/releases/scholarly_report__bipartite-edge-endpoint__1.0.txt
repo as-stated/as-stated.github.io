@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: bipartite-edge-endpoint
+version: 1.0
+sha256: 0eaed7c0c123d7e2b5d9c73fad4f7ea9754abe7a320df024b89d9f1d6eee427a

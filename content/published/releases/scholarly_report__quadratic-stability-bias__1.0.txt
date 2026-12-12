@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: quadratic-stability-bias
+version: 1.0
+sha256: 7ddc78d14e17c4640799c2bf9d70f8db439f0ad8ae8d7dbfd10bcaabf311707e

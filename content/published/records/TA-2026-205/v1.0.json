@@ -1,0 +1,104 @@
+{
+  "public_id": "TA-2026-205",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-13",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Exponential convergence rates for momentum stochastic gradient descent in the overparametrized setting",
+  "headline": "Initial velocity in a momentum recurrence",
+  "work": {
+    "authors": [
+      "Benjamin Gess",
+      "Sebastian Kassing"
+    ],
+    "title": "Exponential convergence rates for momentum stochastic gradient descent in the overparametrized setting",
+    "venue": "Mathematical Programming",
+    "year": 2026,
+    "doi": "10.1007/s10107-025-02308-y"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Remark 2 full trajectory equivalence with X_-1=X_0",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "2, 11",
+      "gist": "The momentum stochastic-gradient scheme with arbitrary allowed X_0,V_0 is equivalent from n=0 to the displayed heavy-ball position recurrence initialized by X_-1=X_0.",
+      "statement": "The momentum stochastic-gradient scheme with arbitrary allowed X_0,V_0 is equivalent from n=0 to the displayed heavy-ball position recurrence initialized by X_-1=X_0.",
+      "conditions": [
+        "Constant positive step size and friction; square-integrable initial position and velocity; globally Lipschitz gradient and admissible martingale-difference noise."
+      ],
+      "quantifiers": "The momentum stochastic-gradient scheme with arbitrary allowed X_0,V_0 is equivalent from n=0 to the displayed heavy-ball position recurrence initialized by X_-1=X_0.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "exposition",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "X_-1=X_0-gamma V_0 repairs the initial history. The convergence theorems and rate plots are not refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The momentum stochastic-gradient scheme with arbitrary allowed X_0,V_0 is equivalent from n=0 to the displayed heavy-ball position recurrence initialized by X_-1=X_0.",
+        "witness": "For f(x)=x^2/2, gamma=1/10, mu=3/2, X_0=0, V_0=1 and zero noise, Eq. (2) gives X_1=17/200 but Eq. (12) with printed history gives X_1=0.",
+        "argument": "For f(x)=x^2/2, gamma=1/10, mu=3/2, X_0=0, V_0=1 and zero noise, Eq. (2) gives X_1=17/200 but Eq. (12) with printed history gives X_1=0.",
+        "repair_note": "X_-1=X_0-gamma V_0 repairs the initial history. The convergence theorems and rate plots are not refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "2, 11",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-13",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-13",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "467a522d1c9be46adad42f553a55dc4e46402d648d9b5aae4104a1d9f0c1e15b",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/momentum-initial-velocity/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-13",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-13",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

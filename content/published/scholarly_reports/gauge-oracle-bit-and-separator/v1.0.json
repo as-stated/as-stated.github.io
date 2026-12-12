@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-199",
+  "case_id": "TA-2026-199",
+  "case_version": "1.0",
+  "note_path": "technical-notes/gauge-oracle-bit-and-separator/v1.0.pdf",
+  "title": "A gauge-oracle subroutine loses its separator",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-13",
+  "public_release_date": "2026-12-13",
+  "access": "full_text_pdf",
+  "pdf_sha256": "e65a5956554d58cca7d77998d1f70b2bea6063044430dda658fb62d070ece9c6"
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: gauge-oracle-bit-and-separator
+version: 1.0
+sha256: 6c9f1030c63cea26db8532b6f94e385e47c312fe04c1954ed78f247d879d6911

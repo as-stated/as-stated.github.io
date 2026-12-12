@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-201",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-13",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Algorithmic Stability Unleashed: Generalization Bounds with Unbounded Losses",
+  "headline": "A median counterexample to a fast stability application",
+  "work": {
+    "authors": [
+      "Shaojie Li",
+      "Bowei Zhu",
+      "Yong Liu"
+    ],
+    "title": "Algorithmic Stability Unleashed: Generalization Bounds with Unbounded Losses",
+    "venue": "Proceedings of Machine Learning Research",
+    "year": 2024,
+    "volume": "235",
+    "pages": "29489–29510",
+    "source_url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/li24cs/li24cs.pdf"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 2.5 regression stability and derived fast rate",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "5, 7–8",
+      "gist": "The empirical absolute-loss minimizer over all lambda-Lipschitz real-valued functions has total Lipschitz stability gamma=O(lambda/n) under the section’s non-isolation condition, yielding its stated fast generalization rate.",
+      "statement": "The empirical absolute-loss minimizer over all lambda-Lipschitz real-valued functions has total Lipschitz stability gamma=O(lambda/n) under the section’s non-isolation condition, yielding its stated fast generalization rate.",
+      "conditions": [
+        "One-point metric instance space; lambda=1; iid fair-bit labels; odd sample size; every training and test observation has an identical neighbour."
+      ],
+      "quantifiers": "The empirical absolute-loss minimizer over all lambda-Lipschitz real-valued functions has total Lipschitz stability gamma=O(lambda/n) under the section’s non-isolation condition, yielding its stated fast generalization rate.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "This refutes the printed Section 2.5 application and derived rate for the defined ERM. Theorem 2.17 is conditional on actual total Lipschitz stability and is not refuted; other nearest-neighbour learners and empirical claims are not assessed."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The empirical absolute-loss minimizer over all lambda-Lipschitz real-valued functions has total Lipschitz stability gamma=O(lambda/n) under the section’s non-isolation condition, yielding its stated fast generalization rate.",
+        "witness": "The unique sample median changes from zero to one after one label replacement at metric distance one, changing test loss by one for every odd n≥5. Its generalization gap exceeds 1/(4√n) with probability at least 3/16, incompatible with the derived fixed-confidence O((log n)/n) rate.",
+        "argument": "The unique sample median changes from zero to one after one label replacement at metric distance one, changing test loss by one for every odd n≥5. Its generalization gap exceeds 1/(4√n) with probability at least 3/16, incompatible with the derived fixed-confidence O((log n)/n) rate.",
+        "repair_note": "This refutes the printed Section 2.5 application and derived rate for the defined ERM. Theorem 2.17 is conditional on actual total Lipschitz stability and is not refuted; other nearest-neighbour learners and empirical claims are not assessed."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5, 7–8",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-13",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-13",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "1cee3d89b4ccc4c0900699e1fd6cb561b3628375d0245bae88574f7f8530f236",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/median-regression-stability/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-13",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-13",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

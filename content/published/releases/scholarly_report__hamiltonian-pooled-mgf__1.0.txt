@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: hamiltonian-pooled-mgf
+version: 1.0
+sha256: ccb84423642af159e35ea379985ae0f87188dbe0a5f5207d60f68e1389dcabff

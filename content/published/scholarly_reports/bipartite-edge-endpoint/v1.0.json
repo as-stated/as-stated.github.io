@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-206",
+  "case_id": "TA-2026-206",
+  "case_version": "1.0",
+  "note_path": "technical-notes/bipartite-edge-endpoint/v1.0.pdf",
+  "title": "The smallest case in a bipartite-edge spectrum",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-13",
+  "public_release_date": "2026-12-13",
+  "access": "full_text_pdf",
+  "pdf_sha256": "140c946b06ffa33c3334108ddbe9436b0c5ceef359454726a7edb3ec0afb9ce6"
+}

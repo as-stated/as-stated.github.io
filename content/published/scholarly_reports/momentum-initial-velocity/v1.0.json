@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-205",
+  "case_id": "TA-2026-205",
+  "case_version": "1.0",
+  "note_path": "technical-notes/momentum-initial-velocity/v1.0.pdf",
+  "title": "Initial velocity in a momentum recurrence",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-13",
+  "public_release_date": "2026-12-13",
+  "access": "full_text_pdf",
+  "pdf_sha256": "467a522d1c9be46adad42f553a55dc4e46402d648d9b5aae4104a1d9f0c1e15b"
+}
