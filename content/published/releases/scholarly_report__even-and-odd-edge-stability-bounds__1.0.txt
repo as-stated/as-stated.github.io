@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: even-and-odd-edge-stability-bounds
+version: 1.0
+sha256: 99847e9e71df10d9a42bef686373b71acd30efb8894caf1f1c2cfb521fe92060

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: cyclomatic-bouquet-edge-cover
+version: 1.0
+sha256: 712644988286c3911d2d523183e8e270e1171e1a703706a88c5d466e6994b6f0

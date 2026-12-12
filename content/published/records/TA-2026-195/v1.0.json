@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-195",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Distance-based (and path-based) covering problems for graphs of given cyclomatic number",
+  "headline": "An odd-cycle bouquet needs fewer geodesic paths",
+  "work": {
+    "authors": [
+      "Dibyayan Chakraborty",
+      "Florent Foucaud",
+      "Anni Hakanen"
+    ],
+    "title": "Distance-based (and path-based) covering problems for graphs of given cyclomatic number",
+    "venue": "Discrete Mathematics",
+    "year": 2025,
+    "doi": "10.1016/j.disc.2025.114595",
+    "volume": "348",
+    "pages": "114595"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Paragraph after Theorem 21 bouquet edge-cover value",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "9–10",
+      "gist": "A bouquet of k odd cycles and l pendant paths identified at one vertex has exact isometric path edge-cover number 3k+ceil(l/2).",
+      "statement": "A bouquet of k odd cycles and l pendant paths identified at one vertex has exact isometric path edge-cover number 3k+ceil(l/2).",
+      "conditions": [
+        "Two five-cycles share only the root and two leaf edges are appended; shortest paths may share vertices but must cover all edges."
+      ],
+      "quantifiers": "A bouquet of k odd cycles and l pendant paths identified at one vertex has exact isometric path edge-cover number 3k+ceil(l/2).",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Theorem 21's upper bound remains valid. The corrected family value for k≥2 is 2k+ceil(l/2); the lone-cycle case and universal coefficient are outside this claim."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The two-cycle, two-leaf bouquet needs five geodesic covering paths, rather than seven.",
+        "witness": "Five explicit shortest paths partition all twelve edges; two central edges force separate root-avoiding paths and six root edges force three more. The exact value is five, not the printed seven.",
+        "argument": "Five explicit shortest paths partition all twelve edges; two central edges force separate root-avoiding paths and six root edges force three more. The exact value is five, not the printed seven.",
+        "repair_note": "Theorem 21's upper bound remains valid. The corrected family value for k≥2 is 2k+ceil(l/2); the lone-cycle case and universal coefficient are outside this claim."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "9–10",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "2352b1bcba23d3441b7c174083dc56dff4a94415b64617d437814079a203bcf5",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/cyclomatic-bouquet-edge-cover/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

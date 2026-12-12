@@ -1447,11 +1447,11 @@ class ProductionLayoutTests(LayoutTests):
         self.assertIsNotNone(self.results, self.raw)
         by_track = {x["trackFilter"]: x for x in self.results if "trackFilter" in x}
         self.assertEqual(by_track["operations_research"]["shown"], 38)
-        self.assertEqual(by_track["operations_research"]["count"], "38 of 258 claims, in 29 papers")
+        self.assertEqual(by_track["operations_research"]["count"], "38 of 261 claims, in 29 papers")
         self.assertEqual(by_track["theoretical_computer_science"]["shown"], 39)
-        self.assertEqual(by_track["theoretical_computer_science"]["count"], "39 of 258 claims, in 29 papers")
-        self.assertEqual(by_track["mathematical_analysis"]["shown"], 85)
-        self.assertEqual(by_track["mathematical_analysis"]["count"], "85 of 258 claims, in 62 papers")
+        self.assertEqual(by_track["theoretical_computer_science"]["count"], "39 of 261 claims, in 29 papers")
+        self.assertEqual(by_track["mathematical_analysis"]["shown"], 88)
+        self.assertEqual(by_track["mathematical_analysis"]["count"], "88 of 261 claims, in 64 papers")
 
     def test_scholarly_abstract_and_full_text_precede_citation_panel_on_phone(self):
         self.assertIsNotNone(self.results, self.raw)
@@ -1491,7 +1491,7 @@ class ProductionTests(unittest.TestCase):
     def test_builds_from_the_published_channel_only(self):
         self.assertEqual(self.content.channel, "published")
         self.assertEqual(set(self.content.records),
-                         {f"TA-2026-{i:03}" for i in range(1, 194) if i not in {135, 152}})
+                         {f"TA-2026-{i:03}" for i in range(1, 196) if i not in {135, 152}})
         for rid in self.content.records:
             self.assertTrue((self.out / f"data/records/{rid}/v1.0.json").exists())
 

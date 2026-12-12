@@ -1,0 +1,151 @@
+{
+  "public_id": "TA-2026-194",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-12",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "On the Δ-edge stability number of graphs",
+  "headline": "Two edge-stability bounds for graphs",
+  "work": {
+    "authors": [
+      "Saieed Akbari",
+      "Reza Hosseini Dolatabadi",
+      "Mohsen Jamaali",
+      "Sandi Klavžar",
+      "Nazanin Movarraei"
+    ],
+    "title": "On the Δ-edge stability number of graphs",
+    "venue": "European Journal of Combinatorics",
+    "year": 2025,
+    "doi": "10.1016/j.ejc.2025.104167",
+    "volume": "127",
+    "pages": "104167"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Corollary 4.3 even-degree edge-stability bound",
+      "kind": "corollary",
+      "role": "secondary",
+      "page": "6–7",
+      "gist": "Every connected graph of even maximum degree k at least four has edge stability at most (1−(k²+4)/(2(k²+k+2))) times its order.",
+      "statement": "Every connected graph of even maximum degree k at least four has edge stability at most (1−(k²+4)/(2(k²+k+2))) times its order.",
+      "conditions": [
+        "Finite simple connected graph of order n, even maximum degree k≥4; edge deletion lowers maximum degree exactly by one."
+      ],
+      "quantifiers": "Every connected graph of even maximum degree k at least four has edge stability at most (1−(k²+4)/(2(k²+k+2))) times its order.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The preceding two-branch bound covers these witnesses, and a ceiling of the printed branch suffices. No other result is refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "K5 needs three deletions, exceeding the printed unrounded bound of 30/11.",
+        "witness": "K5 requires three edge deletions but the printed bound is 30/11. For every even k≥4, K_(k+1) exceeds the bound by (k+2)/(k²+k+2).",
+        "argument": "K5 requires three edge deletions but the printed bound is 30/11. For every even k≥4, K_(k+1) exceeds the bound by (k+2)/(k²+k+2).",
+        "repair_note": "The preceding two-branch bound covers these witnesses, and a ceiling of the printed branch suffices. No other result is refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "6–7",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    },
+    {
+      "id": "c2",
+      "label": "Corollary 4.4 unrestricted odd-degree asymptotic bound",
+      "kind": "corollary",
+      "role": "secondary",
+      "page": "6–7",
+      "gist": "For every epsilon>0 and all sufficiently large n, every graph of odd maximum degree k obeys the printed coefficient-plus-epsilon edge-stability bound.",
+      "statement": "For every epsilon>0 and all sufficiently large n, every graph of odd maximum degree k obeys the printed coefficient-plus-epsilon edge-stability bound.",
+      "conditions": [
+        "k=3, epsilon=1/288; arbitrarily large disjoint unions of a cubic 16-vertex block with three odd lobes; no connectedness condition in the printed corollary."
+      ],
+      "quantifiers": "For every epsilon>0 and all sufficiently large n, every graph of odd maximum degree k obeys the printed coefficient-plus-epsilon edge-stability bound.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Adding connectedness removes this witness and suffices for k≥3 through the paper's earlier estimates. The expressly connected Corollary 4.5 is not refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "Disjoint unions of a cubic 16-vertex block violate the printed asymptotic bound at every size.",
+        "witness": "Each cubic block has edge stability nine by its lack of a perfect matching and an explicit nine-edge deletion. For t disjoint copies, 9t exceeds the printed 161t/18 for every t.",
+        "argument": "Each cubic block has edge stability nine by its lack of a perfect matching and an explicit nine-edge deletion. For t disjoint copies, 9t exceeds the printed 161t/18 for every t.",
+        "repair_note": "Adding connectedness removes this witness and suffices for k≥3 through the paper's earlier estimates. The expressly connected Corollary 4.5 is not refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "6–7",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "6814dde5ed86bc630dec66d00c5bcab97f8f99b8108e8f7e318c9b5ff00e5ed2",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/even-and-odd-edge-stability-bounds/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

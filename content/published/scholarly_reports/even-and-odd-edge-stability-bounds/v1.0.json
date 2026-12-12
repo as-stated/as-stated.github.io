@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-194",
+  "case_id": "TA-2026-194",
+  "case_version": "1.0",
+  "note_path": "technical-notes/even-and-odd-edge-stability-bounds/v1.0.pdf",
+  "title": "Two edge-stability bounds for graphs",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-12",
+  "public_release_date": "2026-12-12",
+  "access": "full_text_pdf",
+  "pdf_sha256": "6814dde5ed86bc630dec66d00c5bcab97f8f99b8108e8f7e318c9b5ff00e5ed2"
+}
