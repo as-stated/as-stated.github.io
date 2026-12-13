@@ -1,0 +1,166 @@
+{
+  "public_id": "TA-2026-208",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-13",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Scalable Safe Policy Improvement for Factored Multi-Agent MDPs",
+  "headline": "A feasible joint action with empty printed local domains",
+  "work": {
+    "authors": [
+      "Federico Bianchi",
+      "Edoardo Zorzi",
+      "Alberto Castellini",
+      "Thiago D. Simão",
+      "Matthijs T. J. Spaan",
+      "Alessandro Farinelli"
+    ],
+    "title": "Scalable Safe Policy Improvement for Factored Multi-Agent MDPs",
+    "venue": "Proceedings of ICML 2024",
+    "year": 2024,
+    "volume": "235",
+    "pages": "3952–3973",
+    "source_url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/bianchi24b/bianchi24b.pdf"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Algorithms 3 and 8 universal-fiber local action domains",
+      "kind": "algorithm",
+      "role": "secondary",
+      "page": "4–6, 17",
+      "gist": "The printed universal-completion local domains permit Algorithm 2 to optimize over feasible non-bootstrapped joint actions.",
+      "statement": "The printed universal-completion local domains permit Algorithm 2 to optimize over feasible non-bootstrapped joint actions.",
+      "conditions": [
+        "Two binary-action agents, factored deterministic state and reward, baseline data count m, common threshold m, acyclic coordination graph."
+      ],
+      "quantifiers": "The printed universal-completion local domains permit Algorithm 2 to optimize over feasible non-bootstrapped joint actions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Pinned code uses different owned-factor masks and avoids this witness; software experiments and Theorem 5.1 conditional convergence are not refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The printed universal-completion local domains permit Algorithm 2 to optimize over feasible non-bootstrapped joint actions.",
+        "witness": "For m baseline transitions at state (0,0), F={(0,0)} but both printed local action domains are empty; Algorithm 2 selects the optimization branch with probability one. True joint action values are 2, 3/2, 3/2, 1.",
+        "argument": "For m baseline transitions at state (0,0), F={(0,0)} but both printed local action domains are empty; Algorithm 2 selects the optimization branch with probability one. True joint action values are 2, 3/2, 3/2, 1.",
+        "repair_note": "Pinned code uses different owned-factor masks and avoids this witness; software experiments and Theorem 5.1 conditional convergence are not refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "4–6, 17",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-13",
+          "session": "informed",
+          "detail": "A separate Sol Extra High requested session checked the locked source, witness, rescue attempts and scope; effective model settings were unavailable."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-13",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "e5ceeb4617b67a661e063494a0f18b769111e20bd9e65675dcf42826b941662c",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/factored-local-action-domains/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-13",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-13",
+      "change": "Initial Open findings with technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-13",
+      "change": "Added a pinned Lean check of the finite local-domain witness with separately reviewed source fidelity."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "Feasible joint action with empty printed local domains",
+      "statement": "Lean checks that the encoded finite witness has a feasible joint action while both local universal-completion domains are empty.",
+      "fidelity": "A separate source-to-Lean review checked the printed feasibility and local-domain definitions against the exact Run 06 source. Lean proves the finite Boolean witness; data counts, transitions, Algorithm 2 control flow and any general MDP claim remain mathematical bridges outside the encoding.",
+      "source": {
+        "path": "lean-verification/2026-12-13/Run06Domains/Campaign.lean",
+        "sha256": "349b354140081535dd251f7876c4ea6d38866b963aedf58b3bffe1314eaebdd4"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-13/Run06Domains/lean-toolchain",
+          "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+        },
+        {
+          "path": "lean-verification/2026-12-13/Run06Domains/lakefile.lean",
+          "sha256": "afd9ed2d382eaa5f2bc50fc8c68e1daa84cebe242dc0f2acb32cd75aa9110d87"
+        },
+        {
+          "path": "lean-verification/2026-12-13/Run06Domains/lake-manifest.json",
+          "sha256": "2097dc56a3288cb406e73fef376fe0f8aff277d73c43837a40886af07f88cceb"
+        },
+        {
+          "path": "lean-verification/2026-12-13/Run06Domains/SOURCE_FIDELITY.md",
+          "sha256": "81ddf95d5acff6b429b73813910e9d06ba3a9efabf69a06fc4039d74405f648e"
+        },
+        {
+          "path": "lean-verification/2026-12-13/Run06Domains/VerificationResults.json",
+          "sha256": "b8f9da7ea8a0eb02ddc5680faefff1bb28c1cda7737d94d467903137944fd2f2"
+        },
+        {
+          "path": "lean-verification/2026-12-13/Run06Domains/reproduce.ps1",
+          "sha256": "aaac2ad47a262c2afb404a51848caa5a857ff60a561e3ca291b2a6da8c46ce0c"
+        },
+        {
+          "path": "lean-verification/2026-12-13/Run06Domains/README.md",
+          "sha256": "dc83494c1b72434c7efb422130de1759f8b0caaed813cef94e30b677d2a9b248"
+        },
+        {
+          "path": "lean-verification/2026-12-13/Run06Domains/Run06Domains-public-2026-12-13.zip",
+          "sha256": "937e83c719704e1087103daf80f5ce5f812bcd443ca0990d212222ae2cb90ba7"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "none",
+      "result": "passed",
+      "checked_on": "2026-12-13"
+    }
+  ]
+}

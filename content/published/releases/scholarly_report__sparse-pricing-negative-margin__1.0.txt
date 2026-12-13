@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: sparse-pricing-negative-margin
+version: 1.0
+sha256: ef6aabab2f9816fb0563343ae2637cef30f2cd016a87f787fdbea5d9fc84bb53

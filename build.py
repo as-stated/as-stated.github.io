@@ -786,10 +786,15 @@ def validate_formal_checks(rec, rid, version, static_root=None):
             raise BuildError(f"{label}: linked machine results are not valid UTF-8 JSON") from None
         _require(isinstance(run, dict), f"{label}: linked machine results must be an object")
         if core_only:
-            _require(run.get("toolchain") == "Lean 4.36.0" and
+            lean_version = run.get("toolchain")
+            axiom_report = run.get("axiom_dependencies")
+            _require(isinstance(lean_version, str) and
+                     (lean_version == "Lean 4.36.0" or
+                      lean_version.startswith("Lean (version 4.36.0,")) and
                      type(run.get("build_exit_code")) is int and run["build_exit_code"] == 0 and
                      type(run.get("strict_exit_code")) is int and run["strict_exit_code"] == 0 and
-                     run.get("axiom_dependencies") == "none_for_all_five_lemmas" and
+                     isinstance(axiom_report, str) and
+                     re.fullmatch(r"none_for_all_(?:five_lemmas|four_theorems)", axiom_report) is not None and
                      run.get("dependencies") == [] and
                      isinstance(run.get("file_hashes"), dict),
                      f"{label}: linked Lean-core results must record pinned successful checks and no dependencies")

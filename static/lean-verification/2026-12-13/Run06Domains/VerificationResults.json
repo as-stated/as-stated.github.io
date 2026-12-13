@@ -1,0 +1,21 @@
+{
+  "toolchain": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "build_command": "lake build",
+  "strict_command": "lake env lean -DwarningAsError=true Campaign.lean",
+  "build_exit_code": 0,
+  "strict_exit_code": 0,
+  "build_seconds": 0.896,
+  "strict_seconds": 2.243,
+  "file_hashes": {
+    "Campaign.lean": "349b354140081535dd251f7876c4ea6d38866b963aedf58b3bffe1314eaebdd4",
+    "lakefile.lean": "afd9ed2d382eaa5f2bc50fc8c68e1daa84cebe242dc0f2acb32cd75aa9110d87",
+    "lake-manifest.json": "2097dc56a3288cb406e73fef376fe0f8aff277d73c43837a40886af07f88cceb",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  "build_stdout_sha256": "257bb201f3eb6208d9654f0e54ad7bfdf8cf6ccadeeb9dd2a79e99e472b2e2dd",
+  "strict_stdout_sha256": "34c4bd3e4f959829eadc24a79d4d8825e27cf012ede6c5e0db0af8f7b06245ee",
+  "axiom_dependencies": "none_for_all_four_theorems",
+  "dependencies": [],
+  "scope": "finite_joint_feasibility_and_universal_completion_local_domains_only",
+  "source_pdf_sha256": "312cb56c9c479dfb3ebd3a921a6887917ed6421e77343d4daf4af8960eb151cb"
+}

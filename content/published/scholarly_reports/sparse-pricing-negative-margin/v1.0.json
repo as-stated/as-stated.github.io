@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-210",
+  "case_id": "TA-2026-210",
+  "case_version": "1.0",
+  "note_path": "technical-notes/sparse-pricing-negative-margin/v1.0.pdf",
+  "title": "A sparse pricing rule selects a loss-making sale",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-13",
+  "public_release_date": "2026-12-13",
+  "access": "full_text_pdf",
+  "pdf_sha256": "5f77c8d0dba1ee6f4ff7e8c1644652ad7f3a7bf3fa286eb610268a44d695138d"
+}
