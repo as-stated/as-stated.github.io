@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-208",
+  "case_id": "TA-2026-208",
+  "case_version": "1.0",
+  "note_path": "technical-notes/factored-local-action-domains/v1.0.pdf",
+  "title": "A feasible joint action with empty printed local domains",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-13",
+  "public_release_date": "2026-12-13",
+  "access": "full_text_pdf",
+  "pdf_sha256": "e5ceeb4617b67a661e063494a0f18b769111e20bd9e65675dcf42826b941662c"
+}

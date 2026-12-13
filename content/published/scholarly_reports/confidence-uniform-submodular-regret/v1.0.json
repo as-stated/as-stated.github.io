@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-209",
+  "case_id": "TA-2026-209",
+  "case_version": "1.0",
+  "note_path": "technical-notes/confidence-uniform-submodular-regret/v1.0.pdf",
+  "title": "A confidence-uniform logarithmic regret bound fails",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-13",
+  "public_release_date": "2026-12-13",
+  "access": "full_text_pdf",
+  "pdf_sha256": "51d6b071c26fca7d7917df5b9115466eeb0f909c3301a6a1ae37c73b76bd07df"
+}

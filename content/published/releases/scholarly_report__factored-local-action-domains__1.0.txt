@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: factored-local-action-domains
+version: 1.0
+sha256: dfe930f85c256454c75b44336db0dfb3f05213dc38292373f7bc874900e67b36

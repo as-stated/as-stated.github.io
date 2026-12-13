@@ -1,0 +1,110 @@
+{
+  "public_id": "TA-2026-208",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-13",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Scalable Safe Policy Improvement for Factored Multi-Agent MDPs",
+  "headline": "A feasible joint action with empty printed local domains",
+  "work": {
+    "authors": [
+      "Federico Bianchi",
+      "Edoardo Zorzi",
+      "Alberto Castellini",
+      "Thiago D. Simão",
+      "Matthijs T. J. Spaan",
+      "Alessandro Farinelli"
+    ],
+    "title": "Scalable Safe Policy Improvement for Factored Multi-Agent MDPs",
+    "venue": "Proceedings of ICML 2024",
+    "year": 2024,
+    "volume": "235",
+    "pages": "3952–3973",
+    "source_url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/bianchi24b/bianchi24b.pdf"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Algorithms 3 and 8 universal-fiber local action domains",
+      "kind": "algorithm",
+      "role": "secondary",
+      "page": "4–6, 17",
+      "gist": "The printed universal-completion local domains permit Algorithm 2 to optimize over feasible non-bootstrapped joint actions.",
+      "statement": "The printed universal-completion local domains permit Algorithm 2 to optimize over feasible non-bootstrapped joint actions.",
+      "conditions": [
+        "Two binary-action agents, factored deterministic state and reward, baseline data count m, common threshold m, acyclic coordination graph."
+      ],
+      "quantifiers": "The printed universal-completion local domains permit Algorithm 2 to optimize over feasible non-bootstrapped joint actions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Pinned code uses different owned-factor masks and avoids this witness; software experiments and Theorem 5.1 conditional convergence are not refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The printed universal-completion local domains permit Algorithm 2 to optimize over feasible non-bootstrapped joint actions.",
+        "witness": "For m baseline transitions at state (0,0), F={(0,0)} but both printed local action domains are empty; Algorithm 2 selects the optimization branch with probability one. True joint action values are 2, 3/2, 3/2, 1.",
+        "argument": "For m baseline transitions at state (0,0), F={(0,0)} but both printed local action domains are empty; Algorithm 2 selects the optimization branch with probability one. True joint action values are 2, 3/2, 3/2, 1.",
+        "repair_note": "Pinned code uses different owned-factor masks and avoids this witness; software experiments and Theorem 5.1 conditional convergence are not refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "4–6, 17",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-13",
+          "session": "informed",
+          "detail": "A separate Sol Extra High requested session checked the locked source, witness, rescue attempts and scope; effective model settings were unavailable."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-13",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "e5ceeb4617b67a661e063494a0f18b769111e20bd9e65675dcf42826b941662c",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/factored-local-action-domains/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-13",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-13",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

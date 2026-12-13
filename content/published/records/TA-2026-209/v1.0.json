@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-209",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-13",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Logarithmic Regret for Unconstrained Submodular Maximization Stochastic Bandit",
+  "headline": "A confidence-uniform logarithmic regret bound fails",
+  "work": {
+    "authors": [
+      "Julien Zhou",
+      "Pierre Gaillard",
+      "Thibaud Rahier",
+      "Julyan Arbel"
+    ],
+    "title": "Logarithmic Regret for Unconstrained Submodular Maximization Stochastic Bandit",
+    "venue": "Proceedings of ALT 2025",
+    "year": 2025,
+    "volume": "272",
+    "pages": "1361–1385",
+    "source_url": "https://raw.githubusercontent.com/mlresearch/v272/main/assets/zhou25a/zhou25a.pdf"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2 confidence-uniform high-probability logarithmic regret",
+      "kind": "theorem",
+      "role": "main",
+      "page": "2, 6–9, 13",
+      "gist": "A confidence- and horizon-independent constant bounds realized regret by C_1 H_f log(dT) with probability greater than 1-10 delta/T for all permitted delta.",
+      "statement": "A confidence- and horizon-independent constant bounds realized regret by C_1 H_f log(dT) with probability greater than 1-10 delta/T for all permitted delta.",
+      "conditions": [
+        "Two-item nonnegative submodular function, zero conditionally sub-Gaussian noise, prescribed exploration horizon, delta in (0,1), finite local hardness H_f=2."
+      ],
+      "quantifiers": "A confidence- and horizon-independent constant bounds realized regret by C_1 H_f log(dT) with probability greater than 1-10 delta/T for all permitted delta.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The expected-regret theorem and logarithmic bounds at conventional confidence levels are not refuted; no complete replacement high-probability theorem is certified."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "A confidence- and horizon-independent constant bounds realized regret by C_1 H_f log(dT) with probability greater than 1-10 delta/T for all permitted delta.",
+        "witness": "For f(empty)=f({1,2})=0, f({1})=1, f({2})=3 and delta_T=e^(-T^2), a forced exploration/exploitation event has probability at least 4^(-T)>10 delta_T/T and regret at least T, exceeding every finite confidence-independent C_1 times 2 log(2T) for large T. A second event survives the optional offline restriction delta_T=e^(-T/4).",
+        "argument": "For f(empty)=f({1,2})=0, f({1})=1, f({2})=3 and delta_T=e^(-T^2), a forced exploration/exploitation event has probability at least 4^(-T)>10 delta_T/T and regret at least T, exceeding every finite confidence-independent C_1 times 2 log(2T) for large T. A second event survives the optional offline restriction delta_T=e^(-T/4).",
+        "repair_note": "The expected-regret theorem and logarithmic bounds at conventional confidence levels are not refuted; no complete replacement high-probability theorem is certified."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "2, 6–9, 13",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-13",
+          "session": "informed",
+          "detail": "A separate Sol Extra High requested session checked the locked source, witness, rescue attempts and scope; effective model settings were unavailable."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-13",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "51d6b071c26fca7d7917df5b9115466eeb0f909c3301a6a1ae37c73b76bd07df",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/confidence-uniform-submodular-regret/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-13",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-13",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: pooled-behavior-value-safety
+version: 1.0
+sha256: 703a4faea9c341173b737e563053a8d33edaebcdc0991a7e3ed6b9be1ae21862

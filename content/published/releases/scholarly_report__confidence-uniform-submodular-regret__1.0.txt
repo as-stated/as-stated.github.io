@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: confidence-uniform-submodular-regret
+version: 1.0
+sha256: bc636570096aaf6907ab24c08d20f31a4eb90eca03562498a90417ebe6111a12

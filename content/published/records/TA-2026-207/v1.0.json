@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-207",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-13",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Decision-Point Guided Safe Policy Improvement",
+  "headline": "A pooled behavior value defeats a continuous-state safety bound",
+  "work": {
+    "authors": [
+      "Abhishek Sharma",
+      "Leo Benac",
+      "Sonali Parbhoo",
+      "Finale Doshi-Velez"
+    ],
+    "title": "Decision-Point Guided Safe Policy Improvement",
+    "venue": "Proceedings of AISTATS 2025",
+    "year": 2025,
+    "volume": "258",
+    "pages": "2935–2943",
+    "source_url": "https://raw.githubusercontent.com/mlresearch/v258/main/assets/sharma25a/sharma25a.pdf"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2 continuous-state safety guarantee under Q-only local regularity",
+      "kind": "theorem",
+      "role": "main",
+      "page": "5–6, 16–17, 20",
+      "gist": "The decision-point policy satisfies the stated high-probability discounted-value safety bound under same-action neighborhood regularity of Q_b alone.",
+      "statement": "The decision-point policy satisfies the stated high-probability discounted-value safety bound under same-action neighborhood regularity of Q_b alone.",
+      "conditions": [
+        "Continuous state space, finite actions, bounded nonnegative rewards, discount 9/10, iid behavior episodes, the printed Q-only radius condition and Eq. (7) eligibility rule."
+      ],
+      "quantifiers": "The decision-point policy satisfies the stated high-probability discounted-value safety bound under same-action neighborhood regularity of Q_b alone.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The discrete theorem, benchmarks and implementation are not refuted; a complete corrected continuous-state theorem needs an additional value or behavior-policy variation premise."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The decision-point policy satisfies the stated high-probability discounted-value safety bound under same-action neighborhood regularity of Q_b alone.",
+        "witness": "A three-interval MDP has epsilon_r=0 but pooled V_b at a leaf is biased; with N=4,000,000, threshold N/5 and delta=1/20, policy loss is 3/16 on an event of probability above 0.9973, greater than the theorem permits. A full-support variant defines every estimate and still contradicts the bound.",
+        "argument": "A three-interval MDP has epsilon_r=0 but pooled V_b at a leaf is biased; with N=4,000,000, threshold N/5 and delta=1/20, policy loss is 3/16 on an event of probability above 0.9973, greater than the theorem permits. A full-support variant defines every estimate and still contradicts the bound.",
+        "repair_note": "The discrete theorem, benchmarks and implementation are not refuted; a complete corrected continuous-state theorem needs an additional value or behavior-policy variation premise."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5–6, 16–17, 20",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-13",
+          "session": "informed",
+          "detail": "A separate Sol Extra High requested session checked the locked source, witness, rescue attempts and scope; effective model settings were unavailable."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-13",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "49c6c9ea1f19f77e9efc51d9306cddbfbf16f79636ac5eba7cb1e2f2fbb24ec7",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/pooled-behavior-value-safety/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-13",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-13",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

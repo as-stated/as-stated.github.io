@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-207",
+  "case_id": "TA-2026-207",
+  "case_version": "1.0",
+  "note_path": "technical-notes/pooled-behavior-value-safety/v1.0.pdf",
+  "title": "A pooled behavior value defeats a continuous-state safety bound",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-13",
+  "public_release_date": "2026-12-13",
+  "access": "full_text_pdf",
+  "pdf_sha256": "49c6c9ea1f19f77e9efc51d9306cddbfbf16f79636ac5eba7cb1e2f2fbb24ec7"
+}
