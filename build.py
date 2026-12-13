@@ -2263,6 +2263,7 @@ def render_home(site):
     <h1>{E(cfg['descriptor'])}</h1>
     <p class="tagline">{E(cfg['tagline'])}</p>
     {''.join(f'<p class="hero-p">{E(x)}</p>' for x in cfg['home']['intro'])}
+    <p class="hero-p">Theoretical claims can often be tested directly from their published assumptions, without the original data or code. <a href="{site.href(page, 'about/')}#positioning">Why focus on theory?</a></p>
     {home_verification_link(site, page)}
   </div>
   <aside class="hero-aside" aria-label="Current record">
@@ -3594,6 +3595,10 @@ consent. Allegations about papers not on this site should not be sent through pu
 
 # Independent initiatives; use their own public pages as the directory sources.
 RELATED_PROJECTS = (
+    ("sister-initiative", "Sister initiative", (
+        ("At Face Value", "https://at-face-value.github.io/",
+         "As Stated's sister initiative for independent verification of economic evaluations, including cost-benefit, cost-effectiveness and budget impact analyses."),
+    )),
     ("blueprints", "Scientific blueprints", (
         ("Blueprint", "https://github.com/jiaqima/blueprint",
          "Jiaqi Ma's tool for representing research arguments as graphs of claims, assumptions, definitions and evidence."),
@@ -3613,6 +3618,8 @@ RELATED_PROJECTS = (
          "A register of AI contributions to mathematics, with records of attribution, evidence, machine checks and formal-statement fidelity."),
         ("Refine", "https://www.refine.ink/",
          "AI-assisted manuscript review focused on mathematical reasoning, factual discrepancies and other substantive errors."),
+        ("The Metascience Observatory", "https://metascienceobservatory.org/",
+         "Research on scientific reproducibility, including AI-assisted forensic screening of published statistics, tables, images and data at scale."),
     )),
 )
 
@@ -3630,7 +3637,8 @@ def render_related_projects(site):
     body = f"""
 <div class="wrap page-head"><h1>Related projects</h1>
 <p class="lede">A curated directory of work advancing scientific verification, formal mathematics and AI-assisted research.</p>
-<p class="small muted">These are independent initiatives; inclusion does not imply affiliation or endorsement.</p></div>
+<p class="small muted">Except for our sister initiative At Face Value, these are independent initiatives; inclusion does not imply affiliation or endorsement.</p>
+<p><a href="{site.href(page, 'about/')}#positioning">As Stated's focus on theoretical claims</a></p></div>
 <div class="wrap reading"><nav class="toc" aria-label="On this page">{toc}</nav>
 <div class="prose">{''.join(sections)}</div></div>
 """
@@ -3701,13 +3709,39 @@ def render_about(site):
 <div class="wrap page-head"><h1>About</h1><p class="lede">{E(cfg['name'])}: {E(cfg['descriptor'].rstrip('.').lower())}.
 <em>{E(cfg['tagline'])}</em></p></div>
 <div class="wrap reading">
-<nav class="toc" aria-label="On this page"><a href="#purpose">Purpose</a><a href="#who">Who</a><a href="#disclosure">Disclosure</a>
+<nav class="toc" aria-label="On this page"><a href="#purpose">Purpose</a><a href="#vision">Vision</a><a href="#positioning">Why focus on theory?</a><a href="#sister-project">Sister project</a><a href="#who">Who</a><a href="#disclosure">Disclosure</a>
 <a href="#contact">Contact</a><a href="#licence">Licence and citation</a></nav>
 <div class="prose">
 {f'<p class="callout">{E(status)}</p>' if status else ''}
 <section id="purpose"><h2>Purpose</h2><p>{E(cfg['name'])} investigates whether mathematical claims follow from their stated assumptions.
 The project develops counterexamples, examines proofs, identifies repairs and publishes the supporting mathematical evidence.
 Its unit of investigation is the individual claim.</p></section>
+<section id="vision"><h2>Vision</h2>
+<p><strong>Towards independently verifiable science.</strong></p>
+<p>The credibility revolution in empirical economics and the wider movement for reproducible research have changed expectations about scientific evidence.
+As Stated seeks to extend this ambition to the mathematical and analytical foundations of science.</p>
+<p>Advances in AI and formal verification create opportunities to examine published results at much greater scale, develop reusable mathematical foundations, and make scientific conclusions independently checkable.
+Our ambition is not only to identify errors, but to develop constructive methods for establishing what follows from stated assumptions and what evidence is sufficient to support a conclusion.</p>
+<figure class="vision-map" aria-label="As Stated's three complementary research directions">
+  <div class="vision-node vision-mission"><strong>As Stated</strong><span>Making scientific reasoning independently verifiable</span></div>
+  <ul class="vision-pillars">
+    <li class="vision-node"><strong>Scientific integrity</strong><span>Independent audits, corrections and repairs</span></li>
+    <li class="vision-node"><strong>Formal foundations</strong><span>Reusable proofs, Lean libraries and verified methods</span></li>
+    <li class="vision-node"><strong>Scientific transparency</strong><span>Checkable conclusions and evidence sufficiency</span></li>
+  </ul>
+  <div class="vision-join" aria-hidden="true"></div>
+  <div class="vision-node vision-foundation"><strong>AI-assisted verification at scale</strong></div>
+</figure>
+</section>
+<section id="positioning"><h2>Why focus on theory?</h2>
+<p><strong>Mathematical claims are often independently checkable from the published record.</strong> Reproducing an empirical analysis typically requires the relevant data, code and analytical choices, some of which may not be available. A theoretical claim asks whether a conclusion follows from its definitions and assumptions. When the publication and its cited results specify these sufficiently, a proof or an admissible counterexample can settle the claim without reconstructing the author's original work.</p>
+<p>This is a natural setting for AI-assisted research. AI can search for candidate proofs, counterexamples and repairs; exact calculations, finite checks and formal proof verification can provide feedback on those attempts. Where applicable, a proof assistant such as Lean independently checks the encoded mathematics. This supports iterative search and refinement, rather than relying on a model's confidence or another model's agreement.</p>
+<p>As Stated combines this opportunity with careful comparison to the published statement, independent rechecking and reproducible evidence. The source may be incomplete or ambiguous, and a checked formalization still needs to match the original claim. Our focus complements empirical replication and other approaches to research integrity. <a href="{site.href(page, 'methodology/')}">Methodology</a>.</p>
+</section>
+<section id="sister-project"><h2>Sister project</h2>
+<p><a href="https://at-face-value.github.io/">At Face Value</a> is our sister initiative for independent verification of economic evaluations. It examines whether reported economic conclusions follow from the stated inputs and assumptions, including in cost-benefit and cost-effectiveness analysis. It extends the shared ambition of independently verifiable science to applied economic research, while recognizing that some empirical claims require additional data or model information.</p>
+<p><a href="{site.href(page, 'related-projects/')}">Explore related research initiatives</a>.</p>
+</section>
 <section id="who"><h2>Who</h2><p>{E(cfg['owner'])}, Founder &amp; Research Director. {cfg['owner_bio']}</p>
 <p>We are developing a network of scientific advisers and research collaborators.</p>
 <p><a class="governance-link" href="{site.href(page, 'governance/')}">Governance &amp; People</a></p></section>
