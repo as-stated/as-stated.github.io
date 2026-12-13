@@ -564,6 +564,37 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Times
 .result-bar.rejected { background: var(--f-rejected); }
 @media (max-width: 480px) { .result-bars li { grid-template-columns: minmax(7.5rem, 1fr) minmax(2rem, 1fr) 1.5rem; gap: 6px; font-size: .8rem; } }
 
+/* Vision: three complementary directions supported by a shared verification capability. */
+.vision-map { margin: 1.35rem 0 0; padding: 1rem; border: 1px solid var(--rule);
+  border-radius: 8px; background: var(--paper-2); container-type: inline-size; }
+.vision-node { min-width: 0; padding: .8rem .65rem; border: 1px solid var(--rule);
+  border-radius: 6px; background: var(--paper); text-align: center; font: .85rem/1.4 var(--sans); }
+.vision-node strong { display: block; font-weight: 600; }
+.vision-node span { display: block; margin-top: .3rem; color: var(--ink-2); }
+.vision-mission, .vision-foundation { max-width: 31rem; margin-inline: auto;
+  background: var(--accent-wash); border-color: var(--accent); }
+.vision-mission strong { font: 600 1.25rem/1.25 var(--display); }
+.vision-pillars { --branch-gap: .65rem; position: relative; display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--branch-gap);
+  list-style: none; padding: 26px 0 0; margin: 0; }
+.vision-pillars li { margin: 0; display: flex; flex-direction: column; justify-content: center; }
+.vision-pillars::before, .vision-join::after { content: ""; position: absolute;
+  left: 50%; height: 26px; border-left: 1px solid var(--accent); }
+.vision-pillars::before { top: 0; }
+.vision-pillars::after, .vision-join::before { content: ""; position: absolute;
+  left: calc(16.666667% - var(--branch-gap) / 3); right: calc(16.666667% - var(--branch-gap) / 3);
+  height: 13px; border: 1px solid var(--accent); pointer-events: none; }
+.vision-pillars::after { top: 13px; border-bottom: 0; border-radius: 3px 3px 0 0; }
+.vision-join { --branch-gap: .65rem; position: relative; height: 26px; }
+.vision-join::before { top: 0; border-top: 0; border-radius: 0 0 3px 3px; }
+.vision-join::after { bottom: 0; height: 13px; }
+@container (max-width: 32rem) {
+  .vision-pillars { grid-template-columns: 1fr; padding: 14px 0 0; gap: .5rem; }
+  .vision-pillars::before, .vision-join { height: 14px; }
+  .vision-pillars::after, .vision-join::before { display: none; }
+  .vision-join::after { height: 14px; }
+}
+
 /* Directory of independent research initiatives. */
 .related-project-list { list-style: none; padding: 0; margin: 0; }
 .related-project-list li { margin: 0; padding: .9rem 0; border-bottom: 1px solid var(--rule-2); }
