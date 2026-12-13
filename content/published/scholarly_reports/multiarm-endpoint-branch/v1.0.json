@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-213",
+  "case_id": "TA-2026-213",
+  "case_version": "1.0",
+  "note_path": "technical-notes/multiarm-endpoint-branch/v1.0.pdf",
+  "title": "A reversed multiarm rule selects the larger endpoint design",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-13",
+  "public_release_date": "2026-12-13",
+  "access": "full_text_pdf",
+  "pdf_sha256": "f028528cf4d4e8324c3529aa6ce7f9ca528b1b47c42068816fc3b0ef5297d1fa"
+}

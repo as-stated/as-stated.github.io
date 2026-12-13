@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-213",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-13",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Adaptive clinical trial designs with blinded selection of binary composite endpoints and sample size reassessment",
+  "headline": "A reversed multiarm rule selects the larger endpoint design",
+  "work": {
+    "authors": [
+      "Marta Bofill Roig",
+      "Guadalupe Gómez Melis",
+      "Martin Posch",
+      "Franz Koenig"
+    ],
+    "title": "Adaptive clinical trial designs with blinded selection of binary composite endpoints and sample size reassessment",
+    "venue": "Biostatistics",
+    "year": 2024,
+    "doi": "10.1093/biostatistics/kxac040",
+    "volume": "25",
+    "pages": "237–252"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 4.2 and Figure 1 multiarm endpoint-size selection branch",
+      "kind": "algorithm",
+      "role": "secondary",
+      "page": "241–242, 244 (PDF 5–6, 8)",
+      "gist": "The multiarm endpoint-selection rule chooses the relevant endpoint when the defined required-size ratio d=N_RE/N_CE exceeds one.",
+      "statement": "The multiarm endpoint-selection rule chooses the relevant endpoint when the defined required-size ratio d=N_RE/N_CE exceeds one.",
+      "conditions": [
+        "Two or more treatment arms; blinded selection of binary composite or relevant endpoint; shared control and common allocation factors; positive feasible cell probabilities."
+      ],
+      "quantifiers": "The multiarm endpoint-selection rule chooses the relevant endpoint when the defined required-size ratio d=N_RE/N_CE exceeds one.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "One printed decision-rule error across Section 4.2 and Figure 1. Section 3.1 and the pinned two-arm code use the correct comparison; complete multiarm software, enrollment and operating characteristics are not assessed."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The multiarm endpoint-selection rule chooses the relevant endpoint when the defined required-size ratio d=N_RE/N_CE exceeds one.",
+        "witness": "Two identical treatment arms with independent component risks 1/5 in control and 1/10 in treatment give d=1.8634850788679577, yet the printed multiarm branch selects the larger relevant-endpoint sample size; Figure 1 repeats the reversed branch and overlaps at d>1.",
+        "argument": "Two identical treatment arms with independent component risks 1/5 in control and 1/10 in treatment give d=1.8634850788679577, yet the printed multiarm branch selects the larger relevant-endpoint sample size; Figure 1 repeats the reversed branch and overlaps at d>1.",
+        "repair_note": "One printed decision-rule error across Section 4.2 and Figure 1. Section 3.1 and the pinned two-arm code use the correct comparison; complete multiarm software, enrollment and operating characteristics are not assessed."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "241–242, 244 (PDF 5–6, 8)",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-13",
+          "session": "informed",
+          "detail": "A separate Sol Extra High requested session checked the locked source, witness, rescue attempts and scope; effective model settings were unavailable."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-13",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "f028528cf4d4e8324c3529aa6ce7f9ca528b1b47c42068816fc3b0ef5297d1fa",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/multiarm-endpoint-branch/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-13",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-13",
+      "change": "Initial Open findings with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

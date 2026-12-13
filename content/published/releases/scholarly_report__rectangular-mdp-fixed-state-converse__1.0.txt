@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: rectangular-mdp-fixed-state-converse
+version: 1.0
+sha256: 2937d5f3270f599564cd83c6da15680cc40268cbb1a80b102a13d1b89c45fbbe
