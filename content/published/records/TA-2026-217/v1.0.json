@@ -1,0 +1,106 @@
+{
+  "public_id": "TA-2026-217",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Functional equations characterizing totients in regular convolution rings",
+  "headline": "The generalized Prouhet identities need stronger admissibility",
+  "work": {
+    "authors": [
+      "Pentti Haukkanen"
+    ],
+    "title": "Functional equations characterizing totients in regular convolution rings",
+    "venue": "Aequationes Mathematicae",
+    "year": 2026,
+    "doi": "10.1007/s00010-026-01304-7",
+    "pages": "65",
+    "volume": "100",
+    "source_url": "https://doi.org/10.1007/s00010-026-01304-7"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Remark 3.14",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "21; 4",
+      "gist": "The identities in Remark 3.14 assert validity under \\(A\\)-admissibility.",
+      "statement": "The identities in Remark 3.14 assert validity under \\(A\\)-admissibility.",
+      "conditions": [
+        "Use \\(m=n=k=2\\). Set \\(A(p)\\) and \\(A(p^2)\\) to all divisors, and \\(A(p^j)=\\{1,p^j\\}\\) for \\(j\\geq3\\), extending multiplicatively."
+      ],
+      "quantifiers": "The identities in Remark 3.14 assert validity under \\(A\\)-admissibility.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Theorem 3.13 survives."
+        ],
+        "status": "open",
+        "summary": "The generalized Prouhet identities need stronger admissibility",
+        "witness": "The induced divisor sets give totient values \\(3,15\\) and companion values \\(5,17\\). The two displayed equalities compare \\(45\\) with \\(36\\), and \\(85\\) with \\(100\\).",
+        "argument": "Require \\(A_k\\)-admissibility rather than \\(A\\)-admissibility.",
+        "repair_note": "Require \\(A_k\\)-admissibility rather than \\(A\\)-admissibility."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "21; 4",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search on 12 December 2026 identified no matching correction or prior report of the scoped witness. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "a4cc527b06e401da8fcac11cddd78439a37741baf360d49190ed8b15f2d3c67f",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/generalized-prouhet-identities/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical reports."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. Findings remain Open."
+  }
+}

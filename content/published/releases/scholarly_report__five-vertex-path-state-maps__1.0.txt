@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: five-vertex-path-state-maps
+version: 1.0
+sha256: 5432872ac4d47ed2a86ec06df06f34f2aa0f07d3892900a258c47701274ebbfd

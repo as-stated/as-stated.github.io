@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-220-A",
+  "case_id": "TA-2026-220",
+  "case_version": "1.0",
+  "note_path": "technical-notes/tropical-fermat-weber-flow-optimality/v1.0.pdf",
+  "title": "A max-flow optimality test for tropical Fermat–Weber points",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "c35d022678c4fe24028981bf38868f636080c3b54245f67946fc11ee872308f3"
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: tree-q4-polynomial-counts
+version: 1.0
+sha256: fa3f9f8f23cf5063b861bcf65a1cac0f5f6049a12541f1b038ea92aa1f67d7ef

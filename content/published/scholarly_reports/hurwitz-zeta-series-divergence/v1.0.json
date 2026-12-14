@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-225",
+  "case_id": "TA-2026-225",
+  "case_version": "1.0",
+  "note_path": "technical-notes/hurwitz-zeta-series-divergence/v1.0.pdf",
+  "title": "Divergence in a Hurwitz zeta series formula",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "230b0fdbaff99d45039a25764edc4bc962c48c6095a52edfe530cdae3cd40c13"
+}

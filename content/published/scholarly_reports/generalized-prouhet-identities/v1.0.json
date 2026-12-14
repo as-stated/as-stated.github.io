@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-217",
+  "case_id": "TA-2026-217",
+  "case_version": "1.0",
+  "note_path": "technical-notes/generalized-prouhet-identities/v1.0.pdf",
+  "title": "A counterexample to the generalized Prouhet identities",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "a4cc527b06e401da8fcac11cddd78439a37741baf360d49190ed8b15f2d3c67f"
+}

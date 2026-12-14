@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: tropical-fermat-weber-flow-optimality
+version: 1.0
+sha256: 9bfc14ce1f4d7558cb34b6f964b8a5f488b9692c4b3a4b2a0a92ba1f7e0e9a72

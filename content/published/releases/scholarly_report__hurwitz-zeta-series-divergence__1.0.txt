@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: hurwitz-zeta-series-divergence
+version: 1.0
+sha256: 67caee2a805559303476ec9bf83e99048237e6582ceddcb9c94e469f7d85628e

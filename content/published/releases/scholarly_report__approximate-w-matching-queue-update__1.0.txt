@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: approximate-w-matching-queue-update
+version: 1.0
+sha256: 65f2340e185d0a4a5ca38261dfad45dee12e6bcdde2544cae2a664043e819857

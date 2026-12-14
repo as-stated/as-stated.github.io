@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-219",
+  "case_id": "TA-2026-219",
+  "case_version": "1.0",
+  "note_path": "technical-notes/matrix-separation-fista-updates/v1.0.pdf",
+  "title": "Two errors in the printed FISTA updates for matrix separation",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "4a6252dc3e2aea4bdceca8a23e4ee6c92b6d752498b9a71716b4ef9dcff2f2c5"
+}

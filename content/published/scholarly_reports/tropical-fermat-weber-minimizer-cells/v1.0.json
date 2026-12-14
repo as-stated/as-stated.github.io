@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-220-B",
+  "case_id": "TA-2026-220",
+  "case_version": "1.0",
+  "note_path": "technical-notes/tropical-fermat-weber-minimizer-cells/v1.0.pdf",
+  "title": "When the bi-tropical refinement splits the minimizer set",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "5aa1f94cef0c0e206cae37534d2a214bf4a642fb0d2afa3846abc8652627e7e3"
+}

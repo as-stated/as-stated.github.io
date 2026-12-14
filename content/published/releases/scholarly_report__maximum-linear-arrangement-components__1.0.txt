@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: maximum-linear-arrangement-components
+version: 1.0
+sha256: 573f1c72e6611bc613d2e41a4eef38a70e48f66eca489ec41c246edcfa722a55

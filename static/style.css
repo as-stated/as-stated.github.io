@@ -435,7 +435,7 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Times
 .report-disclosure h2 { font: 600 .83rem/1.5 var(--sans); color: var(--ink-2); }
 .report-sidebar { padding: 1.15rem; background: var(--paper-2); border: 1px solid var(--rule); border-radius: 6px; }
 .report-access { display: flex; flex-direction: column; gap: .8rem; }
-.report-pdf { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .7rem .85rem; background: var(--accent); color: var(--paper); font: 600 .92rem/1.4 var(--sans); border-radius: 4px; text-decoration: none; }
+.report-pdf { display: inline-flex; width: fit-content; max-width: 100%; box-sizing: border-box; align-items: center; gap: .45rem; padding: .55rem .8rem; background: var(--accent); color: var(--paper); font: 600 .92rem/1.4 var(--sans); border-radius: 4px; text-decoration: none; }
 .report-pdf:hover { background: var(--accent-2); color: var(--paper); }
 .report-case { display: flex; justify-content: space-between; gap: .5rem; font: .86rem/1.5 var(--sans); text-decoration: none; }
 .report-case:hover { text-decoration: underline; }

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: gaussian-interpolation-error-ordering
+version: 1.0
+sha256: f3dc12a1fa6c729b7fa46a7d80494dd8fcc8dbcbc1938e9a7b194851cd24ffe0

@@ -1,0 +1,113 @@
+{
+  "public_id": "TA-2026-222",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Combinatorial time-loops: probabilistic inference on time-series based on recurrence analysis with symbolic methods",
+  "headline": "The run-tail calculation uses a shifted probability range",
+  "work": {
+    "authors": [
+      "Felipe C. Argolo",
+      "Filipe C. Ribeiro",
+      "Nils Antary",
+      "Robert G. S. de Araújo",
+      "Thierry C. Petit Lobão",
+      "Roberto F. S. Andrade",
+      "Suani T. R. de Pinho",
+      "Norbert Marwan"
+    ],
+    "title": "Combinatorial time-loops: probabilistic inference on time-series based on recurrence analysis with symbolic methods",
+    "venue": "The European Physical Journal Special Topics",
+    "year": 2026,
+    "doi": "10.1140/epjs/s11734-026-02334-7",
+    "pages": "9119-9137",
+    "volume": "235",
+    "source_url": "https://doi.org/10.1140/epjs/s11734-026-02334-7"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Sections 3.3,3.5; Appendix A",
+      "kind": "application",
+      "role": "secondary",
+      "page": "9126,9133-9134",
+      "gist": "The displayed run-tail calculations are intended to give the upper-tail p-value for the observed longest run.",
+      "statement": "The displayed run-tail calculations are intended to give the upper-tail p-value for the observed longest run.",
+      "conditions": [
+        "Consider fair trials with \\(n=10,k=7\\), and weighted trials with \\(p=2/5,n=15,k=6\\)."
+      ],
+      "quantifiers": "The displayed run-tail calculations are intended to give the upper-tail p-value for the observed longest run.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Generating function and either-symbol example survive; no untraced empirical claim."
+        ],
+        "status": "open",
+        "summary": "The run-tail calculation uses a shifted probability range",
+        "witness": "With \\(F(r)=\\Pr(L<r)\\), the printed difference is \\(F(n)-F(k-1)\\), not \\(1-F(k)\\). For fair trials the two values are \\(47/1024\\) and \\(20/1024\\); the weighted example gives approximately \\(0.070987\\) and \\(0.026166\\).",
+        "argument": "Use the complement of the strict cumulative probability at the observed run length. Individual empirical data examples are not adjudicated.",
+        "repair_note": "Use the complement of the strict cumulative probability at the observed run length. Individual empirical data examples are not adjudicated."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "9126,9133-9134",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search on 12 December 2026 identified no matching correction or prior report of the scoped witness. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "566211e7d5910e359990c21834026a1b2d3752ec3389ae97ea4350a8e2fbcfa3",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/upper-tail-run-probabilities/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical reports."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. Findings remain Open."
+  }
+}

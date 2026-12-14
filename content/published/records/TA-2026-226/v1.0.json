@@ -1,0 +1,156 @@
+{
+  "public_id": "TA-2026-226",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Counting Subgraphs of Coloring Graphs Using Shadow Graphs",
+  "headline": "The five listed state maps omit a binary induced path",
+  "work": {
+    "authors": [
+      "Simon MacLean"
+    ],
+    "title": "Counting Subgraphs of Coloring Graphs Using Shadow Graphs",
+    "venue": "Annals of Combinatorics",
+    "year": 2026,
+    "doi": "10.1007/s00026-026-00809-x",
+    "pages": "Online first",
+    "source_url": "https://doi.org/10.1007/s00026-026-00809-x"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 3.1",
+      "kind": "example",
+      "role": "secondary",
+      "page": "PDF 12-14",
+      "gist": "Section 3.1 lists five state maps for the induced five-vertex path.",
+      "statement": "Section 3.1 lists five state maps for the induced five-vertex path.",
+      "conditions": [
+        "Use three isolated vertices and two colors; the coloring graph is the binary \\(3\\)-cube."
+      ],
+      "quantifiers": "Section 3.1 lists five state maps for the induced five-vertex path.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "General counting formula with complete maps survives."
+        ],
+        "status": "open",
+        "summary": "The five listed state maps omit a binary induced path",
+        "witness": "The path \\(111,211,221,222,122\\) is induced and has three active binary coordinates. It is absent from the printed list. There are \\(2^3\\cdot3!/2=24\\) such induced paths, whereas the five-map list gives zero.",
+        "argument": "Add the sixth map. The general shadow-graph formula with the complete list is not refuted.",
+        "repair_note": "Add the sixth map. The general shadow-graph formula with the complete list is not refuted."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 12-14",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search on 12 December 2026 identified no matching correction or prior report of the scoped witness. This is not a priority claim."
+    },
+    {
+      "id": "c2",
+      "label": "Section 5 second tree pair",
+      "kind": "example",
+      "role": "secondary",
+      "page": "PDF 21-22",
+      "gist": "Section 5 displays the same four-cube polynomial for the second pair of sixteen-vertex trees.",
+      "statement": "Section 5 displays the same four-cube polynomial for the second pair of sixteen-vertex trees.",
+      "conditions": [
+        "Use the two printed trees at \\(k=3\\) colors."
+      ],
+      "quantifiers": "Section 5 displays the same four-cube polynomial for the second pair of sixteen-vertex trees.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Intended Q3 equality and general theorem survive."
+        ],
+        "status": "open",
+        "summary": "The second pair of trees has different four-cube polynomials",
+        "witness": "The respective four-cube counts are \\(1{,}822{,}092\\) and \\(1{,}822{,}260\\), rather than the printed common value \\(1{,}592{,}736\\).",
+        "argument": "Their three-cube polynomials do coincide, but the displayed coefficients need correction. The intended three-cube separation survives.",
+        "repair_note": "Their three-cube polynomials do coincide, but the displayed coefficients need correction. The intended three-cube separation survives."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 21-22",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search on 12 December 2026 identified no matching correction or prior report of the scoped witness. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "25ba55f9af66588561de31c0e4de00c3f86f39d3f027c279f42ce8e2dbb34c59",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/five-vertex-path-state-maps/v1.0.pdf"
+    },
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "928de351da7fba1900b199ae9e56ab21e8d5f3acf37d97b74f867a0f6ecc9579",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/tree-q4-polynomial-counts/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical reports."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. Findings remain Open."
+  }
+}

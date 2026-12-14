@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: central-bizonotopal-graph-reconstruction
+version: 1.0
+sha256: db6f28f1d77cde1b78476d381d2072befc004e6917c0e24e32b7af94c6d6a810

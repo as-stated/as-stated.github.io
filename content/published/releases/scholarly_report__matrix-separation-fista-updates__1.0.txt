@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: matrix-separation-fista-updates
+version: 1.0
+sha256: c8380e9518089e0fbdb85779742337d1c9ae8a9b4749eed4a8e868b1a390e189

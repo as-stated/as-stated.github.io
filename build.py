@@ -3071,22 +3071,18 @@ def render_scholarly_reports(site):
                     current_scope = " ".join(claim.get("result", {}).get("summary", "")
                                               for claim in current.get("claims", [])
                                               if claim.get("result", {}).get("summary", "")).strip()
-                    stable_citation = (f'{note["creator"]} ({note["date"][:4]}). {title}. '
-                                       f'Technical report {report["report_number"]}, version {report["edition"]}. '
-                                       f'{site.cfg["base_url"]}{report["directory"]}')
                     direct_body = (f'<main class="wrap scholarly-wrap scholarly-catalog">'
                                    f'<header class="scholarly-head"><p class="eyebrow">Technical report record</p>'
                                    f'<h1>{E(title)}</h1><p class="report-author">{E(display_author)}</p>'
                                    f'<p class="report-meta"><time datetime="{E(public_date)}">Public release {E(fmt_date(public_date))}</time>'
                                    f'<span>Version {E(report["edition"])}</span></p></header>'
-                                   f'<section class="report-section"><h2>Stable citation</h2><p class="report-citation">{E(stable_citation)}</p></section>'
                                    f'{citation_panel}'
                                    f'<section class="report-section"><h2>As Stated scope summary</h2><p>{E(report.get("abstract", ""))}</p></section>'
                                    f'<section class="report-section current-case-note"><h2>Current case status and scope</h2>'
                                    f'<p>As Stated case update ({E(fmt_date(current["released"]))}, case version {E(current["version"])}): '
                                    f'{E(current_case_status(current))}. {E(current_scope)}</p>'
                                    f'<p><a href="{current_case_href}">Open the exact current case record (version {E(current["version"])})</a></p></section>'
-                                   f'<p><a class="report-pdf" href="{E(site.href(page, note["path"]))}">Read the searchable report PDF</a></p></main>')
+                                   f'<p><a class="report-pdf" href="{E(site.href(page, note["path"]))}">Read PDF</a></p></main>')
                 else:
                     direct_body = (f'<div class="wrap scholarly-wrap"><header class="scholarly-head">'
                                    f'<p class="eyebrow">Technical report PDF</p><h1>{E(title)}</h1>'
@@ -3094,8 +3090,8 @@ def render_scholarly_reports(site):
                                    f'<p class="report-meta"><time datetime="{E(public_date)}">Public release {E(fmt_date(public_date))}</time>'
                                    f'<span>Version {E(report["edition"])}</span></p>'
                                    f'<p class="current-case-note">{current_notice}</p></header>'
-                                   f'<p><a class="report-pdf" href="{E(site.href(page, note["path"]))}">Read the searchable report PDF</a></p>'
-                                   f'<p><a href="{current_case_href}">Open the current case record</a></p>{citation_panel}</div>')
+                                   f'<p><a class="report-pdf" href="{E(site.href(page, note["path"]))}">Read PDF</a></p>'
+                                   f'{citation_panel}</div>')
                 direct_page = layout(site, page, title, direct_body, "technical-reports/",
                                      "Technical report PDF and current case record.",
                                      indexable=False, cls="scholarly-pdf-route")

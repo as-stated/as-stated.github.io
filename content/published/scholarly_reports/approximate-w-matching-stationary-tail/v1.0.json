@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-224-A",
+  "case_id": "TA-2026-224",
+  "case_version": "1.0",
+  "note_path": "technical-notes/approximate-w-matching-stationary-tail/v1.0.pdf",
+  "title": "The stationary tail of an approximate W-matching chain",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "9cb4eb7e6dcd0ab39c7bdf17e834dfadbfccc81e0d50da9e08b6a193028a2395"
+}

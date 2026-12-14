@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-221",
+  "case_id": "TA-2026-221",
+  "case_version": "1.0",
+  "note_path": "technical-notes/maximum-linear-arrangement-components/v1.0.pdf",
+  "title": "A maximum linear arrangement can fail to maximize a component",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "43b4068873f7d555448ae5d919e0d974cd2a3cc2c06ff9c3b5d1511247b9f5ba"
+}

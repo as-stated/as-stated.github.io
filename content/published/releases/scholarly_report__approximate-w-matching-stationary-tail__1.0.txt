@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: approximate-w-matching-stationary-tail
+version: 1.0
+sha256: 9617584e5efc1288e49f5cad6a02c1b99a8af8d92db94675101ee32f51719a5d

@@ -1489,17 +1489,17 @@ class ProductionLayoutTests(LayoutTests):
         self.assertTrue(f["formVisible"])
         self.assertFalse(f["moreOpen"], "secondary filters should start collapsed on a phone")
         self.assertEqual(f["filter"], "construction")
-        self.assertEqual(f["shown"], 29)
+        self.assertEqual(f["shown"], 33)
 
     def test_new_track_filters_return_their_claim_counts(self):
         self.assertIsNotNone(self.results, self.raw)
         by_track = {x["trackFilter"]: x for x in self.results if "trackFilter" in x}
-        self.assertEqual(by_track["operations_research"]["shown"], 43)
-        self.assertEqual(by_track["operations_research"]["count"], "43 of 283 claims, in 33 papers")
-        self.assertEqual(by_track["theoretical_computer_science"]["shown"], 44)
-        self.assertEqual(by_track["theoretical_computer_science"]["count"], "44 of 283 claims, in 34 papers")
-        self.assertEqual(by_track["mathematical_analysis"]["shown"], 93)
-        self.assertEqual(by_track["mathematical_analysis"]["count"], "93 of 283 claims, in 68 papers")
+        self.assertEqual(by_track["operations_research"]["shown"], 47)
+        self.assertEqual(by_track["operations_research"]["count"], "47 of 299 claims, in 35 papers")
+        self.assertEqual(by_track["theoretical_computer_science"]["shown"], 45)
+        self.assertEqual(by_track["theoretical_computer_science"]["count"], "45 of 299 claims, in 35 papers")
+        self.assertEqual(by_track["mathematical_analysis"]["shown"], 103)
+        self.assertEqual(by_track["mathematical_analysis"]["count"], "103 of 299 claims, in 75 papers")
 
     def test_scholarly_abstract_and_full_text_precede_citation_panel_on_phone(self):
         self.assertIsNotNone(self.results, self.raw)
@@ -1539,7 +1539,7 @@ class ProductionTests(unittest.TestCase):
     def test_builds_from_the_published_channel_only(self):
         self.assertEqual(self.content.channel, "published")
         self.assertEqual(set(self.content.records),
-                         {f"TA-2026-{i:03}" for i in range(1, 216) if i not in {135, 152}})
+                         {f"TA-2026-{i:03}" for i in range(1, 227) if i not in {135, 152}})
         for rid in self.content.records:
             self.assertTrue((self.out / f"data/records/{rid}/v1.0.json").exists())
 
@@ -1879,7 +1879,7 @@ class ProductionTests(unittest.TestCase):
                       (self.out / "technical-reports/index.html").read_text(encoding="utf-8"))
         reports = (self.out / "technical-reports/index.html").read_text(encoding="utf-8")
         self.assertIn("technical-notes/tecp-candidate-pooling/v1.0.pdf", reports)
-        self.assertIn("Stable citation", page)
+        self.assertIn("Cite this technical report", page)
         self.assertIn("As Stated scope summary", page)
         tecp_report = self.content.scholarly_reports["tecp-candidate-pooling"][0]
         self.assertIn(tecp_report["abstract"], page)

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: inactive-constraint-normal-cone
+version: 1.0
+sha256: b3c91205a9c8983bfc740821a06178df7307588622ca8a717fb7b6d70f4e2da5

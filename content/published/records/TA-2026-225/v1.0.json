@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-225",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Certain families of series involving Hurwitz and Lerch zeta functions",
+  "headline": "The coefficient series in Theorem 4 diverges on its admitted domain",
+  "work": {
+    "authors": [
+      "Dora Pokaz",
+      "Mihaela Ribičić Penava",
+      "Yilmaz Simsek"
+    ],
+    "title": "Certain families of series involving Hurwitz and Lerch zeta functions",
+    "venue": "Revista de la Real Academia de Ciencias Exactas, Físicas y Naturales. Serie A. Matemáticas",
+    "year": 2026,
+    "doi": "10.1007/s13398-026-01931-4",
+    "pages": "134",
+    "volume": "120",
+    "source_url": "https://doi.org/10.1007/s13398-026-01931-4"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 4 Eq25",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF 5,15-16",
+      "gist": "Theorem 4, equation (25), asserts an ordinary series identity on the printed parameter domain.",
+      "statement": "Theorem 4, equation (25), asserts an ordinary series identity on the printed parameter domain.",
+      "conditions": [
+        "Take \\(v=2,x=6\\), for which \\(\\zeta(3,3)\\) is finite."
+      ],
+      "quantifiers": "Theorem 4, equation (25), asserts an ordinary series identity on the printed parameter domain.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Theorems 1-3 and 6 survive."
+        ],
+        "status": "open",
+        "summary": "The coefficient series in Theorem 4 diverges on its admitted domain",
+        "witness": "The coefficient generating function has a nonremovable pole at \\(w=2\\pi i\\). Bounded summands would imply an entire generating function, a contradiction. Thus the ordinary coefficient series diverges, including in the example of Corollary 5.",
+        "argument": "Keep the unexpanded generating function in the integral, rather than interchange the integral and the divergent series.",
+        "repair_note": "Keep the unexpanded generating function in the integral, rather than interchange the integral and the divergent series."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 5,15-16",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search on 12 December 2026 identified no matching correction or prior report of the scoped witness. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "230b0fdbaff99d45039a25764edc4bc962c48c6095a52edfe530cdae3cd40c13",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/hurwitz-zeta-series-divergence/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical reports."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. Findings remain Open."
+  }
+}

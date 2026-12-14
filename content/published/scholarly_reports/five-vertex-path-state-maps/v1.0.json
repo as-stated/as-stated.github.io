@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-226-A",
+  "case_id": "TA-2026-226",
+  "case_version": "1.0",
+  "note_path": "technical-notes/five-vertex-path-state-maps/v1.0.pdf",
+  "title": "Six state maps for an induced five-vertex path",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "25ba55f9af66588561de31c0e4de00c3f86f39d3f027c279f42ce8e2dbb34c59"
+}

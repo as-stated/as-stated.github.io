@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: tropical-fermat-weber-minimizer-cells
+version: 1.0
+sha256: b9e530b486bbe9ab6c9cda3a1f5068d26c6d83820714b5efa7f71fcd9d85657e

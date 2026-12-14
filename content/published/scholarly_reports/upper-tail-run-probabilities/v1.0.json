@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-222",
+  "case_id": "TA-2026-222",
+  "case_version": "1.0",
+  "note_path": "technical-notes/upper-tail-run-probabilities/v1.0.pdf",
+  "title": "Upper-tail probabilities for one-symbol runs",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "566211e7d5910e359990c21834026a1b2d3752ec3389ae97ea4350a8e2fbcfa3"
+}

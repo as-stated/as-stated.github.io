@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-224-C",
+  "case_id": "TA-2026-224",
+  "case_version": "1.0",
+  "note_path": "technical-notes/approximate-w-matching-queue-update/v1.0.pdf",
+  "title": "An infeasible update in the approximate W-matching policy",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "1bea88ac306c3bc711dd64d65afae0f698b37b762fde66b21110e2bce663f28c"
+}

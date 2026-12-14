@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-216",
+  "case_id": "TA-2026-216",
+  "case_version": "1.0",
+  "note_path": "technical-notes/central-bizonotopal-graph-reconstruction/v1.0.pdf",
+  "title": "Nonisomorphic graphs with the same central bizonotopal algebra",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "3f067b1b3b84a4904f41fc15e7fa7a5570f87a8623e07101395a5e6fced153a5"
+}

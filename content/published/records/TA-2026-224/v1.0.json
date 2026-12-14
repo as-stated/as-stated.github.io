@@ -1,0 +1,210 @@
+{
+  "public_id": "TA-2026-224",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "On the performance of matching models with threshold-based policies",
+  "headline": "The printed stationary mass is constant along a reachable ray",
+  "work": {
+    "authors": [
+      "Gontzal Sagastabeitia",
+      "Elene Anton",
+      "Josu Doncel"
+    ],
+    "title": "On the performance of matching models with threshold-based policies",
+    "venue": "Queueing Systems",
+    "year": 2026,
+    "doi": "10.1007/s11134-026-10004-7",
+    "pages": "46",
+    "volume": "110",
+    "source_url": "https://doi.org/10.1007/s11134-026-10004-7"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 5",
+      "kind": "proposition",
+      "role": "main",
+      "page": "PDF 17-19",
+      "gist": "Proposition 5 gives stationary probabilities for the reachable approximate chain.",
+      "statement": "Proposition 5 gives stationary probabilities for the reachable approximate chain.",
+      "conditions": [
+        "Take \\(T=1\\), equiprobable demand thirds and supply halves, with reachable states \\(R_n=(n,0,0;0,n)\\)."
+      ],
+      "quantifiers": "Proposition 5 gives stationary probabilities for the reachable approximate chain.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Intended cost conclusions and corrected chain not refuted."
+        ],
+        "status": "open",
+        "summary": "The printed stationary mass is constant along a reachable ray",
+        "witness": "The printed expression gives mass \\(1/8\\) at every state on the ray. Nine such states already have total mass \\(9/8\\).",
+        "argument": "Use \\(\\max(q_4,q_5)\\) in the tail branch, with geometric ratio \\(p_1/(p_1+p_2)\\) for the corresponding ray.",
+        "repair_note": "Use \\(\\max(q_4,q_5)\\) in the tail branch, with geometric ratio \\(p_1/(p_1+p_2)\\) for the corresponding ray."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 17-19",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search on 12 December 2026 identified no matching correction or prior report of the scoped witness. This is not a priority claim."
+    },
+    {
+      "id": "c2",
+      "label": "Definition 3; Theorem 1",
+      "kind": "definition",
+      "role": "main",
+      "page": "PDF 11-13,30-31",
+      "gist": "Definition 3 and Theorem 1 use indexed complete-path summation for stopped-prefix coefficients and local balance.",
+      "statement": "Definition 3 and Theorem 1 use indexed complete-path summation for stopped-prefix coefficients and local balance.",
+      "conditions": [
+        "Use the exact policy with \\(T=2\\), equiprobable demand thirds and supply halves, and the states specified in the technical note."
+      ],
+      "quantifiers": "Definition 3 and Theorem 1 use indexed complete-path summation for stopped-prefix coefficients and local balance.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "definition_defect",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Intended appendix calculation with distinct prefixes survives."
+        ],
+        "status": "open",
+        "summary": "Repeated stopped prefixes change the local-balance ratio",
+        "witness": "Counting repeated stopped prefixes gives coefficients \\(7/3\\), \\(11/21\\), and \\(1/6\\). The resulting ratio \\(22/7\\) differs from the required \\(7/2\\).",
+        "argument": "The summation must count distinct stopped prefixes, consistent with the appendix calculation.",
+        "repair_note": "The summation must count distinct stopped prefixes, consistent with the appendix calculation."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 11-13,30-31",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search on 12 December 2026 identified no matching correction or prior report of the scoped witness. This is not a priority claim."
+    },
+    {
+      "id": "c3",
+      "label": "Equation (12)",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "PDF 17",
+      "gist": "Equation (12) specifies a transition on the nonnegative queue state space.",
+      "statement": "Equation (12) specifies a transition on the nonnegative queue state space.",
+      "conditions": [
+        "With \\(T=2\\), equiprobable demand thirds and supply halves, start empty and take arrivals \\((v_1,v_5)\\) followed by \\((v_2,v_4)\\)."
+      ],
+      "quantifiers": "Equation (12) specifies a transition on the nonnegative queue state space.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Intended short-circuit update and simulations not refuted."
+        ],
+        "status": "open",
+        "summary": "The printed approximate queue update can create negative inventory",
+        "witness": "The printed update gives \\(Q_2=(0,0,0;-1,1)\\) on an event of probability \\(1/36\\). The verbal short-circuit rule instead preserves the previous state.",
+        "argument": "Implement the short-circuit branch as stated in the prose. The witness concerns the printed update, not simulations or actual software.",
+        "repair_note": "Implement the short-circuit branch as stated in the prose. The witness concerns the printed update, not simulations or actual software."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 17",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search on 12 December 2026 identified no matching correction or prior report of the scoped witness. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "9cb4eb7e6dcd0ab39c7bdf17e834dfadbfccc81e0d50da9e08b6a193028a2395",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/approximate-w-matching-stationary-tail/v1.0.pdf"
+    },
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "23fe6607ae89730cc42c148d341a283088c8fb70403b132f031ca8cb44fd183a",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/w-matching-stopped-path-count/v1.0.pdf"
+    },
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "1bea88ac306c3bc711dd64d65afae0f698b37b762fde66b21110e2bce663f28c",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/approximate-w-matching-queue-update/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical reports."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. Findings remain Open."
+  }
+}

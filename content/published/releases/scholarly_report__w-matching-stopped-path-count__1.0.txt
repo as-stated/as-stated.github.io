@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: w-matching-stopped-path-count
+version: 1.0
+sha256: ea5ef721d6604733f8d368986e516c2c17bc9535428992fb1a0ef5c44cfd3e91

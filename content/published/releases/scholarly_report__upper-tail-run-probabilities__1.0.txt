@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: upper-tail-run-probabilities
+version: 1.0
+sha256: b04cf99f24e0da06545ca9737ae5e14a5178ac8ba509b0d87828580a4bba47db
