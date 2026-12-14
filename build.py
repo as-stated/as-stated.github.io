@@ -2997,7 +2997,7 @@ def collect_scholarly_reports(site):
                           report_route=report_route,
                           family_page=directory + "index.html",
                           landing_target=note["path"] if direct_pdf or scop_catalog_only else page,
-                          catalogue_target=directory if preserve_landing else None,
+                          catalogue_target=directory if preserve_landing else page,
                           record=rec, note=note)
             rendered.append(report)
             site.reports_by_note_path[note["path"]] = report
@@ -3046,6 +3046,19 @@ def render_scholarly_reports(site):
             issued_on = report.get("issued_on", note["date"])
             printed_edition = report.get("printed_edition", report["edition"])
             page = report["page"]
+            cite_url = site.cfg["base_url"].rstrip("/") + "/" + report["catalogue_target"].lstrip("/")
+            cite_text = (f'{display_author} ({issued_on[:4]}). {title}. Technical report '
+                         f'{report["report_number"]}, version {report["edition"]}. {cite_url}')
+            bib_authors = " and ".join("{As Stated}" if a == "As Stated" else a for a in author_list)
+            bib = (f'@techreport{{{report_id}-{report["edition"]},\n'
+                   f'  author = {{{bib_authors}}},\n  title = {{{title}}},\n'
+                   f'  institution = {{{site.cfg["name"]}}},\n  year = {{{issued_on[:4]}}},\n'
+                   f'  number = {{{report["report_number"]}}},\n  url = {{{cite_url}}}\n}}')
+            citation_panel = (f'<section class="report-citation"><h2>Cite this technical report</h2>'
+                              f'<p id="cite-report">{E(cite_text)}</p>'
+                              f'<button class="btn report-copy" type="button" data-copy="cite-report">Copy citation</button>'
+                              f'<details><summary>BibTeX</summary><pre class="bibtex" id="bibtex-report">{E(bib)}</pre>'
+                              f'<button class="btn report-copy" type="button" data-copy="bibtex-report">Copy BibTeX</button></details></section>')
             if report.get("report_route") == "direct_pdf":
                 site.sitemap_paths.add(note["path"])
                 current = site.c.records[report_case][-1]
@@ -3067,6 +3080,7 @@ def render_scholarly_reports(site):
                                    f'<p class="report-meta"><time datetime="{E(public_date)}">Public release {E(fmt_date(public_date))}</time>'
                                    f'<span>Version {E(report["edition"])}</span></p></header>'
                                    f'<section class="report-section"><h2>Stable citation</h2><p class="report-citation">{E(stable_citation)}</p></section>'
+                                   f'{citation_panel}'
                                    f'<section class="report-section"><h2>As Stated scope summary</h2><p>{E(report.get("abstract", ""))}</p></section>'
                                    f'<section class="report-section current-case-note"><h2>Current case status and scope</h2>'
                                    f'<p>As Stated case update ({E(fmt_date(current["released"]))}, case version {E(current["version"])}): '
@@ -3081,7 +3095,7 @@ def render_scholarly_reports(site):
                                    f'<span>Version {E(report["edition"])}</span></p>'
                                    f'<p class="current-case-note">{current_notice}</p></header>'
                                    f'<p><a class="report-pdf" href="{E(site.href(page, note["path"]))}">Read the searchable report PDF</a></p>'
-                                   f'<p><a href="{current_case_href}">Open the current case record</a></p></div>')
+                                   f'<p><a href="{current_case_href}">Open the current case record</a></p>{citation_panel}</div>')
                 direct_page = layout(site, page, title, direct_body, "technical-reports/",
                                      "Technical report PDF and current case record.",
                                      indexable=False, cls="scholarly-pdf-route")
@@ -3103,7 +3117,7 @@ def render_scholarly_reports(site):
                                 f'<p class="report-author">{E(display_author)}</p></header>'
                                 f'<section class="report-section"><h2>As Stated scope summary</h2><p>{E(summary)}</p></section>'
                                 f'<p><a href="{E(site.href(page, note["path"]))}">Read the full-text PDF</a></p>'
-                                f'<p><a href="{E(site.href(page, f"cases/{report_case}/"))}">Open the current case record</a></p></div>')
+                                f'<p><a href="{E(site.href(page, f"cases/{report_case}/"))}">Open the current case record</a></p>{citation_panel}</div>')
                 catalog_page = layout(site, page, title, catalog_body, "technical-reports/",
                                       "Technical report record and searchable PDF.", indexable=False,
                                       cls="scholarly-catalog-only")
@@ -3111,17 +3125,15 @@ def render_scholarly_reports(site):
                 continue
             absolute = site.cfg["base_url"] + (report["directory"] if report.get("preserve_landing") else page)
             pdf_absolute = site.cfg["base_url"] + note["path"]
-            citation = (f'{note["creator"]} ({note["date"][:4]}). {title}. Technical report '
-                        f'{report["report_number"]}, version {report["edition"]}. {absolute}')
             tags = {
                 "citation_title": title,
-                "citation_author": display_author,
                 "citation_publication_date": public_date.replace("-", "/"),
                 "citation_technical_report_institution": site.cfg["name"],
                 "citation_technical_report_number": report["report_number"],
                 "citation_pdf_url": pdf_absolute,
             }
             head = "\n".join(f'<meta name="{E(k)}" content="{E(v)}">' for k, v in tags.items())
+            head += "\n" + "\n".join(f'<meta name="citation_author" content="{E(author)}">' for author in author_list)
             head += f'\n<link rel="canonical" href="{E(absolute)}">\n'
             h = lambda target: E(site.href(page, target))
             current = site.c.records[report_case][-1]
@@ -3193,10 +3205,7 @@ def render_scholarly_reports(site):
 <div class="report-access">
 <a class="report-case" href="{h(f'cases/{report_case}/')}">View current case record <span aria-hidden="true">&rarr;</span></a>
 </div>
-<section class="report-citation"><h2>Cite this technical report</h2>
-<p id="cite-report">{E(citation)}</p>
-<button class="btn report-copy" type="button" data-copy="cite-report">Copy citation</button>
-</section>
+{citation_panel}
 </aside>
 </div></div>"""
             if report.get("full_text_html"):
@@ -3251,7 +3260,7 @@ def render_scholarly_reports(site):
                              "Edition history for an As Stated technical report.",
                              indexable=False, cls="scholarly-family")
         site.add(family_page, family_html, indexable=False)
-        rows.append((latest["title"], latest["note"], latest["landing_target"], latest["report_number"],
+        rows.append((latest["title"], latest["note"], latest["catalogue_target"], latest["report_number"],
                      len(editions)))
     page = "technical-reports/index.html"
     items = "".join(
@@ -4256,7 +4265,7 @@ def build(channel=None, out=None, pretty=False, denylist_file=None, root=ROOT, c
     for editions in site.reports.values():
         for report in editions:
             allowed_report_routes.add("/" + report["note_path"])
-            if report.get("report_route") != "direct_pdf":
+            if not report.get("preserve_landing"):
                 allowed_report_routes.add("/" + report["page"])
     # The TECP human landing page and legacy compatibility alias remain
     # noindex and outside the sitemap, but Google must be able to crawl them

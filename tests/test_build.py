@@ -1905,6 +1905,38 @@ class ProductionTests(unittest.TestCase):
         self.assertEqual(item.group(1), "../technical-notes/tecp-candidate-pooling/")
         self.assertEqual(item.group(2), "../technical-notes/tecp-candidate-pooling/v1.0.pdf")
 
+    def test_citation_links_open_html_and_pdf_links_keep_pdf_for_all_reports(self):
+        from urllib.parse import urljoin
+        base = self.site.cfg["base_url"]
+        sitemap = (self.out / "sitemap.xml").read_text(encoding="utf-8")
+        robots = (self.out / "robots.txt").read_text(encoding="utf-8")
+        index = (self.out / "technical-reports/index.html").read_text(encoding="utf-8")
+        for report_id, editions in self.site.reports.items():
+            report = editions[-1]
+            case = (self.out / "cases" / report["case_id"] / "index.html").read_text(encoding="utf-8")
+            pdf = report["note"]["path"]
+            expected = base + report["catalogue_target"]
+            edition_html = self.out / report["page"]
+            self.assertTrue(edition_html.is_file(), report_id)
+            landing = edition_html.read_text(encoding="utf-8")
+            self.assertIn('id="cite-report"', landing, report_id)
+            self.assertIn('id="bibtex-report"', landing, report_id)
+            links = re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*>Cite technical report</a>', case)
+            # A corrected latest case can omit a historical report's note.
+            if any(n["path"] == pdf for n in self.content.latest(report["case_id"]).get("technical_notes", [])):
+                self.assertIn(expected, [urljoin(base + "cases/" + report["case_id"] + "/", h) for h in links], report_id)
+                self.assertTrue(all(not h.endswith(".pdf") for h in links), report_id)
+            items = re.findall(r'<a class="report-index-title" href="([^"]+)">', index)
+            self.assertIn(expected, [urljoin(base + "technical-reports/", h) for h in items], report_id)
+            self.assertIn("Allow: /" + pdf, robots, report_id)
+            if report["report_route"] == "direct_pdf":
+                self.assertIn("<loc>" + base + pdf + "</loc>", sitemap, report_id)
+                self.assertIn('name="robots" content="noindex,follow"', landing, report_id)
+                self.assertNotIn('name="citation_title"', landing, report_id)
+            elif report["report_route"] == "html":
+                self.assertIn('name="citation_pdf_url" content="' + base + pdf + '"', landing, report_id)
+                self.assertIn("<loc>" + expected + "</loc>", sitemap, report_id)
+
     def test_scop_without_verified_additive_rendition_is_catalog_only(self):
         content = copy.deepcopy(self.content)
         content.scholarly_report_renditions.pop(("scop-lower-fcr-bound", "2.0"), None)
@@ -2119,7 +2151,7 @@ class ProductionTests(unittest.TestCase):
                        if r.get("schema") == 2 and r.get("access") in {"author_abstract", "full_text_html"}]:
             page = self.site.pages[report["page"]]
             tags = dict(re.findall(r'<meta name="(citation_[^\"]+)" content="([^\"]*)">', page))
-            self.assertEqual(tags.get("citation_author"), "; ".join(report["authors"]))
+            self.assertEqual(re.findall(r'<meta name="citation_author" content="([^"]*)">', page), [html_module.escape(a, quote=True) for a in report["authors"]])
             self.assertEqual(tags.get("citation_publication_date"), report["public_release_date"].replace("-", "/"))
         exact = next(r["full_text_html"] for r in fulltext if r["report_id"] == "exact-approaches-convex-adjustable-robust-optimization")
         stochastic = next(r["full_text_html"] for r in fulltext if r["report_id"] == "stochastic-delay-transmission")
