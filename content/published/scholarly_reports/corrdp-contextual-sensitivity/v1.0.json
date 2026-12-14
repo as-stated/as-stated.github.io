@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-215",
+  "case_id": "TA-2026-215",
+  "case_version": "1.0",
+  "note_path": "technical-notes/corrdp-contextual-sensitivity/v1.0.pdf",
+  "title": "Conditional association exceeds marginal sensitivity in a correlated privacy mechanism",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-13",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "07f9d0b81c23816bbfd324eb59383160dd46a5162314cdc0bef76d6ef703283f"
+}

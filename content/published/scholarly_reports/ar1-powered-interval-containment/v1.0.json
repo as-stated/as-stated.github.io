@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-212",
+  "case_id": "TA-2026-212",
+  "case_version": "1.0",
+  "note_path": "technical-notes/ar1-powered-interval-containment/v1.0.pdf",
+  "title": "A powered one-step interval cannot contain every fixed band",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-13",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "f886aba66f2e496581d88e88f3470e7e2cac365c612029a740c64b316bcf8224"
+}

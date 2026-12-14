@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: corrdp-contextual-sensitivity
+version: 1.0
+sha256: e5fbfcf6b8b6398de550a54a09ca3b9fff28171c83f7ebd4e4df87c80a106a2e

@@ -1,0 +1,110 @@
+{
+  "public_id": "TA-2026-214",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Locally Differentially Private Frequency Estimation via Joint Randomized Response",
+  "headline": "The conditional target-report likelihood ratio exceeds the printed bound",
+  "work": {
+    "authors": [
+      "Ye Zheng",
+      "Shafizur Rahman Seeam",
+      "Yidan Hu",
+      "Rui Zhang",
+      "Yanchao Zhang"
+    ],
+    "title": "Locally Differentially Private Frequency Estimation via Joint Randomized Response",
+    "venue": "Proceedings on Privacy Enhancing Technologies",
+    "year": 2025,
+    "pages": "242–260",
+    "volume": "2025",
+    "doi": "10.56553/popets-2025-0097",
+    "source_url": "https://petsymposium.org/popets/2025/popets-2025-0097.pdf"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2 conditional single-target privacy ratio",
+      "kind": "theorem",
+      "role": "main",
+      "page": "245–246, 256 (PDF 4–5, 15)",
+      "gist": "For every even contributor count and admissible pair correlation, the target report likelihood ratio conditional on colluders’ known truthfulness is bounded by the printed formula using the prior colluder-partner weight.",
+      "statement": "For every even contributor count and admissible pair correlation, the target report likelihood ratio conditional on colluders’ known truthfulness is bounded by the printed formula using the prior colluder-partner weight.",
+      "conditions": [
+        "Four contributors paired uniformly but secretly; p=3/4, rho=−1/4, colluders 2 and 3 reveal their truthfulness bits, and only target report Y1 is observed."
+      ],
+      "quantifiers": "For every even contributor count and admissible pair correlation, the target report likelihood ratio conditional on colluders’ known truthfulness is bounded by the printed formula using the prior colluder-partner weight.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "This is the printed conditional single-target privacy guarantee only. Utility Theorem 3, full-transcript privacy, code and deployment are not assessed. A prior public machine review raised a different full-transcript concern; priority is not claimed."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The conditional target-report likelihood ratio exceeds the printed bound",
+        "witness": "With four secretly and uniformly paired contributors, p=3/4 and rho=-1/4, conditioning on T2=T3=0 gives a single-target report likelihood ratio of 11 for adjacent inputs. Equation (20) gives 7.",
+        "argument": "The posterior probability that the target is paired with a colluder is 8/9, not the prior 2/3 used in Appendix B. All four pair atoms and the conditioning event have positive probability.",
+        "repair_note": "Use posterior pairing weights; the conservative conditional bound p_max/p_min is 15 for this example. Optimality is not asserted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "245–246, 256 (PDF 4–5, 15)",
+        "detail": "The exact statement, hypotheses and decisive rendered passages were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-13",
+          "session": "informed",
+          "detail": "A separate Sol Extra High requested session checked the locked source, witness, rescue attempts and scope; effective model settings were unavailable."
+        }
+      ],
+      "novelty": "A prior public machine review raised a distinct full-transcript concern. Bounded searches found no correction of the exact conditional posterior calculation; priority is not claimed."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-13",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "a755432e1f0bf5c0c54b13f23893751b4aa21e3a6b120ea1bd4151bd2b0a5808",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/jrr-hidden-matching-posterior/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-13",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open finding with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The finding remains Open."
+  }
+}

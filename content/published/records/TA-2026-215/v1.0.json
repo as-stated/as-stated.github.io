@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-215",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Integrating Feature Correlation in Differential Privacy with Applications in DP-ERM",
+  "headline": "The correlated Laplace privacy allowance is exceeded",
+  "work": {
+    "authors": [
+      "Tianyu Wang",
+      "Luhao Zhang",
+      "Rachel Cummings"
+    ],
+    "title": "Integrating Feature Correlation in Differential Privacy with Applications in DP-ERM",
+    "venue": "Proceedings of the 29th International Conference on Artificial Intelligence and Statistics",
+    "year": 2026,
+    "pages": "1018–1026",
+    "volume": "300",
+    "doi": null,
+    "source_url": "https://proceedings.mlr.press/v300/wang26c.html"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2.10 correlated Laplace privacy clause",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF 3–4, 13",
+      "gist": "Adding independent Laplace noise at scale correlated sensitivity divided by epsilon gives the printed pure correlated-privacy likelihood-ratio bound for every neighboring pair.",
+      "statement": "Adding independent Laplace noise at scale correlated sensitivity divided by epsilon gives the printed pure correlated-privacy likelihood-ratio bound for every neighboring pair.",
+      "conditions": [
+        "Binary sensitive S and insensitive U,V features with full-support prior; one-record neighbors changing only V; coordinatewise query and epsilon=ln 2."
+      ],
+      "quantifiers": "Adding independent Laplace noise at scale correlated sensitivity divided by epsilon gives the printed pure correlated-privacy likelihood-ratio bound for every neighboring pair.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The privacy clause alone is refuted. The Laplace accuracy tail at a chosen scale, later ERM/SGD results and any implementation are not assessed. Correction and priority search is bounded."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "The correlated Laplace privacy allowance is exceeded",
+        "witness": "A full-support prior on three binary features with one insensitive-feature change gives output-event probabilities 1/32 and 1/2 at epsilon=ln 2, a ratio 16 versus the allowed 4.",
+        "argument": "Marginal feature total variation is 1/8, but joint conditioning permitted by the definition gives distance 1/2. The stated scale 1/(4 ln 2) is insufficient for the printed privacy clause.",
+        "repair_note": "A sufficient scale for positive-distance pairs uses the supremum of distance times query L1 difference divided by epsilon. The accuracy and downstream ERM/SGD results are not assessed."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "PDF 3–4, 13",
+        "detail": "The exact statement, hypotheses and decisive rendered passages were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-13",
+          "session": "informed",
+          "detail": "A separate Sol Extra High requested session checked the locked source, witness, rescue attempts and scope; effective model settings were unavailable."
+        }
+      ],
+      "novelty": "Bounded source and correction searches found no matching correction. Some discussion sources were inaccessible; priority is not claimed."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-13",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "07f9d0b81c23816bbfd324eb59383160dd46a5162314cdc0bef76d6ef703283f",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/corrdp-contextual-sensitivity/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-13",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open finding with technical note."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The finding remains Open."
+  }
+}

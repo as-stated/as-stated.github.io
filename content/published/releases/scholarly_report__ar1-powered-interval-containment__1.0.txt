@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: ar1-powered-interval-containment
+version: 1.0
+sha256: 3b8fbb66e4c30fe8a6035a6af00b32a000089ffc79632e2905f92078c428b6ca

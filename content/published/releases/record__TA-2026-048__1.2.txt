@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: record
+id: TA-2026-048
+version: 1.2
+sha256: ce204e251215cfbc98e3fcaf25d193e2accbea6c3a8be27321c9dcce52536a2d

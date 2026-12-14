@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: jrr-hidden-matching-posterior
+version: 1.0
+sha256: db839addc10d352fbf1770687bfbbb4ba3dbd8b5bd971b13db1318e2c0ce0363

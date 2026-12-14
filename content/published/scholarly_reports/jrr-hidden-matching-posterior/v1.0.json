@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-214",
+  "case_id": "TA-2026-214",
+  "case_version": "1.0",
+  "note_path": "technical-notes/jrr-hidden-matching-posterior/v1.0.pdf",
+  "title": "Conditioning on colluders changes the hidden matching in joint randomized response",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-13",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "a755432e1f0bf5c0c54b13f23893751b4aa21e3a6b120ea1bd4151bd2b0a5808"
+}
