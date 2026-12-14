@@ -1611,6 +1611,28 @@ class ProductionTests(unittest.TestCase):
         self.assertIn('href="../methodology/"', page)
         self.assertNotIn("ADVISER_RECRUITMENT", page)
 
+    def test_about_vision_and_theoretical_focus(self):
+        about = (self.out / "about/index.html").read_text(encoding="utf-8")
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        vision = about.split('<section id="vision">', 1)[1].split("</section>", 1)[0]
+        focus = about.split('<section id="positioning">', 1)[1].split("</section>", 1)[0]
+        self.assertIn('href="#vision">Vision</a>', about)
+        self.assertIn("Towards independently verifiable science.", vision)
+        self.assertIn("credibility revolution in empirical economics", vision)
+        self.assertIn('class="vision-map"', vision)
+        self.assertEqual(vision.count('<li class="vision-node">'), 3)
+        for title in ("Scientific integrity", "Formal foundations", "Scientific transparency",
+                      "AI-assisted verification at scale"):
+            self.assertIn(f"<strong>{title}</strong>", vision)
+        self.assertLess(about.index('id="purpose"'), about.index('id="vision"'))
+        self.assertLess(about.index('id="vision"'), about.index('id="positioning"'))
+        self.assertIn('href="about/#positioning"', home)
+        self.assertIn("Mathematical claims are often independently checkable", focus)
+        self.assertIn("still needs to match the original claim", focus)
+        self.assertIn('<section id="sister-project">', about)
+        self.assertIn('href="https://at-face-value.github.io/"', about)
+        self.assertIn("our sister initiative", about)
+
     def test_related_projects_directory_and_navigation(self):
         home = (self.out / "index.html").read_text(encoding="utf-8")
         method = (self.out / "methodology/index.html").read_text(encoding="utf-8")
@@ -1628,8 +1650,13 @@ class ProductionTests(unittest.TestCase):
                     "https://github.com/Jiyuan-Tan/CausalSmith",
                     "https://palomar-registry.org/",
                     "https://qed.bot/",
-                    "https://www.refine.ink/"):
+                    "https://www.refine.ink/",
+                    "https://at-face-value.github.io/",
+                    "https://metascienceobservatory.org/"):
             self.assertEqual(directory.count(f'href="{url}"'), 1, url)
+        self.assertIn('<section id="sister-initiative">', directory)
+        self.assertIn("The Metascience Observatory", directory)
+        self.assertIn('href="../about/#positioning"', directory)
         self.assertIn("2021 public drafts", directory)
         self.assertIn("Jacho-Ch\u00e1vez", html_module.unescape(directory))
         self.assertNotIn("\ufffd", directory)
