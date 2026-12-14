@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: ising-disk-clock-sets-and-convergence
+version: 1.0
+sha256: 6ffeb933656501e1c25aa7c19f67c7e56c806b9984a7bba0c579377e266b40f1

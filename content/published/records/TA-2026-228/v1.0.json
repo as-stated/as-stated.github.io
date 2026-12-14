@@ -1,0 +1,150 @@
+{
+  "public_id": "TA-2026-228",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Random Walks in Weyl Chambers",
+  "headline": "The killed harmonic limit need not be strictly positive at every interior start",
+  "work": {
+    "authors": [
+      "Denis Denisov",
+      "Will FitzGerald",
+      "Kaiyuan Zhang"
+    ],
+    "title": "Random Walks in Weyl Chambers",
+    "venue": "Journal of Theoretical Probability",
+    "year": 2026,
+    "doi": "10.1007/s10959-026-01550-0",
+    "pages": "91",
+    "volume": "39",
+    "source_url": "https://doi.org/10.1007/s10959-026-01550-0"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF 6",
+      "gist": "Theorem 2 asserts strict positivity of the killed expectation limit at every interior cone start under (P).",
+      "statement": "Theorem 2 asserts strict positivity of the killed expectation limit at every interior cone start under (P).",
+      "conditions": [
+        "The normalized degree-eight harmonic sector and iid coordinate increments taking \\(0\\) and \\(\\pm\\sqrt2\\) with probabilities \\(1/2,1/4,1/4\\); start \\(x=e/100\\)."
+      ],
+      "quantifiers": "Theorem 2 asserts strict positivity of the killed expectation limit at every interior cone start under (P).",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Accessibility repair; finiteness and harmonicity survive."
+        ],
+        "status": "open",
+        "summary": "The killed harmonic limit need not be strictly positive at every interior start",
+        "witness": "Every nonzero increment exits the cone, so the defining expectation is \\(4^{-n}h(x)\\) and \\(V(x)=0\\).",
+        "argument": "All nonzero support vectors are separated from the closed cone by more than the starting displacement.",
+        "repair_note": "An accessibility qualification is needed for strict positivity; finiteness and killed harmonicity are not challenged."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 6",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 4(ii)",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF 7",
+      "gist": "Theorem 4(ii) asserts a uniform relative survival equivalent over starts of norm smaller than order square root of the horizon.",
+      "statement": "Theorem 4(ii) asserts a uniform relative survival equivalent over starts of norm smaller than order square root of the horizon.",
+      "conditions": [
+        "The same normalized cone, and independent bounded coordinates obtained by standardizing the symmetric atom-accumulating law with mass \\(1/2\\) at zero and \\(2^{-j-2}\\) at each of \\(\\pm16^{-j}\\)."
+      ],
+      "quantifiers": "Theorem 4(ii) asserts a uniform relative survival equivalent over starts of norm smaller than order square root of the horizon.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Fixed accessible-start asymptotics survive."
+        ],
+        "status": "open",
+        "summary": "Uniform relative survival asymptotics can fail at accessible moving starts",
+        "witness": "Accessible starts \\(x_n\\to0\\) give survival probabilities asymptotic to \\(q^n\\) and \\(q^{2n}\\) at horizons \\(n\\) and \\(2n\\), where \\(q=1/4\\). Their ratio tends to zero, not \\(1/16\\).",
+        "argument": "Bound the first surviving nonzero step by \\(b(t_n)/(1-q)\\) and use a repeated interior-directed three-step cycle to establish accessibility.",
+        "repair_note": "Additional uniform start-set control, or a weaker nonrelative error formulation, is necessary; the fixed accessible-start result is not refuted."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 7",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "48e1cc32fafdc488b75e919293c75a1e970d8b8237702d00c29b77dfb8d18565",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/weyl-chamber-accessibility-and-uniform-survival/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

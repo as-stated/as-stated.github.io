@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-227",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Effect of sampling on the descriptive distributions of correlated random walks",
+  "headline": "A nonuniform cardioid family is closed under rate-two sampling",
+  "work": {
+    "authors": [
+      "Joseph D. Bailey",
+      "Jessica Claridge"
+    ],
+    "title": "Effect of sampling on the descriptive distributions of correlated random walks",
+    "venue": "Journal of Mathematical Biology",
+    "year": 2026,
+    "doi": "10.1007/s00285-026-02479-y",
+    "pages": "64",
+    "volume": "93",
+    "source_url": "https://doi.org/10.1007/s00285-026-02479-y"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Conjectures 2 and 3",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "PDF 32",
+      "gist": "Conjectures 2 and 3 exclude a nonuniform turning family preserved under sampling with changed parameters, on the one-turn marginal reading.",
+      "statement": "Conjectures 2 and 3 exclude a nonuniform turning family preserved under sampling with changed parameters, on the one-turn marginal reading.",
+      "conditions": [
+        "Independent unit step lengths and iid signed turns with density \\(f_a(x)=(1+2a\\cos x)/(2\\pi)\\), \\(a=1/4\\); sampling rate two."
+      ],
+      "quantifiers": "Conjectures 2 and 3 exclude a nonuniform turning family preserved under sampling with changed parameters, on the one-turn marginal reading.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Negative answer to conjectures; stronger common-parameter reading unrefuted."
+        ],
+        "status": "open",
+        "summary": "A nonuniform cardioid family is closed under rate-two sampling",
+        "witness": "The sampled turn is \\(B+(A+C)/2\\) modulo \\(2\\pi\\). It is cardioid with parameter \\(49/(36\\pi^2)>0\\).",
+        "argument": "Condition on \\((A+C)/2\\), use the first Fourier coefficient and symmetry, and evaluate the elementary cosine integral.",
+        "repair_note": "Distinguish one-turn marginal closure from independence, unchanged parameters, or a parameter common to every step-length law."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 32",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "b89b7ee72307efc24d3e8951759187ad214248b85dcf6bbdffc356d4d528123c",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/cardioid-closure-under-sampling/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

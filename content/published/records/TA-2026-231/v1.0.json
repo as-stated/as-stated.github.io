@@ -1,0 +1,233 @@
+{
+  "public_id": "TA-2026-231",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Ising disks: topology preserving glauber dynamics",
+  "headline": "The asserted area-count inequality is reversed in a two-square example",
+  "work": {
+    "authors": [
+      "Yuliy Baryshnikov",
+      "Efe Onaran"
+    ],
+    "title": "Ising disks: topology preserving glauber dynamics",
+    "venue": "Journal of Applied and Computational Topology",
+    "year": 2026,
+    "doi": "10.1007/s41468-026-00248-w",
+    "pages": "16",
+    "volume": "10",
+    "source_url": "https://doi.org/10.1007/s41468-026-00248-w"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Remark 6.4",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "PDF 17-18",
+      "gist": "Remark 6.4 asserts submultiplicativity of area counts.",
+      "statement": "Remark 6.4 asserts submultiplicativity of area counts.",
+      "conditions": [
+        "Polygons counted up to translations; areas one and two."
+      ],
+      "quantifiers": "Remark 6.4 asserts submultiplicativity of area counts.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Growth constant may survive other proof."
+        ],
+        "status": "open",
+        "summary": "The asserted area-count inequality is reversed in a two-square example",
+        "witness": "There is one square but two translation-distinct dominoes, so \\(a_2=2>a_1^2=1\\).",
+        "argument": "The two domino orientations are distinct under translations.",
+        "repair_note": "Use the appropriate growth-limit argument; the intended growth constant is not refuted."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 17-18",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c2",
+      "label": "Section 6 clock set",
+      "kind": "definition",
+      "role": "main",
+      "page": "PDF 16",
+      "gist": "The printed Section 6 clock set implements the described births and deaths.",
+      "statement": "The printed Section 6 clock set implements the described births and deaths.",
+      "conditions": [
+        "The source definition of the occupied neighborhood, starting with only the root square."
+      ],
+      "quantifiers": "The printed Section 6 clock set implements the described births and deaths.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "definition_defect",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Prose repair and simulation not refuted."
+        ],
+        "status": "open",
+        "summary": "The displayed clock set makes the singleton absorbing",
+        "witness": "For occupied \\(X\\), \\(N_S(X)\\subseteq S\\), hence \\(M(S)=S\\setminus\\{O\\}\\). At the singleton, no clock can ring.",
+        "argument": "An adjacent domino has positive intended stationary weight but is unreachable.",
+        "repair_note": "Include the eligible neighboring squares, as described in the prose."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 16",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c3",
+      "label": "Theorem 7.6",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "PDF 23-24",
+      "gist": "Theorem 7.6 gives a vague convergence criterion on the nonnegative half-line.",
+      "statement": "Theorem 7.6 gives a vague convergence criterion on the nonnegative half-line.",
+      "conditions": [
+        "Let \\(N=\\sum_{j\\ge1}\\delta_j\\) and \\(N_n=N+\\delta_{1/(n+1)}\\)."
+      ],
+      "quantifiers": "Theorem 7.6 gives a vague convergence criterion on the nonnegative half-line.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Later Poisson-grid application may satisfy endpoint control."
+        ],
+        "status": "open",
+        "summary": "A convergence criterion misses an atom approaching zero",
+        "witness": "All fixed tested intervals bounded away from zero eventually agree, but the test \\(f(x)=\\max(1-2x,0)\\) has integrals tending to one instead of zero.",
+        "argument": "The printed interval tests do not detect escape toward the included endpoint.",
+        "repair_note": "Control the endpoint or use the open half-line; the specific Poisson-grid application is not refuted."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 23-24",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c4",
+      "label": "Section 6 acceptance test",
+      "kind": "algorithm",
+      "role": "secondary",
+      "page": "PDF 16-17",
+      "gist": "After the prose repair of clock eligibility, the Section 6 acceptance test preserves clumps.",
+      "statement": "After the prose repair of clock eligibility, the Section 6 acceptance test preserves clumps.",
+      "conditions": [
+        "A row of three edge-adjacent squares, root at an end; the proposed deletion is the middle square."
+      ],
+      "quantifiers": "After the prose repair of clock eligibility, the Section 6 acceptance test preserves clumps.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Conditional on clock repair; through-ringing-square test and simulation survive."
+        ],
+        "status": "open",
+        "summary": "The unqualified acceptance test can disconnect the clump",
+        "witness": "The community is indentable through the end square and passes the printed unqualified test. Deleting the middle square disconnects the clump.",
+        "argument": "The explicit retraction through the end shows why existential indentability is insufficient.",
+        "repair_note": "Require indentability through the proposed ringing square. This finding is conditional on correcting clock eligibility."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 16-17",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c2",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "6de8c5d545091eaf48366a6753a226fca3a4208b9a89dcc223775ef3a3c22152",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/ising-disk-clock-sets-and-convergence/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

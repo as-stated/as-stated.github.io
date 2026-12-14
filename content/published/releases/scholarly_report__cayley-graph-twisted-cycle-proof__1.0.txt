@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: cayley-graph-twisted-cycle-proof
+version: 1.0
+sha256: 7230f1537b8ce352588aa86f5bfedcdbb87e3794479c033074ad294d63195d34

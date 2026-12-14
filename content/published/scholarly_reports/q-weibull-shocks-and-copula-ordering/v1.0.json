@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-251",
+  "case_id": "TA-2026-251",
+  "case_version": "1.0",
+  "note_path": "technical-notes/q-weibull-shocks-and-copula-ordering/v1.0.pdf",
+  "title": "Shock probabilities, curvature, pairing and copula type in extreme-value comparisons",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "b1f589d865a8a04f31c149d3d192b0d10c2555786be4d5ac490ccf54a1ff1d1c"
+}

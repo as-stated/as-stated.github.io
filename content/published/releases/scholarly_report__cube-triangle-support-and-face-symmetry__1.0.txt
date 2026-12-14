@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: cube-triangle-support-and-face-symmetry
+version: 1.0
+sha256: 49f087c459acf2dbb44686f10ae83e0c5169d090a3c826996d2f2e33407d9873

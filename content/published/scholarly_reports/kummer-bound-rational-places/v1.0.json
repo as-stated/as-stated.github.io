@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-240",
+  "case_id": "TA-2026-240",
+  "case_version": "1.0",
+  "note_path": "technical-notes/kummer-bound-rational-places/v1.0.pdf",
+  "title": "A rational-place counterexample to a Kummer comparison bound",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "8373fcfe72b16983079953ec09b3b726dd15ee6719dc4e82df9307fe6b7a0b9a"
+}

@@ -1,0 +1,110 @@
+{
+  "public_id": "TA-2026-238",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Nonintersecting paths and the determinant of the distance matrix of a tree",
+  "headline": "The directional product differs from the marked-distance determinant",
+  "work": {
+    "authors": [
+      "Emmanuel Briand",
+      "Luís Esquivias-Quintero",
+      "Álvaro Gutiérrez",
+      "Adrián Lillo",
+      "Mercedes Rosas"
+    ],
+    "title": "Nonintersecting paths and the determinant of the distance matrix of a tree",
+    "venue": "Forum of Mathematics, Sigma",
+    "year": 2026,
+    "doi": "10.1017/fms.2026.10320",
+    "pages": "e162",
+    "volume": "14",
+    "source_url": "https://doi.org/10.1017/fms.2026.10320"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem B; Eq8-9",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF 3,21-24",
+      "gist": "Theorem B and equations (8)–(9) give a product formula for the marked-distance determinant.",
+      "statement": "Theorem B and equations (8)–(9) give a product formula for the marked-distance determinant.",
+      "conditions": [
+        "The path on three vertices; all x and y weights one; all z weights one except the directed weight from 2 to 3, which is two."
+      ],
+      "quantifiers": "Theorem B and equations (8)–(9) give a product formula for the marked-distance determinant.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Theorem C specialization survives."
+        ],
+        "status": "open",
+        "summary": "The directional product differs from the marked-distance determinant",
+        "witness": "The marked-distance determinant is five, while the displayed product is four.",
+        "argument": "The two nonzero terms of the determinant have values two and three; the paper's directed root-edge convention gives the competing product.",
+        "repair_note": "Reverse the directional factor as derived in the note. The specialization in Theorem C survives."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 3,21-24",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "871bee873a02584efb9484a358229f6a5cf63e51a3b202df3996eda74ea4e3b3",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/directional-marked-tree-distance-determinant/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

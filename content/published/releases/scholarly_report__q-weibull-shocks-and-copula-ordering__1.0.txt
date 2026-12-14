@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: q-weibull-shocks-and-copula-ordering
+version: 1.0
+sha256: ba93c679f0d5fa42c0537f2e24a8689f770565ffd2e06113668f9bf35a24d35a

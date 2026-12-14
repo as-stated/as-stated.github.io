@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: earthquake-moment-unit-conversion
+version: 1.0
+sha256: db6701129bec55d9e8f52a7e2c357a7f2e198b49d48499a2c31fb4a89897478d

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-244",
+  "case_id": "TA-2026-244",
+  "case_version": "1.0",
+  "note_path": "technical-notes/thompson-group-confinement-and-slopes/v1.0.pdf",
+  "title": "Confining subgroups of a wreath product and rational fixed-point slopes",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "010b8993b1cb82eb125d5a5085595d06d6c6c2583aca06cde3f90c41fd8832ba"
+}

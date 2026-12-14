@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-233",
+  "case_id": "TA-2026-233",
+  "case_version": "1.0",
+  "note_path": "technical-notes/sombor-bounds-and-missing-refraction/v1.0.pdf",
+  "title": "Molar-refraction regressions and two Sombor bound calculations",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "4d1d7f519b995a44fe01ed238d518ea3ebc280c84384d3806a05656ce1268028"
+}

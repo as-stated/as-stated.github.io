@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-238",
+  "case_id": "TA-2026-238",
+  "case_version": "1.0",
+  "note_path": "technical-notes/directional-marked-tree-distance-determinant/v1.0.pdf",
+  "title": "A directional factor in the marked-distance determinant of a tree",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "871bee873a02584efb9484a358229f6a5cf63e51a3b202df3996eda74ea4e3b3"
+}

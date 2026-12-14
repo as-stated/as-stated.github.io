@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: toeplitz-exponential-finite-bound-and-bandwidth
+version: 1.0
+sha256: 2f29d11acb94b73d4ae1775fb1f54ae5d7871c70a269d630ca2d4c1f5d36a096

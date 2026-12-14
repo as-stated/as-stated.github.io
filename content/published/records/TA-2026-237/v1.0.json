@@ -1,0 +1,191 @@
+{
+  "public_id": "TA-2026-237",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Proximity Analysis on Holomorphic Foliations",
+  "headline": "The first terminal Milnor number has a different formula",
+  "work": {
+    "authors": [
+      "Gabriel Barruci",
+      "S. C. Coutinho"
+    ],
+    "title": "Proximity Analysis on Holomorphic Foliations",
+    "venue": "Qualitative Theory of Dynamical Systems",
+    "year": 2026,
+    "doi": "10.1007/s12346-026-01648-0",
+    "pages": "7",
+    "volume": "26",
+    "source_url": "https://doi.org/10.1007/s12346-026-01648-0"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 4",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "PDF 16",
+      "gist": "Lemma 4 states a terminal Milnor number of three times m plus one.",
+      "statement": "Lemma 4 states a terminal Milnor number of three times m plus one.",
+      "conditions": [
+        "The unshifted terminal form at zero and minus one, with the admitted integer parameter greater than two."
+      ],
+      "quantifiers": "Lemma 4 states a terminal Milnor number of three times m plus one.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Theorem 3 survives corrected configuration."
+        ],
+        "status": "open",
+        "summary": "The first terminal Milnor number has a different formula",
+        "witness": "The local number is \\(2m+3\\), giving 11 rather than 13 at \\(m=4\\).",
+        "argument": "Factor the second coefficient and substitute on each of its two branches; the multiplicities are one and twice m plus two.",
+        "repair_note": "Correct the local number and dependent polynomials; the nonexistence conclusion survives."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 16",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c2",
+      "label": "Lemma 6",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "PDF 20-21",
+      "gist": "Lemma 6 states the terminal number as six times m minus three.",
+      "statement": "Lemma 6 states the terminal number as six times m minus three.",
+      "conditions": [
+        "The distinct degree-two-m family in its unshifted terminal chart."
+      ],
+      "quantifiers": "Lemma 6 states the terminal number as six times m minus three.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Corrected configurations still exclude integer degrees."
+        ],
+        "status": "open",
+        "summary": "The degree-two-m family has a different terminal Milnor number",
+        "witness": "The local number is \\(4m+3\\), giving 19 rather than 21 at \\(m=4\\).",
+        "argument": "The same intersection calculation uses exponent two times m plus one.",
+        "repair_note": "Correct the configuration polynomials; their exclusion of positive integer degrees survives."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 20-21",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c3",
+      "label": "Theorem 4 configuration 2 proof",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF 24",
+      "gist": "The proof of Theorem 4 rules out integer roots in configuration 2.",
+      "statement": "The proof of Theorem 4 rules out integer roots in configuration 2.",
+      "conditions": [
+        "Take \\(m=4,\\nu_0=m,d=2m\\) and the printed interval \\(4\\leq t\\leq10\\)."
+      ],
+      "quantifiers": "The proof of Theorem 4 rules out integer roots in configuration 2.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "proof_gap_repairable",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "No invariant curve counterexample; proof gap only."
+        ],
+        "status": "open",
+        "summary": "The degree-root exclusion leaves an admissible upper root",
+        "witness": "The polynomial is \\((t-2)(t-8)\\); \\(8\\) lies in the admitted interval.",
+        "argument": "The lower-root exclusion does not eliminate the other root.",
+        "repair_note": "Supply an additional exclusion argument. Earlier work proves the relevant nonexistence conclusion; no invariant curve is exhibited."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 24",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c3",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "04d6311ff27ac653311b9d747ee641ad579ed6fccdc8cef852d0efc28c6857e9",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/holomorphic-foliation-milnor-and-degree-calculations/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

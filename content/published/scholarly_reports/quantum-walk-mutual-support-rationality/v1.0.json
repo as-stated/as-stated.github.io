@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-255",
+  "case_id": "TA-2026-255",
+  "case_version": "1.0",
+  "note_path": "technical-notes/quantum-walk-mutual-support-rationality/v1.0.pdf",
+  "title": "Rational characteristic polynomials and mutual spectral support",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "0728b22d6329bcd694f63fcda5977b3bfc743cf8c7b17c59e468b9c901674f21"
+}

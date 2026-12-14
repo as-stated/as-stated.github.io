@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: finite-monoids-strong-right-equations
+version: 1.0
+sha256: af6ce636a6d44b47125907b7de8dabd7224ba7be938ff95bcd0bf67fd4c87e52

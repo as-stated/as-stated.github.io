@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-237",
+  "case_id": "TA-2026-237",
+  "case_version": "1.0",
+  "note_path": "technical-notes/holomorphic-foliation-milnor-and-degree-calculations/v1.0.pdf",
+  "title": "Local Milnor numbers and an admissible degree root in proximity analysis",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "04d6311ff27ac653311b9d747ee641ad579ed6fccdc8cef852d0efc28c6857e9"
+}

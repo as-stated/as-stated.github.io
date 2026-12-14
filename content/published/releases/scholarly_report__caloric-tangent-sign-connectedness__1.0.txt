@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: caloric-tangent-sign-connectedness
+version: 1.0
+sha256: 61c5b24a41906f9a0eda9bf19e9c35a132df52312284bb805d0b4d9de7024b07

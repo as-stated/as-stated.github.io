@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: queue-overlap-moments-and-marked-transform
+version: 1.0
+sha256: 23cbdd2d37f625fae8f3e7d7639f07c0cf6e85a28a897a83d52c366d4ab1d463

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: triangle-distance-field-period-and-bifurcation
+version: 1.0
+sha256: 4823ad39aabdf35f94c379ab366f1d7c67d457480213a252eb1875a13c9fdbb6

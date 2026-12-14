@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-243",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "A conjecture on descents inversions and the weak order on Coxeter groups",
+  "headline": "The affine proper-bipartition table has incorrect coefficients",
+  "work": {
+    "authors": [
+      "Christophe Hohlweg",
+      "Viviane Pons"
+    ],
+    "title": "A conjecture on descents inversions and the weak order on Coxeter groups",
+    "venue": "Algebraic Combinatorics",
+    "year": 2026,
+    "doi": "10.5802/alco.501",
+    "pages": "1037-1066",
+    "volume": "9",
+    "source_url": "https://doi.org/10.5802/alco.501"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Table 1",
+      "kind": "example",
+      "role": "secondary",
+      "page": "1064",
+      "gist": "Table 1 gives the proper-bipartition generating series for the stated affine types.",
+      "statement": "Table 1 gives the proper-bipartition generating series for the stated affine types.",
+      "conditions": [
+        "Affine Coxeter diagrams of types B2 and G2."
+      ],
+      "quantifiers": "Table 1 gives the proper-bipartition generating series for the stated affine types.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Table 2 correct; conjecture not refuted."
+        ],
+        "status": "open",
+        "summary": "The affine proper-bipartition table has incorrect coefficients",
+        "witness": "The B2 length-two count is one rather than two, and the G2 length-three count is one rather than zero.",
+        "argument": "The first follows from the unique commuting pair of simple reflections; the second follows from the order-three dihedral parabolic.",
+        "repair_note": "Correct the table rows. The conjecture and Table 2 irreducible rows are not refuted."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "1064",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "3cb767a32ad6953e9186ae64ed6d437f302b37c7ed868324fa734cfe3645beb4",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/affine-coxeter-bipartition-counts/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

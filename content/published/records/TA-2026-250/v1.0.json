@@ -1,0 +1,149 @@
+{
+  "public_id": "TA-2026-250",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Asymptotics for graphically divergent series: dense digraphs and 2-SAT formulae",
+  "headline": "Cancellation of a single asymptotic row violates the stated ring condition",
+  "work": {
+    "authors": [
+      "Sergey Dovgal",
+      "Khaydar Nurligareev"
+    ],
+    "title": "Asymptotics for graphically divergent series: dense digraphs and 2-SAT formulae",
+    "venue": "The Electronic Journal of Combinatorics",
+    "year": 2026,
+    "doi": "10.37236/13857",
+    "pages": "P3.68",
+    "volume": "33",
+    "source_url": "https://doi.org/10.37236/13857"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 3 Eq2",
+      "kind": "proposition",
+      "role": "main",
+      "page": "PDF 6-8",
+      "gist": "Proposition 3 asserts closure under addition with the expansion definition in equation (2).",
+      "statement": "Proposition 3 asserts closure under addition with the expansion definition in equation (2).",
+      "conditions": [
+        "Take \\(\\alpha=2,\\beta=1,t=2^{-n}\\), with normalized sequences \\(1/(1-t)\\) and \\(1/(1-t)-2t\\)."
+      ],
+      "quantifiers": "Proposition 3 asserts closure under addition with the expansion definition in equation (2).",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Row-independent bound/zero-row convention repair; coefficients survive."
+        ],
+        "status": "open",
+        "summary": "Cancellation of a single asymptotic row violates the stated ring condition",
+        "witness": "Both input arrays have nonzero rows, but their sum \\(2+2t^2/(1-t)\\) has a zero row followed by a positive remainder.",
+        "argument": "The required cutoff remainder at the zero row is bounded by zero, which is impossible.",
+        "repair_note": "Use a row-independent remainder scale and a zero-row convention; the numerical graph coefficients are not refuted."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 6-8",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c2",
+      "label": "Propositions 39,40",
+      "kind": "proposition",
+      "role": "main",
+      "page": "PDF 27,29",
+      "gist": "Propositions 39 and 40 assert closure of the printed marked class.",
+      "statement": "Propositions 39 and 40 assert closure of the printed marked class.",
+      "conditions": [
+        "Use the admissible infinite-tail series \\(A\\), the entire function \\(F(x;u)=xe^u\\), and \\(B(z;u)=1+u+uA(z)\\)."
+      ],
+      "quantifiers": "Propositions 39 and 40 assert closure of the printed marked class.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Formal identities and narrower polynomial applications survive."
+        ],
+        "status": "open",
+        "summary": "The analytic marked operations leave the finite-support coefficient space",
+        "witness": "The leading rows are \\(e^u\\) and \\(-u/(1+u)^2\\), neither of finite marking support.",
+        "argument": "The row extraction is coefficientwise and does not enforce polynomial dependence on the marker.",
+        "repair_note": "Restrict the marker dependence or enlarge the coefficient space. The narrower named applications are not refuted."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 27,29",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "e4c6983729f97555131b689216322c20bc10dc01512cb3afecaded7a6e1bb9f7",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/graphically-divergent-series-closure/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

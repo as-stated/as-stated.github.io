@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: sprugnoli-production-column-and-inverse
+version: 1.0
+sha256: 12a9d9f89cc6565764aaec4515d2f9fd509939f77d9d250daff771471798236b

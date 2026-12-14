@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-232",
+  "case_id": "TA-2026-232",
+  "case_version": "1.0",
+  "note_path": "technical-notes/johnson-graph-landmark-bound/v1.0.pdf",
+  "title": "The resolving-set bound for a Johnson graph",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "87af6e325b26eed9c54dafd95ad11d67b10d0e6708614a87bc414c6833686472"
+}

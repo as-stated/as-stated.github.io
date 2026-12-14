@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: cauchy-formula-finite-perturbation-bounds
+version: 1.0
+sha256: 3db573d8d54a74405c22ae00bb49725c67d93614eb7a5a1be2edebb79fb0b8e6

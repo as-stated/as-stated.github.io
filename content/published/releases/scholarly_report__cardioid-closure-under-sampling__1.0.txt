@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: cardioid-closure-under-sampling
+version: 1.0
+sha256: af8ddc44945b54837b2588a72a2b2f58efa638b1571f3f898d1b1e1be7ae6ada

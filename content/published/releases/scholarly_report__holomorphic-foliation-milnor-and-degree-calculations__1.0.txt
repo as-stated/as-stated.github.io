@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: holomorphic-foliation-milnor-and-degree-calculations
+version: 1.0
+sha256: 1d90e14ba3e1225fa9dd9259cb94877c03275c452ad7594f9c64fbea0c8628d1

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: affine-coxeter-bipartition-counts
+version: 1.0
+sha256: 87df606e9e5c1a76bac2a5cb3edbe28a2bb13baa2e5b1ac9d7e72669f71bf0a9

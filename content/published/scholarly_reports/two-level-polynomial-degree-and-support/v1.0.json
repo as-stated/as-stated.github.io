@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-248",
+  "case_id": "TA-2026-248",
+  "case_version": "1.0",
+  "note_path": "technical-notes/two-level-polynomial-degree-and-support/v1.0.pdf",
+  "title": "Exact degree and support conditions for two-level polynomials",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "4204745e819e4f8cd980d7d09d016ff629f99f188a7249c8177c77de3a973436"
+}

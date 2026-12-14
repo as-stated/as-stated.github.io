@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-256",
+  "case_id": "TA-2026-256",
+  "case_version": "1.0",
+  "note_path": "technical-notes/queue-overlap-moments-and-marked-transform/v1.0.pdf",
+  "title": "Mixed moments and marked transforms of queue overlap times",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "a91c6eed85c2b0b1643ae3481bed7605505250031c66742a48ee661d097baffb"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-239",
+  "case_id": "TA-2026-239",
+  "case_version": "1.0",
+  "note_path": "technical-notes/finite-monoids-strong-right-equations/v1.0.pdf",
+  "title": "A finite monoid that is not strongly finitely right equated",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "62c20072b3566122e2809e0675155ca1e287926e0e64a025ca072c74d496d83a"
+}

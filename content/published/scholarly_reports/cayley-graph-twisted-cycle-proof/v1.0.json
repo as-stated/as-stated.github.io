@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-245",
+  "case_id": "TA-2026-245",
+  "case_version": "1.0",
+  "note_path": "technical-notes/cayley-graph-twisted-cycle-proof/v1.0.pdf",
+  "title": "Nonbipartite quotients and even twisted cycle functions",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "23d791cf120e525be3e3c49f3c1cd702d1d998637a07931111e2a4ac8738b636"
+}

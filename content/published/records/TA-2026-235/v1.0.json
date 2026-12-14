@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-235",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "The Exceptional Set of the Goldbach Problem",
+  "headline": "The all-zero pole sum can diverge at an admitted small argument",
+  "work": {
+    "authors": [
+      "G. Bhowmik",
+      "L. Grimmelt"
+    ],
+    "title": "The Exceptional Set of the Goldbach Problem",
+    "venue": "Analysis Mathematica",
+    "year": 2026,
+    "doi": "10.1007/s10476-026-00191-z",
+    "pages": "767-808",
+    "volume": "52",
+    "source_url": "https://doi.org/10.1007/s10476-026-00191-z"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 7.4; Proposition 7.5",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "PDF 35-36",
+      "gist": "Lemma 7.4 and Proposition 7.5 assert convergence and a defined all-zero formula on the stated domains.",
+      "statement": "Lemma 7.4 and Proposition 7.5 assert convergence and a defined all-zero formula on the stated domains.",
+      "conditions": [
+        "Use \\(N=4,X=1024,\\theta=1/10,R=2\\) and the smooth cutoff described in the report."
+      ],
+      "quantifiers": "Lemma 7.4 and Proposition 7.5 assert convergence and a defined all-zero formula on the stated domains.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Theorem 8.2 uses finite zeros; prior Pith small-N/convergence objection, priority unclaimed."
+        ],
+        "status": "open",
+        "summary": "The all-zero pole sum can diverge at an admitted small argument",
+        "witness": "The contribution from trivial zeros \\(\\rho=-2k\\) contains a positive integral with exponential growth as \\(k\\) increases.",
+        "argument": "The two modulus coefficients are positive; the cutoff is positive below one, so no cancellation or decay occurs.",
+        "repair_note": "Restrict the domain or revise the summation; the finite-zero main theorem is not refuted. Related prior public objections are acknowledged."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 35-36",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A prior public Pith machine review dated 1 August 2026 identified related small-N and convergence objections. Priority is not claimed for this observation; the present note provides a scoped witness."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "b4ea04e8a5a44f2604c3bb229dc146b2054775dfd4c3f27719b9d2aac0294113",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/goldbach-all-zero-series/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

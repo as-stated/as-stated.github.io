@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: graphically-divergent-series-closure
+version: 1.0
+sha256: d8df2948c45c7da33995ae60cb799d8d4834fba318cc8f7f5524c2b941381254

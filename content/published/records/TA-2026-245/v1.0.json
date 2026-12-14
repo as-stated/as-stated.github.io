@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-245",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Non-Isomorphic Cayley Graphs with Identical Random Walk Distribution",
+  "headline": "Nonbipartite intermediate quotients do not force a non-even twisted L-function",
+  "work": {
+    "authors": [
+      "Masao Ishikawa",
+      "Fumihiko Nakano",
+      "Taizo Sadahiro"
+    ],
+    "title": "Non-Isomorphic Cayley Graphs with Identical Random Walk Distribution",
+    "venue": "The Electronic Journal of Combinatorics",
+    "year": 2026,
+    "doi": "10.37236/14208",
+    "pages": "P3.6",
+    "volume": "33",
+    "source_url": "https://doi.org/10.37236/14208"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 20 proof inference",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF 21",
+      "gist": "The proof of Theorem 20 infers non-evenness from the odd cycles in the intermediate quotients.",
+      "statement": "The proof of Theorem 20 infers non-evenness from the odd cycles in the intermediate quotients.",
+      "conditions": [
+        "A connected bipartite two-generator elementary abelian cover of the complete graph on four vertices, with one edge given the second generator and the other five the first."
+      ],
+      "quantifiers": "The proof of Theorem 20 infers non-evenness from the odd cycles in the intermediate quotients.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "proof_gap_repairable",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "No false nonisomorphism conclusion or full-family non-evenness verdict; proof gap only."
+        ],
+        "status": "open",
+        "summary": "Nonbipartite intermediate quotients do not force a non-even twisted L-function",
+        "witness": "The signed characteristic polynomial is \\((x^2-1)(x^2-5)\\), so the twisted Bass determinant and L-function are even.",
+        "argument": "Both intermediate quotients retain odd cycles but opposite character contributions cancel.",
+        "repair_note": "Supply a different family-specific nonisomorphism argument. The witness is outside the theorem's family, and the conclusion itself is not refuted."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 21",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "23d791cf120e525be3e3c49f3c1cd702d1d998637a07931111e2a4ac8738b636",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/cayley-graph-twisted-cycle-proof/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-241",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "On the number of nodal domains of homogeneous caloric polynomials",
+  "headline": "A boundary tangent can have four complementary components",
+  "work": {
+    "authors": [
+      "Matthew Badger",
+      "Cole Jeznach"
+    ],
+    "title": "On the number of nodal domains of homogeneous caloric polynomials",
+    "venue": "Annales Henri Lebesgue",
+    "year": 2026,
+    "doi": "10.5802/ahl.266",
+    "pages": "261-298",
+    "volume": "9",
+    "source_url": "https://doi.org/10.5802/ahl.266"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 1.16",
+      "kind": "theorem",
+      "role": "main",
+      "page": "267",
+      "gist": "Theorem 1.16 asserts connected positive and negative sets of the defining homogeneous caloric polynomial for every geometric blow-up under the stated measure hypotheses.",
+      "statement": "Theorem 1.16 asserts connected positive and negative sets of the defining homogeneous caloric polynomial for every geometric blow-up under the stated measure hypotheses.",
+      "conditions": [
+        "Stationary cubic \\(Q(w,x,y,z)=wxy+z^3-3x^2z\\) in four spatial dimensions, with poles at infinity."
+      ],
+      "quantifiers": "Theorem 1.16 asserts connected positive and negative sets of the defining homogeneous caloric polynomial for every geometric blow-up under the stated measure hypotheses.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Finite-pole branch and other theorems not refuted; prior elliptic mechanism acknowledged."
+        ],
+        "status": "open",
+        "summary": "A boundary tangent can have four complementary components",
+        "witness": "At \\((1,0,0,0)\\) the geometric tangent is \\(\\{XY=0\\}\\), which has four complement components.",
+        "argument": "The sign cones are connected and the normalized single-pole exit-measure limits agree; their common measure is doubling. Rescaling the polynomial gives the product tangent.",
+        "repair_note": "The pole-at-infinity clause needs additional control of tangent connectivity. The fixed finite-pole branch is outside this finding."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "267",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "071d189db1b0a65f570379f45cbc985e032243fe0671fbe627e46cbabe08d5ca",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/caloric-tangent-sign-connectedness/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: weyl-chamber-accessibility-and-uniform-survival
+version: 1.0
+sha256: ad7dc75779577b34344bc119474a05433aa22326915876871bceb82a82cfbed3

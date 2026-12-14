@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-246",
+  "case_id": "TA-2026-246",
+  "case_version": "1.0",
+  "note_path": "technical-notes/partition-reciprocal-sum-cdf-endpoint/v1.0.pdf",
+  "title": "The CDF at the limiting atom of a reciprocal-part statistic",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "d9f97b4691fec5f34580c63a6392d726326fe90fa89cdcc95d549f3ff130fb88"
+}

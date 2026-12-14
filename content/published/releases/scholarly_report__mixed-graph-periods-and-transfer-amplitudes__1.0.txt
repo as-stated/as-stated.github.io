@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: mixed-graph-periods-and-transfer-amplitudes
+version: 1.0
+sha256: a802d9155b01ca02042f057b0230f7891478a9fa7ce483e0214bee9be3fc846c

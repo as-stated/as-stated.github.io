@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: commuting-filtration-clt-quantifier
+version: 1.0
+sha256: 464426e440b1bb6394a054b0c46ed05db12e78b2bf7eb2a7dcf95fbab5764514

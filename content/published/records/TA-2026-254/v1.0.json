@@ -1,0 +1,149 @@
+{
+  "public_id": "TA-2026-254",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Computing the exponential of tridiagonal Toeplitz matrices with applications to the numerical solution of the heat equation",
+  "headline": "A single matrix entry exceeds the printed whole-matrix error bound",
+  "work": {
+    "authors": [
+      "Mehdi Tatari",
+      "Majed Hamadi"
+    ],
+    "title": "Computing the exponential of tridiagonal Toeplitz matrices with applications to the numerical solution of the heat equation",
+    "venue": "ETNA - Electronic Transactions on Numerical Analysis",
+    "year": 2026,
+    "doi": "10.1553/etna_vol65s479",
+    "pages": "479-499",
+    "volume": "65",
+    "source_url": "https://doi.org/10.1553/etna_vol65s479"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3.2",
+      "kind": "theorem",
+      "role": "main",
+      "page": "485",
+      "gist": "Theorem 3.2 gives an unrestricted finite-size infinity-norm bound.",
+      "statement": "Theorem 3.2 gives an unrestricted finite-size infinity-norm bound.",
+      "conditions": [
+        "Set \\(n=19,b=0,a=19r,c=19/r,r=11/10\\)."
+      ],
+      "quantifiers": "Theorem 3.2 gives an unrestricted finite-size infinity-norm bound.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Fixed-parameter asymptotic result survives."
+        ],
+        "status": "open",
+        "summary": "A single matrix entry exceeds the printed whole-matrix error bound",
+        "witness": "The central error entry is at least 416,280,904,346, while the printed bound is about 1,934,016,043.",
+        "argument": "Positive walks visiting the omitted upper-boundary vertex contribute without cancellation.",
+        "repair_note": "Use a proper finite-size strip or Bessel-tail estimate; the fixed-parameter asymptotic is not refuted."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "485",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c2",
+      "label": "Equation (5.5)",
+      "kind": "application",
+      "role": "secondary",
+      "page": "495",
+      "gist": "The paper attributes second-order spatial accuracy to the actual fixed-bandwidth compared update.",
+      "statement": "The paper attributes second-order spatial accuracy to the actual fixed-bandwidth compared update.",
+      "conditions": [
+        "Use \\(u_0(x)=\\sin(\\pi x), h=1/(2m),\\Delta t=h^2,d=8\\), and refine to time one."
+      ],
+      "quantifiers": "The paper attributes second-order spatial accuracy to the actual fixed-bandwidth compared update.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Spatial stencil second order; growing bandwidth may repair, finite plots not refuted."
+        ],
+        "status": "open",
+        "summary": "A fixed-bandwidth heat update can converge to zero instead of the heat solution",
+        "witness": "The numerical infinity norm is bounded by \\(q_8^{4m^2}\\to0\\), while the exact midpoint is \\(e^{-\\pi^2}>0\\).",
+        "argument": "The truncated positive row sum is uniformly strictly below one, and the number of steps diverges.",
+        "repair_note": "Couple bandwidth to refinement. The centered spatial stencil and stability are not refuted."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "495",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "a3b5f701c7034d48f9f7f1a35ed094e3becb142b1e5e850bd5c0c8b19caa74c9",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/toeplitz-exponential-finite-bound-and-bandwidth/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: thompson-group-confinement-and-slopes
+version: 1.0
+sha256: 2a33a83db3b3f788553b7932907aa0fa98efe4498cf635c50a2b6d21e4c58f82

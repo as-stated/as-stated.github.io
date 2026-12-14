@@ -1,0 +1,148 @@
+{
+  "public_id": "TA-2026-229",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Spectral sequences, décalage, and the Beilinson t-structure",
+  "headline": "A nonexhaustive augmentation can obstruct the permanent-term inclusion",
+  "work": {
+    "authors": [
+      "Benjamin Antieau"
+    ],
+    "title": "Spectral sequences, décalage, and the Beilinson t-structure",
+    "venue": "Annales Henri Lebesgue",
+    "year": 2026,
+    "doi": "10.5802/ahl.278",
+    "pages": "885-927",
+    "volume": "9",
+    "source_url": "https://doi.org/10.5802/ahl.278"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 6.8(iii) inclusion",
+      "kind": "theorem",
+      "role": "main",
+      "page": "913-915",
+      "gist": "Theorem 6.8(iii) asserts an inclusion of the graded homotopy of the augmented object into the permanent term for any filtration on that object.",
+      "statement": "Theorem 6.8(iii) asserts an inclusion of the graded homotopy of the augmented object into the permanent term for any filtration on that object.",
+      "conditions": [
+        "In \\(D(\\mathbb Z)\\), let \\(F^p=\\mathbb Z[0]\\) for \\(p\\leq0\\) and zero otherwise, with augmentation by the quotient to \\((\\mathbb Z/2)[0]\\)."
+      ],
+      "quantifiers": "Theorem 6.8(iii) asserts an inclusion of the graded homotopy of the augmented object into the permanent term for any filtration on that object.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Exhaustion/injectivity repair; other results survive."
+        ],
+        "status": "open",
+        "summary": "A nonexhaustive augmentation can obstruct the permanent-term inclusion",
+        "witness": "The permanent term is \\(\\mathbb Z\\), but the associated graded of the target is \\(\\mathbb Z/2\\), which cannot inject into it.",
+        "argument": "The augmentation kernel is \\(2\\mathbb Z\\), whereas all finite-stage transition kernels contributing to the comparison are zero.",
+        "repair_note": "Use the colimit object, or impose suitable augmentation injectivity; exhaustiveness suffices."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "913-915",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 6.8(iii) equality",
+      "kind": "theorem",
+      "role": "main",
+      "page": "913-916",
+      "gist": "The boundedness clause of Theorem 6.8(iii) asserts equality for column-bounded or first-quadrant filtrations.",
+      "statement": "The boundedness clause of Theorem 6.8(iii) asserts equality for column-bounded or first-quadrant filtrations.",
+      "conditions": [
+        "Use \\(F^p=\\mathbb Z[0]\\) for \\(p\\geq1\\) and zero otherwise, exhaustively augmented to zero."
+      ],
+      "quantifiers": "The boundedness clause of Theorem 6.8(iii) asserts equality for column-bounded or first-quadrant filtrations.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Completeness needed; other clauses survive."
+        ],
+        "status": "open",
+        "summary": "Column boundedness does not by itself force equality at the permanent term",
+        "witness": "The only graded piece is \\(\\mathbb Z[1]\\), giving a permanent term \\(\\mathbb Z\\) in position \\((0,1)\\), while the associated graded homotopy of the target is zero.",
+        "argument": "The comparison map at every finite truncation is \\(0\\to\\mathbb Z\\). The tower has a nonzero constant tail.",
+        "repair_note": "Require completeness for these boundedness cases in addition to the appropriate augmentation premise."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "913-916",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "c404c20b1a3f79c5997d2fe22814e357bc89668d7357dd15a4c1182adeb208af",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/spectral-sequence-exhaustiveness-and-completeness/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

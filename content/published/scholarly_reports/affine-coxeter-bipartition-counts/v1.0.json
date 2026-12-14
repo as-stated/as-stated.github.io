@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-243",
+  "case_id": "TA-2026-243",
+  "case_version": "1.0",
+  "note_path": "technical-notes/affine-coxeter-bipartition-counts/v1.0.pdf",
+  "title": "Two affine proper-bipartition series in a Coxeter enumeration",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "3cb767a32ad6953e9186ae64ed6d437f302b37c7ed868324fa734cfe3645beb4"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-247",
+  "case_id": "TA-2026-247",
+  "case_version": "1.0",
+  "note_path": "technical-notes/cauchy-formula-finite-perturbation-bounds/v1.0.pdf",
+  "title": "Finite perturbation bounds for a reciprocal product",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "d60a3fd0975201d48dfe59f80b486e125a26126d299bc4cfc5b09f12088cfeca"
+}

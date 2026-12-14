@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-231",
+  "case_id": "TA-2026-231",
+  "case_version": "1.0",
+  "note_path": "technical-notes/ising-disk-clock-sets-and-convergence/v1.0.pdf",
+  "title": "Clock eligibility, area counts and convergence for Ising disks",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "6de8c5d545091eaf48366a6753a226fca3a4208b9a89dcc223775ef3a3c22152"
+}

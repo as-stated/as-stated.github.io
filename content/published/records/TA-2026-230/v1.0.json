@@ -1,0 +1,233 @@
+{
+  "public_id": "TA-2026-230",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Characteristic numbers and chromatic polynomial of a tensor",
+  "headline": "The characteristic-number coefficient indexing is reversed",
+  "work": {
+    "authors": [
+      "Austin Conner",
+      "Mateusz Michalek"
+    ],
+    "title": "Characteristic numbers and chromatic polynomial of a tensor",
+    "venue": "Forum of Mathematics, Sigma",
+    "year": 2026,
+    "doi": "10.1017/fms.2026.10235",
+    "pages": "e108",
+    "volume": "14",
+    "source_url": "https://doi.org/10.1017/fms.2026.10235"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Corollary 3.14",
+      "kind": "corollary",
+      "role": "secondary",
+      "page": "PDF 9",
+      "gist": "Corollary 3.14 identifies characteristic numbers with coefficients of the reduced chromatic polynomial.",
+      "statement": "Corollary 3.14 identifies characteristic numbers with coefficients of the reduced chromatic polynomial.",
+      "conditions": [
+        "Triangle incidence pencil \\(L=\\{\\operatorname{diag}(s,t,-s-t)\\}\\)."
+      ],
+      "quantifiers": "Corollary 3.14 identifies characteristic numbers with coefficients of the reduced chromatic polynomial.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Reversed indexing repairs correspondence."
+        ],
+        "status": "open",
+        "summary": "The characteristic-number coefficient indexing is reversed",
+        "witness": "The actual two characteristic numbers are \\(1,2\\), while the displayed coefficient formula gives \\(2,1\\).",
+        "argument": "The three adjugate quadratics span the binary quadratics, and the reduced chromatic polynomial is \\(x^2-2x\\).",
+        "repair_note": "Reverse the coefficient indexing as specified in the report."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 9",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c2",
+      "label": "Proposition 3.18",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "PDF 10",
+      "gist": "Proposition 3.18 gives a signed sum of the relative characteristic numbers.",
+      "statement": "Proposition 3.18 gives a signed sum of the relative characteristic numbers.",
+      "conditions": [
+        "The same full-rank diagonal pencil, with three distinct determinant roots."
+      ],
+      "quantifiers": "Proposition 3.18 gives a signed sum of the relative characteristic numbers.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Correct sign (-1)^(d-k)."
+        ],
+        "status": "open",
+        "summary": "The Euler characteristic formula has the wrong alternating sign",
+        "witness": "The actual complement Euler characteristic is \\(-1\\), while the printed signed sum gives \\(1\\).",
+        "argument": "The degree-two restricted gradient yields relative polynomial \\(a+2b\\); the complement of three points of the projective line has Euler characteristic \\(2-3\\).",
+        "repair_note": "Use the factor \\((-1)^{d-k}\\) in the stated coefficient convention."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 10",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c3",
+      "label": "Definition 3.10; Corollary 3.13; Proposition 3.17",
+      "kind": "definition",
+      "role": "main",
+      "page": "PDF 6,8-10",
+      "gist": "The relative characteristic construction and associated nondegenerate count are stated for spaces admitting generic rank one below full rank.",
+      "statement": "The relative characteristic construction and associated nondegenerate count are stated for spaces admitting generic rank one below full rank.",
+      "conditions": [
+        "Use \\(L_0=\\{\\operatorname{diag}(s,t,0)\\}\\) in the diagonal three-dimensional space."
+      ],
+      "quantifiers": "The relative characteristic construction and associated nondegenerate count are stated for spaces admitting generic rank one below full rank.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Absolute polynomial exists; full-rank restriction repairs one grouped issue."
+        ],
+        "status": "open",
+        "summary": "The admitted singular pencil has no relative determinant gradient",
+        "witness": "The restricted determinant vanishes identically, and the adjugate point lies in the orthogonal space. The pencil contains no nondegenerate conic although the stated characteristic number is one.",
+        "argument": "The generic adjugate is proportional to the third diagonal matrix unit; every conic in this pencil is singular.",
+        "repair_note": "Restrict these relative and nondegenerate-count claims to the appropriate full-rank spaces."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 6,8-10",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c4",
+      "label": "Section 4 and Table 1 exact rank",
+      "kind": "example",
+      "role": "main",
+      "page": "PDF 11-12",
+      "gist": "The Section 4 table and restriction identity concern a general tensor of exact rank six.",
+      "statement": "The Section 4 table and restriction identity concern a general tensor of exact rank six.",
+      "conditions": [
+        "Exact-rank-six regular two-slice pencils; and three-slice tensors with slices \\(I\\), \\(D=\\operatorname{diag}(0,1,2,3)\\) and \\(P=E_{12}+E_{21}+E_{34}+E_{43}\\)."
+      ],
+      "quantifiers": "The Section 4 table and restriction identity concern a general tensor of exact rank six.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Secant-family interpretation may rescue code. V0056 checked stronger witness after initial exclusion."
+        ],
+        "status": "open",
+        "summary": "The exact-rank-six family has inverse degree one, not three",
+        "witness": "Every exact-rank-six two-slice pencil has inverse degree one. A general subpencil of the exact-rank-six three-slice family has inverse degree three.",
+        "argument": "The pencil-rank formula forces two size-two Jordan blocks; the three-slice example has a determinant-one skew flattening and a subpencil with four distinct determinant roots.",
+        "repair_note": "Distinguish exact rank from the secant parametrization by six summands; the latter can explain the numerical table."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 11-12",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c3",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "2c1a9e1b2fa0f7940f48386866b7b3a8d0806b28211d2fe81a69c8f49ba3264b",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/tensor-characteristic-numbers-and-exact-rank/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

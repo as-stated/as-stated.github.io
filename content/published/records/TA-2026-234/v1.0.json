@@ -1,0 +1,149 @@
+{
+  "public_id": "TA-2026-234",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Distance-Induced Vector Fields Associated to Triangles",
+  "headline": "The large-level period has leading coefficient six pi, not eighteen pi",
+  "work": {
+    "authors": [
+      "Luiz Fernando Gonçalves",
+      "Ronaldo Alves Garcia"
+    ],
+    "title": "Distance-Induced Vector Fields Associated to Triangles",
+    "venue": "Qualitative Theory of Dynamical Systems",
+    "year": 2026,
+    "doi": "10.1007/s12346-026-01600-2",
+    "pages": "175",
+    "volume": "25",
+    "source_url": "https://doi.org/10.1007/s12346-026-01600-2"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 14",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF 27-28",
+      "gist": "Theorem 14 states the large-level period asymptotic.",
+      "statement": "Theorem 14 states the large-level period asymptotic.",
+      "conditions": [
+        "The field is \\(DJ\\nabla H\\), with \\(H\\) the sum and \\(D\\) the product of the distances."
+      ],
+      "quantifiers": "Theorem 14 states the large-level period asymptotic.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Inverse-square decay survives."
+        ],
+        "status": "open",
+        "summary": "The large-level period has leading coefficient six pi, not eighteen pi",
+        "witness": "The period satisfies \\(T(h)\\sim6\\pi/h^2\\), not \\(18\\pi/h^2\\).",
+        "argument": "The angular speed is \\(DH_r/r\\); uniformly, \\(r\\sim h/3\\), \\(D\\sim r^3\\), and \\(H_r\\sim3\\).",
+        "repair_note": "Correct the coefficient; the decay rate is unchanged."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 27-28",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c2",
+      "label": "Theorems B and 7(3)",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF 14-15",
+      "gist": "Theorems B and 7(3) classify the angle transition as a saddle-node bifurcation.",
+      "statement": "Theorems B and 7(3) classify the angle transition as a saddle-node bifurcation.",
+      "conditions": [
+        "The isosceles family with variable vertex angle and its invariant bisector."
+      ],
+      "quantifiers": "Theorems B and 7(3) classify the angle transition as a saddle-node bifurcation.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Critical quadratic degeneracy and other stability results survive."
+        ],
+        "status": "open",
+        "summary": "The vertex transition is a branch crossing rather than a saddle-node unfolding",
+        "witness": "The branches \\(r=0\\) and \\(r=\\cos(\\phi/2)-\\sin(\\phi/2)/\\sqrt3\\) cross at \\(120^\\circ\\).",
+        "argument": "The exact radial equation factors into two branches, with a stability exchange in the signed extension.",
+        "repair_note": "Distinguish the transcritical signed unfolding and physical boundary collision from the quadratic critical degeneracy."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 14-15",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "160be8c1c71944632437c499fac412a27c15085fca715afe57659b276c5babc6",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/triangle-distance-field-period-and-bifurcation/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

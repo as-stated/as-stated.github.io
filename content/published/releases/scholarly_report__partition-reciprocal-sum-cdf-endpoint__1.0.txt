@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: partition-reciprocal-sum-cdf-endpoint
+version: 1.0
+sha256: efd85ad49225e3fffdf2c8b1950f8040f24286f83e74ebe27e3c273214eeb83a

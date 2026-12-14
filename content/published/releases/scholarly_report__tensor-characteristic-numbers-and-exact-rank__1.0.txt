@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: tensor-characteristic-numbers-and-exact-rank
+version: 1.0
+sha256: 1653ed130f9ec03fa8d200b4a8dfdc94d74c2228f3b181822776315b66ecea4e

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: sombor-bounds-and-missing-refraction
+version: 1.0
+sha256: c89dbb215c6936d191ec80bb1034a9e915a9420635bc392b219f2071c1fe06d1

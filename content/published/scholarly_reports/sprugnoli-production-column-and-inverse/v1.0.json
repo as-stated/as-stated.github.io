@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-252",
+  "case_id": "TA-2026-252",
+  "case_version": "1.0",
+  "note_path": "technical-notes/sprugnoli-production-column-and-inverse/v1.0.pdf",
+  "title": "Production-column and inverse equations for the Sprugnoli construction",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "4a389df39c346a274c22a7f080f9d2bd23350f6043cc0ff545e7aac22efb624e"
+}

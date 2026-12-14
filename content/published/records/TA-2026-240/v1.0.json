@@ -1,0 +1,109 @@
+{
+  "public_id": "TA-2026-240",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "A closed formula for the Geil-Matsumoto bound on numerical semigroups via Apéry sets",
+  "headline": "The Kummer comparison misses two rational places",
+  "work": {
+    "authors": [
+      "Adler Marques",
+      "Erik Mendoza",
+      "Luciane Quoos",
+      "Guilherme Tizziotti"
+    ],
+    "title": "A closed formula for the Geil-Matsumoto bound on numerical semigroups via Apéry sets",
+    "venue": "Algebraic Combinatorics",
+    "year": 2026,
+    "doi": "10.5802/alco.503",
+    "pages": "1139–1155",
+    "volume": "9",
+    "source_url": "https://doi.org/10.5802/alco.503"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Corollary 5.1",
+      "kind": "corollary",
+      "role": "secondary",
+      "page": "1151",
+      "gist": "Corollary 5.1 gives the stated rational-place comparison for the admitted Kummer curves.",
+      "statement": "Corollary 5.1 gives the stated rational-place comparison for the admitted Kummer curves.",
+      "conditions": [
+        "Over \\(\\mathbb F_5\\), use \\(y^4=x^2(x-1)^2(x-2)(x-3)(x-4)\\)."
+      ],
+      "quantifiers": "Corollary 5.1 gives the stated rational-place comparison for the admitted Kummer curves.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Main semigroup formulas survive; cited source unavailable, attribution limited."
+        ],
+        "status": "open",
+        "summary": "The Kummer comparison misses two rational places",
+        "witness": "There are eight rational places, not at most six.",
+        "argument": "Each double root has two rational ramified branches; the three simple roots and infinity have one each.",
+        "repair_note": "Distinguish smooth function-field places from singular affine points and revisit the comparison hypotheses. The principal semigroup formulas survive."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "1151",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "8373fcfe72b16983079953ec09b3b726dd15ee6719dc4e82df9307fe6b7a0b9a",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/kummer-bound-rational-places/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

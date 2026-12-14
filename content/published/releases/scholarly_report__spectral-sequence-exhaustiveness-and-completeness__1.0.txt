@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: spectral-sequence-exhaustiveness-and-completeness
+version: 1.0
+sha256: adf538afdd014f49405484bb427ef467d7bd008fedcc915ee803055e27cc0e48

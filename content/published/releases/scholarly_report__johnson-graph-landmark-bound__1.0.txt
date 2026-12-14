@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: johnson-graph-landmark-bound
+version: 1.0
+sha256: 4a46b5d1e593dd7f50e6cbf166e16bd7893d9a9d9e0a9516b9d33159cca7bfda

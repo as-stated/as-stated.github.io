@@ -1,0 +1,191 @@
+{
+  "public_id": "TA-2026-248",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Counting with two-level polynomials",
+  "headline": "Exact degree is not preserved by the stated closure operations",
+  "work": {
+    "authors": [
+      "Tristram Bogart",
+      "Kevin Woods"
+    ],
+    "title": "Counting with two-level polynomials",
+    "venue": "The Electronic Journal of Combinatorics",
+    "year": 2026,
+    "doi": "10.37236/14617",
+    "pages": "P3.18",
+    "volume": "33",
+    "source_url": "https://doi.org/10.37236/14617"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Propositions 16,21",
+      "kind": "proposition",
+      "role": "main",
+      "page": "PDF 7,11",
+      "gist": "Propositions 16 and 21 assert exact degree additivity and preservation.",
+      "statement": "Propositions 16 and 21 assert exact degree additivity and preservation.",
+      "conditions": [
+        "Degree-one infinite-depth parity quasi-polynomials with leading support on different residues."
+      ],
+      "quantifiers": "Propositions 16 and 21 assert exact degree additivity and preservation.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Coefficient convolution survives; leading support qualification."
+        ],
+        "status": "open",
+        "summary": "Exact degree is not preserved by the stated closure operations",
+        "witness": "The product of the two functions is \\(n\\), not degree two, and the odd-valued substitution into the first yields a constant.",
+        "argument": "Leading residues disappear under multiplication or substitution.",
+        "repair_note": "Add the appropriate leading-support and congruence hypotheses; coefficient identities can survive."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 7,11",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 24",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF 15-16",
+      "gist": "Theorem 24 asserts exact degree under S1–S9.",
+      "statement": "Theorem 24 asserts exact degree under S1–S9.",
+      "conditions": [
+        "One constant object with empty foundation and one weight-n object per two-element subset."
+      ],
+      "quantifiers": "Theorem 24 asserts exact degree under S1–S9.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Require top-class occurrence in eligible slices."
+        ],
+        "status": "open",
+        "summary": "The schema permits a missing top class at small parameter values",
+        "witness": "The count \\(1+\\binom q2n\\) has degree zero at \\(q=0,1\\) despite the prescribed degree one.",
+        "argument": "The unique top class exists in the schema but has no representatives at these values.",
+        "repair_note": "Require the top class to contribute in each eligible slice."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 15-16",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c3",
+      "label": "Theorem 38",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF 26",
+      "gist": "Theorem 38 asserts the two-level counting property for injection-generated arrangements.",
+      "statement": "Theorem 38 asserts the two-level counting property for injection-generated arrangements.",
+      "conditions": [
+        "Use \\(P=[-1,1]\\) and the size-two template \\(x_1=0\\)."
+      ],
+      "quantifiers": "Theorem 38 asserts the two-level counting property for injection-generated arrangements.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Support-sized generators and quasi-polynomial wording repair."
+        ],
+        "status": "open",
+        "summary": "Padded template slots obstruct polynomial dependence on the outer parameter",
+        "witness": "The normalized counts are \\(n-1/2\\) at \\(q=1\\) and \\((n-1)^q\\) at \\(q\\ge2\\); their codegree-one coefficient cannot be polynomial in \\(q\\).",
+        "argument": "At the smallest parameter there is no injection although the hyperplane uses only one coordinate.",
+        "repair_note": "Generate from actual coordinate support, and use quasi-polynomial language for rational polytopes."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 26",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "4204745e819e4f8cd980d7d09d016ff629f99f188a7249c8177c77de3a973436",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/two-level-polynomial-degree-and-support/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

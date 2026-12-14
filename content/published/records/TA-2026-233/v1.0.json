@@ -1,0 +1,193 @@
+{
+  "public_id": "TA-2026-233",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Sharp upper bounds for Sombor indices of acyclic graphs with chemical applicability",
+  "headline": "All four molar-refraction significance designations disappear after excluding a missing response",
+  "work": {
+    "authors": [
+      "Sadia Noureen",
+      "Naveed Khalid",
+      "Adnan Aslam",
+      "Yilun Shang"
+    ],
+    "title": "Sharp upper bounds for Sombor indices of acyclic graphs with chemical applicability",
+    "venue": "Acta Universitatis Sapientiae, Mathematica",
+    "year": 2026,
+    "doi": "10.1007/s44426-026-00070-y",
+    "pages": "42",
+    "volume": "18",
+    "source_url": "https://doi.org/10.1007/s44426-026-00070-y"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Tables 2-7",
+      "kind": "application",
+      "role": "secondary",
+      "page": "PDF 8-11",
+      "gist": "Tables 2–7 report significant associations using the displayed octane data.",
+      "statement": "Tables 2–7 report significant associations using the displayed octane data.",
+      "conditions": [
+        "Seventeen measured molar-refraction responses and one missing-value sentinel recorded as minus 999."
+      ],
+      "quantifiers": "Tables 2–7 report significant associations using the displayed octane data.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Other properties and graph results not challenged."
+        ],
+        "status": "open",
+        "summary": "All four molar-refraction significance designations disappear after excluding a missing response",
+        "witness": "The four complete-case p-values are 0.465271, 0.581642, 0.527400 and 0.936526.",
+        "argument": "Ordinary least squares including the sentinel closely reproduces the published fits; exclusion changes all four significance decisions.",
+        "repair_note": "Treat missing responses as missing and distinguish analysis of rounded displayed data from the unavailable original code."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 8-11",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c2",
+      "label": "Lemma 1",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "PDF 3",
+      "gist": "Lemma 1 asserts a maximum-degree structure for every admitted kernel.",
+      "statement": "Lemma 1 asserts a maximum-degree structure for every admitted kernel.",
+      "conditions": [
+        "Use \\(h(x,y)=x^2+y^2+73\\max(x-2,0)^3\\max(y-2,0)^3\\), with six vertices and no degree-two vertices."
+      ],
+      "quantifiers": "Lemma 1 asserts a maximum-degree structure for every admitted kernel.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Specialized Sombor results not refuted."
+        ],
+        "status": "open",
+        "summary": "The generic BID lemma permits a different extremal tree",
+        "witness": "The double star scores 131 and the degree-five star scores 130.",
+        "argument": "These are the only eligible trees up to isomorphism; the kernel satisfies the printed strict-increase and first inequality conditions.",
+        "repair_note": "Strengthen the kernel hypothesis; the specialized Sombor theorems are not directly refuted."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 3",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c3",
+      "label": "Theorem 4 sharpness",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF 2,7",
+      "gist": "Theorem 4 is presented as a sharp bound.",
+      "statement": "Theorem 4 is presented as a sharp bound.",
+      "conditions": [
+        "Five vertices, one degree-two vertex, with the printed sixth Sombor weight."
+      ],
+      "quantifiers": "Theorem 4 is presented as a sharp bound.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Inequality itself survives."
+        ],
+        "status": "open",
+        "summary": "The stated sixth Sombor bound is not sharp",
+        "witness": "The unique eligible tree has value approximately 8.58625; the displayed bound is approximately 9.89221.",
+        "argument": "The term for a degree pair of two and one omits a factor of two in its denominator.",
+        "repair_note": "Correct the term; the upper inequality is not refuted by this witness."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 2,7",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c3",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "4d1d7f519b995a44fe01ed238d518ea3ebc280c84384d3806a05656ce1268028",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/sombor-bounds-and-missing-refraction/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

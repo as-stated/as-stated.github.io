@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-242",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "On the limit in the CLT for a field of martingale differences with respect to a completely commuting invariant filtration",
+  "headline": "Positive invariant-factor entropies need not give a nonnormal limit for the prescribed filtration",
+  "work": {
+    "authors": [
+      "Davide Giraudo",
+      "Emmanuel Lesigne",
+      "Dalibor Volný"
+    ],
+    "title": "On the limit in the CLT for a field of martingale differences with respect to a completely commuting invariant filtration",
+    "venue": "Annales Henri Lebesgue",
+    "year": 2026,
+    "doi": "10.5802/ahl.264",
+    "pages": "185-204",
+    "volume": "9",
+    "source_url": "https://doi.org/10.5802/ahl.264"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 5.6",
+      "kind": "theorem",
+      "role": "main",
+      "page": "200",
+      "gist": "Theorem 5.6 gives an existence criterion in the standing completely commuting filtration setting.",
+      "statement": "Theorem 5.6 gives an existence criterion in the standing completely commuting filtration setting.",
+      "conditions": [
+        "Independent Bernoulli shifts with the prescribed filtrations in the note; the strengthened example adjoins an independent sign sheet."
+      ],
+      "quantifiers": "Theorem 5.6 gives an existence criterion in the standing completely commuting filtration setting.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Action-level formulation allowing chosen filtration and zero-entropy implication survive."
+        ],
+        "status": "open",
+        "summary": "Positive invariant-factor entropies need not give a nonnormal limit for the prescribed filtration",
+        "witness": "The first filtration admits only the zero martingale difference; the strengthened one has genuine innovations but all square-integrable admissible differences have Gaussian limits.",
+        "argument": "Conditional expectations show the first obstruction. Proposition 5.2 and bounded difference-projection approximation give the second.",
+        "repair_note": "Specify an action-level existence theorem allowing the choice of filtration, or add the necessary premises for the prescribed filtration."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "200",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "6f4c3b212c5f5bc5fde93812eea5490fb7812f6746be98a71e29e90bbf40b271",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/commuting-filtration-clt-quantifier/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

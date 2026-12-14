@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: kummer-bound-rational-places
+version: 1.0
+sha256: 9c96b80b9bcb2e1acd95f7dad57ddc9c0bd01c9fa9036a1963023d6220a345a0

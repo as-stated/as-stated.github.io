@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: directional-marked-tree-distance-determinant
+version: 1.0
+sha256: a9f4c605cb35c90981177d5a7daba89621829012a282faf57931f0f5e2846040

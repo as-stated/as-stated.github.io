@@ -1,0 +1,234 @@
+{
+  "public_id": "TA-2026-251",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Ordering of extreme order statistics among q-Weibull random variables",
+  "headline": "The shock vectors are not compared in the stated maximum order",
+  "work": {
+    "authors": [
+      "Ameen Mahmood K",
+      "Shyamal Ghosh",
+      "Priyanka Majumder"
+    ],
+    "title": "Ordering of extreme order statistics among q-Weibull random variables",
+    "venue": "Probability in the Engineering and Informational Sciences",
+    "year": 2026,
+    "doi": "10.1017/S0269964826100199",
+    "pages": "416-439",
+    "volume": "40",
+    "source_url": "https://doi.org/10.1017/S0269964826100199"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 5.2",
+      "kind": "theorem",
+      "role": "main",
+      "page": "435",
+      "gist": "Theorem 5.2 asserts stochastic ordering from rate-vector assumptions without a comparison of the two shock vectors.",
+      "statement": "Theorem 5.2 asserts stochastic ordering from rate-vector assumptions without a comparison of the two shock vectors.",
+      "conditions": [
+        "Identical two-dimensional rate vectors, with unstarred shock probabilities four fifths and starred probabilities one fifth."
+      ],
+      "quantifiers": "Theorem 5.2 asserts stochastic ordering from rate-vector assumptions without a comparison of the two shock vectors.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Intended common-p result not refuted."
+        ],
+        "status": "open",
+        "summary": "The shock vectors are not compared in the stated maximum order",
+        "witness": "The CDFs at zero are \\(1/25\\) and \\(16/25\\), in the reverse of the required order.",
+        "argument": "The maximum is zero exactly when both shocks fail.",
+        "repair_note": "Include the necessary shock-probability comparison; the intended common-probability result is not refuted."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "435",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 5.1 curvature",
+      "kind": "theorem",
+      "role": "main",
+      "page": "433-434",
+      "gist": "Theorem 5.1 assumes convexity and the printed probability majorization.",
+      "statement": "Theorem 5.1 assumes convexity and the printed probability majorization.",
+      "conditions": [
+        "Equal rates, \\(\\mathcal P(x)=1+x^2\\), \\(p=(1/2,1/2)\\), \\(p^*=(1/10,7/10)\\)."
+      ],
+      "quantifiers": "Theorem 5.1 assumes convexity and the printed probability majorization.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Concavity repair separate from pairing."
+        ],
+        "status": "open",
+        "summary": "The convex transformation can reverse the stated order",
+        "witness": "The transformed probabilities satisfy the majorization, but the CDF values at zero are \\(1/4<27/100\\).",
+        "argument": "The products of the failure probabilities reverse the required inequality.",
+        "repair_note": "The proof uses concavity; the curvature repair is distinct from the pairing requirement."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "433-434",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c3",
+      "label": "Theorem 5.1 pairing",
+      "kind": "theorem",
+      "role": "main",
+      "page": "433-434",
+      "gist": "Theorem 5.1 uses the printed probability comparisons without requiring the starred vector to be oppositely paired with the rates.",
+      "statement": "Theorem 5.1 uses the printed probability comparisons without requiring the starred vector to be oppositely paired with the rates.",
+      "conditions": [
+        "Use \\(q=3/2,\\lambda=(1,2)\\), affine transformation and \\(p=(4/5,1/5),p^*=(1/5,4/5)\\)."
+      ],
+      "quantifiers": "Theorem 5.1 uses the printed probability comparisons without requiring the starred vector to be oppositely paired with the rates.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Opposite-to-lambda starred cone needed, independent of curvature."
+        ],
+        "status": "open",
+        "summary": "Majorization alone does not preserve the starred pairing",
+        "witness": "At time one the CDFs are \\(21/50<13/25\\) despite identical majorization sums.",
+        "argument": "The two permutations pair differently with unequal lifetime survivals.",
+        "repair_note": "Impose the corresponding starred ordering. Affine curvature already satisfies both convexity and concavity."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "433-434",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c4",
+      "label": "Theorem 4.3",
+      "kind": "theorem",
+      "role": "main",
+      "page": "430-431",
+      "gist": "Theorem 4.3 states the ordinary Archimedean copula premises.",
+      "statement": "Theorem 4.3 states the ordinary Archimedean copula premises.",
+      "conditions": [
+        "Use the two three-dimensional generators given in the report and common marginal CDF \\(381/400\\)."
+      ],
+      "quantifiers": "Theorem 4.3 states the ordinary Archimedean copula premises.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Intended survival-copula theorem not refuted."
+        ],
+        "status": "open",
+        "summary": "The ordinary-copula minimum survival can reverse the claimed order",
+        "witness": "Inclusion-exclusion gives positive minimum survival for the first and zero for the second, contrary to the order.",
+        "argument": "The proof instead evaluates the joint survival as a survival copula.",
+        "repair_note": "Specify survival copulas; the intended survival-copula result is not refuted."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "430-431",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "b1f589d865a8a04f31c149d3d192b0d10c2555786be4d5ac490ccf54a1ff1d1c",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/q-weibull-shocks-and-copula-ordering/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

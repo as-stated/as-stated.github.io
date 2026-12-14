@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-232",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-14",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Some Remarks on the Orbit Dimension of Transitive Groups and on the Metric Dimension of Johnson Graphs",
+  "headline": "Four landmarks cannot resolve the stated Johnson graph",
+  "work": {
+    "authors": [
+      "Alice Drera",
+      "Pablo Spiga"
+    ],
+    "title": "Some Remarks on the Orbit Dimension of Transitive Groups and on the Metric Dimension of Johnson Graphs",
+    "venue": "Mediterranean Journal of Mathematics",
+    "year": 2026,
+    "doi": "10.1007/s00009-026-03200-5",
+    "pages": "205",
+    "volume": "23",
+    "source_url": "https://doi.org/10.1007/s00009-026-03200-5"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Corollary 3.4",
+      "kind": "corollary",
+      "role": "secondary",
+      "page": "PDF 11",
+      "gist": "Corollary 3.4 gives a resolving-set upper bound of four for the admitted parameters.",
+      "statement": "Corollary 3.4 gives a resolving-set upper bound of four for the admitted parameters.",
+      "conditions": [
+        "Use \\(J(10,3)\\), with \\(m=10,q=r=1\\)."
+      ],
+      "quantifiers": "Corollary 3.4 gives a resolving-set upper bound of four for the admitted parameters.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Corrected 6q+2r and main asymptotics survive."
+        ],
+        "status": "open",
+        "summary": "Four landmarks cannot resolve the stated Johnson graph",
+        "witness": "There are \\(120\\) vertices but at most \\(3^4+4=85\\) profiles from four landmarks.",
+        "argument": "All nonlandmark distances are among three positive values.",
+        "repair_note": "The proof gives the intermediate bound of six times q plus twice r; the final asymptotic bound survives."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 11",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "87af6e325b26eed9c54dafd95ad11d67b10d0e6708614a87bc414c6833686472",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/johnson-graph-landmark-bound/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

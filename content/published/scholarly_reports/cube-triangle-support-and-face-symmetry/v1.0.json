@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-253",
+  "case_id": "TA-2026-253",
+  "case_version": "1.0",
+  "note_path": "technical-notes/cube-triangle-support-and-face-symmetry/v1.0.pdf",
+  "title": "Centered supports and face averages in a cube-integration reduction",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "9e5a478d05c8605a04bbd5f9d70e17d07b4ccb35a5057a75a311f834d5a49f19"
+}

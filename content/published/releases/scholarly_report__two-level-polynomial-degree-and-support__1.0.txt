@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: two-level-polynomial-degree-and-support
+version: 1.0
+sha256: e2e6614796591392e8ebb2ac7c04a410a9e9da90ca94181cba13de244baab520

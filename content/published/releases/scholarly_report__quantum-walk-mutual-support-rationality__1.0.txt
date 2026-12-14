@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: quantum-walk-mutual-support-rationality
+version: 1.0
+sha256: 3323c2bba54b01564ae280c4d6275f8424978fba9a6ef5e5c7b36b5940dfcc18

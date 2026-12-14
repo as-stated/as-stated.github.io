@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: goldbach-all-zero-series
+version: 1.0
+sha256: 14bdf167f880569adeb34e3110e5ca95e298650bc6d13bd55531495938d0cdd3

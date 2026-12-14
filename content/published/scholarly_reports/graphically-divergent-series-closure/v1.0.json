@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-250",
+  "case_id": "TA-2026-250",
+  "case_version": "1.0",
+  "note_path": "technical-notes/graphically-divergent-series-closure/v1.0.pdf",
+  "title": "Closure of graphically divergent asymptotic series with vanishing and marked rows",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "e4c6983729f97555131b689216322c20bc10dc01512cb3afecaded7a6e1bb9f7"
+}

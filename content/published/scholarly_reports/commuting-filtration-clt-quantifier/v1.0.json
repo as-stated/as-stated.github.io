@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-242",
+  "case_id": "TA-2026-242",
+  "case_version": "1.0",
+  "note_path": "technical-notes/commuting-filtration-clt-quantifier/v1.0.pdf",
+  "title": "The prescribed filtration in a martingale-difference field central limit theorem",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-14",
+  "public_release_date": "2026-12-14",
+  "access": "full_text_pdf",
+  "pdf_sha256": "6f4c3b212c5f5bc5fde93812eea5490fb7812f6746be98a71e29e90bbf40b271"
+}
