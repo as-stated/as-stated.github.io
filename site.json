@@ -4,6 +4,7 @@
   "tagline": "What was claimed. What was tested. What survived.",
   "channel": "published",
   "out_dir": "dist",
+  "citation_author": "As Stated",
   "owner": "Sergey Alexeev",
   "owner_bio": "Publications and contact details: <a href=\"https://www.alexeev.pw/\">alexeev.pw</a>.",
   "base_url": "https://as-stated.github.io/",

@@ -1689,7 +1689,30 @@ class ProductionTests(unittest.TestCase):
 
     def test_navigation_links_cases_reports_and_methods(self):
         nav = re.search(r'<nav class="nav"[^>]*>(.*?)</nav>', (self.out / "index.html").read_text(encoding="utf-8")).group(1)
-        self.assertEqual(re.findall(r">([^<]+)</a>", nav), ["Cases", "Technical reports", "Results", "Methodology", "Request verification", "Related projects", "About", "Governance &amp; People"])
+        self.assertEqual(re.findall(r">([^<]+)</a>", nav), ["Records", "Technical reports", "Methodology", "About"])
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertLess(home.index("Recent case records"), home.index("Reproducible mathematical results"))
+        self.assertNotIn('class="benchmark-metrics"', home)
+        self.assertIn('class="action-link primary-action" href="cases/">Explore verification records', home)
+        for link in ("request-verification/", "related-projects/", "governance/", "benchmark/"):
+            self.assertIn(f'href="{link}"', home)
+        reports = (self.out / "technical-reports/index.html").read_text(encoding="utf-8")
+        self.assertIn('href="../benchmark/">Formal verification results', reports)
+        self.assertIn('<details class="report-section" id="earlier-editions">', reports)
+        self.assertIn('href="#earlier-editions"', reports)
+
+    def test_project_record_citations_use_collective_not_owner(self):
+        about = (self.out / "about/index.html").read_text(encoding="utf-8")
+        self.assertIn("Cite the project as: As Stated.", about)
+        self.assertIn("Sergey Alexeev, Founder &amp; Research Director", about)
+        for path in ["cases/TA-2026-120/index.html", "cases/TA-2026-120/v1.0/index.html"]:
+            page = (self.out / path).read_text(encoding="utf-8")
+            self.assertIn('id="cite-text">As Stated (2026). Case record TA-2026-120', page)
+            self.assertIn('id="cite-c1">As Stated (2026). Case record TA-2026-120', page)
+            self.assertIn('author = {{As Stated}}', page)
+            self.assertNotIn('author = {Sergey Alexeev}', page)
+        report = (self.out / "technical-notes/acga-optimality-certificate/v1.0.html").read_text(encoding="utf-8")
+        self.assertIn('name="citation_author" content="As Stated"', report)
 
     def test_governance_people_and_independence(self):
         page = (self.out / "governance/index.html").read_text(encoding="utf-8")
@@ -1748,7 +1771,7 @@ class ProductionTests(unittest.TestCase):
         directory = (self.out / "related-projects/index.html").read_text(encoding="utf-8")
         hero = home.split('<section class="hero">', 1)[1].split("</section>", 1)[0]
         self.assertNotIn('href="related-projects/"', hero)
-        self.assertIn('href="related-projects/">Explore related projects</a>', home)
+        self.assertIn('href="related-projects/">Related projects</a>', home)
         self.assertIn('href="../definitions/">Definitions and metrics</a>', method)
         self.assertIn('<h1>Related projects</h1>', directory)
         self.assertIn('href="../related-projects/" aria-current="page">Related projects</a>', directory)

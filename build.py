@@ -1953,10 +1953,8 @@ class Site:
             self.indexable_pages.add(path)
 
 
-NAV = [("cases/", "Cases"), ("technical-reports/", "Technical reports"), ("statistics/", "Statistics"),
-       ("benchmark/", "Results"), ("methodology/", "Methodology"), ("request-verification/", "Request verification"),
-       ("related-projects/", "Related projects"), ("updates/", "Updates"), ("about/", "About"),
-       ("governance/", "Governance & People")]
+NAV = [("cases/", "Records"), ("technical-reports/", "Technical reports"),
+       ("methodology/", "Methodology"), ("about/", "About")]
 OPTIONAL_PAGES = {"statistics/": "statistics", "updates/": "updates",
                   "benchmark/": "benchmark", "request-verification/": "request_verification"}
 
@@ -2249,6 +2247,13 @@ def layout(site, page, title, body, active="", description="", indexable=True, c
     feed_link = (f'<link rel="alternate" type="application/atom+xml" title="{E(cfg["name"])} updates" href="{h("feed.xml")}">'
                  if page_on(site, "updates") else "")
     feed_foot = f' · <a href="{h("feed.xml")}">Atom feed</a>' if page_on(site, "updates") else ""
+    extra_links = [("related-projects/", "Related projects"), ("governance/", "Governance & People")]
+    extra_links += [(path, label) for path, label in (
+        ("request-verification/", "Request verification"), ("benchmark/", "Formal verification results"),
+        ("statistics/", "Statistics"), ("updates/", "Updates"))
+        if page_on(site, OPTIONAL_PAGES[path])]
+    secondary_links = " · ".join(f'<a href="{h(path)}"{cur if active == path else ""}>{E(label)}</a>'
+                                 for path, label in extra_links)
     full_title = cfg["name"] if title == cfg["name"] else f"{title} · {cfg['name']}"
     robots = "" if indexable else '<meta name="robots" content="noindex,follow">'
     return f"""<!doctype html>
@@ -2280,7 +2285,8 @@ def layout(site, page, title, body, active="", description="", indexable=True, c
   <p>{E(cfg['descriptor'])}<br><span class="foot-tag">{E(cfg['tagline'])}</span></p></div>
   <div><p>Independent research led by {E(cfg['owner'])}, combining mathematical reasoning, AI-assisted investigation and formal verification.</p>
   <p><a href="{h('about/')}#disclosure">Disclosure</a> · <a href="{h('methodology/')}#release">How releases are approved</a>{feed_foot} ·
-  <a href="{E(cfg['repository_url'])}">Source</a></p></div>
+  <a href="{E(cfg['repository_url'])}">Source</a></p>
+  <p>{secondary_links}</p></div>
   <div><p class="muted">Text and data CC BY 4.0; code MIT.<br>Methodology v{E(cfg['methodology_version'])}; metrics v{E(cfg['metrics_version'])}.</p></div>
 </div></footer>
 <script src="{h('static/app.js')}" defer></script>
@@ -2327,26 +2333,21 @@ def render_home(site):
     <h1>{E(cfg['descriptor'])}</h1>
     <p class="tagline">{E(cfg['tagline'])}</p>
     {''.join(f'<p class="hero-p">{E(x)}</p>' for x in cfg['home']['intro'])}
-    <p class="hero-p">Theoretical claims can often be tested directly from their published assumptions, without the original data or code. <a href="{site.href(page, 'about/')}#positioning">Why focus on theory?</a></p>
+    <p class="hero-p"><a href="{site.href(page, 'about/')}#positioning">Why focus on theory?</a></p>
     {home_verification_link(site, page)}
   </div>
   <aside class="hero-aside" aria-label="Current record">
     {aside}
   </aside>
 </div></section>
-{home_benchmark_summary(site, page)}
 <section class="wrap block">
   {recent}
 </section>
+{home_benchmark_summary(site, page)}
 <section class="wrap block two">
   <div><h2>Reading a finding</h2><ul class="legend">{legend_html()}</ul></div>
   <div><h2>How a claim is examined</h2><ol class="steps">{steps}</ol>
   <p><a href="{site.href(page, 'methodology/')}">Methodology and the Open and Confirmed statuses</a></p></div>
-</section>
-<section class="wrap block" aria-labelledby="related-home-heading">
-  <div class="sec-head"><h2 id="related-home-heading">Related research initiatives</h2>
-    <a class="more" href="{site.href(page, 'related-projects/')}">Explore related projects</a></div>
-  <p class="sec-lede">Other projects advancing scientific verification, formal mathematics and AI-assisted research.</p>
 </section>
 """
     site.add(page, layout(site, page, cfg["name"], body, "", cfg["descriptor"], cls="home"))
@@ -2489,12 +2490,12 @@ def render_reproduction_archive(site):
 
 
 def home_verification_link(site, page):
-    if not page_on(site, "request_verification"):
-        return ""
-    return (f'<p class="hero-actions"><a class="action-link primary-action" href="{site.href(page, "request-verification/")}">'
-            'Request independent verification</a>'
-            f'<a class="action-link" href="{site.href(page, "cases/")}">Explore case records</a></p>'
-            '<p class="small muted">For a specific claim in a public paper or preprint.</p>')
+    request_link = (f' · <a href="{site.href(page, "request-verification/")}">Request a verification or submit a correction</a>'
+                    if page_on(site, "request_verification") else "")
+    return (f'<p class="hero-actions"><a class="action-link primary-action" href="{site.href(page, "cases/")}">'
+            'Explore verification records</a>'
+            f'<a class="action-link" href="{site.href(page, "technical-reports/")}">Technical reports</a></p>'
+            f'<p class="small"><a href="{site.href(page, "methodology/")}">How we verify claims</a>{request_link}</p>')
 
 
 def home_benchmark_summary(site, page):
@@ -2505,12 +2506,7 @@ def home_benchmark_summary(site, page):
 <section class="wrap block benchmark-summary" aria-labelledby="benchmark-summary-heading">
   <div class="sec-head"><h2 id="benchmark-summary-heading">Reproducible mathematical results</h2>
     <a class="more" href="{site.href(page, 'benchmark/')}">Explore the results</a></div>
-  <p class="sec-lede">Our public Lean collection contains counterexamples and positive mathematical results. Each is accompanied by source code and a pinned reproduction environment.</p>
-  <div class="benchmark-metrics">
-    <div><strong>54</strong><span>Counterexample encodings</span></div>
-    <div><strong>2</strong><span>Supplementary positive results</span></div>
-    <div><strong>{len(reproduction_bundles(site))}</strong><span>Public reproduction bundles</span></div>
-  </div>
+  <p class="sec-lede">Lean-checked counterexamples and supplementary results, with source code and reproduction environments.</p>
 </section>"""
 
 
@@ -2823,7 +2819,7 @@ def render_claim(site, page, rec, c, i, n, digest):
     claim_id = c["id"]
     cite_id = f"cite-{claim_id}"
     exact_url = site.cfg["base_url"].rstrip("/") + f"/cases/{rec['public_id']}/v{rec['version']}/#{claim_id}"
-    claim_cite = (f"{site.cfg['owner']} ({rec['released'][:4]}). Case record {rec['public_id']}, "
+    claim_cite = (f"{site.cfg.get('citation_author', site.cfg['name'])} ({rec['released'][:4]}). Case record {rec['public_id']}, "
                   f"version {rec['version']}, claim {claim_id} ({c['label']}). {site.cfg['name']}. {exact_url}")
     latest = site.c.records[rec["public_id"]][-1]
     current_link = ""
@@ -3022,8 +3018,9 @@ def render_record(site, rec, frozen=False):
                         'This records contact lifecycle only; it does not determine the finding status.</p></section>'
                         if outreach_text else "")
     url = cfg["base_url"].rstrip("/") + f"/cases/{rid}/v{ver}/"
-    cite = f"{cfg['owner']} ({rec['released'][:4]}). Case record {rid}, version {ver}: {rec['title']}. {cfg['name']}. {url}"
-    bib = (f"@misc{{{rid.replace('-', '_')}_v{ver.replace('.', '_')},\n  author = {{{cfg['owner']}}},\n"
+    citation_author = cfg.get("citation_author", cfg["name"])
+    cite = f"{citation_author} ({rec['released'][:4]}). Case record {rid}, version {ver}: {rec['title']}. {cfg['name']}. {url}"
+    bib = (f"@misc{{{rid.replace('-', '_')}_v{ver.replace('.', '_')},\n  author = {{{{{citation_author}}}}},\n"
            f"  title = {{Case record {rid}, version {ver}: {rec['title']}}},\n  howpublished = {{{cfg['name']}}},\n"
            f"  year = {{{rec['released'][:4]}}},\n  url = {{{url}}}\n}}")
     notes = ""
@@ -3523,12 +3520,15 @@ def render_scholarly_reports(site):
         f' · {E(edition["report_number"])} · Version {E(edition["edition"])} '
         f'· <a href="{E(site.href(page, editions[-1]["catalogue_target"]))}">Current edition</a></li>'
         for editions in site.reports.values() for edition in editions if edition["superseded"])
-    archive_link = '<p><a href="#earlier-editions">Earlier report editions</a></p>' if archive_items else ""
-    archive = (f'<section class="report-section" id="earlier-editions"><h2>Earlier report editions</h2>'
-               f'<ul>{archive_items}</ul></section>' if archive_items else "")
+    archive_count = sum(bool(edition["superseded"]) for editions in site.reports.values() for edition in editions)
+    archive_link = '<p class="small"><a href="#earlier-editions">Earlier report editions</a></p>' if archive_items else ""
+    archive = (f'<details class="report-section" id="earlier-editions"><summary>Earlier report editions ({archive_count})</summary>'
+               f'<ul>{archive_items}</ul></details>' if archive_items else "")
+    results_link = (f'<p><a href="{site.href(page, "benchmark/")}">Formal verification results and Lean reproduction bundles</a></p>'
+                    if page_on(site, "benchmark") else "")
     body = f"""<div class="wrap scholarly-wrap"><header class="scholarly-head">
 <p class="eyebrow">As Stated publications</p><h1>Technical reports</h1>
-<p class="lede">Independent research notes and their scholarly citations.</p>{archive_link}</header>
+<p class="lede">Independent research notes and their scholarly citations.</p>{results_link}{archive_link}</header>
 {empty_note}<ul class="report-index">{items}</ul>{archive}
 <p class="note">For the complete collection of findings, see <a href="{E(site.href(page, 'cases/'))}">case records</a>.</p></div>"""
     site.add(page, layout(site, page, "Technical reports", body, "technical-reports/", indexable=True,
@@ -3854,7 +3854,7 @@ consent. Allegations about papers not on this site should not be sent through pu
     feed = (f'<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">'
             f"<title>{E(site.cfg['name'])} updates</title><id>{E(site.cfg['base_url'])}</id>"
             f"<updated>{E(site.c.updates.get('updated', items[0]['date'] if items else '2026-01-01'))}T00:00:00Z</updated>"
-            f"<author><name>{E(site.cfg['owner'])}</name></author>{entries}</feed>\n")
+            f"<author><name>{E(site.cfg.get('citation_author', site.cfg['name']))}</name></author>{entries}</feed>\n")
     site.add("feed.xml", feed)
 
 
@@ -4015,7 +4015,7 @@ Our ambition is not only to identify errors, but to develop constructive methods
 <p>{E(cfg['name'])} is an independent research initiative, separate from employers, journals and publishers. Author-requested reviews are identified and assessed under the same evidence standards; requests do not imply endorsement or determine the outcome.</p></section>
 <section id="contact"><h2>Contact</h2><p>{cfg['contact_html']}</p></section>
 <section id="licence"><h2>Licence, citation and source</h2><p>Text and data: CC BY 4.0. Code: MIT. Each record shows how
-to cite it. Cite the project as: {E(cfg['owner'])}. <em>{E(cfg['name'])}: {E(cfg['descriptor'].rstrip('.').lower())}</em>.
+to cite it. Cite the project as: {E(cfg.get('citation_author', cfg['name']))}. <em>{E(cfg['name'])}: {E(cfg['descriptor'].rstrip('.').lower())}</em>.
 {E(cfg['base_url'])}. Source code and release history:
 <a href="{E(cfg['repository_url'])}">{E(cfg['repository_url'].replace('https://', ''))}</a>.</p>{report_link}</section>
 </div></div>
