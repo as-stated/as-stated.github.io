@@ -3395,7 +3395,7 @@ a defect. In a new record it may appear only as clearly labelled context beside 
 and help write test code. They do not decide what is published. Each finding is checked against the published version, and the
 researcher makes every editorial decision. Human checks are recorded when they happen; they are optional, not a condition of
 publication. Each record states how AI was used in that case.</p></section>
-<section id="responses"><h2>Author responses: policy</h2><ul>
+<section id="responses"><h2>Author responses: policy</h2><p>Our outreach concerning audit findings is directed only to the authors of the paper. We never contact journals or editors directly about those findings or ask them to take action.</p><ul>
 <li>Author contact is optional and is not required before or after publication. Open is not an outreach state.</li>
 <li>If a substantive written response already exists, it is considered in the record and may motivate further checking.</li>
 <li>An author's disagreement is evidence to assess, not a veto over publication.</li>
@@ -3420,7 +3420,7 @@ immutable: corrections use a new version. A validated positive finding with stat
 <section id="not"><h2>What we do not do</h2><ul><li>Publish anonymous or unchecked allegations.</li>
 <li>Rank journals, fields or authors.</li><li>Report error rates for published research.</li>
 <li>Name a paper solely because a new candidate was rejected or remains unresolved. A correction to a previously public Open finding remains visible as a status update.</li></ul></section>
-<section id="changes"><h2>Changes</h2><p class="small">Version 2.1, 23 November 2026. Added the standing release rule for validated Open positives, the narrow same-paper unresolved-context rule, and the corrective-version path for previously public Open findings. Outreach is stated separately from scientific status. Historical releases remain immutable. Earlier versions of this page said that only confirmed defects are published, and that every published defect had been checked by a human. Those statements are withdrawn: neither is a requirement of publication.</p></section>
+<section id="changes"><h2>Changes</h2><p class="small">Version 2.2, 16 December 2026. Clarified the project's non-confrontational, author-only outreach policy.</p><p class="small">Version 2.1, 23 November 2026. Added the standing release rule for validated Open positives, the narrow same-paper unresolved-context rule, and the corrective-version path for previously public Open findings. Outreach is stated separately from scientific status. Historical releases remain immutable. Earlier versions of this page said that only confirmed defects are published, and that every published defect had been checked by a human. Those statements are withdrawn: neither is a requirement of publication.</p></section>
 </div></div>
 """
     site.add(page, layout(site, page, "Methodology", body, "methodology/", indexable=True, cls="methodology"))
@@ -3720,7 +3720,8 @@ def render_about(site):
 {f'<p class="callout">{E(status)}</p>' if status else ''}
 <section id="purpose"><h2>Purpose</h2><p>{E(cfg['name'])} investigates whether mathematical claims follow from their stated assumptions.
 The project develops counterexamples, examines proofs, identifies repairs and publishes the supporting mathematical evidence.
-Its unit of investigation is the individual claim.</p></section>
+Its unit of investigation is the individual claim.</p>
+<p>As Stated takes an intentionally non-confrontational approach to strengthening scientific integrity. Our outreach about an audited paper is directed only to its authors. We never contact journals or editors directly about our findings.</p></section>
 <section id="vision"><h2>Vision</h2>
 <p><strong>Towards independently verifiable science.</strong></p>
 <p>The credibility revolution in empirical economics and the wider movement for reproducible research have changed expectations about scientific evidence.
