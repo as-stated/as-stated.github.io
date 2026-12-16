@@ -1174,7 +1174,8 @@ function load(src, w, h, scripted = true) { return new Promise(res => { const f 
       });
       const images = [...root.querySelectorAll(".report-equation-scroll-inner img.math-display")]
         .map(img => ({naturalWidth:img.naturalWidth, renderedWidth:img.getBoundingClientRect().width}));
-      out.push({reportEquations:p, width:w, clipped, scrollers, images});
+      const nativeMath = root.querySelectorAll("math").length;
+      out.push({reportEquations:p, width:w, clipped, scrollers, images, nativeMath});
     }
     f.remove();
   }
@@ -1580,15 +1581,13 @@ class ProductionLayoutTests(LayoutTests):
                 self.assertTrue(scroller["verticalScrollAvailable"], r)
                 self.assertTrue(scroller["mathPlate"], r)
 
-    def test_desktop_equation_images_stay_near_intrinsic_width(self):
+    def test_desktop_reports_have_native_math_and_no_equation_images(self):
         self.assertIsNotNone(self.results, self.raw)
         desktop = [r for r in self.results if r.get("reportEquations") and r.get("width") == 1360]
         principal = next((r for r in desktop if "principal-strata-mediation" in r["reportEquations"]), None)
         self.assertIsNotNone(principal, desktop)
-        self.assertTrue(principal["images"], principal)
-        enlarged = [(item["naturalWidth"], item["renderedWidth"]) for report in desktop
-                    for item in report["images"] if item["renderedWidth"] > item["naturalWidth"] * 1.5 + 3]
-        self.assertFalse(enlarged, enlarged)
+        self.assertGreaterEqual(principal["nativeMath"], 4, principal)
+        self.assertFalse([report for report in desktop if report["images"]], desktop)
 
     def test_case_filters_work(self):
         self.assertIsNotNone(self.results, self.raw)
@@ -2295,8 +2294,8 @@ class ProductionTests(unittest.TestCase):
         self.assertIn("scop-lower-fcr-bound/v1.0.pdf", scop)
         self.assertIn("The remaining Open issue", scop)
         self.assertIn("Appendix A.1 states", scop)
-        self.assertIn("p = T<sub>(κ̂ + 1)</sub>", scop)
-        self.assertIn("F<sub>T</sub>(T<sub>(κ̂ + 1)</sub>)", scop)
+        self.assertIn(r'<annotation encoding="application/x-tex">p=T_{(\hat\kappa+1)},</annotation>', scop)
+        self.assertIn(r'<annotation encoding="application/x-tex">F_T(T_{(\hat\kappa+1)})</annotation>', scop)
         fulltext_end = scop.index("</div>", scop.index('class="report-fulltext-rendered"'))
         self.assertGreater(scop.rfind("<h2>References</h2>"), fulltext_end)
         pathwise = (self.out / "technical-notes/pathwise-best-response-spaces/v1.0.html").read_text(encoding="utf-8")
@@ -2394,9 +2393,9 @@ class ProductionTests(unittest.TestCase):
             self.assertLess(rendered_body.start(), page.index('<h2>References</h2>', rendered_body.end()))
             self.assertNotRegex(fragment, r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufffd]|&#(?:0*(?:18|19)|x0*(?:12|13));?')
             rendered = self.site.pages[report["page"]]
+            rendered_fragment = build.render_fulltext_fragment(fragment)
             self.assertEqual(rendered.count('class="report-equation-scroll"'),
-                             len(re.findall(r'<div\s+class=[\'\"](?:[^\'\"]*\s)?math-display(?:\s[^\'\"]*)?[\'\"]\s*>.*?<img\b.*?</div>',
-                                            fragment, re.I | re.S)))
+                             rendered_fragment.count('<math display="block">'))
             if 'class="report-equation-scroll"' in rendered:
                 self.assertIn('tabindex="0" role="region" aria-label="Scrollable equation"', rendered)
                 self.assertIn("Scroll horizontally if needed", rendered)

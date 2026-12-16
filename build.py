@@ -41,6 +41,7 @@ sys.path.insert(0, str(ROOT))
 from case_developments import correction_pdf_link, local_home_scan_text, render_claim_history
 from catalogue import CATALOGUE_PATH, TOPIC_PHRASES, catalogue, topic_terms
 from source_relationships import related_preprint, same_paper_records
+import report_math
 import mathml  # noqa: E402  (build-time math for schema 2 and 3; needs the pinned latex2mathml)
 NAMESPACE = "as-stated-release"
 CHANNEL = "published"
@@ -1598,7 +1599,8 @@ def validate_fulltext_fragment(fragment, where):
 
 
 def render_fulltext_fragment(fragment):
-    """Wrap indivisible TeX4ht display images in a keyboard-accessible scroller."""
+    """Render reviewed report LaTeX and retain scrolling for legacy images."""
+    fragment = report_math.render(fragment)
     pre = re.compile(r"(<pre\s+class=['\"]report-full-text-body['\"]\s*>)(.*?)(</pre>)", re.I | re.S)
 
     def normalize_pre(match):
@@ -1622,7 +1624,7 @@ def render_fulltext_fragment(fragment):
 
     def wrap(match):
         block = match.group(1)
-        if not re.search(r"<img\b", block, re.I):
+        if not re.search(r"<(?:img|math)\b", block, re.I):
             return block
         return ('<div class="report-equation-scroll" tabindex="0" role="region" '
                 'aria-label="Scrollable equation"><span class="report-equation-scroll-hint">'

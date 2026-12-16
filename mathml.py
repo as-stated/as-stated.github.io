@@ -120,9 +120,16 @@ def _source_ok(src, where):
         raise MathError(f"{where}: formula {src!r} has unbalanced braces")
 
 
-def _formula(src, display, where):
+def _formula(src, display, where, *, reviewed_report=False):
     """Convert one formula with the pinned converter and validate the result. Returns a MathML fragment."""
-    _source_ok(src, where)
+    if reviewed_report:
+        # Only exact, reviewed report fragments may use these table environments.
+        # Keep the existing strict schema-2/3 source checks for all ordinary fields.
+        checked = re.sub(r"\\(?:begin|end)\{(?:pmatrix|cases|array)\}", "", src)
+        checked = checked.replace(r"\\", " ")
+        _source_ok(checked, where)
+    else:
+        _source_ok(src, where)
     try:
         out = converter.convert(src, display="block" if display else "inline")
     except Exception as exc:  # the converter raises on some malformed input
@@ -143,7 +150,14 @@ def _formula(src, display, where):
         if name in ARITY and len(el) != ARITY[name]:
             raise MathError(f"{where}: formula {src!r} has an incomplete <{name}> ({len(el)} of {ARITY[name]} parts)")
         for attr in el.attrib:
-            if attr not in ALLOWED_ATTRS:
+            if attr not in ALLOWED_ATTRS and not (
+                reviewed_report and (
+                    (name == "mtable" and attr in {"rowlines", "columnlines"}
+                     and re.fullmatch(r"(?:solid|none)(?: (?:solid|none))*", el.attrib[attr]))
+                    or (name == "mstyle" and attr == "scriptlevel" and re.fullmatch(r"[0-2]", el.attrib[attr]))
+                    or (name == "mstyle" and attr == "displaystyle" and el.attrib[attr] in {"true", "false"})
+                )
+            ):
                 raise MathError(f"{where}: formula {src!r} uses unsupported attribute '{attr}' on <{name}>")
         for text in (el.text, el.tail):
             if text and "\\" in text:

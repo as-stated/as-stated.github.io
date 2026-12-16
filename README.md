@@ -193,6 +193,15 @@ abstract. A full-text HTML artifact is sanitized, self-contained, hash-bound, an
 section. The three historical schema-v1 pilots remain compatible and their curated abstracts are labelled “As Stated
 scope summary.”
 
+For new full-text HTML, keep formulas as editable TeX escaped for HTML:
+use a span with class report-tex-inline for inline formulas, or a div with
+class report-tex-display for display formulas. The build applies the same pinned
+strict LaTeX-to-MathML conversion as case records. Do not embed equation images.
+Existing released TeX/image and source-checked plain-text fragments are kept
+byte-for-byte; their rendering is projected from exact hash-bound transcriptions
+through the pinned renderer. Unreviewed equation images fail the report build.
+
+
 Each edition normally has a permanent version-specific HTML and PDF URL. TECP v1.0 keeps its deployed family URL
 `technical-notes/tecp-candidate-pooling/` as the canonical landing page; its former `v1.0.html` address is a noindex
 compatibility link without citation metadata. Future editions keep versioned URLs. Other report-family URLs are
