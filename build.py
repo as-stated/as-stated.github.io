@@ -3237,6 +3237,43 @@ def report_support_links(site, report, current):
             f'<p><a href="{E(site.href(page, current_path))}">View current case record</a></p></nav>')
 
 
+def report_version_history(site, page, editions, viewed=None):
+    """All editions of one contribution, including exact released PDF predecessors.
+
+    A PDF without a scholarly companion remains a PDF plus its frozen case link;
+    do not invent a report identity, title or citation metadata for it.
+    """
+    latest = editions[-1]
+    entries = []
+    known = {edition["note"]["path"] for edition in editions}
+    for edition in editions:
+        num = edition["edition"]
+        label = f'Version {E(num)}'
+        link = label if edition is viewed else f'<a href="{E(site.href(page, edition["catalogue_target"]))}">{label}</a>'
+        status = ' (current)' if edition is latest else ''
+        note = edition["note"]
+        entries.append((vkey(num), f'<li>{link}{status} &middot; {E(fmt_date(note["date"]))} '
+                        f'&middot; <a href="{E(site.href(page, note["path"]))}">PDF</a>'
+                        f'<span class="report-history-title">{E(edition["title"])}</span></li>'))
+    for case_id in sorted({edition["case_id"] for edition in editions}):
+        for record in site.c.records[case_id]:
+            for note in record.get("technical_notes", []):
+                path = note["path"]
+                if (path in known or path.rsplit("/", 1)[0] + "/" != latest["directory"]
+                        or vkey(note["version"]) >= vkey(latest["note"]["version"])):
+                    continue
+                known.add(path)
+                case_path = f'cases/{case_id}/v{record["version"]}/'
+                entries.append((vkey(note["version"]),
+                                f'<li>Version {E(note["version"])} (historical PDF) &middot; {E(fmt_date(note["date"]))} '
+                                f'&middot; <a href="{E(site.href(page, path))}">PDF</a> '
+                                f'&middot; <a href="{E(site.href(page, case_path))}">Supporting case version</a></li>'))
+    if len(entries) <= 1:
+        return ""
+    items = "".join(html for _, html in sorted(entries, key=lambda item: item[0], reverse=True))
+    return f'<section class="report-section report-history" id="report-versions"><h2>Version history</h2><ol>{items}</ol></section>'
+
+
 def render_scholarly_reports(site):
     """Render stable edition pages and non-indexed report-family gateways."""
     rows = []
@@ -3268,6 +3305,8 @@ def render_scholarly_reports(site):
                 report_description = title
             current = site.c.records[report_case][-1]
             support_links = report_support_links(site, report, current)
+            edition_history = report_version_history(site, page, editions, report)
+            version_link = '<p class="small"><a href="#report-versions">Version history</a></p>' if edition_history else ""
             cite_url = site.cfg["base_url"].rstrip("/") + "/" + report["catalogue_target"].lstrip("/")
             cite_text = (f'{display_author} ({issued_on[:4]}). {title}. Technical report '
                          f'{report["report_number"]}, version {report["edition"]}. {cite_url}')
@@ -3302,7 +3341,7 @@ def render_scholarly_reports(site):
                                    f'<header class="scholarly-head"><p class="eyebrow">Technical report record</p>'
                                    f'<h1>{E(title)}</h1><p class="report-author">{E(display_author)}</p>'
                                    f'<p class="report-meta"><time datetime="{E(public_date)}">Public release {E(fmt_date(public_date))}</time>'
-                                   f'<span>Version {E(report["edition"])}</span></p></header>'
+                                   f'<span>Version {E(report["edition"])}</span></p>{version_link}{archive_notice}</header>'
                                    f'{citation_panel}'
                                    f'<section class="report-section"><h2>As Stated scope summary</h2><p>{E(report.get("abstract", ""))}</p></section>'
                                    f'<section class="report-section current-case-note"><h2>Current case status and scope</h2>'
@@ -3310,16 +3349,16 @@ def render_scholarly_reports(site):
                                    f'{E(current_case_status(current))}. {E(current_scope)}</p>'
                                    f'<p><a href="{current_case_href}">Open the exact current case record (version {E(current["version"])})</a></p></section>'
                                    f'<p><a class="report-pdf" href="{E(site.href(page, note["path"]))}">Read PDF</a></p>'
-                                   f'{support_links}</main>')
+                                   f'{support_links}{edition_history}</main>')
                 else:
                     direct_body = (f'<div class="wrap scholarly-wrap"><header class="scholarly-head">'
                                    f'<p class="eyebrow">Technical report PDF</p><h1>{E(title)}</h1>'
                                    f'<p class="report-author">{E(display_author)}</p>'
                                    f'<p class="report-meta"><time datetime="{E(public_date)}">Public release {E(fmt_date(public_date))}</time>'
                                    f'<span>Version {E(report["edition"])}</span></p>'
-                                   f'{archive_notice}<p class="current-case-note">{current_notice}</p></header>'
+                                   f'{version_link}{archive_notice}<p class="current-case-note">{current_notice}</p></header>'
                                    f'<p><a class="report-pdf" href="{E(site.href(page, note["path"]))}">Read PDF</a></p>'
-                                   f'{support_links}{citation_panel}</div>')
+                                   f'{support_links}{citation_panel}{edition_history}</div>')
                 direct_page = layout(site, page, title, direct_body, "technical-reports/",
                                      "Technical report PDF and current case record.",
                                      indexable=False, cls="scholarly-pdf-route")
@@ -3338,10 +3377,10 @@ def render_scholarly_reports(site):
                 summary = report.get("abstract", "")
                 catalog_body = (f'<div class="wrap scholarly-wrap"><header class="scholarly-head">'
                                 f'<p class="eyebrow">Technical report record</p><h1>{E(title)}</h1>'
-                                f'<p class="report-author">{E(display_author)}</p></header>'
+                                f'<p class="report-author">{E(display_author)}</p>{version_link}{archive_notice}</header>'
                                 f'<section class="report-section"><h2>As Stated scope summary</h2><p>{E(summary)}</p></section>'
                                 f'<p><a href="{E(site.href(page, note["path"]))}">Read the full-text PDF</a></p>'
-                                f'{support_links}{citation_panel}</div>')
+                                f'{support_links}{citation_panel}{edition_history}</div>')
                 catalog_page = layout(site, page, title, catalog_body, "technical-reports/",
                                       "Technical report record and searchable PDF.", indexable=False,
                                       cls="scholarly-catalog-only")
@@ -3406,13 +3445,6 @@ def render_scholarly_reports(site):
                     f'{E(latest["edition"])}. '
                     f'<a href="{E(site.href(page, latest["page"]))}">Read the current report edition</a>.</p>')
             correction_link = "".join(correction_links)
-            other_editions = "".join(
-                f'<li><a href="{E(site.href(page, other["page"]))}">Version {E(other["edition"])}</a>'
-                f'<span class="report-history-title">{E(other["title"])}'
-                f'{" · current edition" if other["edition"] == latest["edition"] else ""}</span></li>'
-                for other in editions if other["edition"] != report["edition"])
-            edition_history = (f'<section class="report-section report-history"><h2>Other report editions</h2>'
-                               f'<ol>{other_editions}</ol></section>' if other_editions else "")
             work = rec["work"]
             reference = citation_line(work, report.get("reference_issue"))
             reference_section = (f'<section class="report-section"><h2>References</h2>'
@@ -3430,6 +3462,7 @@ def render_scholarly_reports(site):
 <h1>{E(title)}</h1>
 <p class="report-author">{E(display_author)}</p>
 <p class="report-meta">{(f'<time datetime="{E(printed_on)}">PDF printed {E(fmt_date(printed_on))}</time><span>{E(printed_label)}</span><span>Public release {E(fmt_date(public_date))}</span><span>File edition {E(report["edition"])}</span>' if report.get("schema") == 2 else f'<time datetime="{E(note["date"])}">{E(fmt_date(note["date"]))}</time><span>Version {E(report["edition"])}</span>')}{f'<span>{note["pages"]} page{"s" if note["pages"] != 1 else ""}</span>' if note.get("pages") else ""}</p>
+{version_link}
 {archive_notice}
 {current_notice_html if not report.get('preserve_landing') else ''}
 </header>
@@ -3475,7 +3508,7 @@ def render_scholarly_reports(site):
         if any(report.get("preserve_landing") for report in editions):
             rows.append((latest["title"], latest["note"],
                          latest.get("catalogue_target") or latest["landing_target"],
-                         latest["report_number"], len(editions)))
+                         latest["report_number"]))
             continue
         family_page = latest["family_page"]
         family_href = lambda target: E(site.href(family_page, target))
@@ -3500,37 +3533,27 @@ def render_scholarly_reports(site):
 <header class="scholarly-head">
 <p class="eyebrow">Technical report {E(latest['report_number'])}</p><h1>{E(latest['title'])}</h1>
 <p class="current-case-note">{family_notice}</p></header>
-<section class="report-section"><h2>Report editions</h2><ul class="report-index">{edition_items}</ul></section>
+{report_version_history(site, family_page, editions) or f'<section class="report-section"><h2>Report</h2><ul class="report-index">{edition_items}</ul></section>'}
 </div>"""
         family_html = layout(site, family_page, f'Technical report family {latest["report_number"]}',
                              family_body, "technical-reports/",
                              "Edition history for an As Stated technical report.",
                              indexable=False, cls="scholarly-family")
         site.add(family_page, family_html, indexable=False)
-        rows.append((latest["title"], latest["note"], latest["catalogue_target"], latest["report_number"],
-                     len(editions)))
+        rows.append((latest["title"], latest["note"], latest["catalogue_target"], latest["report_number"]))
     page = "technical-reports/index.html"
     items = "".join(
         f'<li class="report-index-item"><div><a class="report-index-title" href="{E(site.href(page, report_page))}">{E(title)}</a>'
         f'<p class="report-meta"><span>{E(note["creator"])}</span><span>{E(fmt_date(note["date"]))}</span>'
-        f'<span>{E(report_number)}</span>{f"<span>{edition_count} editions</span>" if edition_count > 1 else ""}</p></div>'
+        f'<span>{E(report_number)}</span></p></div>'
         f'<a class="report-index-pdf" href="{E(site.href(page, note["path"]))}">PDF &rarr;</a></li>'
-        for title, note, report_page, report_number, edition_count in rows)
+        for title, note, report_page, report_number in rows)
     empty_note = '<p class="note">No technical reports have been released yet.</p>' if not items else ""
-    archive_items = "".join(
-        f'<li><a href="{E(site.href(page, edition["catalogue_target"]))}">{E(edition["title"])}</a>'
-        f' · {E(edition["report_number"])} · Version {E(edition["edition"])} '
-        f'· <a href="{E(site.href(page, editions[-1]["catalogue_target"]))}">Current edition</a></li>'
-        for editions in site.reports.values() for edition in editions if edition["superseded"])
-    archive_count = sum(bool(edition["superseded"]) for editions in site.reports.values() for edition in editions)
-    archive_link = '<p class="small"><a href="#earlier-editions">Earlier report editions</a></p>' if archive_items else ""
-    archive = (f'<details class="report-section" id="earlier-editions"><summary>Earlier report editions ({archive_count})</summary>'
-               f'<ul>{archive_items}</ul></details>' if archive_items else "")
     results_link = (f'<p><a href="{site.href(page, "benchmark/")}">Formal verification results and Lean reproduction bundles</a></p>'
                     if page_on(site, "benchmark") else "")
     body = f"""<div class="wrap scholarly-wrap"><header class="scholarly-head">
-<h1>Technical reports</h1>{results_link}{archive_link}</header>
-{empty_note}<ul class="report-index">{items}</ul>{archive}
+<h1>Technical reports</h1>{results_link}</header>
+{empty_note}<ul class="report-index" id="earlier-editions">{items}</ul>
 <p class="note">For the complete collection of findings, see <a href="{E(site.href(page, 'cases/'))}">case records</a>.</p></div>"""
     site.add(page, layout(site, page, "Technical reports", body, "technical-reports/", indexable=True,
                           cls="scholarly-index"))

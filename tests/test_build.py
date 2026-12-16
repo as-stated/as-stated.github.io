@@ -1698,8 +1698,8 @@ class ProductionTests(unittest.TestCase):
             self.assertIn(f'href="{link}"', home)
         reports = (self.out / "technical-reports/index.html").read_text(encoding="utf-8")
         self.assertIn('href="../benchmark/">Formal verification results', reports)
-        self.assertIn('<details class="report-section" id="earlier-editions">', reports)
-        self.assertIn('href="#earlier-editions"', reports)
+        self.assertNotIn("Earlier report editions", reports)
+        self.assertNotIn('href="#earlier-editions"', reports)
 
     def test_case_developments_and_archive_anchors_remain_reachable(self):
         for case in ("TA-2026-120", "TA-2026-005"):
@@ -1710,7 +1710,40 @@ class ProductionTests(unittest.TestCase):
             self.assertIn('id="version-1.0"', page)
             self.assertIn('id="cite-text"', page)
         report_index = (self.out / "technical-reports/index.html").read_text(encoding="utf-8")
-        self.assertIn('<details class="report-section" id="earlier-editions">', report_index)
+        self.assertIn('id="earlier-editions"', report_index)
+        self.assertNotIn("Earlier report editions", report_index)
+
+    def test_catalogue_lists_only_latest_report_and_history_is_per_family(self):
+        from urllib.parse import urljoin
+        base = self.site.cfg["base_url"]
+        index = (self.out / "technical-reports/index.html").read_text(encoding="utf-8")
+        links = re.findall(r'<a class="report-index-title" href="([^"]+)">', index)
+        actual = [urljoin(base + "technical-reports/", link) for link in links]
+        expected = [base + editions[-1]["catalogue_target"] for editions in self.site.reports.values()]
+        self.assertCountEqual(actual, expected)
+        self.assertEqual(len(actual), len(set(actual)))
+        self.assertNotIn("Earlier report editions", index)
+        self.assertNotIn('id="report-versions"', index)
+        for editions in self.site.reports.values():
+            latest = editions[-1]
+            current = (self.out / latest["page"]).read_text(encoding="utf-8")
+            known = {e["note"]["path"] for e in editions}
+            legacy = {n["path"] for case in {e["case_id"] for e in editions}
+                      for rec in self.site.c.records[case] for n in rec.get("technical_notes", [])
+                      if n["path"] not in known and n["path"].rsplit("/", 1)[0]+"/" == latest["directory"]
+                      and build.vkey(n["version"]) < build.vkey(latest["note"]["version"])}
+            if len(editions) == 1 and not legacy:
+                self.assertNotIn('id="report-versions"', current)
+                continue
+            self.assertIn('href="#report-versions"', current)
+            history = current.split('id="report-versions"', 1)[1].split('</section>', 1)[0]
+            linked = [urljoin(base + latest["catalogue_target"], h) for h in re.findall(r'href="([^"]+)"', history)]
+            for path in known | legacy:
+                self.assertIn(base + path, linked, path)
+            for old in editions[:-1]:
+                self.assertNotIn(base + old["catalogue_target"], actual)
+                self.assertIn(base + old["catalogue_target"], linked)
+                self.assertTrue((self.out / old["page"]).is_file())
 
     def test_project_record_citations_use_collective_not_owner(self):
         about = (self.out / "about/index.html").read_text(encoding="utf-8")
@@ -2292,10 +2325,12 @@ class ProductionTests(unittest.TestCase):
         self.assertIn('<link rel="canonical"', current)
         self.assertIn("technical-notes/pathwise-best-response-spaces/v1.1.html", site.indexable_pages)
         index = site.pages["technical-reports/index.html"]
-        current_index, archive_index = index.split('id="earlier-editions"', 1)
-        self.assertEqual(current_index.count("Pathwise best responses and equilibrium products"), 1)
-        self.assertIn("Pathwise best responses and equilibrium products", archive_index)
-        self.assertIn("pathwise-best-response-spaces/v1.0.html", archive_index)
+        self.assertEqual(index.count("Pathwise best responses and equilibrium products"), 1)
+        self.assertNotIn("pathwise-best-response-spaces/v1.0.html", index)
+        self.assertIn('href="#report-versions"', current)
+        self.assertIn('pathwise-best-response-spaces/v1.0.html', current.split('id="report-versions"', 1)[1])
+        old = site.pages["technical-notes/pathwise-best-response-spaces/v1.0.html"]
+        self.assertIn('pathwise-best-response-spaces/v1.1.html', old.split('id="report-versions"', 1)[1])
 
     def test_varied_scholarly_reports_have_distinct_references_and_corrections(self):
         cases = {
@@ -2643,7 +2678,7 @@ class ProductionTests(unittest.TestCase):
         self.assertIn('rel="canonical" href="https://as-stated.github.io/technical-notes/tecp-candidate-pooling/v1.1.html"', current)
         self.assertIn("technical-notes/tecp-candidate-pooling/v1.1.html", site.pages)
         self.assertNotIn("index.html", current.split('id="cite-report"', 1)[1])
-        self.assertIn("Other report editions", current)
+        self.assertIn("Version history", current)
 
 
     def test_distinct_reports_can_bind_to_one_case_but_numbers_stay_unique(self):

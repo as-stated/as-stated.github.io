@@ -8,6 +8,10 @@ Read [README.md](README.md) before making changes. This repository contains the 
 - Review every changed sentence, heading, label and caption in context. Remove formulaic AI-style prose, apologies, generic hedges, artificial contrasts, repetitive caveats, empty significance claims, unnecessary transitions and internal workflow narration.
 - State each material qualification once where it matters. Preserve the exact claim, assumptions, scope, status, source version, citations, numbers, evidence provenance and AI-use disclosure. Authority comes from precision, not overstatement. Results pages should emphasize completed work, rather than unrun experiments.
 
+## Report catalogue
+
+One stable report family, one catalogue row, latest edition only. Never add a separate catalogue-wide archive of superseded reports, even a collapsed one. Earlier editions and exact released predecessor PDFs belong in the individual report's Version history; preserve permanent URLs, citations, PDF bytes and supporting cases. Test exact catalogue membership and historical edition reachability.
+
 ## Mathematics and presentation
 
 - Keep mathematical notation in editable LaTeX. Use the existing supported inline and display delimiters and pinned LaTeX-to-MathML renderer described in README.md, including mathml.render for new mathematical copy in static pages. Respect plain-text fields and immutable legacy renditions.
