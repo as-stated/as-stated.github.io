@@ -14,7 +14,7 @@
   "metrics_version": "1.2",
   "home": {
     "intro": [
-      "As Stated checks mathematical claims in published research. We examine proofs, construct counterexamples and publish the evidence, including Lean formalizations for selected results."
+      "As Stated checks published mathematical claims in game theory, computer science, optimization, statistics and econometrics. We examine proofs, construct counterexamples and publish the evidence, including Lean formalizations for selected results."
     ]
   },
   "pages": {
