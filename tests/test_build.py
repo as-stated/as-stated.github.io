@@ -469,6 +469,23 @@ class BuildTests(unittest.TestCase):
                               "basis": "original", "covers": None, "assessment": None}}
         self.assertIn("One author agrees.", build.author_html(rec, view, "test"))
 
+    def test_arxiv_alias_uses_only_the_released_work_identifier(self):
+        self.assertEqual(build.work_arxiv_id({"doi": "10.48550/arXiv.2502.07062"}), "2502.07062")
+        self.assertEqual(build.work_arxiv_id({"source_url": "https://arxiv.org/pdf/math/0301234v2.pdf"}), "math/0301234")
+        self.assertEqual(build.work_arxiv_id({"source_url": "https://arxiv.org/html/2401.01234v2"}), "2401.01234")
+        self.assertEqual(build.work_arxiv_id({"source_url": "https://example.org/abs/2502.07062"}), "")
+        self.assertEqual(build.work_arxiv_id({"doi": "10.1234/arxiv.2502.07062"}), "")
+
+    def test_legacy_author_position_stays_at_case_level_and_correction_is_scoped(self):
+        page = self.site.pages["cases/TEST-2000-002/index.html"]
+        c1 = page.split('id="c1">', 1)[1].split("</section>", 1)[0]
+        c2 = page.split('id="c2">', 1)[1].split("</section>", 1)[0]
+        self.assertIn('id="c1-source-correction"', c1)
+        self.assertNotIn("Source-paper correction", c2)
+        self.assertNotIn("Author response", c1 + c2)
+        self.assertIn('id="author-position"', page)
+        self.assertEqual(page.count("Test author position."), 1)
+
     # ------------------------------------------------------------ schema 2: status, evidence, responses, math, privacy
     def load_with_edit(self, rid, fn, expect):
         """Edit one schema-2 record in a fresh copy of the test project, refresh its manifests, and expect a refusal."""
@@ -1043,7 +1060,8 @@ WIDTHS = [360, 390, 768, 1280, 1360]
 # stylesheet and script took effect, and whether the case filters work. Written next to the built site.
 HARNESS = """<!doctype html><meta charset="utf-8"><body><pre id="result">pending</pre><script>
 const pages = %s, widths = %s, out = [];
-function load(src, w, h) { return new Promise(res => { const f = document.createElement("iframe");
+function load(src, w, h, scripted = true) { return new Promise(res => { const f = document.createElement("iframe");
+  if (!scripted) f.setAttribute("sandbox", "allow-same-origin");
   f.style.width = w + "px"; f.style.height = h + "px"; f.style.border = "0"; f.onload = () => res(f); f.src = src;
   document.body.appendChild(f); }); }
 (async () => {
@@ -1073,6 +1091,51 @@ function load(src, w, h) { return new Promise(res => { const f = document.create
           out.push({trackFilter: value, shown: n, count: d.getElementById("f-count").textContent});
         }
       }
+    }
+    if (p === "cases/" && w === 390 && d.getElementById("f-text")) {
+      const form = d.getElementById("filters");
+      const q = d.getElementById("f-text");
+      const visible = doc => [...doc.querySelectorAll(".ix-group:not([hidden]) .ix-row:not([hidden]) .ix-label")]
+        .map(a => a.getAttribute("href"));
+      const search = value => { q.value = value; q.dispatchEvent(new Event("input")); return visible(d); };
+      form.reset();
+      const production = !!d.querySelector('[data-arxiv="2502.07062"]');
+      const doi = production ? "10.48550/ARXIV.2502.07062" : "10.0000/TEST.0002";
+      const encoded = doi.replace(/[A-Z]/, c => "%%" + c.charCodeAt(0).toString(16));
+      const forms = [doi, "doi: " + doi, "https://doi.org/" + doi, "doi: https://doi.org/" + encoded, doi + "999"];
+      if (production) forms.push("2502.07062", "arXiv:2502.07062v2", "https://arxiv.org/pdf/2502.07062v2.pdf",
+                                 "https://arxiv.org/html/2502.07062v2");
+      const byIdentifier = forms.map(search);
+      search(doi + "999");
+      const noResultMessage = !d.getElementById("filter-empty").hidden;
+      const words = production ? ["barriers", "breaking"] : ["a2", "work"];
+      const byWords = [search(words.join(" ")), search(words.reverse().join(" "))];
+      const caseId = production ? "TA-2026-018" : "TEST-2000-002";
+      const byClaimId = search(caseId + " c2");
+      search(doi);
+      const status = d.getElementById("f-status");
+      status.value = "confirmed"; status.dispatchEvent(new Event("change"));
+      const filtered = visible(d);
+      const share = new URL(f.contentWindow.location.href);
+      const linked = await load(share.pathname + share.search, w, h);
+      const restored = {
+        rows: visible(linked.contentDocument),
+        q: linked.contentDocument.getElementById("f-text").value,
+        status: linked.contentDocument.getElementById("f-status").value,
+        open: linked.contentDocument.getElementById("filter-more").open
+      };
+      linked.remove();
+      form.reset();
+      const reset = !f.contentWindow.location.search && !q.value && !status.value && visible(d).length;
+      const plain = await load(share.pathname + share.search, w, h, false);
+      const withoutJs = {hidden: plain.contentDocument.getElementById("filters").hidden, rows: visible(plain.contentDocument).length};
+      plain.remove();
+      const previousUrl = "/cases/__cached.html?" + new URLSearchParams({q: caseId});
+      const cached = await load(previousUrl, w, h);
+      const cachedRows = visible(cached.contentDocument);
+      cached.remove();
+      out.push({caseSearch: true, production, doi, byIdentifier, noResultMessage, byWords, byClaimId,
+                filtered, restored, reset, withoutJs, cachedRows});
     }
     if (p.startsWith("technical-notes/") && w === 390 && (d.querySelector(".report-abstract") || d.querySelector(".report-fulltext-rendered"))) {
       const abstract = d.querySelector(".report-abstract"), sidebar = d.querySelector(".report-sidebar");
@@ -1367,6 +1430,11 @@ class LayoutTests(unittest.TestCase):
         build.build(None, cls.tmp / "site", pretty=True, root=cls.project_root())
         (cls.tmp / "site" / "__harness.html").write_text(
             HARNESS % (json.dumps(cls.PAGES), json.dumps(WIDTHS)), encoding="utf-8")
+        cases = cls.tmp / "site/cases/index.html"
+        if cases.exists():
+            previous = re.sub(r' (?:data-doi|data-arxiv|name)="[^"]*"', "", cases.read_text(encoding="utf-8"))
+            previous = re.sub(r'<p class="note" id="filter-empty" hidden>[^<]*</p>', "", previous)
+            cases.with_name("__cached.html").write_text(previous, encoding="utf-8")
         class Quiet(http.server.SimpleHTTPRequestHandler):
             def log_message(self, *args):
                 pass
@@ -1426,11 +1494,31 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(f["shown"], 4)
         self.assertTrue(f["count"].startswith("4 of "))
 
+    def test_case_search_shared_urls_and_no_script_browse(self):
+        self.assertIsNotNone(self.results, self.raw)
+        result = next(x for x in self.results if x.get("caseSearch"))
+        identifier = "TA-2026-018" if result["production"] else "TEST-2000-002"
+        expected = [f"../cases/{identifier}/#c1", f"../cases/{identifier}/#c2"]
+        self.assertEqual(result["byIdentifier"][:5], [expected, expected, expected, expected, []])
+        if result["production"]:
+            self.assertEqual(result["byIdentifier"][5:], [expected] * 4)
+        self.assertTrue(result["noResultMessage"])
+        self.assertTrue(result["byWords"][0])
+        self.assertEqual(result["byWords"][0], result["byWords"][1])
+        self.assertEqual(result["byClaimId"], expected[1:])
+        self.assertEqual(result["filtered"], expected if result["production"] else expected[:1])
+        self.assertEqual(result["restored"], {"rows": result["filtered"], "q": result["doi"],
+                                             "status": "confirmed", "open": True})
+        self.assertGreater(result["reset"], len(expected))
+        self.assertEqual(result["withoutJs"], {"hidden": True, "rows": result["reset"]})
+        self.assertEqual(result["cachedRows"], expected)
+
 
 class ProductionLayoutTests(LayoutTests):
     """Layout of the production build (published channel, optional pages off)."""
     PAGES = ['', 'cases/', 'cases/TA-2026-001/', 'cases/TA-2026-002/', 'cases/TA-2026-003/', 'cases/TA-2026-004/', 'cases/TA-2026-005/', 'cases/TA-2026-006/', 'cases/TA-2026-007/', 'cases/TA-2026-008/', 'cases/TA-2026-010/', 'cases/TA-2026-012/', 'cases/TA-2026-013/', 'cases/TA-2026-014/', 'cases/TA-2026-015/', 'cases/TA-2026-016/', 'cases/TA-2026-017/', 'cases/TA-2026-018/', 'cases/TA-2026-019/', 'cases/TA-2026-020/', 'cases/TA-2026-021/', 'cases/TA-2026-022/', 'cases/TA-2026-023/', 'cases/TA-2026-024/', 'cases/TA-2026-025/', 'cases/TA-2026-026/', 'cases/TA-2026-027/', 'cases/TA-2026-028/', 'methodology/', 'definitions/', 'about/', 'technical-reports/', 'technical-notes/tecp-candidate-pooling/', 'technical-notes/tecp-candidate-pooling/v1.0.html', '404.html', 'technical-notes/scop-lower-fcr-bound/', 'technical-notes/scop-lower-fcr-bound/v2.0.html', 'technical-notes/pathwise-best-response-spaces/', 'technical-notes/pathwise-best-response-spaces/v1.0.html']
     PAGES += ["benchmark/", "benchmark/reproducibility/", "request-verification/", "related-projects/", "governance/"]
+    PAGES += [f"cases/TA-2026-{n}/" for n in (177, 182, 230)]
     PAGES += [f'technical-notes/{slug}/v{edition}.html' for slug, edition in (
         ('agentmixer', '1.1'), ('imperfect-synthetic-controls', '1.1'), ('paths-to-equilibrium', '1.1'),
         ('principal-strata-mediation', '1.1'), ('randomization-confidence-intervals', '1.1'),
@@ -2442,6 +2530,29 @@ class ProductionTests(unittest.TestCase):
         self.assertEqual(len(two["claims"]), 2)
         self.assertEqual([c["result"]["status"] for c in two["claims"]], ["confirmed", "confirmed"])
         self.assertTrue(all(c["result"]["defect_class"] == "construction_or_algorithm_fails" for c in two["claims"]))
+
+
+    def test_public_response_scope_is_claim_and_version_specific(self):
+        expected = {
+            "TA-2026-177": {"c1": "finite-sample regret bound in Theorem 2"},
+            "TA-2026-182": {"c1": "the ordinary logarithm at zero"},
+            "TA-2026-230": {"c1": "the coefficient indexing", "c3": "the missing invertibility condition",
+                            "c4": "the rank wording"},
+        }
+        for rid, scopes in expected.items():
+            page = (self.out / "cases" / rid / "index.html").read_text(encoding="utf-8")
+            prior = (self.out / "cases" / rid / "v1.0/index.html").read_text(encoding="utf-8")
+            self.assertEqual(set(re.findall(r'id="(c\d+)-author-response"', page)), set(scopes))
+            for claim, statement in scopes.items():
+                with self.subTest(case=rid, claim=claim):
+                    block = page.split(f'id="{claim}-author-response">', 1)[1].split("</div>", 1)[0]
+                    self.assertIn(statement, block)
+                    self.assertIn('href="#version-1.1"', block)
+                    self.assertNotIn(f'id="{claim}-author-response"', prior)
+        corrected = (self.out / "cases/TA-2026-177/index.html").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r'id="(c\d+)-source-correction"', corrected), ["c1"])
+        self.assertIn("Public author correction note", corrected)
+        self.assertIn('href="#c1-source-correction"', corrected)
 
     def test_breaking_barriers_latest_is_author_confirmed_with_correction_pending(self):
         rec = self.content.latest("TA-2026-018")

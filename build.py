@@ -34,7 +34,7 @@ import zipfile
 from html.parser import HTMLParser
 from datetime import date
 from pathlib import Path, PurePosixPath
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
@@ -2082,35 +2082,57 @@ def source_html(site, work):
 
 
 
-def development(rec, c):
-    view = claim_view(rec, c)
-    out = []
-    corr = rec.get("correction")
-    if corr and c["id"] in corr.get("claims", []):
-        state = corr.get("state", "formal_correction_published")
-        if corr["relation"] == "before_audit":
-            out.append(f"Corrected in {fmt_month(corr['date'])}, before this audit")
-        elif state == "announced":
-            out.append(f"Correction announced {fmt_month(corr['date'])}")
-        elif state == "author_supplied":
-            out.append(f"Author-supplied correction {fmt_month(corr['date'])}")
-        elif state == "public_revision_verified":
-            out.append(f"Public revision verified {fmt_month(corr['date'])}")
-        else:
-            credit = ", credits this audit" if corr["attribution"] == "credits_programme" else ""
-            out.append(f"{corr['type'].capitalize()} {fmt_month(corr['date'])}{credit}")
-    if c.get("role") == "repair" and corr:
-        out.append(f"Audit of the {corr['type']}")
-    if view["outcome"] == "defect_found":
-        p = POS_SHORT.get(view["response"]["position"])
-        if p:
-            out.append(p)
-    return out
+ARXIV_ID_RE = re.compile(r"([0-9]{4}\.[0-9]{4,5}|[a-z][a-z0-9.-]*/[0-9]{7})(?:v[0-9]+)?", re.I)
 
 
-def dev_html(rec, c):
-    items = development(rec, c)
-    return "".join(f"<span>{E(x)}</span>" for x in items) or '<span class="muted">—</span>'
+def work_arxiv_id(work):
+    """Read identity only from the released work DOI or direct arXiv URL."""
+    doi = (work.get("doi") or "").lower()
+    if doi.startswith("10.48550/arxiv."):
+        match = ARXIV_ID_RE.fullmatch(doi.removeprefix("10.48550/arxiv."))
+        if match:
+            return match[1]
+    source = urlsplit(work.get("source_url") or "")
+    if source.netloc.lower() in {"arxiv.org", "www.arxiv.org", "export.arxiv.org"}:
+        path = re.fullmatch(r"/(?:abs|html|pdf)/(.+?)/?", unquote(source.path))
+        if path:
+            match = ARXIV_ID_RE.fullmatch(path[1].lower().removesuffix(".pdf"))
+            if match:
+                return match[1]
+    return ""
+
+
+def claim_source_correction(rec, claim):
+    correction = rec.get("correction")
+    if correction and claim["id"] in correction.get("claims", []):
+        return correction
+    return None
+
+
+def source_correction_label(corr):
+    state = corr.get("state", "formal_correction_published")
+    if state == "formal_correction_published":
+        label = f"{corr['type'].capitalize()} published"
+    elif state == "public_revision_verified" and corr["type"] == "author_note":
+        label = "Public author correction note"
+    elif state == "announced":
+        label = "Correction announced"
+    else:
+        label = CORRECTION_STATES[state]
+    timing = ", before this audit" if corr["relation"] == "before_audit" else ""
+    return f"{label} · {fmt_month(corr['date'])}{timing}"
+
+
+def dev_html(rec, claim, link):
+    items = []
+    corr = claim_source_correction(rec, claim)
+    if corr:
+        items.append(f'<span><a href="{link}#{E(claim["id"])}-source-correction">{E(source_correction_label(corr))}</a></span>')
+    response = claim_view(rec, claim)["response"]
+    position = response["position"]
+    if not response["legacy"] and position in RESPONSE_VERB:
+        items.append(f'<span><a href="{link}#{E(claim["id"])}-author-response">{E(POS_SHORT[position])}</a></span>')
+    return "".join(items) or '<span class="muted">—</span>'
 
 
 def latest_snapshot(content):
@@ -2133,7 +2155,8 @@ def paper_group(site, page, rec):
         fam = family(c)[0]
         status = view["status"] or (view["outcome"] if view["outcome"] in {"unresolved", "rejected"} else "")
         where = f"{rid} {c['id']}"
-        text = f"{group_text} {c['label']} {mathml.plain(c['gist'])} {mathml.plain(c['result'].get('summary', ''))}".lower()
+        text = (f"{group_text} {c['id']} {c['label']} {c['page']} {mathml.plain(c['gist'])} "
+                f"{mathml.plain(c['result'].get('summary', ''))}").lower()
         rows.append(
             f'<tr class="ix-row" data-fam="{fam}" data-kind="{E(c["kind"])}" data-status="{status}" data-text="{E(text)}">'
             f'<td class="ix-claim" data-label="Claim"><a class="ix-label" href="{link}#{E(c["id"])}">{E(c["label"])}</a>'
@@ -2142,8 +2165,9 @@ def paper_group(site, page, rec):
             f'<td class="ix-find" data-label="Finding">{finding_badge(c)}'
             f'<span class="ix-sum">{rich(rec, c["result"]["summary"], where + " summary")}</span></td>'
             f'<td class="ix-ver" data-label="Status">{status_cell(site, page, rec, c)}</td>'
-            f'<td class="ix-dev" data-label="Development">{dev_html(rec, c)}</td></tr>')
-    return f'<tbody class="ix-group" data-track="{E(rec["track"])}">{head}{"".join(rows)}</tbody>'
+            f'<td class="ix-dev" data-label="Development">{dev_html(rec, c, link)}</td></tr>')
+    return (f'<tbody class="ix-group" data-track="{E(rec["track"])}" '
+            f'data-doi="{E(w.get("doi") or "")}" data-arxiv="{E(work_arxiv_id(w))}">{head}{"".join(rows)}</tbody>')
 
 
 def claim_index(site, page, recs):
@@ -2585,20 +2609,22 @@ def render_explorer(site):
 <div class="wrap">
 <form class="filters" id="filters" hidden>
   <div class="filter-primary">
-    <label class="f-search"><span class="sr">Search</span><input type="search" id="f-text" placeholder="Search papers, authors, claims"></label>
+    <label class="f-search"><span class="f-l">Keywords, DOI or arXiv ID</span><input type="search" id="f-text" name="q"></label>
+    <button class="btn" type="reset">Clear filters</button>
     <span class="count" id="f-count" aria-live="polite"></span>
   </div>
   <details class="filter-more" id="filter-more" open>
     <summary>More filters</summary>
     <div class="filter-controls">
-      <label><span class="f-l">Finding</span><select id="f-fam"><option value="">All</option>{o_f}</select></label>
-      <label><span class="f-l">Status</span><select id="f-status"><option value="">All</option><option value="open">Open</option><option value="confirmed">Confirmed</option><option value="unresolved">Unresolved</option><option value="rejected">Rejected</option></select></label>
-      <label><span class="f-l">Claim type</span><select id="f-kind"><option value="">All</option>{o_k}</select></label>
-      <label><span class="f-l">Field</span><select id="f-track"><option value="">All</option>{o_t}</select></label>
+      <label><span class="f-l">Finding</span><select id="f-fam" name="finding"><option value="">All</option>{o_f}</select></label>
+      <label><span class="f-l">Status</span><select id="f-status" name="status"><option value="">All</option><option value="open">Open</option><option value="confirmed">Confirmed</option><option value="unresolved">Unresolved</option><option value="rejected">Rejected</option></select></label>
+      <label><span class="f-l">Claim type</span><select id="f-kind" name="type"><option value="">All</option>{o_k}</select></label>
+      <label><span class="f-l">Field</span><select id="f-track" name="field"><option value="">All</option>{o_t}</select></label>
     </div>
   </details>
 </form>
 {claim_index(site, page, recs)}
+<p class="note" id="filter-empty" hidden>No claims match these filters.</p>
 <p class="note">Finding labels are defined in <a href="{site.href(page, 'definitions/')}#findings">Definitions</a>.
 Status is Open, Confirmed, Unresolved or a rejected former Open finding, as defined there; each case page states the basis for its status and lists only the checks that took place.
 The authors' responses are recorded separately from those checks. {E(SELECTION_STATEMENT)}</p>
@@ -2607,12 +2633,29 @@ The authors' responses are recorded separately from those checks. {E(SELECTION_S
     site.add(page, layout(site, page, "Cases", body, "cases/", "Index of investigated claims", cls="cases"))
 
 
-def blk(label, html_text, cls=""):
-    return f'<div class="blk {cls}"><h3 class="blk-l">{E(label)}</h3><div class="blk-c">{html_text}</div></div>'
+def blk(label, html_text, cls="", anchor=None):
+    id_attr = f' id="{E(anchor)}"' if anchor else ""
+    return f'<div class="blk {cls}"{id_attr}><h3 class="blk-l">{E(label)}</h3><div class="blk-c">{html_text}</div></div>'
 
 
 
-def render_claim(site, page, rec, c, i, n):
+# Reviewed summaries of the version changelogs for position-only responses.
+# Each entry applies to one claim in one exact public release.
+PUBLISHED_RESPONSE_SCOPES = {
+    ("TA-2026-177", "1.1", "dcc59c14668494dba269dba645f947376c0a31d7d1ca692b10cc8881a36f52bf", "c1", "agrees"):
+        "The agreement concerns the finite-sample regret bound in Theorem 2, equation (10).",
+    ("TA-2026-182", "1.1", "34962078d3a2cb48025402a0a2395a4a44482e946c7ae8d48e654a1419cd9829", "c1", "partly_agrees"):
+        "The partial agreement concerns the ordinary logarithm at zero. The proposed repair remains unestablished.",
+    ("TA-2026-230", "1.1", "54ce084287f414780fa1783bc45ca4024a2b7b7ca24a2c772894d173c8b1ae4a", "c1", "agrees"):
+        "The agreement concerns the coefficient indexing in Corollary 3.14.",
+    ("TA-2026-230", "1.1", "54ce084287f414780fa1783bc45ca4024a2b7b7ca24a2c772894d173c8b1ae4a", "c3", "agrees"):
+        "The agreement concerns the missing invertibility condition.",
+    ("TA-2026-230", "1.1", "54ce084287f414780fa1783bc45ca4024a2b7b7ca24a2c772894d173c8b1ae4a", "c4", "partly_agrees"):
+        "The partial agreement concerns the rank wording. The exact-rank finding remains Open.",
+}
+
+
+def render_claim(site, page, rec, c, i, n, digest):
     view = claim_view(rec, c)
     res = c["result"]
     where = f"{rec['public_id']} {c['id']}"
@@ -2642,7 +2685,7 @@ def render_claim(site, page, rec, c, i, n):
     finding = f'<p class="verdict">{badge}</p>'
     revision = c.get("publication_revision")
     if revision:
-        prior_url = site.href(page, f"cases/{rec['public_id']}/v{revision['from_version']}/")
+        prior_url = site.href(page, f"cases/{rec['public_id']}/v{revision['from_version']}/") + f"#{E(c['id'])}"
         prior_status = status_html(site, page, revision["from_status"])
         current_status = status_html(site, page, revision["to_status"])
         finding += (f'<p class="revision-note"><strong>Corrective version.</strong> Current status: {current_status}. '
@@ -2652,7 +2695,7 @@ def render_claim(site, page, rec, c, i, n):
     elif c.get("status_provenance"):
         provenance = c["status_provenance"]
         current_status = status_html(site, page, provenance["status"])
-        prior_url = site.href(page, f"cases/{rec['public_id']}/v{provenance['revision_version']}/")
+        prior_url = site.href(page, f"cases/{rec['public_id']}/v{provenance['revision_version']}/") + f"#{E(c['id'])}"
         finding += (f'<p class="revision-note"><strong>Status carried forward.</strong> Current status: {current_status}. '
                     f'This status was established in <a href="{prior_url}">correction version '
                     f'{E(provenance["revision_version"])}</a> and remains current.</p>')
@@ -2665,6 +2708,17 @@ def render_claim(site, page, rec, c, i, n):
         finding += f'<p class="basis">{E(basis)}</p>'
     finding += f"<p>{rich(rec, res['summary'], where + ' summary')}</p>"
     parts.append(blk("As Stated finding", finding))
+    position = view["response"]["position"]
+    if not view["response"]["legacy"] and position in RESPONSE_VERB:
+        response = author_html(rec, view, where)
+        scope = PUBLISHED_RESPONSE_SCOPES.get((rec["public_id"], rec["version"], digest, c["id"], position))
+        if scope:
+            response += f'<p>{E(scope)} <a href="#version-{E(rec["version"])}">Version history</a></p>'
+        parts.append(blk("Author response", response, "claim-development", f"{c['id']}-author-response"))
+    correction = claim_source_correction(rec, c)
+    if correction:
+        details = f'<p>{E(source_correction_label(correction))}. <a href="#corrections">Correction details</a></p>'
+        parts.append(blk("Source-paper correction", details, "claim-development", f"{c['id']}-source-correction"))
     verdict_note = ""
     if res["outcome"] == "defect_found":
         parts.append(blk("Counterexample", f"<p>{rich(rec, res['witness'], where + ' witness')}</p>"))
@@ -2709,7 +2763,8 @@ def render_claim(site, page, rec, c, i, n):
         parts.append(blk("Evidence rerun", f"<p>{E(rep.get('result', '').capitalize())}. {E(rep.get('detail', ''))}</p>"))
     if c.get("novelty"):
         parts.append(blk("Earlier reports", f"<p>{rich(rec, c['novelty'], where + ' novelty')}</p>"))
-    parts.append(blk("Author response", author_html(rec, view, where)))
+    if not view["response"]["legacy"] and position and position not in RESPONSE_VERB:
+        parts.append(blk("Author response", author_html(rec, view, where)))
     meta_dl = f'<dl class="stmt-meta">{stmt_meta}</dl>' if stmt_meta else ""
     stmt = (f'<figure class="stmt"><blockquote><p><span class="stmt-l">{E(c["label"])}.</span> '
             f'<span class="stmt-t">{rich(rec, c["statement"], where + " statement")}</span></p></blockquote>'
@@ -2817,6 +2872,10 @@ def render_record(site, rec, frozen=False):
             for i, c in enumerate(claims, start=1))
         overview = (f'<section class="overview" aria-label="Claims in this paper"><h2 class="ov-h">{n} claims investigated in this paper</h2>'
                     f'<table class="ov"><tbody>{rows}</tbody></table></section>')
+    legacy_response = ""
+    if rec.get("schema") not in {2, 3}:
+        response_html = author_html(rec, views[0], rid)
+        legacy_response = f'<section class="after" id="author-position"><h2>Author position on the case</h2>{response_html}</section>'
     resp = []
     if corr:
         state = corr.get("state", "formal_correction_published")
@@ -2839,7 +2898,10 @@ def render_record(site, rec, frozen=False):
                       "It does not mention this audit; we do not claim it resulted from our work.")
             ctext = (f"{E(corr['type'].capitalize())} published {E(fmt_date(corr['date']))}, after the authors were contacted"
                      f"{link}. {E(attrib)} {E(corr['note'])}")
-        resp.append(f"<dt>Source-paper correction</dt><dd>{ctext}</dd>")
+        affected = [f'<a href="#{E(c["id"])}-source-correction">{E(c["label"])}</a>'
+                    for c in claims if claim_source_correction(rec, c)]
+        scope = f'<p class="small">Affected {"claim" if len(affected) == 1 else "claims"} · {", ".join(affected)}</p>' if affected else ""
+        resp.append(f"<dt>Source-paper correction</dt><dd>{ctext}{scope}</dd>")
     else:
         resp.append("<dt>Source-paper correction</dt><dd>None recorded.</dd>")
     for item in rec.get("related", []):
@@ -2851,7 +2913,7 @@ def render_record(site, rec, frozen=False):
     hist = "".join(f'<li><span class="h-d">{E(fmt_date(x["date"]))}</span><span class="h-t">{E(x["label"])}</span></li>'
                    for x in sorted(rec["history"], key=lambda x: x["date"]))
     vers = "".join(
-        f'<li><a href="{site.href(page, "cases/" + rid + "/v" + ch["version"] + "/")}">Version {E(ch["version"])}</a>'
+        f'<li id="version-{E(ch["version"])}"><a href="{site.href(page, "cases/" + rid + "/v" + ch["version"] + "/")}">Version {E(ch["version"])}</a>'
         f'<span class="h-d">{E(fmt_date(ch["date"]))}</span><span class="h-t">{E(ch["change"])}'
         f'{" <strong>Our correction.</strong>" if ch.get("our_correction") else ""}</span></li>'
         for ch in rec["changelog"])
@@ -2926,10 +2988,11 @@ def render_record(site, rec, frozen=False):
 <div class="case-grid">
 <article class="case-main">
   {overview}
-  {''.join(render_claim(site, page, rec, c, i, n) for i, c in enumerate(claims, start=1))}
+  {''.join(render_claim(site, page, rec, c, i, n, digest) for i, c in enumerate(claims, start=1))}
   {formal_check_section}
   {technical_note_section}
   {outreach_section}
+  {legacy_response}
   <section class="after" id="corrections"><h2>Corrections and related record details</h2><dl class="rd">{''.join(resp)}</dl></section>
   <section class="after" id="history"><h2>History</h2><ol class="hist">{hist}</ol></section>
   <section class="after" id="versions"><h2>Versions</h2><ol class="hist">{vers}</ol>
