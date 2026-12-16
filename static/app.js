@@ -10,10 +10,11 @@
     form.hidden = false;
     var get = function (id) { return document.getElementById(id); };
     var q = get("f-text"), fam = get("f-fam"), status = get("f-status"), kind = get("f-kind"), track = get("f-track");
-    var count = get("f-count"), empty = get("filter-empty"), more = get("filter-more");
+    var count = get("f-count"), empty = get("filter-empty"), more = get("filter-more"), topic = get("f-topic");
     var filters = [q, fam, status, kind, track];
     // A cached earlier Cases page may have controls without names.
     var names = ["q", "finding", "status", "type", "field"];
+    if (topic) { filters.push(topic); names.push("topic"); }
     var compact = window.matchMedia("(max-width: 760px)");
     var syncFilterDisclosure = function () {
       more.open = !compact.matches || filters.slice(1).some(function (el) { return el.value !== ""; });
@@ -66,6 +67,7 @@
           var data = r.node.dataset;
           var ok = trackOk && identifiersOk && (!fam.value || data.fam === fam.value) &&
             (!status.value || data.status === status.value) && (!kind.value || data.kind === kind.value) &&
+            (!topic || !topic.value || (data.topics || "").split(" ").includes(topic.value)) &&
             terms.every(function (term) { return !term.text || r.text.includes(term.text); });
           r.node.hidden = !ok;
           if (ok) { shown += 1; }

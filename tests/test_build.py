@@ -1140,7 +1140,8 @@ function load(src, w, h, scripted = true) { return new Promise(res => { const f 
     if (p.startsWith("technical-notes/") && w === 390 && (d.querySelector(".report-abstract") || d.querySelector(".report-fulltext-rendered"))) {
       const abstract = d.querySelector(".report-abstract"), sidebar = d.querySelector(".report-sidebar");
       const fulltext = d.querySelector(".report-fulltext-rendered") || d.querySelector(".report-fulltext");
-      out.push({reportLayout: p, abstractBottom: abstract ? abstract.getBoundingClientRect().bottom : null,
+      out.push({reportLayout: p, abstractTop: abstract ? abstract.getBoundingClientRect().top : null,
+                abstractBottom: abstract ? abstract.getBoundingClientRect().bottom : null,
                 sidebarTop: sidebar.getBoundingClientRect().top, fulltextTop: fulltext.getBoundingClientRect().top});
     }
     if (p.startsWith("technical-notes/") && d.querySelector(".report-fulltext-rendered")) {
@@ -1526,6 +1527,13 @@ class ProductionLayoutTests(LayoutTests):
         ('shi-fixed-point-theorem', '1.0'), ('exact-approaches-convex-adjustable-robust-optimization', '1.0'),
         ('stochastic-delay-transmission', '1.0'), ('fairness-accuracy-adversarial-robustness', '1.1'),
         ('real-time-trajectory-publishing', '1.0'))]
+    PROJECTED_REPORTS = {
+        "technical-notes/adaptive-welfare-finite-grid-regret/v1.0.html",
+        "technical-notes/relu-log-angle-and-variance/v1.0.html",
+        "technical-notes/panel-regression-remainder-and-coverage/v1.0.html",
+        "technical-notes/pathwise-best-response-spaces/v1.1.html",
+    }
+    PAGES += sorted(PROJECTED_REPORTS)
     REPORT_320_PAGES = ["technical-notes/scop-lower-fcr-bound/v2.0.html"] + [
         f"technical-notes/{slug}/v{edition}.html" for slug, edition in (
             ('agentmixer', '1.1'), ('imperfect-synthetic-controls', '1.1'), ('paths-to-equilibrium', '1.1'),
@@ -1600,11 +1608,14 @@ class ProductionLayoutTests(LayoutTests):
             ("shi-fixed-point-theorem", "1.0"), ("exact-approaches-convex-adjustable-robust-optimization", "1.0"),
             ("stochastic-delay-transmission", "1.0"), ("fairness-accuracy-adversarial-robustness", "1.1"),
             ("real-time-trajectory-publishing", "1.0")))
-        self.assertEqual(set(pages), expected)
+        self.assertEqual(set(pages), expected | self.PROJECTED_REPORTS)
         for path, positions in pages.items():
             if positions["abstractBottom"] is not None:
                 self.assertLess(positions["abstractBottom"], positions["sidebarTop"], path)
-                self.assertLessEqual(positions["abstractBottom"], 844, f"full abstract should fit the 390x844 target: {path}")
+                if path in self.PROJECTED_REPORTS:
+                    self.assertLess(positions["abstractTop"], 844, f"printed abstract starts below the first screen: {path}")
+                else:
+                    self.assertLessEqual(positions["abstractBottom"], 844, f"full abstract should fit the 390x844 target: {path}")
             self.assertLess(positions["fulltextTop"], positions["sidebarTop"], path)
 
 
@@ -2025,6 +2036,74 @@ class ProductionTests(unittest.TestCase):
                 self.assertIn('name="citation_pdf_url" content="' + base + pdf + '"', landing, report_id)
                 self.assertIn("<loc>" + expected + "</loc>", sitemap, report_id)
 
+    def test_report_source_projection_preserves_each_edition_and_complete_references(self):
+        projected = json.loads((ROOT / "report_source_text.json").read_bytes())
+        sitemap = (self.out / "sitemap.xml").read_text(encoding="utf-8")
+        robots = (self.out / "robots.txt").read_text(encoding="utf-8")
+        base = self.site.cfg["base_url"]
+        seen = set()
+        for report_id, editions in self.site.reports.items():
+            for report in editions:
+                key = f"{report_id}/v{report['edition']}"
+                if key not in projected:
+                    continue
+                seen.add(key)
+                source = projected[key]
+                pdf = report["note"]["path"]
+                landing = (self.out / report["page"]).read_text(encoding="utf-8")
+                self.assertEqual(report["report_route"], "html", key)
+                self.assertIn(f'<link rel="canonical" href="{base}{report["catalogue_target"]}">', landing, key)
+                self.assertIn(f'name="citation_pdf_url" content="{base}{pdf}"', landing, key)
+                listed = f'<loc>{base}{report["catalogue_target"]}</loc>'
+                if report["superseded"]:
+                    self.assertNotIn(listed, sitemap, key)
+                    self.assertNotIn(f"Allow: /{pdf}", robots, key)
+                    self.assertIn('name="robots" content="noindex,follow"', landing, key)
+                    self.assertIn("Superseded report edition.", landing, key)
+                    self.assertIn("Read the current report edition", landing, key)
+                else:
+                    self.assertIn(listed, sitemap, key)
+                    self.assertIn(f"Allow: /{pdf}", robots, key)
+                self.assertIn('<h2>Abstract</h2>', landing, key)
+                self.assertIn(f'cases/{report["case_id"]}/v{report["case_version"]}/', landing, key)
+                self.assertIn("View current case record", landing, key)
+                self.assertEqual(build.sha256_bytes((self.out / pdf).read_bytes()), source["pdf_sha256"], key)
+                start = landing.index('<ol class="report-references">')
+                end = landing.index("</ol>", start)
+                self.assertEqual(landing[start:end].count("<li>"), len(source["references"]), key)
+                for reference in source["references"]:
+                    self.assertIn(html_module.escape(reference), landing[start:end], key)
+        self.assertEqual(seen, set(projected))
+        self.assertGreater(len(seen), 200)
+
+        kasy = (self.out / "technical-notes/adaptive-welfare-finite-grid-regret/v1.0.html").read_text(encoding="utf-8")
+        self.assertIn("cases/TA-2026-177/v1.0/#c1", kasy)
+        self.assertIn("cases/TA-2026-177/#c1", kasy)
+        self.assertIn("The finite-sample inequality in Theorem 2", kasy)
+        relu = (self.out / "technical-notes/relu-log-angle-and-variance/v1.0.html").read_text(encoding="utf-8")
+        self.assertIn("<msubsup>", relu)
+        self.assertIn(r"O(n_\ell^{-2})", relu)
+        self.assertNotIn("cases/TA-2026-182/v1.0/#c1", relu)
+        self.assertIn("cases/TA-2026-182/v1.0/", relu)
+        tree = (self.out / "technical-notes/tree-q4-polynomial-counts/v1.0.html").read_text(encoding="utf-8")
+        self.assertIn("cases/TA-2026-226/v1.0/#c2", tree)
+        self.assertIn("cases/TA-2026-226/#c2", tree)
+
+    def test_report_source_projection_rejects_a_different_pdf_hash(self):
+        approved = json.loads((ROOT / "report_source_text.json").read_bytes())
+        approved["adaptive-welfare-finite-grid-regret/v1.0"]["pdf_sha256"] = "0" * 64
+        real_read = Path.read_text
+
+        def read_edited(path, *args, **kwargs):
+            if path == ROOT / "report_source_text.json":
+                return json.dumps(approved)
+            return real_read(path, *args, **kwargs)
+
+        site = build.Site(self.content, self.site.cfg, pretty=True)
+        with mock.patch.object(Path, "read_text", read_edited):
+            with self.assertRaisesRegex(build.BuildError, "does not bind the released edition"):
+                build.collect_scholarly_reports(site)
+
     def test_scop_without_verified_additive_rendition_is_catalog_only(self):
         content = copy.deepcopy(self.content)
         content.scholarly_report_renditions.pop(("scop-lower-fcr-bound", "2.0"), None)
@@ -2121,6 +2200,7 @@ class ProductionTests(unittest.TestCase):
         # Real subsequent releases must not collide with this test fixture.
         content.scholarly_reports["pathwise-best-response-spaces"] = [edition]
         content.records[edition["case_id"]] = [case]
+        content.root = self.tmp / "manifest-fixture"
         prior_note = next(item for item in case["technical_notes"] if item["path"] == edition["note_path"])
         pdf_bytes = (ROOT / "content/published/files" / prior_note["path"]).read_bytes() + b"\n% distinct future-edition test PDF\n"
         pdf_path = self.tmp / "manifest-fixture" / "content" / "published" / "files" / "technical-notes/pathwise-best-response-spaces/v1.1.pdf"
@@ -2153,7 +2233,10 @@ class ProductionTests(unittest.TestCase):
         self.assertIn('<link rel="canonical"', current)
         self.assertIn("technical-notes/pathwise-best-response-spaces/v1.1.html", site.indexable_pages)
         index = site.pages["technical-reports/index.html"]
-        self.assertEqual(index.count("Pathwise best responses and equilibrium products"), 1)
+        current_index, archive_index = index.split('id="earlier-editions"', 1)
+        self.assertEqual(current_index.count("Pathwise best responses and equilibrium products"), 1)
+        self.assertIn("Pathwise best responses and equilibrium products", archive_index)
+        self.assertIn("pathwise-best-response-spaces/v1.0.html", archive_index)
 
     def test_varied_scholarly_reports_have_distinct_references_and_corrections(self):
         cases = {
@@ -2193,11 +2276,37 @@ class ProductionTests(unittest.TestCase):
         pathwise = (self.out / "technical-notes/pathwise-best-response-spaces/v1.0.html").read_text(encoding="utf-8")
         self.assertIn("technical-notes/pathwise-best-response-spaces/v1.0.pdf", pathwise)
         self.assertNotIn('name="citation_title"', pathwise)
+        self.assertIn("Superseded report edition.", pathwise)
+        self.assertIn("Read the current report edition", pathwise)
+        self.assertNotIn("<loc>https://as-stated.github.io/technical-notes/pathwise-best-response-spaces/v1.0.pdf</loc>",
+                         (self.out / "sitemap.xml").read_text(encoding="utf-8"))
         home = (self.out / "index.html").read_text(encoding="utf-8")
         directory = (self.out / "cases/index.html").read_text(encoding="utf-8")
         for page in (home, directory):
             self.assertRegex(page, r'href="(?:\.\./)?technical-reports/"')
         self.assertIn("statistics and econometrics", home)
+
+    def test_related_papers_and_preprints_retain_separate_case_identity(self):
+        for one, two in ((121, 141), (128, 142)):
+            for current, sibling in ((one, two), (two, one)):
+                case = f"TA-2026-{current:03d}"
+                other = f"TA-2026-{sibling:03d}"
+                page = (self.out / "cases" / case / "index.html").read_text(encoding="utf-8")
+                self.assertIn(f"cases/{other}/", page)
+                self.assertIn("Other findings on this paper", page)
+                self.assertIn(f"Case record {case}, version", page)
+        index = (self.out / "cases/index.html").read_text(encoding="utf-8")
+        lane = (self.out / "cases/TA-2026-008/index.html").read_text(encoding="utf-8")
+        self.assertIn('data-arxiv="2208.04433"', index)
+        self.assertIn('href="https://arxiv.org/abs/2208.04433"', lane)
+        self.assertIn("Related preprint", lane)
+        self.assertIn("doi:10.52202/068431-1256", lane)
+        self.assertIn('data-arxiv="2309.01889"', index)
+        released = (self.out / "cases/TA-2026-028/v1.0/index.html").read_text(encoding="utf-8")
+        self.assertIn("Cite this claim", released)
+        self.assertIn('data-copy="cite-c1"', released)
+        self.assertIn("https://as-stated.github.io/cases/TA-2026-028/v1.0/#c1", released)
+        self.assertIn("Read the current claim", released)
 
     def test_case_updates_regenerate_current_notice_without_changing_report_edition(self):
         record = self.content.latest("TA-2026-024")

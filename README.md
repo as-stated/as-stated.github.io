@@ -204,6 +204,31 @@ addendum in the existing `04_Publication/Release_Records` inventory. That addend
 replace case-level scientific review or publication authorization. The private project path and review record are never
 copied to this repository.
 
+### PDF-derived landing pages
+
+An edition already bound to a released PDF and report companion can use the
+printed author abstract and references at its existing HTML address. The
+projection in `report_source_text.json` binds those excerpts to both source
+hashes. Source-marked dates and editions are shown separately from the public
+release date and file edition. The PDF and exact supporting case version stay
+available, together with a link to the current case.
+
+To regenerate the eligibility inventory and compare the projection, install
+PyMuPDF in the operator environment alongside the pinned build dependencies and
+run:
+
+```sh
+python report_sources.py --inventory report-eligibility.json --projection report-source-text.new.json
+```
+
+The inventory covers all report companions and case-linked technical-note PDFs
+without companions. The command preserves checked mathematical transcriptions
+only for the exact hashes they were reviewed against. It gives the reason for
+keeping each remaining edition on the existing PDF route. Check any new
+transcription against the rendered PDF and render its mathematical notation
+before changing the projection. A revised source report goes through the
+existing release procedure.
+
 ## Licence
 
 Code: MIT (see `LICENSE`). Text and data on the site: CC BY 4.0.
