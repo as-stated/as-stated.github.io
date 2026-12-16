@@ -176,6 +176,18 @@ _CORRECTION_PAGES = {
 def correction_pdf_link(record, digest):
     """Return the reviewed anchor for the exact public correction edition."""
     correction = record.get("correction") or {}
+    if (record["public_id"], record["version"], digest) == (
+            "TA-2026-120", "1.1", "6316a7f2cfe1404838c14f1a186962b1265280406e66248caebb515637aea8bc"):
+        if (correction.get("state") == "public_revision_verified"
+                and correction.get("type") == "author_note" and correction.get("claims") == ["c1"]
+                and any(claim["id"] == "c1" for claim in record["claims"])):
+            return (
+                '<a href="https://psantanna.com/files/DiD_CC_erratum.pdf" '
+                'data-pdf-sha256="82693626a0ae47e720943090eb85cdf832969a9ed15cf8a3f37a46e8ad9bd2bf" '
+                'data-record-sha256="6316a7f2cfe1404838c14f1a186962b1265280406e66248caebb515637aea8bc">'
+                'Read the author erratum (PDF)</a>'
+            )
+        return ""
     if (record["public_id"], record["version"], digest) != (
             _CORRECTION_CASE, _CORRECTION_VERSION, _CORRECTION_RELEASE_SHA256):
         return ""

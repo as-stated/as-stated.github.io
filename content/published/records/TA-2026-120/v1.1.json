@@ -1,0 +1,144 @@
+{
+  "public_id": "TA-2026-120",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-17",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "econometrics",
+  "title": "Difference-in-Differences with compositional changes",
+  "headline": "The cross-fitting extension requires uniform fitted overlap",
+  "work": {
+    "authors": [
+      "Pedro H.C. Sant’Anna",
+      "Qi Xu"
+    ],
+    "title": "Difference-in-Differences with compositional changes",
+    "venue": "Journal of Econometrics",
+    "year": 2026,
+    "doi": "10.1016/j.jeconom.2025.106147",
+    "volume": "253",
+    "pages": "106147"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 7.1, cross-fitted expansion (7.2)",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "article p. 18; official supplement pp. 13–18, especially (B.30)–(B.35)",
+      "gist": "Under the original printed assumptions, the Section 7.1 cross-fitted estimator need not converge to the true effect.",
+      "statement": "Lemma 7.1 asserts the expansion in equation (7.2) under Assumptions 1, 2 and 6.",
+      "conditions": [
+        "The population has true overlap and exact fitted outcome regressions. Each deterministic fold-specific propensity estimate has a positive infimum at its own sample size."
+      ],
+      "quantifiers": "The claim is stated for every input satisfying the listed conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Only the cross-fitting extension in Section 7.1 under the originally printed Assumption 6.1(iv) is challenged. The paper's main identification, efficiency, estimation and inference results, simulation and empirical results, software, and formulations imposing sample-size-uniform fitted overlap are outside the counterexample."
+        ],
+        "status": "open",
+        "summary": "The propensity estimates satisfy the printed product rates and yield a cross-fitted estimator that stays away from the true effect with positive probability.",
+        "witness": "On a region of covariate probability \\(1/n\\), set one fitted comparison propensity to \\(n^{-2}\\) while compensating another component to retain the simplex constraint. The resulting squared propensity error is of order \\(1/n\\).",
+        "argument": "When one comparison observation lands in the region, its inverse weight dominates the sample normalization. Along even \\(n\\), the probability that the absolute estimated effect exceeds \\(1/2\\) has lower limit at least \\(\\exp(-1/4)/4\\), with true effect zero.",
+        "repair_note": "A positive lower bound shared by all sample sizes excludes this construction. The authors' public erratum of 16 December 2026 makes this condition explicit in Assumption 6.1(iv)."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "article p. 18; official supplement pp. 13–18, especially (B.30)–(B.35)",
+        "detail": "Checked the statement, assumptions and decisive reasoning against the version of record."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI review checked the exact witness and its assumptions against the published source."
+        }
+      ],
+      "novelty": "The original bounded search found no prior public correction. An author-posted erratum dated 16 December 2026 now addresses the omission.",
+      "author_response": {
+        "position": "partly_agrees"
+      },
+      "publication_revision": {
+        "from_version": "1.0",
+        "from_status": "open",
+        "to_status": "open",
+        "prior_sha256": "84f8e2e7ab4f1457653111a14f56f138d91895dcea04125a30c981155833e2e7",
+        "reason": "Version 1.0 incorrectly classified Lemma 7.1 as a main result. It concerns the cross-fitting extension. The public author erratum now makes the missing uniform lower bound explicit; the counterexample remains limited to the originally printed condition."
+      }
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": {
+    "state": "public_revision_verified",
+    "type": "author_note",
+    "doi": null,
+    "date": "2026-12-16",
+    "relation": "after_notification",
+    "attribution": "credits_programme",
+    "claims": [
+      "c1"
+    ],
+    "note": "In their public erratum dated 16 December 2026, Sant'Anna and Xu add a sample-size-uniform lower bound on fitted comparison propensities and acknowledge Sergey Alexeev for identifying the omission. They state that other theoretical, simulation and empirical results are unaffected, and that their cross-fitting implementation already imposes a fixed lower bound. The implementation was not independently checked here. This is an author-hosted erratum, not a journal-issued corrigendum."
+  },
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "2a9cbcbe4148e43d9fbeb143e065954af778290b2da6c6e1f59a4db4b499715d",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/cross-fitting-overlap/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "An exact witness was checked against the published claim in a separate hostile review."
+    },
+    {
+      "date": "2026-12-16",
+      "type": "release",
+      "label": "Public author erratum adds the missing uniform lower bound."
+    },
+    {
+      "date": "2026-12-17",
+      "type": "release",
+      "label": "Scope classification corrected to the Section 7.1 extension; finding remains Open."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open release with the technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-17",
+      "change": "Corrected the scope classification from main result to secondary cross-fitting extension; recorded the public author erratum. The counterexample to the original printed assumptions remains Open.",
+      "revision_type": "error_correction",
+      "our_correction": true
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review. The finding remains Open."
+  }
+}

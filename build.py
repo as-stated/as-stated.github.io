@@ -2686,6 +2686,10 @@ def blk(label, html_text, cls="", anchor=None):
 # Reviewed summaries of the version changelogs for position-only responses.
 # Each entry applies to one claim in one exact public release.
 PUBLISHED_RESPONSE_SCOPES = {
+    ("TA-2026-120", "1.1", "6316a7f2cfe1404838c14f1a186962b1265280406e66248caebb515637aea8bc", "c1", "partly_agrees"):
+        "The partial agreement concerns the missing sample-size-uniform fitted-overlap condition in the cross-fitting extension.",
+    ("TA-2026-134", "1.2", "b37acce583a2b97e57d361a804f4c3af565ff1ef6078ec14478473cc0db078ca", "c1", "agrees"):
+        "The agreement concerns the displayed normalization in the official appendix. No public correction is recorded.",
     ("TA-2026-177", "1.1", "dcc59c14668494dba269dba645f947376c0a31d7d1ca692b10cc8881a36f52bf", "c1", "agrees"):
         "The agreement concerns the finite-sample regret bound in Theorem 2, equation (10).",
     ("TA-2026-182", "1.1", "34962078d3a2cb48025402a0a2395a4a44482e946c7ae8d48e654a1419cd9829", "c1", "partly_agrees"):

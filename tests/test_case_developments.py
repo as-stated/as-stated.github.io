@@ -85,6 +85,31 @@ class CaseDevelopmentTests(unittest.TestCase):
             edited["correction"][field] = value
             self.assertEqual(history.correction_pdf_link(edited, digest), "")
 
+    def test_santanna_xu_erratum_and_scoped_author_positions(self):
+        rid = "TA-2026-120"
+        latest = self.content.latest(rid)
+        digest = self.digests[(rid, "1.1")]
+        self.assertEqual(latest["claims"][0]["role"], "secondary")
+        self.assertEqual(latest["claims"][0]["result"]["status"], "open")
+        changes = self.changes(rid, "c1")["1.1"]
+        self.assertEqual(changes["finding_revision"]["revision_type"], "error_correction")
+        self.assertEqual(changes["author_position"]["position"], "partly_agrees")
+        self.assertEqual(changes["source_paper_correction"]["state"], "public_revision_verified")
+        anchor = history.correction_pdf_link(latest, digest)
+        self.assertIn('href="https://psantanna.com/files/DiD_CC_erratum.pdf"', anchor)
+        self.assertIn('data-pdf-sha256="82693626a0ae47e720943090eb85cdf832969a9ed15cf8a3f37a46e8ad9bd2bf"', anchor)
+        self.assertEqual(history.correction_pdf_link(latest, "0" * 64), "")
+        wrong = copy.deepcopy(latest)
+        wrong["correction"]["claims"] = ["c2"]
+        self.assertEqual(history.correction_pdf_link(wrong, digest), "")
+        chained = self.content.latest("TA-2026-134")
+        self.assertEqual(chained["claims"][0]["result"]["status"], "open")
+        self.assertIsNone(chained["correction"])
+        changes = self.changes("TA-2026-134", "c1")["1.2"]
+        self.assertEqual(changes["author_position"]["position"], "agrees")
+        self.assertNotIn("source_paper_correction", changes)
+        self.assertNotIn("finding_revision", changes)
+
     def test_home_path_exception_is_exact_and_does_not_mask_other_content(self):
         rid = "TA-2026-177"
         anchor = history.correction_pdf_link(self.content.latest(rid), self.digests[(rid, "1.1")])
