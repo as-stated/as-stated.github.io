@@ -2282,8 +2282,8 @@ def layout(site, page, title, body, active="", description="", indexable=True, c
 </main>
 <footer class="foot"><div class="wrap foot-in">
   <div class="foot-id"><p class="foot-name"><span class="brand-mark" aria-hidden="true">⊢</span> {E(cfg['name'])}</p>
-  <p>{E(cfg['descriptor'])}<br><span class="foot-tag">{E(cfg['tagline'])}</span></p></div>
-  <div><p>Independent research led by {E(cfg['owner'])}, combining mathematical reasoning, AI-assisted investigation and formal verification.</p>
+  <p>{E(cfg['descriptor'])}</p></div>
+  <div><p>Independent research led by {E(cfg['owner'])}.</p>
   <p><a href="{h('about/')}#disclosure">Disclosure</a> · <a href="{h('methodology/')}#release">How releases are approved</a>{feed_foot} ·
   <a href="{E(cfg['repository_url'])}">Source</a></p>
   <p>{secondary_links}</p></div>
@@ -2316,7 +2316,6 @@ def render_home(site):
     <p class="aside-note">Papers are chosen deliberately, not sampled at random.{stats_link}</p>"""
         recent = f"""<div class="sec-head"><h2>Recent case records</h2>
   <a class="more" href="{site.href(page, 'cases/')}">All {plural(k['papers'], 'paper')} and {plural(k['claims'], 'claim')}</a></div>
-  <p class="sec-lede">Each record identifies the claim, the mathematical evidence and the outcome.</p>
   {claim_index(site, page, recs[:4])}"""
     else:
         aside = f"""<p class="aside-k">Case records</p>
@@ -2331,7 +2330,6 @@ def render_home(site):
 <section class="hero"><div class="wrap hero-in">
   <div class="hero-text">
     <h1>{E(cfg['descriptor'])}</h1>
-    <p class="tagline">{E(cfg['tagline'])}</p>
     {''.join(f'<p class="hero-p">{E(x)}</p>' for x in cfg['home']['intro'])}
     <p class="hero-p"><a href="{site.href(page, 'about/')}#positioning">Why focus on theory?</a></p>
     {home_verification_link(site, page)}
@@ -2584,8 +2582,8 @@ def render_request_verification(site):
   <details class="badge-copy"><summary>Example portable Markdown citation</summary><pre><code>{E(portable)}</code></pre></details>"""
     body = f"""
 <div class="wrap page-head"><p class="eyebrow">Independent verification for researchers</p>
-<h1>Request independent verification</h1><p class="lede">Give your mathematical results an independent check. As Stated examines specific claims in published papers and public preprints and develops citable verification records.</p>
-<p>Independent verification complements peer review and reproducibility packages.</p></div>
+<h1>Request independent verification</h1><p class="lede">Request an assessment of a specific claim in a published paper or public preprint.</p>
+</div>
 <div class="wrap reading">
 <nav class="toc" aria-label="On this page"><a href="#request">What to include</a><a href="#process">How it works</a>
 <a href="#record">Verification record</a><a href="#badge">Linkable record badge</a></nav>
@@ -2992,6 +2990,11 @@ def render_record(site, rec, frozen=False):
         f'{" <strong>Our correction.</strong>" if ch.get("our_correction") else ""}</span></li>'
         for ch in rec["changelog"])
     files = "".join(f'<li class="mono">{E(f["name"])}</li>' for f in rec["evidence"]["files"])
+    # Only routine single-edition chronology is collapsed. Material developments
+    # (including any correction, author position or challenge) stay visible.
+    history_html = f'<section class="after" id="history"><h2>History</h2><ol class="hist">{hist}</ol></section>'
+    if len(rec["changelog"]) == 1 and len(rec["history"]) == 1 and not corr and not rec.get("challenges") and not any(v["response"]["position"] for v in views):
+        history_html = f'<details class="after" id="history"><summary>Record history</summary><ol class="hist">{hist}</ol></details>'
     technical_notes = []
     note_entries = rec.get("technical_notes", [])
     for note in note_entries:
@@ -3015,7 +3018,7 @@ def render_record(site, rec, frozen=False):
     outreach_status = (rec.get("outreach") or {}).get("status")
     outreach_text = OUTREACH_STATES.get(outreach_status)
     outreach_section = (f'<section class="after" id="outreach"><h2>Author outreach</h2><p>{E(outreach_text)}. '
-                        'This records contact lifecycle only; it does not determine the finding status.</p></section>'
+                        'Outreach does not determine the finding status.</p></section>'
                         if outreach_text else "")
     url = cfg["base_url"].rstrip("/") + f"/cases/{rid}/v{ver}/"
     citation_author = cfg.get("citation_author", cfg["name"])
@@ -3068,10 +3071,10 @@ def render_record(site, rec, frozen=False):
   {technical_note_section}
   {outreach_section}
   {legacy_response}
-  <section class="after" id="corrections"><h2>Corrections and related record details</h2><dl class="rd">{''.join(resp)}</dl></section>
-  <section class="after" id="history"><h2>History</h2><ol class="hist">{hist}</ol></section>
+  <section class="after" id="corrections"><h2>Corrections and related work</h2><dl class="rd">{''.join(resp)}</dl></section>
+  {history_html}
   <section class="after" id="versions"><h2>Versions</h2><ol class="hist">{vers}</ol>
-  <p class="note">Released versions are never edited; each keeps its own address.</p></section>
+  <p class="note">Each released version has a permanent address.</p></section>
   <section class="after" id="ai-use"><h2>Use of AI in this case</h2><p>{E(rec['statements']['ai_use'])}</p></section>
 </article>
 <aside class="case-aside" aria-label="Record details">
@@ -3079,9 +3082,9 @@ def render_record(site, rec, frozen=False):
     <dt>Record</dt><dd><span class="mono">{E(rid)}</span>, version {E(ver)}<br>released {E(fmt_date(rec['released']))}</dd>
     <dt>Evidence package</dt><dd>{evidence_package}{"<br>" if evidence_package else ""}
       <span class="small muted">{E(rec['evidence']['licence'])}</span>{f'<ul class="files">{files}</ul>' if files else ''}</dd>
-    <dt id="verification">Release verification</dt><dd class="small">Release manifest. Record file SHA-256
+    <dt id="verification">Release verification</dt><dd class="small">Record SHA-256
       <span class="mono hash" title="{E(digest)}">{E(digest[:16])}…</span> verified when the site was built.
-      The applicable publication authorization and release checks are recorded for each version. Automated tests and a privacy scan must pass before deployment.
+      Each version has recorded authorization and release checks. Tests and a privacy scan are required before deployment.
       <a href="{site.href(page, f'data/records/{rid}/v{ver}.json')}">JSON</a> · <a href="{site.href(page, 'methodology/')}#release">How</a></dd>
     <dt>Cite this record</dt><dd><p class="cite" id="cite-text">{E(cite)}</p>
       <button class="btn" type="button" data-copy="cite-text">Copy citation</button>
@@ -3495,8 +3498,7 @@ def render_scholarly_reports(site):
 <nav class="crumbs" aria-label="Breadcrumb"><a href="{family_href('technical-reports/')}">Technical reports</a>
 <span aria-hidden="true">/</span><span>{E(latest['report_number'])}</span></nav>
 <header class="scholarly-head">
-<p class="eyebrow">Technical report family</p><h1>Report {E(latest['report_number'])}</h1>
-<p class="lede">Stable family address for this report's immutable editions.</p>
+<p class="eyebrow">Technical report {E(latest['report_number'])}</p><h1>{E(latest['title'])}</h1>
 <p class="current-case-note">{family_notice}</p></header>
 <section class="report-section"><h2>Report editions</h2><ul class="report-index">{edition_items}</ul></section>
 </div>"""
@@ -3527,8 +3529,7 @@ def render_scholarly_reports(site):
     results_link = (f'<p><a href="{site.href(page, "benchmark/")}">Formal verification results and Lean reproduction bundles</a></p>'
                     if page_on(site, "benchmark") else "")
     body = f"""<div class="wrap scholarly-wrap"><header class="scholarly-head">
-<p class="eyebrow">As Stated publications</p><h1>Technical reports</h1>
-<p class="lede">Independent research notes and their scholarly citations.</p>{results_link}{archive_link}</header>
+<h1>Technical reports</h1>{results_link}{archive_link}</header>
 {empty_note}<ul class="report-index">{items}</ul>{archive}
 <p class="note">For the complete collection of findings, see <a href="{E(site.href(page, 'cases/'))}">case records</a>.</p></div>"""
     site.add(page, layout(site, page, "Technical reports", body, "technical-reports/", indexable=True,
@@ -3623,8 +3624,8 @@ def render_methodology(site):
            ("release", "How releases are approved"), ("not", "What we do not do"), ("changes", "Changes")]
     body = f"""
 <div class="wrap page-head"><p class="eyebrow">Methodology version {E(site.cfg['methodology_version'])}</p><h1>Methodology</h1>
-<p class="lede">How a published claim becomes a case record, and what each part of a record means.</p>
-<p><a href="{site.href(page, 'definitions/')}">Definitions and metrics</a></p></div>
+<p class="lede">Evidence, assessment and publication standards.</p>
+<p><a href="{site.href(page, 'definitions/')}">Definitions and metrics</a> &middot; <a href="{site.href(page, 'about/')}#disclosure">Research disclosure</a></p></div>
 <div class="wrap reading">
 <nav class="toc" aria-label="On this page">{''.join(f'<a href="#{a}">{E(b)}</a>' for a, b in toc)}</nav>
 <div class="prose">
@@ -3901,7 +3902,7 @@ def render_related_projects(site):
         sections.append(f'<section id="{E(key)}"><h2>{E(label)}</h2><ul class="related-project-list">{entries}</ul></section>')
     body = f"""
 <div class="wrap page-head"><h1>Related projects</h1>
-<p class="lede">A curated directory of work advancing scientific verification, formal mathematics and AI-assisted research.</p>
+<p class="lede">Scientific verification, formal mathematics and AI-assisted research.</p>
 <p class="small muted">Except for our sister initiative At Face Value, these are independent initiatives; inclusion does not imply affiliation or endorsement.</p>
 <p><a href="{site.href(page, 'about/')}#positioning">As Stated's focus on theoretical claims</a></p></div>
 <div class="wrap reading"><nav class="toc" aria-label="On this page">{toc}</nav>
@@ -3971,8 +3972,7 @@ def render_about(site):
     report_link = (f'<p><a href="{E(site.href(page, "technical-reports/"))}">Technical reports</a></p>'
                    if site.reports else "")
     body = f"""
-<div class="wrap page-head"><h1>About</h1><p class="lede">{E(cfg['name'])}: {E(cfg['descriptor'].rstrip('.').lower())}.
-<em>{E(cfg['tagline'])}</em></p></div>
+<div class="wrap page-head"><h1>About</h1><p class="lede">{E(cfg['descriptor'])}</p></div>
 <div class="wrap reading">
 <nav class="toc" aria-label="On this page"><a href="#purpose">Purpose</a><a href="#vision">Vision</a><a href="#positioning">Why focus on theory?</a><a href="#sister-project">Sister project</a><a href="#who">Who</a><a href="#disclosure">Disclosure</a>
 <a href="#contact">Contact</a><a href="#licence">Licence and citation</a></nav>
@@ -3981,13 +3981,9 @@ def render_about(site):
 <section id="purpose"><h2>Purpose</h2><p>{E(cfg['name'])} investigates whether mathematical claims follow from their stated assumptions.
 The project develops counterexamples, examines proofs, identifies repairs and publishes the supporting mathematical evidence.
 Its unit of investigation is the individual claim.</p>
-<p>As Stated takes an intentionally non-confrontational approach to strengthening scientific integrity. Our outreach about an audited paper is directed only to its authors. We never contact journals or editors directly about our findings.</p></section>
+<p>We contact only the authors about our findings, not journals or editors.</p></section>
 <section id="vision"><h2>Vision</h2>
-<p><strong>Towards independently verifiable science.</strong></p>
-<p>The credibility revolution in empirical economics and the wider movement for reproducible research have changed expectations about scientific evidence.
-As Stated seeks to extend this ambition to the mathematical and analytical foundations of science.</p>
-<p>Advances in AI and formal verification create opportunities to examine published results at much greater scale, develop reusable mathematical foundations, and make scientific conclusions independently checkable.
-Our ambition is not only to identify errors, but to develop constructive methods for establishing what follows from stated assumptions and what evidence is sufficient to support a conclusion.</p>
+<p>As Stated extends the credibility revolution in empirical economics and reproducible research to mathematical claims. AI and formal verification help examine published results, develop reusable proofs and test whether conclusions follow from stated assumptions.</p>
 <figure class="vision-map" aria-label="As Stated's three complementary research directions">
   <div class="vision-node vision-mission"><strong>As Stated</strong><span>Making scientific reasoning independently verifiable</span></div>
   <ul class="vision-pillars">
@@ -4001,17 +3997,17 @@ Our ambition is not only to identify errors, but to develop constructive methods
 </section>
 <section id="positioning"><h2>Why focus on theory?</h2>
 <p><strong>Mathematical claims are often independently checkable from the published record.</strong> Reproducing an empirical analysis typically requires the relevant data, code and analytical choices, some of which may not be available. A theoretical claim asks whether a conclusion follows from its definitions and assumptions. When the publication and its cited results specify these sufficiently, a proof or an admissible counterexample can settle the claim without reconstructing the author's original work.</p>
-<p>This is a natural setting for AI-assisted research. AI can search for candidate proofs, counterexamples and repairs; exact calculations, finite checks and formal proof verification can provide feedback on those attempts. Where applicable, a proof assistant such as Lean independently checks the encoded mathematics. This supports iterative search and refinement, rather than relying on a model's confidence or another model's agreement.</p>
-<p>As Stated combines this opportunity with careful comparison to the published statement, independent rechecking and reproducible evidence. The source may be incomplete or ambiguous, and a checked formalization still needs to match the original claim. Our focus complements empirical replication and other approaches to research integrity. <a href="{site.href(page, 'methodology/')}">Methodology</a>.</p>
+<p>AI can search for proofs, counterexamples and repairs. Exact calculations, finite checks and proof assistants such as Lean can test these attempts independently of model confidence or agreement.</p>
+<p>The source may be incomplete or ambiguous; a checked formalization still needs to match the original claim. Our audits combine source review, separate rechecking and reproducible evidence, complementing empirical replication. <a href="{site.href(page, 'methodology/')}">Methodology</a>.</p>
 </section>
 <section id="sister-project"><h2>Sister project</h2>
-<p><a href="https://at-face-value.github.io/">At Face Value</a> is our sister initiative for independent verification of economic evaluations. It examines whether reported economic conclusions follow from the stated inputs and assumptions, including in cost-benefit and cost-effectiveness analysis. It extends the shared ambition of independently verifiable science to applied economic research, while recognizing that some empirical claims require additional data or model information.</p>
+<p><a href="https://at-face-value.github.io/">At Face Value</a> is our sister initiative for independent verification of economic evaluations. It examines whether reported economic conclusions follow from the stated inputs and assumptions, including in cost-benefit and cost-effectiveness analysis. Some empirical claims require additional data or model information.</p>
 <p><a href="{site.href(page, 'related-projects/')}">Explore related research initiatives</a>.</p>
 </section>
 <section id="who"><h2>Who</h2><p>{E(cfg['owner'])}, Founder &amp; Research Director. {cfg['owner_bio']}</p>
 <p>We are developing a network of scientific advisers and research collaborators.</p>
 <p><a class="governance-link" href="{site.href(page, 'governance/')}">Governance &amp; People</a></p></section>
-<section id="disclosure"><h2>Disclosure</h2><p><strong>Human-led, AI-assisted, independent research.</strong> AI models support discovery, mathematical reasoning and separate adversarial checks. The researcher makes editorial decisions; each record documents its source review and evidence.</p>
+<section id="disclosure"><h2>Disclosure</h2><p>AI models support discovery, mathematical reasoning and separate adversarial checks. The researcher makes editorial decisions; each record documents its source review and evidence.</p>
 <p>{E(cfg['name'])} is an independent research initiative, separate from employers, journals and publishers. Author-requested reviews are identified and assessed under the same evidence standards; requests do not imply endorsement or determine the outcome.</p></section>
 <section id="contact"><h2>Contact</h2><p>{cfg['contact_html']}</p></section>
 <section id="licence"><h2>Licence, citation and source</h2><p>Text and data: CC BY 4.0. Code: MIT. Each record shows how

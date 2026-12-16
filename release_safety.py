@@ -9,6 +9,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 import zipfile
 from datetime import datetime
 from pathlib import Path, PurePosixPath
@@ -2591,6 +2592,8 @@ def run_fresh_live_audit(deployment_dir: Path, repo: Path) -> None:
 
 
 def pre_push(repo: Path, remote: str, branch: str, control_root: Path | None, deployment_dir: Path | None) -> str:
+    started = time.monotonic()
+    print("Pre-push: checking clean checkout and actual remote", flush=True)
     dirty = git(repo, "status", "--porcelain", "--untracked-files=normal")
     _require(not dirty, "worktree has staged, unstaged or untracked changes")
     target = f"refs/remotes/{remote}/{branch}"
@@ -2602,6 +2605,7 @@ def pre_push(repo: Path, remote: str, branch: str, control_root: Path | None, de
     head = git(repo, "rev-parse", "HEAD")
     _require(git_success(repo, "merge-base", "--is-ancestor", local_ref, head),
              "local checkout is stale or divergent from the remote branch")
+    print("Pre-push: checking immutable public history", flush=True)
     check_append_only(repo, local_ref)
     check_public_history(repo, head)
     _require(control_root is not None and deployment_dir is not None,
@@ -2611,8 +2615,19 @@ def pre_push(repo: Path, remote: str, branch: str, control_root: Path | None, de
     _require(git_success(repo, "merge-base", "--is-ancestor", deployed_sha, local_ref),
              "the verified live source is not an ancestor of the actual remote branch")
     pending_public = check_append_only(repo, deployed_sha)
+    print(f"Pre-push: validating private controls for {len(pending_public)} pending paths", flush=True)
     validate_new_records(repo, local_ref, pending_public, control_root, deployment_dir)
+    print("Pre-push: full live baseline audit (may take several minutes)", flush=True)
     run_fresh_live_audit(deployment_dir, repo)
+    print("Pre-push: live baseline passed; rechecking remote, checkout and private controls", flush=True)
+    advertised = git(repo, "ls-remote", remote, f"refs/heads/{branch}").split()
+    _require(advertised and advertised[0] == local_ref, "remote changed during pre-push audit; reconcile and rerun")
+    _require(git(repo, "rev-parse", "HEAD") == head and not git(repo, "status", "--porcelain", "--untracked-files=normal"),
+             "checkout changed during pre-push audit; rerun")
+    _require(current_deployment(deployment_dir, control_root) == deployed,
+             "deployment evidence changed during pre-push audit; rerun")
+    validate_new_records(repo, local_ref, pending_public, control_root, deployment_dir)
+    print(f"Pre-push: verified in {time.monotonic() - started:.1f} seconds", flush=True)
     return head
 
 

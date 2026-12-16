@@ -306,7 +306,7 @@ class BuildTests(unittest.TestCase):
         home = (self.out / "index.html").read_text(encoding="utf-8")
         self.assertIn("As Stated", home)
         self.assertIn("Independent verification of mathematical research.", home)
-        self.assertIn("What was claimed. What was tested. What survived.", home)
+        self.assertNotIn("What was claimed. What was tested. What survived.", home)
 
     def test_no_earlier_brand_names_or_identifiers_in_output(self):
         self.assertIsNone(OLD_BRANDS.search("TA-2026-020"))
@@ -1701,6 +1701,17 @@ class ProductionTests(unittest.TestCase):
         self.assertIn('<details class="report-section" id="earlier-editions">', reports)
         self.assertIn('href="#earlier-editions"', reports)
 
+    def test_case_developments_and_archive_anchors_remain_reachable(self):
+        for case in ("TA-2026-120", "TA-2026-005"):
+            page = (self.out / "cases" / case / "index.html").read_text(encoding="utf-8")
+            for anchor in ("history", "versions", "ai-use", "corrections", "verification"):
+                self.assertIn(f'id="{anchor}"', page)
+            self.assertNotIn('<details class="after" id="history">', page)
+            self.assertIn('id="version-1.0"', page)
+            self.assertIn('id="cite-text"', page)
+        report_index = (self.out / "technical-reports/index.html").read_text(encoding="utf-8")
+        self.assertIn('<details class="report-section" id="earlier-editions">', report_index)
+
     def test_project_record_citations_use_collective_not_owner(self):
         about = (self.out / "about/index.html").read_text(encoding="utf-8")
         self.assertIn("Cite the project as: As Stated.", about)
@@ -1749,7 +1760,7 @@ class ProductionTests(unittest.TestCase):
         vision = about.split('<section id="vision">', 1)[1].split("</section>", 1)[0]
         focus = about.split('<section id="positioning">', 1)[1].split("</section>", 1)[0]
         self.assertIn('href="#vision">Vision</a>', about)
-        self.assertIn("Towards independently verifiable science.", vision)
+        self.assertIn("As Stated extends the credibility revolution", vision)
         self.assertIn("credibility revolution in empirical economics", vision)
         self.assertIn('class="vision-map"', vision)
         self.assertEqual(vision.count('<li class="vision-node">'), 3)
