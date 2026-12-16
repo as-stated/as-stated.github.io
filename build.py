@@ -64,7 +64,7 @@ SUPPORT_KINDS = {
     "researcher_reproduction": "Reproduced by the researcher",
     "external_check": "External check",
     "author_agreement": "Written author agreement",
-    "private_human_confirmation": "Human confirmation recorded privately (source not disclosed)",
+    "private_human_confirmation": "Human confirmation recorded privately",
 }
 EVIDENCE_SHORT = {
     "hostile_ai_recheck": "AI recheck", "researcher_reproduction": "researcher reproduction",
@@ -2144,18 +2144,10 @@ def latest_snapshot(content):
     return max(content.snapshots, key=lambda s: s["as_of"]) if content.snapshots else None
 
 
-def paper_group(site, page, rec):
+def paper_rows(site, page, rec):
     rid, w = rec["public_id"], rec["work"]
     link = site.href(page, "cases/" + rid + "/")
-    n = len(rec["claims"])
-    preprint = related_preprint(site.c, rec)
-    arxiv_id = work_arxiv_id(w) or (preprint["arxiv_id"] if preprint else "")
     group_text = f"{rid} {w['title']} {' '.join(w['authors'])} {w['venue']} {w['year']}".lower()
-    head = (f'<tr class="ix-head"><th colspan="4" scope="colgroup"><div class="ix-head-in">'
-            f'<div class="ix-paper"><a class="ix-title" href="{link}">{E(w["title"])}</a>'
-            f'<span class="ix-by">{E(author_list(w["authors"]))} · {venue_line(w)}</span></div>'
-            f'<div class="ix-upd">{n} claim{"s" if n != 1 else ""} · updated {E(fmt_date(rec["released"]))}</div>'
-            f'</div></th></tr>')
     rows = []
     for c in rec["claims"]:
         view = claim_view(rec, c)
@@ -2175,19 +2167,56 @@ def paper_group(site, page, rec):
             f'<span class="ix-sum">{rich(rec, c["result"]["summary"], where + " summary")}</span></td>'
             f'<td class="ix-ver" data-label="Status">{status_cell(site, page, rec, c)}</td>'
             f'<td class="ix-dev" data-label="Development">{dev_html(rec, c, link)}</td></tr>')
+    return "".join(rows)
+
+
+def paper_group(site, page, records):
+    rec = records[0]
+    rid, w = rec["public_id"], rec["work"]
+    link = site.href(page, "cases/" + rid + "/")
+    n = sum(len(record["claims"]) for record in records)
+    preprint = related_preprint(site.c, rec)
+    arxiv_id = work_arxiv_id(w) or (preprint["arxiv_id"] if preprint else "")
+    record_links = ""
+    if len(records) > 1:
+        links = " · ".join(f'<a href="{E(site.href(page, f"cases/{item["public_id"]}/"))}">{E(item["public_id"])}</a>'
+                           for item in records)
+        record_links = f'<span class="ix-by">Case records · {links}</span>'
+    head = (f'<tr class="ix-head"><th colspan="4" scope="colgroup"><div class="ix-head-in">'
+            f'<div class="ix-paper"><a class="ix-title" href="{link}">{E(w["title"])}</a>'
+            f'<span class="ix-by">{E(author_list(w["authors"]))} · {venue_line(w)}</span>{record_links}</div>'
+            f'<div class="ix-upd">{n} claim{"s" if n != 1 else ""} · updated {E(fmt_date(rec["released"]))}</div>'
+            f'</div></th></tr>')
+    claims = "".join(paper_rows(site, page, record) for record in records)
     return (f'<tbody class="ix-group" data-track="{E(rec["track"])}" '
-            f'data-doi="{E(w.get("doi") or "")}" data-arxiv="{E(arxiv_id)}">{head}{"".join(rows)}</tbody>')
+            f'data-doi="{E(w.get("doi") or "")}" data-arxiv="{E(arxiv_id)}">{head}{claims}</tbody>')
+
+
+def paper_groups(content, recs):
+    """Group only independently corroborated duplicate paper identities."""
+    pending = {record["public_id"]: record for record in recs}
+    groups = []
+    for rec in recs:
+        item = pending.pop(rec["public_id"], None)
+        if item is not None:
+            records = [item]
+            for related in same_paper_records(content, item):
+                sibling = pending.get(related)
+                if sibling is not None and sibling["track"] == item["track"]:
+                    records.append(pending.pop(related))
+            groups.append(records)
+    return groups
 
 
 def claim_index(site, page, recs):
     return ('<div class="ix-wrap"><table class="ix" id="case-index"><thead><tr>'
             '<th scope="col" class="c1">Claim</th><th scope="col" class="c2">Finding</th>'
             '<th scope="col" class="c3">Status</th><th scope="col" class="c4">Development</th></tr></thead>'
-            + "".join(paper_group(site, page, r) for r in recs) + "</table></div>")
+            + "".join(paper_group(site, page, group) for group in paper_groups(site.c, recs)) + "</table></div>")
 
 
-def counts(recs):
-    k = {"papers": len(recs), "claims": 0, "none": 0, "defect": 0, "open": 0, "confirmed": 0,
+def counts(content, recs):
+    k = {"papers": len(paper_groups(content, recs)), "claims": 0, "none": 0, "defect": 0, "open": 0, "confirmed": 0,
          "unresolved": 0, "rejected": 0}
     for r in recs:
         for c in r["claims"]:
@@ -2262,7 +2291,7 @@ def render_home(site):
     page = "index.html"
     cfg = site.cfg
     recs = sorted(site.c.latest_all(), key=lambda r: r["released"], reverse=True)
-    k = counts(recs)
+    k = counts(site.c, recs)
     stats_link = f' <a href="{site.href(page, "statistics/")}">Statistics</a>' if page_on(site, "statistics") else ""
     plural = lambda n, w: f"{n} {w}{'s' if n != 1 else ''}"
     if recs:
@@ -2497,7 +2526,7 @@ def render_benchmark(site):
                         f'<h3><a href="{E(url)}">{E(check["label"])}</a></h3>'
                         f'<p>{E(check["statement"])}</p><p class="small"><strong>Scope:</strong> {E(check["fidelity"])}</p>'
                         f'<p class="small muted">{E(rid)} &middot; record v{E(version)} &middot; Lean checked {E(check["checked_on"])}</p></article>')
-    k = counts(site.c.latest_all())
+    k = counts(site.c, site.c.latest_all())
     outcomes = [("Confirmed findings", k["confirmed"], "confirmed"),
                 ("Open findings", k["open"], "open"),
                 ("No defect found", k["none"], "none"),
@@ -2588,7 +2617,7 @@ def render_request_verification(site):
 def render_explorer(site):
     page = "cases/index.html"
     recs = sorted(site.c.latest_all(), key=lambda r: r["released"], reverse=True)
-    k = counts(recs)
+    k = counts(site.c, recs)
     fams = {family(c)[0] for r in recs for c in r["claims"]}
     kinds = sorted({c["kind"] for r in recs for c in r["claims"]}, key=list(CLAIM_KINDS).index)
     tracks = [t for t in TRACKS if any(r["track"] == t for r in recs)]
@@ -2617,7 +2646,7 @@ def render_explorer(site):
 <div class="wrap page-head">
   <h1>Cases</h1>
   <p class="lede">Public claim records, grouped by paper, most recently updated first. {k['claims']} claims in
-  {k['papers']} papers.</p>
+  {k['papers']} papers and {len(recs)} case records.</p>
   <p class="small muted">Browse by finding, status, claim type, field or indexed topic. Topic terms come from published paper titles and claim labels. <a href="{site.href(page, 'methodology/')}">Read the evidence and publication standards.</a> <a href="{site.href(page, CATALOGUE_PATH)}">Download the catalogue (JSON)</a>.</p>
 </div>
 <div class="wrap">
@@ -2718,15 +2747,17 @@ def render_claim(site, page, rec, c, i, n, digest):
         anchor_id = c["unresolved_context"]["anchor_claim_id"]
         finding += (f'<p class="context-note"><strong>Context only.</strong> This unresolved claim does not support or '
                     f'determine the qualifying positive finding <a href="#{E(anchor_id)}">{E(anchor_id)}</a>.</p>')
-    basis = basis_text(view)
+    position = view["response"]["position"]
+    scope = PUBLISHED_RESPONSE_SCOPES.get((rec["public_id"], rec["version"], digest, c["id"], position))
+    public_written_agreement = bool(scope and position == "agrees" and view["status"] == "confirmed")
+    basis = basis_text(view, public_written_agreement)
     if basis:
         finding += f'<p class="basis">{E(basis)}</p>'
-    finding += f"<p>{rich(rec, res['summary'], where + ' summary')}</p>"
+    if res["summary"] != c["statement"]:
+        finding += f"<p>{rich(rec, res['summary'], where + ' summary')}</p>"
     parts.append(blk("As Stated finding", finding))
-    position = view["response"]["position"]
     if not view["response"]["legacy"] and position in RESPONSE_VERB:
         response = author_html(rec, view, where)
-        scope = PUBLISHED_RESPONSE_SCOPES.get((rec["public_id"], rec["version"], digest, c["id"], position))
         if scope:
             response += f'<p>{E(scope)} <a href="#version-{E(rec["version"])}">Version history</a></p>'
         parts.append(blk("Author response", response, "claim-development", f"{c['id']}-author-response"))
@@ -3058,7 +3089,10 @@ def render_record(site, rec, frozen=False):
 </div>
 </div>
 """
-    site.add(page, layout(site, page, f"{w['title']} ({rid})", body, "cases/", rec["headline"], cls="record"))
+    current_url = cfg["base_url"].rstrip("/") + f"/cases/{rid}/"
+    canonical = f'<link rel="canonical" href="{E(current_url)}">' if not frozen else ""
+    site.add(page, layout(site, page, f"{w['title']} ({rid})", body, "cases/", rec["headline"],
+                          indexable=not frozen, cls="record", head_html=canonical), indexable=not frozen)
 
 
 
@@ -4022,7 +4056,7 @@ AGREEMENT_SENTENCE = {
 }
 
 
-def basis_text(view):
+def basis_text(view, public_written_agreement=False):
     """The positive basis for a defect, in plain words, from what actually happened. Empty for other outcomes."""
     if view["outcome"] != "defect_found":
         return ""
@@ -4040,7 +4074,10 @@ def basis_text(view):
     if resp["counts"]:
         parts.append(AGREEMENT_SENTENCE.get(resp["responder"], "An author also agreed in writing with the identified defect."))
     if "private_human_confirmation" in types:
-        parts.append("A human confirmation is recorded privately; its source is not disclosed.")
+        if public_written_agreement:
+            parts.append("Written author agreement supplies the human support for this finding.")
+        else:
+            parts.append("A human confirmation is recorded privately.")
     return " ".join(parts)
 
 

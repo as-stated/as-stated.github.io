@@ -341,12 +341,16 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual(len(c.stylesheets), 1, f)
                 self.assertEqual(len(c.scripts), 1, f)
 
-    def test_every_page_is_indexable_and_listed(self):
+    def test_sitemap_lists_indexable_pages_and_omits_versioned_cases(self):
         pages = []
         for f in self.html_files(self.out_p):
-            self.assertIsNone(parse(f).robots, self.rel(f, self.out_p))
-            if self.rel(f, self.out_p) != "404.html":
-                pages.append(self.rel(f, self.out_p))
+            page = self.rel(f, self.out_p)
+            if re.fullmatch(r"cases/[^/]+/v[\d.]+/index.html", page):
+                self.assertEqual(parse(f).robots, "noindex,follow", page)
+                continue
+            self.assertIsNone(parse(f).robots, page)
+            if page != "404.html":
+                pages.append(page)
         robots_txt = (self.out_p / "robots.txt").read_text()
         self.assertIn("Allow: /", robots_txt)
         self.assertIn("Sitemap: https://as-stated.github.io/sitemap.xml", robots_txt)
@@ -1595,7 +1599,7 @@ class ProductionLayoutTests(LayoutTests):
         self.assertEqual(by_track["theoretical_computer_science"]["shown"], 45)
         self.assertEqual(by_track["theoretical_computer_science"]["count"], "45 of 357 claims, in 35 papers")
         self.assertEqual(by_track["mathematical_analysis"]["shown"], 152)
-        self.assertEqual(by_track["mathematical_analysis"]["count"], "152 of 357 claims, in 101 papers")
+        self.assertEqual(by_track["mathematical_analysis"]["count"], "152 of 357 claims, in 99 papers")
 
     def test_scholarly_abstract_and_full_text_precede_citation_panel_on_phone(self):
         self.assertIsNotNone(self.results, self.raw)
@@ -2285,6 +2289,34 @@ class ProductionTests(unittest.TestCase):
         for page in (home, directory):
             self.assertRegex(page, r'href="(?:\.\./)?technical-reports/"')
         self.assertIn("statistics and econometrics", home)
+
+    def test_cases_index_current_pages_and_group_verified_duplicate_sources(self):
+        index = (self.out / "cases/index.html").read_text(encoding="utf-8")
+        groups = re.findall(r'<tbody class="ix-group"[^>]*>.*?</tbody>', index, re.S)
+        self.assertEqual(len(groups), 252)
+        for one, two in ((121, 141), (128, 142)):
+            selected = [group for group in groups if
+                        f"cases/TA-2026-{one}/#c1" in group or f"cases/TA-2026-{two}/#c1" in group]
+            self.assertEqual(len(selected), 1)
+            self.assertIn(f"cases/TA-2026-{one}/#c1", selected[0])
+            self.assertIn(f"cases/TA-2026-{two}/#c1", selected[0])
+        sitemap = (self.out / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertNotRegex(sitemap, r"<loc>[^<]*/cases/TA-[^<]*/v[0-9.]+/</loc>")
+        for case_id, versions in self.content.records.items():
+            case = (self.out / "cases" / case_id / "index.html").read_text(encoding="utf-8")
+            self.assertIn(f'<link rel="canonical" href="https://as-stated.github.io/cases/{case_id}/">', case)
+            self.assertIn(f"<loc>https://as-stated.github.io/cases/{case_id}/</loc>", sitemap)
+            for item in versions:
+                frozen = self.out / "cases" / case_id / f"v{item['version']}" / "index.html"
+                self.assertIn('name="robots" content="noindex,follow"', frozen.read_text(encoding="utf-8"))
+        welfare = (self.out / "cases/TA-2026-177/index.html").read_text(encoding="utf-8")
+        self.assertIn("Written author agreement supplies the human support for this finding.", welfare)
+        original = self.content.latest("TA-2026-177")["claims"][0]["statement"]
+        finding = welfare.split("Written author agreement supplies the human support for this finding.", 1)[1]
+        finding = finding.split('id="c1-author-response"', 1)[0]
+        self.assertNotIn(html_module.escape(original), finding)
+        tensor = (self.out / "cases/TA-2026-230/index.html").read_text(encoding="utf-8")
+        self.assertEqual(tensor.count("Written author agreement supplies the human support for this finding."), 2)
 
     def test_related_papers_and_preprints_retain_separate_case_identity(self):
         for one, two in ((121, 141), (128, 142)):
