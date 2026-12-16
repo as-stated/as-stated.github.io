@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report_rendition
+id: nonbossy-mechanisms
+version: 2.1
+sha256: d1ef9602757a618bcd5ba598c94365787f17132864932b50be364ce0e973d33e

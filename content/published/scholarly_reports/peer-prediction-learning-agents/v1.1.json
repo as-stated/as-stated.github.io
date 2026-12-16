@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "report_number": "TA-2026-008",
+  "case_id": "TA-2026-008",
+  "case_version": "1.1",
+  "note_path": "technical-notes/peer-prediction-learning-agents/v1.1.pdf",
+  "title": "A counterexample to the almost-sure convergence claim in Theorem 4.1",
+  "disposition": "report",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "release_author_attribution",
+  "access": "full_text_pdf",
+  "printed_edition": "1.1",
+  "issued_on": "2026-11-16",
+  "public_release_date": "2026-11-16",
+  "pdf_sha256": "b7ffebed6f178a7320e15287bab8bd1934f46e3eb98d2909d888ea9fbb3d98d3"
+}

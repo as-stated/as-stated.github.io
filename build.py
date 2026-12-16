@@ -3133,8 +3133,9 @@ def collect_scholarly_reports(site):
                      spec.get("_full_text_from_additive_rendition"),
                      f"scholarly report {report_id} v{spec['edition']} has competing inline and additive full text")
             pathwise_pdf_pilot = report_id == "pathwise-best-response-spaces" and spec["edition"] == "1.0"
-            direct_pdf = (preserve_landing or pathwise_pdf_pilot or
-                          spec.get("access") == "full_text_pdf")
+            direct_pdf = not has_verified_rendition and (
+                preserve_landing or pathwise_pdf_pilot or spec.get("access") == "full_text_pdf"
+            )
             source_key = f"{report_id}/v{spec['edition']}"
             pdf_text = source_text.get(source_key)
             if source_key in source_text:
@@ -3358,6 +3359,20 @@ def render_scholarly_reports(site):
             current_notice = (f'As Stated case update ({E(fmt_date(current["released"]))}, '
                               f'case version {E(latest_version)}): {E(status)}. '
                               f'<a href="{h(f"cases/{report_case}/")}">Open the current case record</a>.')
+            current_scope_section = ""
+            if report.get("preserve_landing"):
+                current_scope = " ".join(claim.get("result", {}).get("summary", "")
+                                         for claim in current.get("claims", [])).strip()
+                if current_scope:
+                    current_scope_section = (
+                        f'<section class="report-section current-case-note"><h2>Current case scope</h2>'
+                        f'<p>{E(current_scope)}</p></section>'
+                    )
+                current_notice = (
+                    f'As Stated case update ({E(fmt_date(current["released"]))}, '
+                    f'case version {E(latest_version)}): {E(status)}. '
+                    f'<a href="{h(f"cases/{report_case}/v{latest_version}/")}">Open the exact current case record</a>.'
+                )
             source_correction = current.get("correction")
             if source_correction:
                 correction_status = (f'{source_correction.get("type", "Correction").replace("_", " ")} — '
@@ -3365,6 +3380,7 @@ def render_scholarly_reports(site):
                 current_notice += f' Audited-paper correction: {E(correction_status)}.'
             else:
                 current_notice += ' Audited-paper correction: none recorded in this case version.'
+            current_notice_html = f'<p class="current-case-note">{current_notice}</p>'
             correction_links = []
             if report.get("supersedes_note_version"):
                 old_path = note["path"].rsplit("/", 1)[0] + f"/v{report['supersedes_note_version']}.pdf"
@@ -3409,12 +3425,14 @@ def render_scholarly_reports(site):
 <p class="report-author">{E(display_author)}</p>
 <p class="report-meta">{(f'<time datetime="{E(printed_on)}">PDF printed {E(fmt_date(printed_on))}</time><span>{E(printed_label)}</span><span>Public release {E(fmt_date(public_date))}</span><span>File edition {E(report["edition"])}</span>' if report.get("schema") == 2 else f'<time datetime="{E(note["date"])}">{E(fmt_date(note["date"]))}</time><span>Version {E(report["edition"])}</span>')}{f'<span>{note["pages"]} page{"s" if note["pages"] != 1 else ""}</span>' if note.get("pages") else ""}</p>
 {archive_notice}
-<p class="current-case-note">{current_notice}</p>
+{current_notice_html if not report.get('preserve_landing') else ''}
 </header>
 <div class="scholarly-grid">
 <article class="scholarly-main">
 {f'<section class="report-section"><h2>{abstract_heading}</h2><p class="report-abstract">{abstract_html}</p></section>' if abstract else ''}
+{current_notice_html if report.get('preserve_landing') else ''}
 <p class="report-fulltext"><a href="{h(note["path"])}">Read the full-text PDF <span aria-hidden="true">&rarr;</span></a></p>
+{current_scope_section}
 {'<!-- REPORT_REFERENCES -->' if report.get('full_text_html') else reference_section}
 <section class="report-section report-disclosure"><h2>Scope and disclosure</h2>
 <p>Independent technical report accompanying case version {E(report["case_version"])}.</p>
@@ -3433,6 +3451,8 @@ def render_scholarly_reports(site):
                 full_text_html = (f'<section class="report-section report-full-text"><h2>Full text</h2>'
                                   f'{render_fulltext_fragment(report["full_text_html"])}</section>')
                 body = body.replace("<!-- REPORT_REFERENCES -->", "")
+                if '<ol class="report-references">' in report["full_text_html"]:
+                    reference_section = ""
                 body = body.replace("</article>", full_text_html + reference_section + "</article>")
             site.add(page, layout(site, page, title, body, "technical-reports/", report_description,
                                   indexable=not archived_edition, cls="scholarly-report", head_html=head),
@@ -4504,16 +4524,15 @@ def build(channel=None, out=None, pretty=False, denylist_file=None, root=ROOT, c
                 allowed_report_routes.add("/" + report["note_path"])
             if not report.get("preserve_landing"):
                 allowed_report_routes.add("/" + report["page"])
-    # The TECP human landing page and legacy compatibility alias remain
-    # noindex and outside the sitemap, but Google must be able to crawl them
-    # to observe those directives and follow their PDF links.
-    tecp_noindex_routes = {
+    # Keep the stable TECP landing and legacy alias crawlable at exact URLs.
+    # The alias stays outside the sitemap. The landing is indexable with full text.
+    tecp_routes = {
         "/technical-notes/tecp-candidate-pooling/$",
         "/technical-notes/tecp-candidate-pooling/v1.0.html$",
     }
     robots = ("User-agent: *\nDisallow: /technical-notes/\n" +
               "".join(f"Allow: {path}\n" for path in sorted(allowed_report_routes)) +
-              "".join(f"Allow: {path}\n" for path in sorted(tecp_noindex_routes)) +
+              "".join(f"Allow: {path}\n" for path in sorted(tecp_routes)) +
               f"Allow: /technical-reports/\nAllow: /sitemap.xml\nSitemap: {cfg['base_url']}sitemap.xml\n")
     (out / "robots.txt").write_text(robots, encoding="utf-8", newline="\n")
     urls = "".join(f"<url><loc>{E(cfg['base_url'] + p.replace('index.html', ''))}</loc></url>" for p in listed)

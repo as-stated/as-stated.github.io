@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report_rendition
+id: discrete-sis-disease-free-stability
+version: 1.0
+sha256: 795d5116e195ebf588ff712a1455a4531780fecdb634b9c8d3d5625ee8ebfc54

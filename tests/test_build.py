@@ -1538,6 +1538,13 @@ class ProductionLayoutTests(LayoutTests):
         "technical-notes/pathwise-best-response-spaces/v1.1.html",
     }
     PAGES += sorted(PROJECTED_REPORTS)
+    RENDITION_PAGES = set()
+    for rendition in (ROOT / "content/published/scholarly_report_renditions").glob("*/*.json"):
+        slug = rendition.parent.name
+        route = (f"technical-notes/{slug}/" if (slug, rendition.stem) == ("tecp-candidate-pooling", "v1.0")
+                 else f"technical-notes/{slug}/{rendition.stem}.html")
+        RENDITION_PAGES.add(route)
+    PAGES += sorted(RENDITION_PAGES.difference(PAGES))
     REPORT_320_PAGES = ["technical-notes/scop-lower-fcr-bound/v2.0.html"] + [
         f"technical-notes/{slug}/v{edition}.html" for slug, edition in (
             ('agentmixer', '1.1'), ('imperfect-synthetic-controls', '1.1'), ('paths-to-equilibrium', '1.1'),
@@ -1612,7 +1619,7 @@ class ProductionLayoutTests(LayoutTests):
             ("shi-fixed-point-theorem", "1.0"), ("exact-approaches-convex-adjustable-robust-optimization", "1.0"),
             ("stochastic-delay-transmission", "1.0"), ("fairness-accuracy-adversarial-robustness", "1.1"),
             ("real-time-trajectory-publishing", "1.0")))
-        self.assertEqual(set(pages), expected | self.PROJECTED_REPORTS)
+        self.assertEqual(set(pages), expected | self.PROJECTED_REPORTS | self.RENDITION_PAGES)
         for path, positions in pages.items():
             if positions["abstractBottom"] is not None:
                 self.assertLess(positions["abstractBottom"], positions["sidebarTop"], path)
@@ -1952,6 +1959,23 @@ class ProductionTests(unittest.TestCase):
         page = (self.out / "technical-notes/tecp-candidate-pooling/index.html").read_text(encoding="utf-8")
         pdf = "technical-notes/tecp-candidate-pooling/v1.0.pdf"
         tags = dict(re.findall(r'<meta name="(citation_[^"]+)" content="([^"]+)">', page))
+        key = ("tecp-candidate-pooling", "1.0")
+        if key in self.content.scholarly_report_renditions:
+            base = "https://as-stated.github.io/"
+            self.assertEqual(tags["citation_pdf_url"], base + pdf)
+            self.assertIn(f'<link rel="canonical" href="{base}{report_url}">', page)
+            self.assertIn("<h2>As Stated scope summary</h2>", page)
+            self.assertIn("<h2>Full text</h2>", page)
+            self.assertEqual(page.count('<ol class="report-references">'), 1)
+            self.assertIn("technical-notes/tecp-candidate-pooling/index.html", self.site.indexable_pages)
+            self.assertNotIn(pdf, self.site.sitemap_paths)
+            alias = (self.out / "technical-notes/tecp-candidate-pooling/v1.0.html").read_text(encoding="utf-8")
+            self.assertIn('name="robots" content="noindex,follow"', alias)
+            self.assertIn("Read the report at its canonical address", alias)
+            self.assertNotIn('name="citation_title"', alias)
+            self.assertEqual(build.sha256_bytes((self.out / pdf).read_bytes()),
+                             "fd5a720c7fa01b1c20470ca40c0d7633db2d5b5252b7c37688d132138ca6fbc6")
+            return
         self.assertEqual(tags, {})
         self.assertIn('name="robots" content="noindex,follow"', page)
         self.assertIn(pdf, page)
@@ -2568,15 +2592,19 @@ class ProductionTests(unittest.TestCase):
         alias = site.pages["technical-notes/tecp-candidate-pooling/v1.0.html"]
         current = site.pages["technical-notes/tecp-candidate-pooling/v1.1.html"]
         self.assertIn('name="robots" content="noindex,follow"', older)
-        self.assertNotIn('name="citation_title"', older)
         self.assertIn("tecp-candidate-pooling/v1.0.pdf", older)
+        self.assertNotIn("technical-notes/tecp-candidate-pooling/index.html", site.indexable_pages)
 
         self.assertIn('name="robots" content="noindex,follow"', alias)
         self.assertNotIn('name="citation_title"', alias)
-        self.assertIn("Read the report PDF", alias)
+        if ("tecp-candidate-pooling", "1.0") in content.scholarly_report_renditions:
+            self.assertIn('name="citation_title"', older)
+            self.assertIn("Read the report at its canonical address", alias)
+        else:
+            self.assertNotIn('name="citation_title"', older)
+            self.assertIn("Read the report PDF", alias)
         self.assertIn("This edition supersedes report version 1.0", current)
         self.assertIn('rel="canonical" href="https://as-stated.github.io/technical-notes/tecp-candidate-pooling/v1.1.html"', current)
-        self.assertNotIn('name="citation_title"', older)
         self.assertIn("technical-notes/tecp-candidate-pooling/v1.1.html", site.pages)
         self.assertNotIn("index.html", current.split('id="cite-report"', 1)[1])
         self.assertIn("Other report editions", current)

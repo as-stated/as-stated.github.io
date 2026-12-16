@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "report_number": "TA-2026-007",
+  "case_id": "TA-2026-007",
+  "case_version": "1.2",
+  "note_path": "technical-notes/nonbossy-mechanisms/v2.1.pdf",
+  "title": "A boundary issue in the single-item characterization",
+  "disposition": "report",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "release_author_attribution",
+  "access": "full_text_pdf",
+  "printed_edition": "2.1",
+  "issued_on": "2026-11-16",
+  "public_release_date": "2026-11-16",
+  "pdf_sha256": "c6a4e386724c36eb8cc71fe60e4941d9112f7a865eb4b312bb62428bb32c6270"
+}

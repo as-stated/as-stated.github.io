@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: proportional-division-value
+version: 1.1
+sha256: c3db75429d6ce40f2db07ff4c6fc18e8188cc9990705c4c6eaef2618aba2245b

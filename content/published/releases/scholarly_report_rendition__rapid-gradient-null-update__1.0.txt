@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report_rendition
+id: rapid-gradient-null-update
+version: 1.0
+sha256: 89accbcac3f88bb0691539326d9223e3721c35a5785c08cc9d1776cbb41ea075

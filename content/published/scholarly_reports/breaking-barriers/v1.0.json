@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "report_number": "TA-2026-018",
+  "case_id": "TA-2026-018",
+  "case_version": "1.0",
+  "note_path": "technical-notes/breaking-barriers/v1.0.pdf",
+  "title": "Two distinct failures in the displayed algorithms",
+  "disposition": "report",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "release_author_attribution",
+  "access": "full_text_pdf",
+  "printed_edition": "3",
+  "issued_on": "2026-11-16",
+  "public_release_date": "2026-11-17",
+  "pdf_sha256": "3277eaef328b143f6410c10f5f7ff4042be6ceeca42ba8dd22ac8afb9b192eb9"
+}

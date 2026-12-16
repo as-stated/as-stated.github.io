@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "report_number": "TA-2026-017",
+  "case_id": "TA-2026-017",
+  "case_version": "1.0",
+  "note_path": "technical-notes/decision-space-decomposition/v1.0.pdf",
+  "title": "Inverse images need not preserve set convergence",
+  "disposition": "report",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "release_author_attribution",
+  "access": "full_text_pdf",
+  "printed_edition": "3",
+  "issued_on": "2026-11-16",
+  "public_release_date": "2026-11-17",
+  "pdf_sha256": "d77a599bc44435080eb4a6d7cb08c95b18aebdc61b777734e0ce231428479a25",
+  "reference_issue": "3"
+}

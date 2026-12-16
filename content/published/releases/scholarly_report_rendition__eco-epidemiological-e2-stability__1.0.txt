@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report_rendition
+id: eco-epidemiological-e2-stability
+version: 1.0
+sha256: abd215fa295cf0bc40e95568af8f748ac54ef71dd26456cb3eebcf9427a84139

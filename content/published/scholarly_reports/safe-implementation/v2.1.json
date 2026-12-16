@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "report_number": "TA-2026-002",
+  "case_id": "TA-2026-002",
+  "case_version": "1.3",
+  "note_path": "technical-notes/safe-implementation/v2.1.pdf",
+  "title": "A possible issue in the construction for safe implementation",
+  "disposition": "report",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "pdf_metadata",
+  "access": "full_text_pdf",
+  "printed_edition": "2.1",
+  "issued_on": "2026-11-16",
+  "public_release_date": "2026-11-16",
+  "pdf_sha256": "6fd19ae909edb857296b49b124fdbdc3e3f3145eabf68aa7505dce80e1c9ad99"
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report_rendition
+id: proportional-division-value
+version: 1.1
+sha256: 5ea023668f5c978eef638abead7cc10130f986ef93476ce7211ae4c67415478b

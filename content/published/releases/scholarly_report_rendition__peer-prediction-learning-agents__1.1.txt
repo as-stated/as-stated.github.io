@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report_rendition
+id: peer-prediction-learning-agents
+version: 1.1
+sha256: 4bd020cf3fd2b996d5cd6f04a1475a33b9dc167b250700d73c9c05fe5f6d6274

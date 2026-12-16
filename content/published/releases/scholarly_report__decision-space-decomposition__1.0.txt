@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: decision-space-decomposition
+version: 1.0
+sha256: 93e4c1011694b4573b9c523d4644d94ecf1229610775c121e2aba710704cd08d

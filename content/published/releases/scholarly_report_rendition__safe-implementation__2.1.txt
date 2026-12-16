@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report_rendition
+id: safe-implementation
+version: 2.1
+sha256: da00d61d79235f0cb3484e3e0aab8dfc6417313701faf0f97dd7f42858b36d5d

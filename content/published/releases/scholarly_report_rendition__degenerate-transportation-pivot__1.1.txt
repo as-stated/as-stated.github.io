@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report_rendition
+id: degenerate-transportation-pivot
+version: 1.1
+sha256: 8946e72b0a5f7b262285ea1c9a51b8c5a7aa0568da542e99e8de43c6c9795adc

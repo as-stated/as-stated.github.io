@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: safe-implementation
+version: 2.1
+sha256: 1000a917abe185a7d81f2011e11b7c74fb0784524e75ee84b62918dda59f5ed7

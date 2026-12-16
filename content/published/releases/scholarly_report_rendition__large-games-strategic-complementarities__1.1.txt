@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report_rendition
+id: large-games-strategic-complementarities
+version: 1.1
+sha256: c8fe4b06717638402d41a02876f489a5f3e8abc75e4721022946858719b4d00b

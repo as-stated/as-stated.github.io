@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report_rendition
+id: inactive-constraint-normal-cone
+version: 1.0
+sha256: 239cdf756410386a8abe9b05f37b3ee34ce48625ebb2bca16277cfc329936e39

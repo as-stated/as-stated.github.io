@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report_rendition
+id: h5n1-endemic-global-stability
+version: 1.0
+sha256: c74ac7e9c869b87158b2e927d4e744454da7645ccc8e0988c944910f82a8f94d

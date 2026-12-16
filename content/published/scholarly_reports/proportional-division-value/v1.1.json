@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "report_number": "TA-2026-006",
+  "case_id": "TA-2026-006",
+  "case_version": "1.1",
+  "note_path": "technical-notes/proportional-division-value/v1.1.pdf",
+  "title": "The sufficiency direction of Theorem 1",
+  "disposition": "report",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "release_author_attribution",
+  "access": "full_text_pdf",
+  "printed_edition": "1.1",
+  "issued_on": "2026-11-16",
+  "public_release_date": "2026-11-16",
+  "pdf_sha256": "07a38b02bda97167c2605a6b322b0ecb25d711dde4107a22b4eab7b536cd3f18",
+  "reference_issue": "1"
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report_rendition
+id: generalized-prouhet-identities
+version: 1.0
+sha256: 753ec2c324d988775eb8ab463d69f825c4ff0dd12d9f756b7efa286a2659646f

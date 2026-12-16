@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report_rendition
+id: breaking-barriers
+version: 1.0
+sha256: adc8912e15dc563629d37b34ab31e62372ac650c340b061bb3bcde50a603c197
