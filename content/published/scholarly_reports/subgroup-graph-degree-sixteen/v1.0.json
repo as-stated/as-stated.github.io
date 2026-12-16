@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-261",
+  "case_id": "TA-2026-261",
+  "case_version": "1.0",
+  "note_path": "technical-notes/subgroup-graph-degree-sixteen/v1.0.pdf",
+  "title": "An order-sixteen group with an omitted subgroup-graph degree",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-16",
+  "public_release_date": "2026-12-17",
+  "access": "author_abstract",
+  "abstract_basis": "verbatim_pdf",
+  "abstract": "The solvable group C₂² ⋊ C₄, with the generator of C₄ swapping the basis vectors, has a vertex of degree eight in its subgroup graph. It is absent from the classifications in Theorem 1.1 and Corollary 1.2 of Tărnăuceanu. The same example survives the repair of the split presentation used in Theorem A.",
+  "pdf_sha256": "2127774d5891a33f6a15933973fc2e3f8a149711c35a6921aa5223334ae92074"
+}

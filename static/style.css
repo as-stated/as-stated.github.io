@@ -497,6 +497,13 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Times
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.report-rendition-light-math .report-math-inline img,
+.report-rendition-light-math .math-display img {
+  background: #fbfaf7;
+  padding: .06em .12em;
+  border-radius: .12em;
+  box-sizing: border-box;
+}
 .report-equation-scroll {
   max-width: 100%;
   overflow-x: auto;

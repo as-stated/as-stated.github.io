@@ -1,0 +1,117 @@
+{
+  "public_id": "TA-2026-259",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-17",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "The k-Core of a Graph and its High-Order Spectra",
+  "headline": "A graph tensor where the stated perturbation bound fails",
+  "work": {
+    "title": "The k-Core of a Graph and its High-Order Spectra",
+    "authors": [
+      "Chunmeng Liu",
+      "Qing Xu",
+      "Changjiang Bu"
+    ],
+    "venue": "The Electronic Journal of Combinatorics",
+    "year": 2026,
+    "volume": "33(4)",
+    "doi": "10.37236/15706",
+    "pages": "P4.51",
+    "source_url": "https://doi.org/10.37236/15706"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "A uniform Lipschitz bound for nonnegative tensor perturbations",
+      "kind": "lemma",
+      "role": "auxiliary",
+      "page": "3, 8–12",
+      "gist": "The published bound requires a finite constant for each fixed nonnegative tensor, bounding the absolute change in spectral radius by that constant times the row-sum norm of every nonnegative perturbation. Theorem 11(i) calls for the same constant at a graph tensor.",
+      "statement": "The published bound requires a finite constant for each fixed nonnegative tensor, bounding the absolute change in spectral radius by that constant times the row-sum norm of every nonnegative perturbation. Theorem 11(i) calls for the same constant at a graph tensor.",
+      "conditions": [
+        "Real nonnegative tensors of fixed order and dimension.",
+        "The perturbation preserves nonnegativity; the printed bound does not restrict support."
+      ],
+      "quantifiers": "One finite constant at the fixed base must work for all nonnegative perturbations.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The edge-deletion and k-core conclusions survive using an explicit deletion-only constant.",
+          "The witness does not refute Theorem 11(ii), Corollary 7, or Theorems 8 and 10.",
+          "The perturbation is not itself a simple-graph tensor; Lemma 5 expressly allows arbitrary nonnegative perturbations."
+        ],
+        "status": "open",
+        "summary": "A graph tensor where the stated perturbation bound fails",
+        "witness": "Use the \\(2\\)-adjacency tensor of \\(K_4\\) with a single attached leaf, and add two equal entries in the leaf row.",
+        "argument": "The base has spectral radius three. For \\(s=1+t\\), \\(\\lambda=3+2t\\) and \\(z=t(8+7t+2t^2)/3\\), adding \\(\\lambda z^2/2\\) at each of the two leaf-row entries for the ordered pair of two clique neighbors gives a positive eigenvector \\((s,1,1,1,z)\\) and spectral radius \\(\\lambda\\). The row-norm change is \\(\\lambda z^2\\), so the ratio diverges as \\(t\\) tends to zero. A positive Perron test vector on a maximal-radius core component gives a deletion-only constant \\(q^{-k}\\), with \\(q\\) its smallest coordinate after normalizing its largest coordinate to one."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "3, 8–12",
+        "detail": "Exact publisher version. The claim and applicable assumptions were checked against the rendered PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-17",
+          "session": "informed",
+          "detail": "A separate source-first or hostile AI session verified the exact mathematical witness and its scope."
+        }
+      ],
+      "novelty": "No public correction or prior matching witness found in the searched sources. Li–Ng assumes positive base in the directly cited lemma."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [
+    {
+      "type": "related_work",
+      "citation": "Author preprint, arXiv:2512.05351",
+      "doi": "10.48550/arXiv.2512.05351",
+      "note": "This earlier preprint is distinct from the version of record cited above."
+    }
+  ],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-16",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "c9acc983ff038a040bdd9002b8597f73c140ca1fd231161168d185596818e347",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/graph-tensor-perturbation/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-16",
+      "type": "audit",
+      "label": "Exact publisher-source audit and separate hostile mathematical verification."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-17",
+      "change": "Initial Open finding and technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to discovery, preparation of the technical report and separate hostile mathematical review. The finding remains Open."
+  }
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: graph-tensor-perturbation
+version: 1.0
+sha256: 8ffe685b027c0948be02d0d50678673d3f3936e9b7448161057f64386f278d6b

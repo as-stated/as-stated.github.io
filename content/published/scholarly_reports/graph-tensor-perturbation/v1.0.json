@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-259",
+  "case_id": "TA-2026-259",
+  "case_version": "1.0",
+  "note_path": "technical-notes/graph-tensor-perturbation/v1.0.pdf",
+  "title": "A perturbation bound for graph tensors under edge deletion",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-16",
+  "public_release_date": "2026-12-17",
+  "access": "author_abstract",
+  "abstract_basis": "verbatim_pdf",
+  "abstract": "For the 2-adjacency tensor of a complete graph with one attached leaf, a nonnegative perturbation of order t² raises the spectral radius by 2t. This disproves the uniform Lipschitz bound in Lemma 5 of Liu, Xu and Bu. A one-sided estimate from a Perron vector on a core component gives an explicit constant for their edge-deletion result.",
+  "pdf_sha256": "c9acc983ff038a040bdd9002b8597f73c140ca1fd231161168d185596818e347"
+}

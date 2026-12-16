@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: subgroup-graph-degree-sixteen
+version: 1.0
+sha256: cb57e1de07ee6e6832e6754a83806f29167ae1d45a61bfb605e0421fd5be015b

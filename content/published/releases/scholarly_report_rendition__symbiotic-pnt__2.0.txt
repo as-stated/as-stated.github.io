@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report_rendition
+id: symbiotic-pnt
+version: 2.0
+sha256: 0933e0ac3ebea1aaac4a47f7b4ae025eff372fa1e116d0e3d2a3b3c2afc6bdc3

@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "report_number": "TA-2026-005",
+  "case_id": "TA-2026-005",
+  "case_version": "1.4",
+  "note_path": "technical-notes/symbiotic-pnt/v2.0.pdf",
+  "title": "Fixed-anchor errors and synchronous updates in the symbiotic PNT game",
+  "disposition": "correction",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "2.0",
+  "issued_on": "2026-12-16",
+  "public_release_date": "2026-12-17",
+  "access": "full_text_pdf",
+  "supersedes_note_version": "1.1",
+  "pdf_sha256": "8543b78fabee1d903eee6fad04962f669c5e1c45ea189cea900348a084f3e52f"
+}

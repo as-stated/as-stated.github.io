@@ -1,0 +1,117 @@
+{
+  "public_id": "TA-2026-262",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-17",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Order polytopes of crown posets",
+  "headline": "The zigzag recurrence misses the last valley at odd lengths",
+  "work": {
+    "title": "Order polytopes of crown posets",
+    "authors": [
+      "Teemu Lundström",
+      "Leonardo Saud Maia Leite"
+    ],
+    "venue": "European Journal of Combinatorics",
+    "year": 2026,
+    "volume": "133",
+    "doi": "10.1016/j.ejc.2025.104304",
+    "pages": "104304",
+    "source_url": "https://doi.org/10.1016/j.ejc.2025.104304"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Remark 4.3, zigzag order-polynomial recurrence",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "14 (PDF 15)",
+      "gist": "The recurrence in Remark 4.3 is stated for the zigzag order polynomial using a summation to floor(n/2), with no exclusion of odd n.",
+      "statement": "The recurrence in Remark 4.3 is stated for the zigzag order polynomial using a summation to floor(n/2), with no exclusion of odd n.",
+      "conditions": [
+        "A zigzag poset on n vertices, oriented with first step upward.",
+        "Weakly order-preserving maps to the positive integer interval from 1 to t.",
+        "The n=−1 term is defined to be 1."
+      ],
+      "quantifiers": "The printed recurrence is presented without restricting n to even values.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The crown recurrence in Theorem 4.2 has an independent derivation.",
+          "Lemma 4.4 and the downstream crown coefficient formulas survive the checks.",
+          "Petersen–Zhuang’s earlier different recurrence counts the omitted maps; no novelty is claimed for the underlying order polynomial."
+        ],
+        "status": "open",
+        "summary": "The zigzag recurrence misses the last valley at odd lengths",
+        "witness": "At order-polynomial argument two, the three-element zigzag has five maps. The printed right-hand side gives four and omits the word (1,2,2).",
+        "argument": "The printed partition counts maps avoiding the maximal value, those that start at the maximum, and those split by their first and last even peaks at the maximum. It misses the free terminal valley at an odd length, when the first value is below the maximum. Removing the last two maximal values leaves the difference of the order polynomials at lengths n minus two and n minus four. The even-length and the independent crown recurrences survive."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "14 (PDF 15)",
+        "detail": "Exact publisher version. The claim and applicable assumptions were checked against the rendered PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-17",
+          "session": "informed",
+          "detail": "A separate source-first or hostile AI session verified the exact mathematical witness and its scope."
+        }
+      ],
+      "novelty": "No separately published correction or matching diagnosis in the searched sources. The correct counts follow from the earlier Petersen–Zhuang recurrence, whose first-maximum partition differs from the audited display."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [
+    {
+      "type": "related_work",
+      "citation": "Author preprint, arXiv:2504.05123",
+      "doi": "10.48550/arXiv.2504.05123",
+      "note": "This earlier preprint is distinct from the version of record cited above."
+    }
+  ],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-16",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "2f38df7cae07dbb6aa7b5dcaf4438d772111b9c75d377c9e464137ed372f2c46",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/zigzag-order-polynomial-endpoint/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-16",
+      "type": "audit",
+      "label": "Exact publisher-source audit and separate hostile mathematical verification."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-17",
+      "change": "Initial Open finding and technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to discovery, preparation of the technical report and separate hostile mathematical review. The finding remains Open."
+  }
+}

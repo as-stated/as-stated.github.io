@@ -1,0 +1,191 @@
+{
+  "public_id": "TA-2026-258",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-17",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Monomial Ideals in Few Variables: Generators, Betti Numbers, and Regularity",
+  "headline": "Three exact counterexamples to monomial ideal formulas",
+  "work": {
+    "title": "Monomial Ideals in Few Variables: Generators, Betti Numbers, and Regularity",
+    "authors": [
+      "Folake Ayobami Amao",
+      "Melody Omofuewe Reginald-Ihedike"
+    ],
+    "venue": "Faculty of Natural and Applied Sciences Journal of Mathematical and Statistical Computing",
+    "year": 2026,
+    "volume": "3(1)",
+    "doi": "10.63561/jmsc.v3i1.1226",
+    "pages": "94–100",
+    "source_url": "https://doi.org/10.63561/jmsc.v3i1.1226"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorems 1 and 2, ordinary powers of two pure generators",
+      "kind": "theorem",
+      "role": "main",
+      "page": "96–97",
+      "gist": "Theorem 1 asserts that the count of minimal generators stabilizes. Theorem 2 states first graded Betti numbers with a separate equal-exponent formula.",
+      "statement": "Theorem 1 asserts that the count of minimal generators stabilizes. Theorem 2 states first graded Betti numbers with a separate equal-exponent formula.",
+      "conditions": [
+        "Ordinary powers of I=(x^a,y^b) in k[x,y], a,b positive; the second theorem has s<a+b−1."
+      ],
+      "quantifiers": "Theorem 1 is stated for all s≥1. The equal-exponent Betti formula applies within the stated range of Theorem 2.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "none_proposed",
+        "not_claimed": [
+          "The unequal-exponent consecutive-LCM degree calculation is retained.",
+          "Previously published generator-decrease examples are not a new finding here."
+        ],
+        "status": "open",
+        "summary": "Theorems 1 and 2, ordinary powers of two pure generators",
+        "witness": "For \\(I=(x^d,y^d)\\), the \\(s+1\\) monomials \\(x^{d(s-j)}y^{dj}\\) are all minimal generators; adjacent relations have degree \\(d(s+1)\\).",
+        "argument": "None of the indicated generators divides another. Adjacent least-common-multiple relations generate the relation module and are independent by comparing coordinates in order. At \\(d=s=2\\), the two first syzygies both have degree six, whereas the printed equal-exponent formula places them at degree eight."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "96–97",
+        "detail": "Exact publisher version. The claim and applicable assumptions were checked against the rendered PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-16",
+          "session": "informed",
+          "detail": "A separate source-first or hostile AI session verified the exact mathematical witness and its scope."
+        }
+      ],
+      "novelty": "No matching report of this specific fault or an official correction was found in the checked sources. Known prior results and examples remain distinct."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 3, lower bound on regularity of a product",
+      "kind": "theorem",
+      "role": "main",
+      "page": "97",
+      "gist": "The stated lower bound is reg(I)+reg(J)−1≤reg(IJ) for monomial ideals in two variables.",
+      "statement": "The stated lower bound is reg(I)+reg(J)−1≤reg(IJ) for monomial ideals in two variables.",
+      "conditions": [
+        "Ordinary monomial ideals over a field, regularity computed for the ideals as stated."
+      ],
+      "quantifiers": "The assertion applies to every pair of monomial ideals in k[x,y].",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "none_proposed",
+        "not_claimed": [
+          "The upper bound is outside the refutation.",
+          "The conflicting end-pair least common multiple need not occur in a minimal resolution."
+        ],
+        "status": "open",
+        "summary": "Theorem 3, lower bound on regularity of a product",
+        "witness": "For \\(I=J=(x^4,y^4)\\), \\(\\operatorname{reg}(I)=\\operatorname{reg}(J)=7\\) and \\(\\operatorname{reg}(IJ)=11\\).",
+        "argument": "The exact adjacent relations for the generators of \\(I\\) have degree eight, giving regularity seven. The generators of \\(I^2\\) have degree eight and its adjacent relations degree twelve, giving regularity eleven. The stated lower bound is thirteen."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "97",
+        "detail": "Exact publisher version. The claim and applicable assumptions were checked against the rendered PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-16",
+          "session": "informed",
+          "detail": "A separate source-first or hostile AI session verified the exact mathematical witness and its scope."
+        }
+      ],
+      "novelty": "No matching report of this specific fault or an official correction was found in the checked sources. Known prior results and examples remain distinct."
+    },
+    {
+      "id": "c3",
+      "label": "Theorem 5, the claimed disappearance of the maximal associated prime",
+      "kind": "theorem",
+      "role": "main",
+      "page": "98",
+      "gist": "For the printed ideal (x²,y²,z²,xy,yz), the maximal prime is asserted to occur for the square and disappear for the cube.",
+      "statement": "For the printed ideal (x²,y²,z²,xy,yz), the maximal prime is asserted to occur for the square and disappear for the cube.",
+      "conditions": [
+        "The exact stated three-variable monomial ideal, ordinary powers and associated primes of the quotient."
+      ],
+      "quantifiers": "The specific square-to-cube associated-prime assertion is for the stated ideal over a field.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "none_proposed",
+        "not_claimed": [
+          "Other three-variable ideals can fail persistence; the cited Nasernejad–Toledo work already exhibits the same square-to-cube transition.",
+          "This check establishes the mathematical output of the stated ideal, with no conclusion about the conduct or actual software use of the authors."
+        ],
+        "status": "open",
+        "summary": "Theorem 5, the claimed disappearance of the maximal associated prime",
+        "witness": "The class of \\(y^{2s-1}\\) in the quotient by \\(K^s\\) has annihilator \\((x,y,z)\\) for every \\(s\\ge1\\).",
+        "argument": "The ideal \\(K=(x^2,y^2,z^2,xy,yz)\\) has only the maximal ideal as its radical. The indicated monomial has insufficient degree to be in \\(K^s\\), while its products by \\(x,y,z\\) factor into \\(s\\) generators. Thus the maximal prime occurs for every positive power, including the cube."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "98",
+        "detail": "Exact publisher version. The claim and applicable assumptions were checked against the rendered PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-16",
+          "session": "informed",
+          "detail": "A separate source-first or hostile AI session verified the exact mathematical witness and its scope."
+        }
+      ],
+      "novelty": "No matching report of this specific fault or an official correction was found in the checked sources. Known prior results and examples remain distinct."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-16",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "9f999921e800591b4c6f1d6672b71d85147ae64fefca80b4ee1d4e55bff8ae5c",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/monomial-power-formulas/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-16",
+      "type": "audit",
+      "label": "Exact publisher-source audit and separate hostile mathematical verification."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-17",
+      "change": "Initial Open finding and technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to discovery, preparation of the technical report and separate hostile mathematical review. The finding remains Open."
+  }
+}

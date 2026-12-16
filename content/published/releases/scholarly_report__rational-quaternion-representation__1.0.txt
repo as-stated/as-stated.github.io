@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: rational-quaternion-representation
+version: 1.0
+sha256: 3174c82ecb43158f3055bff6a04a25aa039220a40fa1e4285ee9baeb492d520a

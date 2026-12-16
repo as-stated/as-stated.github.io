@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-258",
+  "case_id": "TA-2026-258",
+  "case_version": "1.0",
+  "note_path": "technical-notes/monomial-power-formulas/v1.0.pdf",
+  "title": "Generator, regularity and persistence calculations for monomial ideals",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-16",
+  "public_release_date": "2026-12-17",
+  "access": "author_abstract",
+  "abstract_basis": "verbatim_pdf",
+  "abstract": "Theorems 1–3 and 5 of Amao and Reginald-Ihedike [1] give formulas or examples for ordinary powers and products of monomial ideals. We compute the generator count and the equal-exponent first Betti number exactly, give a product below the claimed regularity lower bound, and show that the displayed persistence example has the same associated prime in every positive power.",
+  "pdf_sha256": "9f999921e800591b4c6f1d6672b71d85147ae64fefca80b4ee1d4e55bff8ae5c"
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-262",
+  "case_id": "TA-2026-262",
+  "case_version": "1.0",
+  "note_path": "technical-notes/zigzag-order-polynomial-endpoint/v1.0.pdf",
+  "title": "The odd endpoint in a zigzag order-polynomial recurrence",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-16",
+  "public_release_date": "2026-12-17",
+  "access": "author_abstract",
+  "abstract_basis": "verbatim_pdf",
+  "abstract": "Remark 4.3 of Lundström and Saud Maia Leite omits one endpoint class in its recurrence for odd zigzags. The three-element zigzag has five maps to a two-element chain, whereas the display gives four. The missing term at every odd size is the difference of two shorter zigzag order polynomials.",
+  "pdf_sha256": "2f38df7cae07dbb6aa7b5dcaf4438d772111b9c75d377c9e464137ed372f2c46"
+}

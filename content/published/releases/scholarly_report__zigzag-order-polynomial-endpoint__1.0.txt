@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: zigzag-order-polynomial-endpoint
+version: 1.0
+sha256: 7a1d38da86c1167d14a4c65e2ab45676de7ce06a0d80b820881c34ec6bfde154

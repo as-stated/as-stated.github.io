@@ -1,0 +1,119 @@
+{
+  "public_id": "TA-2026-257",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-17",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "A new stable and inversion-free iteration for computing the matrix square root of large and sparse matrices",
+  "headline": "Every positive scale diverges for an admissible input",
+  "work": {
+    "authors": [
+      "Li Zhu",
+      "Feng Wu",
+      "Keqi Ye",
+      "Yuelin Zhao",
+      "Jiqiang Hu",
+      "Wanxie Zhong"
+    ],
+    "title": "A new stable and inversion-free iteration for computing the matrix square root of large and sparse matrices",
+    "venue": "Electronic Transactions on Numerical Analysis",
+    "year": 2026,
+    "volume": "65",
+    "pages": "326–346",
+    "doi": "10.1553/etna_vol65s326",
+    "source_url": "https://doi.org/10.1553/etna_vol65s326"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 2.1, small-scale convergence; equations (2.3) and (2.9)",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "328–331",
+      "gist": "For every matrix with no nonpositive real eigenvalues, enough positive rescaling is said to make the initial residual norm less than one and guarantee convergence.",
+      "statement": "For every matrix with no nonpositive real eigenvalues, enough positive rescaling is said to make the initial residual norm less than one and guarantee convergence.",
+      "conditions": [
+        "A is a complex square matrix with no eigenvalue on the closed nonpositive real axis.",
+        "The initialization is \\(X_0=\\sqrt{t}A,\\ Y_0=I-tA,\\ t=\\alpha/\\|A\\|>0\\). The recurrences are evaluated in exact arithmetic."
+      ],
+      "quantifiers": "Every matrix in the stated spectral domain and sufficiently small positive scales.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "none_proposed",
+        "not_claimed": [
+          "The narrower right-half-plane convergence discussion falls outside the counterexample.",
+          "The local fixed-point stability calculation, the filtered variant and the reported experiments are outside scope."
+        ],
+        "status": "open",
+        "summary": "Both unfiltered iterations diverge for every positive scale on the same admissible scalar.",
+        "witness": "The scalar matrix \\(A=-1+i/100\\) avoids the nonpositive real axis and has a principal square root.",
+        "argument": "Choose \\(A=-1+i/100\\) and write \\(t=\\alpha/\\|A\\|>0\\). The initial residual is \\(y_0=1-tA\\), and both exact schemes give \\(y_{k+1}=f(y_k)=y_k^2(3+y_k)/4\\). Write \\(w_k=y_k-1\\). Then \\(w_{k+1}=w_k(9/4+3w_k/2+w_k^2/4)\\). As long as \\(r=|w_k|<1\\) and the absolute argument \\(\\theta\\) is at most \\(\\pi/4\\), the next modulus is at least \\((9/4)r\\), and the next absolute argument is at most \\((1+8r/9)\\theta\\). The starting argument is less than \\(1/100\\); reverse geometric growth bounds the sum of radii before the crossing by \\(9/5\\). Thus the argument remains below \\(1/10\\) through the first crossing of modulus one. At that crossing the real part of \\(y_k\\) exceeds \\(19/10\\), so the next residual modulus exceeds \\(17689/4000>4\\). For \\(R=|y|>4\\), \\(|f(y)|\\ge R^2(R-3)/4\\), an expansion bounded away from one for the rest of the orbit. The identity \\((1-y)(1+y/2)^2=1-f(y)\\) preserves \\(x_k^2=A(1-y_k)\\), so \\(x_k\\) also diverges. The usual real two-by-two representation gives the same residual orbit for a real normal matrix."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "328–331",
+        "detail": "The exact published PDF matches both official publisher copies. The printed hypotheses, initialization and recurrence were checked on the rendered pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-16",
+          "session": "informed",
+          "detail": "A separate AI session checked the final source, exact escape proof, both iteration forms and competing narrower interpretation."
+        }
+      ],
+      "novelty": "Exact title, DOI, author preprint and inverse-Newton antecedent searches identified no matching analytic witness or publisher correction. The recurrence and a narrower sufficient convergence condition were previously known."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [
+    {
+      "type": "related_work",
+      "citation": "Zhu et al., earlier version, arXiv:2206.10346v1 (2022)",
+      "doi": "10.48550/arXiv.2206.10346",
+      "note": "The earlier author version contains the same recurrence and initialization. The audited general small-scale statement is from the 2026 version of record."
+    }
+  ],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-16",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "d764267fa80517bcd633d15d32cd97ee6b3d2359a637061e41a53054ebf67b3f",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/square-root-scale-divergence/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-16",
+      "type": "audit",
+      "label": "Exact publisher-source audit and separate hostile mathematical verification."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-17",
+      "change": "Initial Open finding and technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to discovery, preparation of the technical report and the separate hostile mathematical review. The finding remains Open."
+  }
+}

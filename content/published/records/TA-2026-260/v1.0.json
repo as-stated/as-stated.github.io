@@ -1,0 +1,110 @@
+{
+  "public_id": "TA-2026-260",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-17",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Representaciones lineales irreducibles de grupos finitos en cuerpos de números",
+  "headline": "The printed rational quaternion representation is reducible",
+  "work": {
+    "title": "Representaciones lineales irreducibles de grupos finitos en cuerpos de números",
+    "authors": [
+      "Rubí E. Rodríguez",
+      "Anita M. Rojas",
+      "Matías Saavedra-Lagos"
+    ],
+    "venue": "CUBO, A Mathematical Journal",
+    "year": 2025,
+    "volume": "27(2)",
+    "doi": "10.56754/0719-0646.2702.285",
+    "pages": "285–306",
+    "source_url": "https://doi.org/10.56754/0719-0646.2702.285"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 5.4",
+      "kind": "theorem",
+      "role": "main",
+      "page": "300–305",
+      "gist": "The rational restriction of scalars used in the proof of Proposition 5.4 is asserted to be irreducible for the specified quaternionic family, including the printed four-dimensional rho1 for Q16.",
+      "statement": "The rational restriction of scalars used in the proof of Proposition 5.4 is asserted to be irreducible for the specified quaternionic family, including the printed four-dimensional rho1 for Q16.",
+      "conditions": [
+        "Generalized quaternion Q(2^n), over the field of rational numbers.",
+        "Restrict scalars directly from the representation’s natural cyclotomic field."
+      ],
+      "quantifiers": "All indicated lower conductor families, including the explicitly printed least-order example.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The faithful rational example and the example over Q(i) survive.",
+          "No claim against Theorem 3.5 with a genuine non-descent hypothesis, or against the irreducible-representation count.",
+          "Earlier literature gives the relevant Schur indices. The new certificate concerns the exact printed transform and worked matrices."
+        ],
+        "status": "open",
+        "summary": "The printed rational quaternion representation is reducible",
+        "witness": "On \\(\\mathbb Q(i)^2\\), the subspaces \\(\\{(z,\\bar z)\\}\\) and \\(\\{(z,-\\bar z)\\}\\) are complementary and rationally invariant.",
+        "argument": "The first generator acts by multiplication by \\(i\\) on each graph parameter. The swap acts by conjugation on the first and negative conjugation on the second. Each is an irreducible rational space of dimension two, and multiplication by \\(i\\) intertwines the two. The same construction works at each lower primitive order over the corresponding cyclotomic field. The signed faithful case does not preserve these subspaces."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "300–305",
+        "detail": "Exact publisher version. The claim and applicable assumptions were checked against the rendered PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-17",
+          "session": "informed",
+          "detail": "A separate source-first or hostile AI session verified the exact mathematical witness and its scope."
+        }
+      ],
+      "novelty": "No public correction or matching diagnosis of the actual CUBO matrices in the consulted sources. Earlier Carocca–Reyes-Carocca–Rodríguez explicitly gives Schur index 1 for nonfaithful factors and 2 for the faithful factor."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-16",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "d0894cc0b03967564b8acea27bf11109ad1c13b0712caee05707f59645907468",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/rational-quaternion-representation/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-16",
+      "type": "audit",
+      "label": "Exact publisher-source audit and separate hostile mathematical verification."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-17",
+      "change": "Initial Open finding and technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to discovery, preparation of the technical report and separate hostile mathematical review. The finding remains Open."
+  }
+}

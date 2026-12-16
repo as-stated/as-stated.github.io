@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-257",
+  "case_id": "TA-2026-257",
+  "case_version": "1.0",
+  "note_path": "technical-notes/square-root-scale-divergence/v1.0.pdf",
+  "title": "All-scale divergence in an inversion-free square-root method",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-16",
+  "public_release_date": "2026-12-17",
+  "access": "author_abstract",
+  "abstract_basis": "verbatim_pdf",
+  "abstract": "Zhu et al. [1] state on p. 329 that sufficiently small positive scaling guarantees convergence when the matrix has no nonpositive real eigenvalues. For the scalar A = −1 + i/100, their exact residual iteration diverges for every positive scale. The same counterexample gives real sparse matrices of arbitrarily large even dimension.",
+  "pdf_sha256": "d764267fa80517bcd633d15d32cd97ee6b3d2359a637061e41a53054ebf67b3f"
+}

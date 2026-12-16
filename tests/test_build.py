@@ -1602,11 +1602,11 @@ class ProductionLayoutTests(LayoutTests):
         self.assertIsNotNone(self.results, self.raw)
         by_track = {x["trackFilter"]: x for x in self.results if "trackFilter" in x}
         self.assertEqual(by_track["operations_research"]["shown"], 50)
-        self.assertEqual(by_track["operations_research"]["count"], "50 of 357 claims, in 36 papers")
+        self.assertEqual(by_track["operations_research"]["count"], "50 of 365 claims, in 36 papers")
         self.assertEqual(by_track["theoretical_computer_science"]["shown"], 45)
-        self.assertEqual(by_track["theoretical_computer_science"]["count"], "45 of 357 claims, in 35 papers")
-        self.assertEqual(by_track["mathematical_analysis"]["shown"], 152)
-        self.assertEqual(by_track["mathematical_analysis"]["count"], "152 of 357 claims, in 99 papers")
+        self.assertEqual(by_track["theoretical_computer_science"]["count"], "45 of 365 claims, in 35 papers")
+        self.assertEqual(by_track["mathematical_analysis"]["shown"], 160)
+        self.assertEqual(by_track["mathematical_analysis"]["count"], "160 of 365 claims, in 105 papers")
 
     def test_scholarly_abstract_and_full_text_precede_citation_panel_on_phone(self):
         self.assertIsNotNone(self.results, self.raw)
@@ -1649,7 +1649,7 @@ class ProductionTests(unittest.TestCase):
     def test_builds_from_the_published_channel_only(self):
         self.assertEqual(self.content.channel, "published")
         self.assertEqual(set(self.content.records),
-                         {f"TA-2026-{i:03}" for i in range(1, 257) if i not in {135, 152}})
+                         {f"TA-2026-{i:03}" for i in range(1, 263) if i not in {135, 152}})
         for rid in self.content.records:
             self.assertTrue((self.out / f"data/records/{rid}/v1.0.json").exists())
 
@@ -1948,10 +1948,8 @@ class ProductionTests(unittest.TestCase):
             self.assertIn(author, cases)
         # The home page shows the four most recently released/updated case records.
         latest_four = sorted(self.content.latest_all(), key=lambda r: r["released"], reverse=True)[:4]
-        for rec in latest_four:
-            self.assertIn(rec["title"], home)
-        older_titles = {r["title"] for r in self.content.latest_all()} - {r["title"] for r in latest_four}
-        self.assertTrue(any(title not in home for title in older_titles))
+        home_case_ids = re.findall(r'class="ix-title" href="cases/(TA-\d{4}-\d{3})/', home)
+        self.assertEqual(home_case_ids, [rec["public_id"] for rec in latest_four])
         self.assertNotIn("No case records have been released yet.", cases)
 
     def test_scholarly_report_pilot_matches_immutable_pdf(self):
@@ -2317,7 +2315,7 @@ class ProductionTests(unittest.TestCase):
     def test_cases_index_current_pages_and_group_verified_duplicate_sources(self):
         index = (self.out / "cases/index.html").read_text(encoding="utf-8")
         groups = re.findall(r'<tbody class="ix-group"[^>]*>.*?</tbody>', index, re.S)
-        self.assertEqual(len(groups), 252)
+        self.assertEqual(len(groups), 258)
         for one, two in ((121, 141), (128, 142)):
             selected = [group for group in groups if
                         f"cases/TA-2026-{one}/#c1" in group or f"cases/TA-2026-{two}/#c1" in group]
@@ -2382,16 +2380,18 @@ class ProductionTests(unittest.TestCase):
 
     def test_schema_v2_html_is_rendered_bound_and_references_follow_full_text(self):
         fulltext = [report for editions in self.site.reports.values() for report in editions
-                    if report.get("schema") == 2 and report.get("access") == "full_text_html"]
-        self.assertEqual(len(fulltext), 12)
+                    if report.get("schema") == 2 and (
+                        report.get("access") == "full_text_html" or
+                        (report["report_id"], report["edition"]) == ("symbiotic-pnt", "2.0"))]
+        self.assertEqual(len(fulltext), 13)
         for report in fulltext:
             fragment = report["full_text_html"]
             self.assertEqual(build.sha256_bytes(fragment.encode("utf-8")), report["full_text_sha256"])
             page = self.site.pages[report["page"]]
-            self.assertIn('<div class="report-fulltext-rendered">', page)
-            self.assertNotIn('&lt;div class="report-fulltext-rendered"', page)
-            self.assertLess(page.index('class="report-fulltext-rendered"'),
-                            page.index('<h2>References</h2>', page.index('class="report-fulltext-rendered"')))
+            rendered_body = re.search(r'<div class="report-fulltext-rendered(?: [^"]*)?">', page)
+            self.assertIsNotNone(rendered_body, report["report_id"])
+            self.assertNotRegex(page, r'&lt;div class="report-fulltext-rendered(?: |")')
+            self.assertLess(rendered_body.start(), page.index('<h2>References</h2>', rendered_body.end()))
             self.assertNotRegex(fragment, r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufffd]|&#(?:0*(?:18|19)|x0*(?:12|13));?')
             rendered = self.site.pages[report["page"]]
             self.assertEqual(rendered.count('class="report-equation-scroll"'),
@@ -2481,6 +2481,9 @@ class ProductionTests(unittest.TestCase):
         scop_path = ROOT / "content/published/scholarly_report_renditions/scop-lower-fcr-bound/v2.0.json"
         scop = json.loads(scop_path.read_text(encoding="utf-8"))["full_text_html"]
         sources.append(("scop-lower-fcr-bound", scop))
+        symbiotic_path = ROOT / "content/published/scholarly_report_renditions/symbiotic-pnt/v2.0.json"
+        symbiotic = json.loads(symbiotic_path.read_text(encoding="utf-8"))["full_text_html"]
+        sources.append(("symbiotic-pnt", symbiotic))
         total = 0
         for report_id, fragment in sources:
             alts = re.findall(r"<img\s+alt='([^']*)'", fragment, re.S)
@@ -2532,7 +2535,7 @@ class ProductionTests(unittest.TestCase):
                     glyph = 0.2126 * luminance(r) + 0.7152 * luminance(g) + 0.0722 * luminance(b)
                     self.assertGreaterEqual((plate + 0.05) / (glyph + 0.05), 4.5,
                                             (report_id, r, g, b))
-        self.assertEqual(total, 39)
+        self.assertEqual(total, 91)
         ancova_report = json.loads((ROOT / "content/published/scholarly_reports/ancova-randomization-interval/v1.1.json").read_text(encoding="utf-8"))
         ancova_alts = re.findall(r"<img\s+alt='([^']*)'", ancova_report["full_text_html"], re.S)
         expected_ancova = "min_{q∈𝒵}(2q−1)′r_q=12/23&gt;0; max_{q∈𝒵}(2q−1)′r_q=4"
@@ -2646,7 +2649,7 @@ class ProductionTests(unittest.TestCase):
             "TA-2026-002": ("v1.3", "technical-notes/safe-implementation/v2.1.pdf"),
             "TA-2026-003": ("v1.3", "technical-notes/large-games-strategic-complementarities/v1.1.pdf"),
             "TA-2026-004": ("v1.4", "technical-notes/alpha-core-nonemptiness/v1.1.pdf"),
-            "TA-2026-005": ("v1.3", "technical-notes/symbiotic-pnt/v1.1.pdf"),
+            "TA-2026-005": ("v1.4", "technical-notes/symbiotic-pnt/v2.0.pdf"),
             "TA-2026-006": ("v1.2", "technical-notes/proportional-division-value/v1.1.pdf"),
             "TA-2026-007": ("v1.2", "technical-notes/nonbossy-mechanisms/v2.1.pdf"),
             "TA-2026-008": ("v1.2", "technical-notes/peer-prediction-learning-agents/v1.1.pdf"),

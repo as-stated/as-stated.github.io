@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-260",
+  "case_id": "TA-2026-260",
+  "case_version": "1.0",
+  "note_path": "technical-notes/rational-quaternion-representation/v1.0.pdf",
+  "title": "Rational invariant subspaces in a quaternion representation",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-16",
+  "public_release_date": "2026-12-17",
+  "access": "author_abstract",
+  "abstract_basis": "verbatim_pdf",
+  "abstract": "The four-dimensional rational representation of Q₁₆ printed in Example 5.6 of Rodríguez, Rojas and Saavedra-Lagos splits into two irreducible rational subrepresentations. The same calculation gives a rational block of half the restriction-of-scalars dimension for all lower primitive orders in Proposition 5.4.",
+  "pdf_sha256": "d0894cc0b03967564b8acea27bf11109ad1c13b0712caee05707f59645907468"
+}

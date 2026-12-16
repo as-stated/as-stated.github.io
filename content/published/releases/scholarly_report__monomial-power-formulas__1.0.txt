@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: monomial-power-formulas
+version: 1.0
+sha256: 1aeb18b54d8e5abc89d74665ad42f747ed10f8e7cfbd715335864119ee03ae0c
