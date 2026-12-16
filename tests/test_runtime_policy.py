@@ -2398,31 +2398,24 @@ class LiveScholarlyAuditTests(unittest.TestCase):
         self.assertTrue(any("generated References citation differs" in item for item in findings), findings)
 
     def test_baseline_uses_committed_pdf_bytes_and_rejects_a_mismatch(self):
-        state, _inventory = self.audit._validated_baseline_inventory(ROOT)
+        repo, base, state = self._tecp_baseline_fixture(companion=True, alias_status=200)
         path = "technical-notes/tecp-candidate-pooling/v1.0.pdf"
-        base = self.audit.Local(self.output)
         status, pdf = base.get(path)
         self.assertEqual(status, 200)
         source = self.MutatedSource(base, path, pdf, pdf + b"tampered")
-        findings = self.audit.audit_scholarly_reports(source, ROOT, baseline=True, baseline_state=state)
+        findings = self.audit.audit_scholarly_reports(source, repo, baseline=True, baseline_state=state)
         self.assertTrue(any("live PDF bytes differ from exact bound source PDF" in item for item in findings), findings)
 
-    def test_baseline_rejects_tampered_report_title_metadata(self):
-        state, _inventory = self.audit._validated_baseline_inventory(ROOT)
+    def test_pdf_helper_baseline_rejects_injected_scholarly_metadata(self):
+        repo, base, state = self._tecp_baseline_fixture(companion=True, alias_status=200)
         path = "technical-notes/tecp-candidate-pooling/"
-        base = self.audit.Local(self.output)
-        status, body = base.get(path)
-        self.assertEqual(status, 200)
         injected = (b'<meta name="citation_title" content="Tampered baseline title">'
                     b'<meta name="citation_author" content="As Stated">'
                     b'<meta name="citation_publication_date" content="2026/11/30">'
                     b'<meta name="citation_pdf_url" content="https://as-stated.github.io/technical-notes/tecp-candidate-pooling/v1.0.pdf">'
                     b'<link rel="canonical" href="https://as-stated.github.io/technical-notes/tecp-candidate-pooling/">')
-        body = body.replace(b"</head>", injected + b"</head>", 1)
-        class InjectedPage:
-            def get(_self, requested):
-                return (200, body) if requested == path else base.get(requested)
-        findings = self.audit.audit_scholarly_reports(InjectedPage(), ROOT, baseline=True, baseline_state=state)
+        source = self.MutatedSource(base, path, b"</head>", injected + b"</head>")
+        findings = self.audit.audit_scholarly_reports(source, repo, baseline=True, baseline_state=state)
         self.assertTrue(any("direct-PDF helper page must not claim report citation metadata/canonical status" in item
                             for item in findings), findings)
 
