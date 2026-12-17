@@ -1304,6 +1304,42 @@ class ReleaseControlTests(unittest.TestCase):
         with self.assertRaisesRegex(release_safety.GuardError, "same public paper"):
             release_safety.validate_holds(self.control, self.data, self.record)
 
+    def test_same_day_discretionary_lift_requires_explicit_order(self):
+        self.hold_root()
+        hold = self.make_hold("discretionary", disposition="lifted")
+        self.add_resolution(hold, "lift", "2026-11-22")
+        with self.assertRaisesRegex(release_safety.GuardError, "must postdate"):
+            release_safety.validate_holds(self.control, self.data, self.record)
+        path = self.control / hold["resolution_path"]
+        _, marker = release_safety.read_owner_note_marker(
+            path, release_safety.OWNER_HOLD_MARKER, release_safety.OWNER_HOLD_RE, "hold")
+        marker["same_day_order"] = {"hold_recorded_at": "2026-11-22T09:00:00+11:00",
+                                    "resolution_recorded_at": "2026-11-22T10:00:00+11:00"}
+        path.write_text(marker_note(release_safety.OWNER_HOLD_MARKER, marker), encoding="utf-8")
+        self.inventory_note(path)
+        release_safety.validate_holds(self.control, self.data, self.record)
+        for invalid in ("2026-11-22T09:00:00+11:00", "2026-11-22T08:00:00+11:00", "2026-11-22T10:00:00"):
+            with self.subTest(invalid=invalid):
+                marker["same_day_order"]["resolution_recorded_at"] = invalid
+                path.write_text(marker_note(release_safety.OWNER_HOLD_MARKER, marker), encoding="utf-8")
+                self.inventory_note(path)
+                with self.assertRaisesRegex(release_safety.GuardError, "ordered timezone-qualified"):
+                    release_safety.validate_holds(self.control, self.data, self.record)
+
+    def test_same_day_lift_does_not_override_privacy_hold(self):
+        self.hold_root()
+        hold = self.make_hold("privacy", disposition="lifted")
+        self.add_resolution(hold, "lift", "2026-11-22")
+        path = self.control / hold["resolution_path"]
+        _, marker = release_safety.read_owner_note_marker(
+            path, release_safety.OWNER_HOLD_MARKER, release_safety.OWNER_HOLD_RE, "hold")
+        marker["same_day_order"] = {"hold_recorded_at": "2026-11-22T09:00:00+11:00",
+                                    "resolution_recorded_at": "2026-11-22T10:00:00+11:00"}
+        path.write_text(marker_note(release_safety.OWNER_HOLD_MARKER, marker), encoding="utf-8")
+        self.inventory_note(path)
+        with self.assertRaisesRegex(release_safety.GuardError, "must postdate"):
+            release_safety.validate_holds(self.control, self.data, self.record)
+
     def test_unresolved_only_new_record_is_not_authorized_as_context(self):
         rec = {"public_id": "TA-TEST-004", "claims": [{"id": "c1", "result": {"outcome": "unresolved"}}]}
         self.data["claim_authorizations"]["c1"] = "standing_open"

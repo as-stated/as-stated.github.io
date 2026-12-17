@@ -1,0 +1,158 @@
+{
+  "public_id": "TA-2026-263",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-18",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "On Properties and Classification of a Class of 4-Dimensional 3-Hom-Lie Algebras with a Nilpotent Twisting Map",
+  "headline": "An isomorphism invariant and a missing representative in Theorem 2",
+  "work": {
+    "authors": [
+      "Abdennour Kitouni",
+      "Sergei Silvestrov"
+    ],
+    "title": "On Properties and Classification of a Class of 4-Dimensional 3-Hom-Lie Algebras with a Nilpotent Twisting Map",
+    "venue": "Axioms",
+    "year": 2024,
+    "doi": "10.3390/axioms13060373",
+    "volume": "13",
+    "pages": "373",
+    "source_url": "https://doi.org/10.3390/axioms13060373"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Table 1, case 1.b, isomorphism criterion",
+      "kind": "theorem",
+      "role": "main",
+      "page": "6–7, 13, 17–21, 32–33",
+      "gist": "Two 3-Hom-Lie algebras in case 1.b are stated to be isomorphic exactly when the ratio of the first coefficients in their normal forms is a square in K.",
+      "statement": "Two 3-Hom-Lie algebras in case 1.b are stated to be isomorphic exactly when the ratio of the first coefficients in their normal forms is a square in K.",
+      "conditions": [
+        "Characteristic-zero field \\(K\\).",
+        "Fixed twist \\(\\alpha(e_3)=e_2\\), \\(\\alpha(e_4)=e_3\\), and \\(\\alpha(e_1)=\\alpha(e_2)=0\\).",
+        "Only independent brackets 124 and 134 possibly nonzero.",
+        "Case 1.b conditions, including \\(d(1,4)\\ne0\\), \\(c_{1244}=0\\), and \\(0\\ne c_{1243}\\ne c_{1344}\\)."
+      ],
+      "quantifiers": "For any pair of representatives satisfying case 1.b, the stated equivalence criterion.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The result concerns case 1.b and its isomorphism criterion.",
+          "The proof-derived normal-form computation retains the ratio; other strata and solvability results are outside the finding.",
+          "No human confirmation is claimed."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "Table 1.b omits the invariant second parameter \\(\\lambda\\).",
+        "witness": "Over \\(\\mathbb C\\), let \\(\\alpha(e_3)=e_2\\), \\(\\alpha(e_4)=e_3\\), and \\(\\alpha(e_1)=\\alpha(e_2)=0\\). Set \\([e_1,e_2,e_4]=ae_1+e_3\\), \\([e_1,e_3,e_4]=\\lambda e_4\\), and the other independent brackets to zero. The brackets \\(F(1,2)\\) and \\(F(1,3)\\) satisfy the case 1.b conditions and have first-parameter ratio one, a square.",
+        "argument": "Every term of the Hom–Nambu–Filippov identity vanishes because it contains a bracket with two vectors in the span of \\(e_2,e_3\\). A commuting invertible map must have columns \\(pe_1+qe_2\\), \\(re_2\\), \\(se_2+re_3\\), and \\(te_1+ue_2+se_3+re_4\\), with \\(pr\\ne0\\). Comparing the first bracket gives \\(pr=1\\) and \\(a=r^2a^\\prime\\). Comparing the fourth coefficient of the second gives \\(\\lambda r=pr^2\\lambda^\\prime\\), hence \\(\\lambda=\\lambda^\\prime\\). The two witnesses therefore cannot be isomorphic.",
+        "repair_note": "The exact criterion is \\(a/a^\\prime=r^2\\) for some nonzero \\(r\\in K\\), together with \\(\\lambda=\\lambda^\\prime\\). The diagonal map with entries \\(1/r\\), \\(r\\), \\(r\\), and \\(r\\) proves sufficiency. This result concerns the stated normal-form family."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "6–7, 13, 17–21, 32–33",
+        "detail": "Current publisher PDF, rendered statement, hypotheses and decisive proof passages checked. The revised PDF dated 25 June 2024 contains the same decisive table as the original PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-18",
+          "session": "informed",
+          "detail": "A separate-session hostile AI review on 17 December checked the locked source, witness, possible rescue and scope. The pinned Lean kernel check established equality of the second parameters for injective commuting bracket-preserving maps. Source membership and the Hom–Nambu–Filippov identity were checked analytically."
+        }
+      ],
+      "novelty": "Searches of the publisher version history, Crossref relations, author, exact title and DOI and earlier preprint found no matching correction in the searched material."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 2 and Table 1, case 1.c, exhaustiveness",
+      "kind": "theorem",
+      "role": "main",
+      "page": "6–7, 13, 17–21, 32–36",
+      "gist": "Theorem 2 asserts every nonzero bracket in the fixed class is isomorphic to one of the listed non-isomorphic representatives in Tables 1–5. Table 1.c specifies a representative with first bracket having nonzero fourth coefficient despite the stated vanishing condition.",
+      "statement": "Theorem 2 asserts every nonzero bracket in the fixed class is isomorphic to one of the listed non-isomorphic representatives in Tables 1–5. Table 1.c specifies a representative with first bracket having nonzero fourth coefficient despite the stated vanishing condition.",
+      "conditions": [
+        "Same fixed twist and field as case 1.b.",
+        "Case 1.c permits \\(d(1,4)\\ne0\\), \\(c_{1244}=0\\), and \\(c_{1243}=c_{1344}\\ne0\\).",
+        "Isomorphisms preserve the bracket and commute with the common twist."
+      ],
+      "quantifiers": "Every algebra in the fixed class with nonzero bracket has a representative among Tables 1–5.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Only the printed exhaustiveness assertion and defect in the case 1.c family are assessed.",
+          "A local repair of the two normal forms is supplied; no complete reclassification of the remaining strata is claimed.",
+          "No human confirmation is claimed."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "Case 1.c gives a representative incompatible with its stated zero coefficient and omits a class.",
+        "witness": "With the same fixed twist, let \\(G(a,b)\\) have brackets \\([e_1,e_2,e_4]=ae_1+e_3\\) and \\([e_1,e_3,e_4]=be_3+e_4\\) with the others zero, \\(a\\ne0\\). The algebra \\(G(1,1)\\) satisfies the 1.c hypotheses.",
+        "argument": "Write \\(w=[e_1,e_2,e_4]\\) and \\(v=[e_1,e_3,e_4]\\). For a commuting invertible bracket-preserving map, \\(w^\\prime=f(w)/(pr^2)\\) and \\(v^\\prime=(f(v)-psr w^\\prime)/(pr^2)\\). Thus \\(w_4^\\prime=w_4/(pr)\\); when \\(w_4=0\\), \\(w_3^\\prime=w_3/(pr)\\) and \\(v_4^\\prime=v_4/(pr)\\). The minor satisfies \\(d^\\prime(1,4)=d(1,4)/(pr^3)\\). The nonzero minor excludes Tables 2–5. The zero fourth coefficient excludes 1.a and the printed 1.c representative, the nonzero third coefficient excludes 1.d, and equality of the two relevant coefficients excludes 1.b. In the family \\(G(a,b)\\) the first bracket gives \\(pr=1\\) and \\(a=r^2a^\\prime\\); the third coefficient of the second gives \\(br+s=psr+pr^2b^\\prime\\), so \\(b=b^\\prime\\). Even admitting the equal-parameter case in 1.b cannot accommodate \\(G(1,1)\\).",
+        "repair_note": "Use \\(G(a,b)\\) as the normal form in 1.c, with equality of \\(b\\) and the square-ratio criterion for \\(a\\). The same diagonal map establishes sufficiency. This is a local repair based on the proof matrices, with no full reclassification of the remaining strata."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "6–7, 13, 17–21, 32–36",
+        "detail": "Current publisher PDF, rendered statement, hypotheses and decisive proof passages checked. The revised PDF dated 25 June 2024 contains the same decisive table as the original PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-18",
+          "session": "informed",
+          "detail": "A separate-session hostile AI review on 17 December checked the locked source, witness, possible rescue and scope. The pinned Lean kernel check established the invariant vanishing conditions, parameter obstruction and the exclusions of the printed Table 1 cases. Reading Tables 2–5 and validating the Hom identity remained analytic/source checks."
+        }
+      ],
+      "novelty": "Searches of the publisher version history, Crossref relations, author, exact title and DOI and earlier preprint found no matching correction in the searched material."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-18",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "d0843c5f53b304be322e58076f060e65990e6425878190e0b75943b8816c5c39",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/homlie-classification-parameters/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-17",
+      "type": "audit",
+      "label": "Source-locked audit, separate hostile reviews and pinned Lean reproduction."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-18",
+      "change": "Initial Open findings and technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, hostile recheck and formalization. The findings remain Open."
+  }
+}

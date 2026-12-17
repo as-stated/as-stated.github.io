@@ -1648,7 +1648,7 @@ class ProductionTests(unittest.TestCase):
     def test_builds_from_the_published_channel_only(self):
         self.assertEqual(self.content.channel, "published")
         self.assertEqual(set(self.content.records),
-                         {f"TA-2026-{i:03}" for i in range(1, 263) if i not in {135, 152}})
+                         {f"TA-2026-{i:03}" for i in range(1, 265) if i not in {135, 152}})
         for rid in self.content.records:
             self.assertTrue((self.out / f"data/records/{rid}/v1.0.json").exists())
 
@@ -2383,7 +2383,7 @@ class ProductionTests(unittest.TestCase):
     def test_cases_index_current_pages_and_group_verified_duplicate_sources(self):
         index = (self.out / "cases/index.html").read_text(encoding="utf-8")
         groups = re.findall(r'<tbody class="ix-group"[^>]*>.*?</tbody>', index, re.S)
-        self.assertEqual(len(groups), 258)
+        self.assertEqual(len(groups), 260)
         for one, two in ((121, 141), (128, 142)):
             selected = [group for group in groups if
                         f"cases/TA-2026-{one}/#c1" in group or f"cases/TA-2026-{two}/#c1" in group]

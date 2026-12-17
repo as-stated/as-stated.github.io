@@ -1,0 +1,111 @@
+{
+  "public_id": "TA-2026-264",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-18",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Generating functions for divisor sums and totative sums arising from combinatorial Simsek numbers",
+  "headline": "Theorem 4.3 omits the degree-zero constant term",
+  "work": {
+    "authors": [
+      "Irem Kucukoglu"
+    ],
+    "title": "Generating functions for divisor sums and totative sums arising from combinatorial Simsek numbers",
+    "venue": "Filomat",
+    "year": 2024,
+    "doi": "10.2298/fil2405513k",
+    "volume": "38",
+    "pages": "1513–1529",
+    "source_url": "https://doi.org/10.2298/fil2405513k"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 4.3, positive coprime sum versus Definition 4.2",
+      "kind": "theorem",
+      "role": "main",
+      "page": "1514–1515, 1523–1527",
+      "gist": "Theorem 4.3 asserts an explicit formula (38) for \\(W(n,m;\\lambda,r)\\) for positive integer \\(n\\) and nonnegative integer \\(m,r\\), with no constant-term correction, under the generating function in equations (36) and (37).",
+      "statement": "Theorem 4.3 asserts an explicit formula (38) for \\(W(n,m;\\lambda,r)\\) for positive integer \\(n\\) and nonnegative integer \\(m,r\\), with no constant-term correction, under the generating function in equations (36) and (37).",
+      "conditions": [
+        "\\(n\\) positive, \\(m,r\\) nonnegative integers and \\(\\lambda\\) real or complex. Equation (4) originally has positive \\(r\\).",
+        "Equation (4) includes \\(j=0\\); (36) removes only positive noncoprime indices.",
+        "Definition 4.2 specifies exponential generating-function coefficients, including \\(m=0\\)."
+      ],
+      "quantifiers": "Equation (38) is stated for every allowed parameter tuple, including m=0.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "All positive-order coefficients survive this missing constant.",
+          "The alternative repair is to change the defining generating function and consistent corollaries.",
+          "The cosine sign error was already corrected by the cited 2015 Toth erratum; it is not counted as a new separate discovery.",
+          "The non-divisor range in Section 2 is ambiguous and not refuted unconditionally. No human confirmation."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "Equations (36)–(37) define a coefficient one greater than Theorem 4.3 at \\(m=0\\).",
+        "witness": "Take \\(n=2,\\ r=1,\\ \\lambda=1,\\ m=0\\). At \\(t=0\\), equation (4) gives \\(2!F_{y_6}(0,2;1,1)=4\\). Equation (36) subtracts only the positive noncoprime term at \\(j=2\\), giving \\(W(2,0;1,1)=3\\). Equation (38) has just the \\(j=1\\) term, giving \\(2\\).",
+        "argument": "Equation (4) sums over \\(0\\le j\\le n\\); the zero-index term equals one. The two sums over positive coprime and noncoprime indices partition the other terms. Equation (34) omits one, and equation (36) therefore leaves one plus the positive coprime sum. Put \\(C_n=\\{j:1\\le j\\le n,\\ \\gcd(j,n)=1\\}\\) and \\(B_{n,j}=\\binom{n}{j}\\). Comparing coefficients in (37) yields \\[W(n,m;\\lambda,r)=\\mathbf{1}_{m=0}+\\sum_{j\\in C_n}B_{n,j}^{r}\\lambda^j j^m.\\] The common domain of the generating function and theorem includes all positive integer \\(r\\); the same finite-sum argument also works for the theorem’s \\(r=0\\) if (4) is extended. Remark 4.9 and the computational tables use the positive-coprime value.",
+        "repair_note": "Retain the indicator in (38), or subtract one in (36) and amend Corollaries 4.5 and 4.7 accordingly. The discrepancy concerns degree zero. The cosine sign error in (44) was separately corrected in Tóth’s 2015 antecedent erratum and is contextual."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1514–1515, 1523–1527",
+        "detail": "Current publisher PDF, rendered statement, hypotheses and decisive proof passages checked. The exact publisher PDF contains both the defining sum and the conflicting coefficient formula."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-18",
+          "session": "informed",
+          "detail": "A separate-session hostile AI review on 17 December checked the locked source, witness, possible rescue and scope. The pinned Lean kernel check established the finite-sum identity over a ring and the concrete degree-zero discrepancy. Coefficient extraction and source fidelity were checked separately."
+        }
+      ],
+      "novelty": "Publisher, Crossref, exact title, DOI, author and related sequence searches found no prior correction of the missing constant term. The cited 2015 erratum already corrected the antecedent cosine sign; that issue is excluded from the new finding."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-18",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "83765c250b307a666b06b840571dc744ec47ecc04ca3d19eae8172bb21918747",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/filomat-totative-constant/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-17",
+      "type": "audit",
+      "label": "Source-locked audit, separate hostile reviews and pinned Lean reproduction."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-18",
+      "change": "Initial Open findings and technical report."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, hostile recheck and formalization. The findings remain Open."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-264",
+  "case_id": "TA-2026-264",
+  "case_version": "1.0",
+  "note_path": "technical-notes/filomat-totative-constant/v1.0.pdf",
+  "title": "The constant term in a totative generating function",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-18",
+  "public_release_date": "2026-12-18",
+  "access": "full_text_pdf",
+  "pdf_sha256": "83765c250b307a666b06b840571dc744ec47ecc04ca3d19eae8172bb21918747"
+}

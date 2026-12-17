@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: filomat-totative-constant
+version: 1.0
+sha256: 1da791050aecb91aad89150baa5ab2b68a09737857c24f19ee540ebb76f82f05

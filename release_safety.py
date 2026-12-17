@@ -1749,6 +1749,19 @@ def read_owner_note_marker(path: Path, marker: str, pattern: re.Pattern, label: 
             expected = common | {"category", "reason", "review_date"}
         elif action in {"classify_no_hold", "lift", "override_discretionary", "authorize_correction"}:
             expected = common | {"target_path", "target_sha256"}
+            if action == "lift" and "same_day_order" in value:
+                expected.add("same_day_order")
+                order = value["same_day_order"]
+                _require(isinstance(order, dict) and set(order) == {"hold_recorded_at", "resolution_recorded_at"},
+                         "same-day hold lift needs both recorded timestamps")
+                try:
+                    earlier = datetime.fromisoformat(order["hold_recorded_at"])
+                    later = datetime.fromisoformat(order["resolution_recorded_at"])
+                    _require(earlier.utcoffset() is not None and later.utcoffset() == earlier.utcoffset() and
+                             earlier.date().isoformat() == later.date().isoformat() == value["date"] and earlier < later,
+                             "same-day hold lift needs ordered timezone-qualified timestamps on the instruction date")
+                except (TypeError, ValueError):
+                    raise GuardError("same-day hold lift needs valid ISO timestamps") from None
         else:
             raise GuardError("owner hold marker has an unsupported action")
         _require(set(value) == expected and value.get("actor") == "owner" and
@@ -1920,8 +1933,6 @@ def validate_holds(control_root: Path, data: dict, record: dict,
                 recorded_date = datetime.strptime(item.get("recorded_date", ""), "%Y-%m-%d")
             except (TypeError, ValueError):
                 raise GuardError("a lifted or overridden hold needs a later dated resolution note") from None
-            _require(resolution_date > recorded_date,
-                     "a hold resolution note must postdate the owner hold")
             _require(isinstance(item.get("resolution_work_ids"), list) and
                      set(item["resolution_work_ids"]) == set(work_ids),
                      "a hold resolution note must explicitly identify this same public paper")
@@ -1934,6 +1945,11 @@ def validate_holds(control_root: Path, data: dict, record: dict,
                      resolution_marker.get("date") == item["resolution_date"] and
                      set(work_ids) <= set(resolution_marker.get("work_ids", [])),
                      "hold resolution note needs a matching dated owner instruction citing the exact hold hash")
+            same_day_lift = (resolution_date == recorded_date and item["disposition"] == "lifted" and
+                             owner_note.get("category") == "discretionary" and
+                             "same_day_order" in resolution_marker)
+            _require(resolution_date > recorded_date or same_day_lift,
+                     "a hold resolution note must postdate the owner hold or explicitly order a same-day discretionary lift")
             if item["disposition"] == "overridden_for_this_release":
                 original_marker = note_markers[item["path"]][1]
                 _require(original_marker.get("category") == "discretionary",

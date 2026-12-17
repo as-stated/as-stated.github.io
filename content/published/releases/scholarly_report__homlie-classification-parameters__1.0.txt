@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: homlie-classification-parameters
+version: 1.0
+sha256: 08df7ac6a486829bdf230235350d399e61e07c74548b442a65fb817edcd8b73c

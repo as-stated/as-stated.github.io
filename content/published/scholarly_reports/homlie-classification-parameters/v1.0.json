@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-263",
+  "case_id": "TA-2026-263",
+  "case_version": "1.0",
+  "note_path": "technical-notes/homlie-classification-parameters/v1.0.pdf",
+  "title": "Two parameters in a classification of four-dimensional 3-Hom-Lie algebras",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-18",
+  "public_release_date": "2026-12-18",
+  "access": "full_text_pdf",
+  "pdf_sha256": "d0843c5f53b304be322e58076f060e65990e6425878190e0b75943b8816c5c39"
+}
