@@ -1601,11 +1601,11 @@ class ProductionLayoutTests(LayoutTests):
         self.assertIsNotNone(self.results, self.raw)
         by_track = {x["trackFilter"]: x for x in self.results if "trackFilter" in x}
         self.assertEqual(by_track["operations_research"]["shown"], 50)
-        self.assertEqual(by_track["operations_research"]["count"], "50 of 365 claims, in 36 papers")
+        self.assertEqual(by_track["operations_research"]["count"], "50 of 368 claims, in 36 papers")
         self.assertEqual(by_track["theoretical_computer_science"]["shown"], 45)
-        self.assertEqual(by_track["theoretical_computer_science"]["count"], "45 of 365 claims, in 35 papers")
-        self.assertEqual(by_track["mathematical_analysis"]["shown"], 160)
-        self.assertEqual(by_track["mathematical_analysis"]["count"], "160 of 365 claims, in 105 papers")
+        self.assertEqual(by_track["theoretical_computer_science"]["count"], "45 of 368 claims, in 35 papers")
+        self.assertEqual(by_track["mathematical_analysis"]["shown"], 163)
+        self.assertEqual(by_track["mathematical_analysis"]["count"], "163 of 368 claims, in 107 papers")
 
     def test_scholarly_abstract_and_full_text_precede_citation_panel_on_phone(self):
         self.assertIsNotNone(self.results, self.raw)
