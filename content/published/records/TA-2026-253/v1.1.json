@@ -1,0 +1,166 @@
+{
+  "public_id": "TA-2026-253",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-20",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "The probability that a random triangle in a cube is obtuse",
+  "headline": "The support weights need to be centered at the common affine point",
+  "work": {
+    "authors": [
+      "Dominik Beck"
+    ],
+    "title": "The probability that a random triangle in a cube is obtuse",
+    "venue": "Journal of Applied Probability",
+    "year": 2026,
+    "doi": "10.1017/jpr.2026.10075",
+    "pages": "1263-1280",
+    "volume": "63",
+    "source_url": "https://doi.org/10.1017/jpr.2026.10075"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 1",
+      "kind": "proposition",
+      "role": "main",
+      "page": "1269",
+      "gist": "Proposition 1 uses uncentered supports in its translated-factor identity.",
+      "statement": "Proposition 1 uses uncentered supports in its translated-factor identity.",
+      "conditions": [
+        "Horizontal and vertical unit segments based at (1,0), and the squared distance between their points."
+      ],
+      "quantifiers": "Proposition 1 uses uncentered supports in its translated-factor identity.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Corollary 1 already centers."
+        ],
+        "status": "open",
+        "summary": "The support weights need to be centered at the common affine point",
+        "witness": "The two sides evaluate to \\(8/3\\) and \\(11/3\\).",
+        "argument": "The endpoint weights on the first segment are minus one and two instead of zero and one.",
+        "repair_note": "Use supports of the translated factors, as in the following corollary."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "1269",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c2",
+      "label": "Equation I",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "1269-1270",
+      "gist": "Equation I uses a concrete cube-face mean under point-permutation symmetry.",
+      "statement": "Equation I uses a concrete cube-face mean under point-permutation symmetry.",
+      "conditions": [
+        "Use \\(P=\\sum_{i<j}(x_{i1}-x_{j1})^2\\)."
+      ],
+      "quantifiers": "Equation I uses a concrete cube-face mean under point-permutation symmetry.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Obtusity indicator cube-invariant; final probability survives."
+        ],
+        "status": "open",
+        "summary": "Point symmetry does not identify different cube-face orientations",
+        "witness": "The bulk mean is 1/2; tangent and normal face means are 1/2 and 5/6, giving different right sides.",
+        "argument": "Averaging all six face means gives 11/18 and restores the reduction.",
+        "repair_note": "Require spatial cube symmetry or orbit averages. The actual obtusity probability is not refuted."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "1269-1270",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "9e5a478d05c8605a04bbd5f9d70e17d07b4ccb35a5057a75a311f834d5a49f19",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/cube-triangle-support-and-face-symmetry/v1.0.pdf"
+    },
+    {
+      "creator": "As Stated",
+      "date": "2026-12-19",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "7d6af07729e13e1feb08ed4afe0b7001aaf7e029666fa3607f7acb2753412dac",
+      "rights": "Copyright As Stated. Public access.",
+      "path": "technical-notes/cube-triangle-crofton-weights-addendum/v1.0.pdf",
+      "addendum": {
+        "title": "The face average and support terms in the cube reduction",
+        "summary": "Equation I follows from Corollary 1 when the face term is the Crofton-weighted average. The note also explains why Proposition 1 needs centered supports."
+      }
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-20",
+      "change": "Added a note on the weighted face average in Equation I and the centered supports in Proposition 1."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}
