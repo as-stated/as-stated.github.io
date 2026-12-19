@@ -1016,7 +1016,7 @@ def validate_record_v2(rec, rid, version, allow_unresolved_only_ids=None, allow_
     _require(isinstance(technical_notes, list), f"{where}: technical_notes must be a list")
     for note in technical_notes:
         required_note_keys = {"creator", "date", "version", "sha256", "rights", "path"}
-        _require(required_note_keys <= set(note) and set(note) <= required_note_keys | {"pages"},
+        _require(required_note_keys <= set(note) and set(note) <= required_note_keys | {"pages", "addendum"},
                  f"{where}: technical note needs creator, date, version, sha256, rights and path")
         for key in ("creator", "rights"):
             _require(isinstance(note[key], str) and note[key].strip(), f"{where}: technical note {key} is required")
@@ -1034,6 +1034,13 @@ def validate_record_v2(rec, rid, version, allow_unresolved_only_ids=None, allow_
         if "pages" in note:
             _require(type(note["pages"]) is int and note["pages"] > 0,
                      f"{where}: technical note pages must be a positive integer")
+        if "addendum" in note:
+            addendum = note["addendum"]
+            _require(isinstance(addendum, dict) and set(addendum) == {"title", "summary"},
+                     f"{where}: addendum needs a title and summary")
+            for key, value in addendum.items():
+                _require(isinstance(value, str) and value.strip(), f"{where}: addendum {key} is required")
+                mathml.check(value, f"{where}: addendum {key}", math=False)
         _require(note["path"] not in note_paths, f"{where}: duplicate technical note path")
         note_paths.add(note["path"])
     mathml.check(rec["statements"]["ai_use"], f"{where}: ai_use", math=False)
@@ -3011,19 +3018,32 @@ def render_record(site, rec, frozen=False):
         history_html = f'<details class="after" id="history"><summary>Record history</summary><ol class="hist">{hist}</ol></details>'
     technical_notes = []
     note_entries = rec.get("technical_notes", [])
+    has_addendum = any("addendum" in note for note in note_entries)
     for note in note_entries:
         pdf_url = site.href(page, note["path"])
         note_meta = fmt_date(note["date"])
-        if note.get("pages"):
-            note_meta += f" · {note['pages']} pages"
-        if len(note_entries) > 1:
-            note_meta += f" · Version {E(note['version'])}"
+        addendum = note.get("addendum")
         report = site.reports_by_note_path.get(note["path"])
+        title_html = summary_html = ""
+        pdf_label = "Read technical note (PDF)"
+        if addendum:
+            title_html = f'<h3>{E(addendum["title"])}</h3>'
+            summary_html = f'<p>{E(addendum["summary"])}</p>'
+            note_meta = f"Addendum · {note_meta}"
+            pdf_label = "Read addendum (PDF)"
+        elif has_addendum and report:
+            title_html = f'<h3>{E(report["title"])}</h3>'
+            note_meta = f"Original report · Version {note['version']} · {note_meta}"
+        elif len(note_entries) > 1:
+            note_meta += f" · Version {note['version']}"
+        if note.get("pages"):
+            unit = "page" if note["pages"] == 1 else "pages"
+            note_meta += f" · {note['pages']} {unit}"
         report_link = (f' &middot; <a href="{E(site.href(page, report.get("catalogue_target") or report["landing_target"]))}">Cite technical report</a>'
                        if report and not frozen else "")
         technical_notes.append(f'''<article class="technical-note">
-  <p class="technical-note-meta">{E(note_meta)}</p>
-  <p><a class="pdf-link" href="{E(pdf_url)}">Read technical note (PDF)</a>{report_link}</p>
+  {title_html}<p class="technical-note-meta">{E(note_meta)}</p>
+  {summary_html}<p><a class="pdf-link" href="{E(pdf_url)}">{pdf_label}</a>{report_link}</p>
 </article>''')
     technical_note_section = (f'<section class="after technical-notes" id="technical-notes"><h2>As Stated technical note</h2>'
                               f'{"".join(technical_notes)}</section>' if technical_notes else "")
