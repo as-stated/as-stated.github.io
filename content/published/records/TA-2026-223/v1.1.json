@@ -1,0 +1,128 @@
+{
+  "public_id": "TA-2026-223",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-19",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Bounds on the determinant of an exponential matrix",
+  "headline": "The reported Gaussian interpolation error ordering is reversed",
+  "work": {
+    "authors": [
+      "Michael S. Floater"
+    ],
+    "title": "Bounds on the determinant of an exponential matrix",
+    "venue": "BIT Numerical Mathematics",
+    "year": 2026,
+    "doi": "10.1007/s10543-026-01153-5",
+    "pages": "58",
+    "volume": "66",
+    "source_url": "https://doi.org/10.1007/s10543-026-01153-5"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 10 Table 1",
+      "kind": "example",
+      "role": "secondary",
+      "page": "PDF 15",
+      "gist": "Section 10, Table 1 identifies the determinant-based parameter as the smallest maximum-error choice for both test functions.",
+      "statement": "Section 10, Table 1 identifies the determinant-based parameter as the smallest maximum-error choice for both test functions.",
+      "conditions": [
+        "Use \\(101\\) equally spaced nodes, \\(f_2(x)=2x\\sqrt{1-x}\\), and \\(\\lambda_*=10000/17\\)."
+      ],
+      "quantifiers": "Section 10, Table 1 identifies the determinant-based parameter as the smallest maximum-error choice for both test functions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Determinant theorem not refuted."
+        ],
+        "status": "open",
+        "summary": "The reported Gaussian interpolation error ordering is reversed",
+        "witness": "An interval bound over \\(236\\) subintervals gives uniform error below \\(0.024\\) at \\(0.01\\lambda_*\\). At \\(x=0.999\\), the error at \\(\\lambda_*\\) exceeds \\(0.0259579\\).",
+        "argument": "The claimed ordering is false for exact interpolation. This does not refute the determinant theorem.",
+        "repair_note": "The claimed ordering is false for exact interpolation. This does not refute the determinant theorem."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 15",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search on 12 December 2026 identified no matching correction or prior report of the scoped witness. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "9b0e4a209d87130f84e16044ad59eedd186473ead3e650e3958eeb645d739c4b",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/gaussian-interpolation-error-ordering/v1.0.pdf"
+    },
+    {
+      "creator": "As Stated",
+      "date": "2026-12-19",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "80d0e8a43a62bf6e331a9aaf0c7d8861be6f1d23297370142999d885c922bfe5",
+      "rights": "Copyright As Stated. Public access.",
+      "path": "technical-notes/gaussian-interpolation-reproduction/v1.0.pdf",
+      "addendum": {
+        "title": "Reproducing the Gaussian interpolation comparison",
+        "summary": "Compares the plotted and high-precision errors on the same 401-point grid and gives runnable code for the Gaussian solve.",
+        "code": {
+          "path": "technical-notes/gaussian-interpolation-reproduction/v1.0.py",
+          "sha256": "e4bba67a14023b0ac77f61f173e171f4eb22f180d3509b8c4e3df4ea28206642"
+        }
+      }
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical reports."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-19",
+      "change": "Added a Gaussian interpolation reproduction note and Python code."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. Findings remain Open."
+  }
+}

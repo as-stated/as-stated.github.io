@@ -42,7 +42,7 @@ CLAIM_RE = re.compile(r"W-\d{4}\.C\d+\Z")
 MANIFEST_RE = re.compile(r"content/published/releases/record__([^/]+)__([0-9]+(?:\.[0-9]+)*)\.txt\Z")
 SCHOLARLY_REPORT_MANIFEST_RE = re.compile(
     r"content/published/releases/scholarly_report__([a-z0-9]+(?:-[a-z0-9]+)*)__([0-9]+(?:\.[0-9]+)*)\.txt\Z")
-NOTE_RE = re.compile(r"content/published/files/technical-notes/[a-z0-9]+(?:-[a-z0-9]+)*/v[0-9]+(?:\.[0-9]+)*\.pdf\Z")
+NOTE_RE = re.compile(r"content/published/files/technical-notes/[a-z0-9]+(?:-[a-z0-9]+)*/v[0-9]+(?:\.[0-9]+)*\.(?:pdf|py)\Z")
 SCHOLARLY_REPORT_RE = re.compile(
     r"content/published/scholarly_reports/([a-z0-9]+(?:-[a-z0-9]+)*)/v([0-9]+(?:\.[0-9]+)*)\.json\Z")
 SCHOLARLY_REPORT_RENDITION_MANIFEST_RE = re.compile(
@@ -181,7 +181,7 @@ def changed_paths(repo: Path, base: str) -> list[tuple[str, str]]:
 
 
 def check_public_change_set(repo: Path, changes: list[tuple[str, str]]) -> list[str]:
-    """Allow paired immutable case/report descriptions, release manifests and case-note PDFs."""
+    """Allow paired immutable case/report descriptions, release manifests and case-note assets."""
     records = set()
     manifests = set()
     notes = set()
@@ -234,15 +234,26 @@ def check_public_change_set(repo: Path, changes: list[tuple[str, str]]) -> list[
         except (OSError, json.JSONDecodeError):
             raise GuardError("new public record is unreadable while checking paired files") from None
         for entry in rec.get("technical_notes", []):
-            note_path = "content/published/files/" + entry.get("path", "")
-            if note_path in notes:
-                referenced_notes.add(note_path)
-                try:
-                    digest = sha256((repo / Path(note_path)).read_bytes())
-                except OSError:
-                    raise GuardError("new technical-note bytes cannot be read") from None
-                _require(digest == entry.get("sha256"), "new technical-note bytes do not match the record hash")
-    _require(notes == referenced_notes, "new technical-note PDFs must be referenced by a paired new record")
+            assets = [entry]
+            if "code" in entry.get("addendum", {}):
+                code = entry["addendum"]["code"]
+                pdf_path = entry.get("path", "")
+                _require(NOTE_PATH_RE.fullmatch(pdf_path) and isinstance(code, dict) and
+                         code.get("path") == pdf_path[:-4] + ".py",
+                         "reproduction code must match its technical note's versioned path")
+                assets.append(code)
+            for asset in assets:
+                note_path = "content/published/files/" + asset.get("path", "")
+                if note_path in notes:
+                    _require(not note_path.endswith(".py") or asset is not entry,
+                             "Python source must be bound as note addendum code")
+                    referenced_notes.add(note_path)
+                    try:
+                        digest = sha256((repo / Path(note_path)).read_bytes())
+                    except OSError:
+                        raise GuardError("new technical-note bytes cannot be read") from None
+                    _require(digest == asset.get("sha256"), "new technical-note bytes do not match the record hash")
+    _require(notes == referenced_notes, "new technical-note assets must be referenced by a paired new record")
     for report_id, edition in scholarly_renditions:
         rel = f"content/published/scholarly_report_renditions/{report_id}/v{edition}.json"
         manifest_rel = f"content/published/releases/scholarly_report_rendition__{report_id}__{edition}.txt"

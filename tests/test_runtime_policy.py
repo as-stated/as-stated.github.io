@@ -1794,6 +1794,35 @@ class GitSafetyTests(unittest.TestCase):
     def git(self, *args):
         return subprocess.run(["git", *args], cwd=self.repo, text=True, capture_output=True, check=True).stdout.strip()
 
+    def test_reproduction_code_has_a_versioned_hash_and_remains_immutable(self):
+        code = b"print('reproduced')\n"
+        note_path = "technical-notes/example-note/v1.0.pdf"
+        code_path = "technical-notes/example-note/v1.0.py"
+        rel = "content/published/files/" + code_path
+        path = self.repo / rel
+        path.parent.mkdir(parents=True)
+        path.write_bytes(code)
+        record = "content/published/records/TA-2026-001/v1.1.json"
+        manifest = "content/published/releases/record__TA-2026-001__1.1.txt"
+        note = {"path": note_path, "addendum": {"code": {
+            "path": code_path, "sha256": release_safety.sha256(code)}}}
+        dump(self.repo / record, {"technical_notes": [note]})
+        changes = [("A", record), ("A", manifest), ("A", rel)]
+        release_safety.check_public_change_set(self.repo, changes)
+        with self.assertRaisesRegex(release_safety.GuardError, "paired new record"):
+            release_safety.check_public_change_set(self.repo, [("A", rel)])
+        with self.assertRaisesRegex(release_safety.GuardError, "immutable"):
+            release_safety.check_public_change_set(self.repo, [("M", rel)])
+        note["addendum"]["code"]["path"] = code_path.replace("v1.0", "v1.1")
+        dump(self.repo / record, {"technical_notes": [note]})
+        with self.assertRaisesRegex(release_safety.GuardError, "match its technical note"):
+            release_safety.check_public_change_set(self.repo, changes)
+        note["addendum"]["code"]["path"] = code_path
+        dump(self.repo / record, {"technical_notes": [note]})
+        path.write_bytes(b"changed")
+        with self.assertRaisesRegex(release_safety.GuardError, "do not match the record hash"):
+            release_safety.check_public_change_set(self.repo, changes)
+
     def test_stale_checkout_cannot_pass_pre_push(self):
         other = self.tmp / "other"
         subprocess.run(["git", "clone", str(self.remote), str(other)], check=True, capture_output=True)

@@ -1036,11 +1036,18 @@ def validate_record_v2(rec, rid, version, allow_unresolved_only_ids=None, allow_
                      f"{where}: technical note pages must be a positive integer")
         if "addendum" in note:
             addendum = note["addendum"]
-            _require(isinstance(addendum, dict) and set(addendum) == {"title", "summary"},
-                     f"{where}: addendum needs a title and summary")
-            for key, value in addendum.items():
+            _require(isinstance(addendum, dict) and set(addendum) in ({"title", "summary"}, {"title", "summary", "code"}),
+                     f"{where}: addendum needs a title and summary, with optional reproduction code")
+            for key in ("title", "summary"):
+                value = addendum[key]
                 _require(isinstance(value, str) and value.strip(), f"{where}: addendum {key} is required")
                 mathml.check(value, f"{where}: addendum {key}", math=False)
+            if "code" in addendum:
+                code = addendum["code"]
+                _require(isinstance(code, dict) and set(code) == {"path", "sha256"}
+                         and code["path"] == note["path"][:-4] + ".py"
+                         and isinstance(code["sha256"], str) and SHA256_RE.fullmatch(code["sha256"]),
+                         f"{where}: reproduction code needs a matching versioned Python path and SHA-256")
         _require(note["path"] not in note_paths, f"{where}: duplicate technical note path")
         note_paths.add(note["path"])
     mathml.check(rec["statements"]["ai_use"], f"{where}: ai_use", math=False)
@@ -3024,13 +3031,18 @@ def render_record(site, rec, frozen=False):
         note_meta = fmt_date(note["date"])
         addendum = note.get("addendum")
         report = site.reports_by_note_path.get(note["path"])
-        title_html = summary_html = ""
+        title_html = summary_html = code_link = ""
         pdf_label = "Read technical note (PDF)"
         if addendum:
             title_html = f'<h3>{E(addendum["title"])}</h3>'
             summary_html = f'<p>{E(addendum["summary"])}</p>'
             note_meta = f"Addendum · {note_meta}"
             pdf_label = "Read addendum (PDF)"
+            if "code" in addendum:
+                code_url = site.href(page, addendum["code"]["path"])
+                note_meta = f'Reproduction note · {fmt_date(note["date"])}'
+                pdf_label = "Read reproduction note (PDF)"
+                code_link = f' &middot; <a href="{E(code_url)}" download>Download Python code</a>'
         elif has_addendum and report:
             title_html = f'<h3>{E(report["title"])}</h3>'
             note_meta = f"Original report · Version {note['version']} · {note_meta}"
@@ -3043,7 +3055,7 @@ def render_record(site, rec, frozen=False):
                        if report and not frozen else "")
         technical_notes.append(f'''<article class="technical-note">
   {title_html}<p class="technical-note-meta">{E(note_meta)}</p>
-  {summary_html}<p><a class="pdf-link" href="{E(pdf_url)}">{pdf_label}</a>{report_link}</p>
+  {summary_html}<p><a class="pdf-link" href="{E(pdf_url)}">{pdf_label}</a>{code_link}{report_link}</p>
 </article>''')
     technical_note_section = (f'<section class="after technical-notes" id="technical-notes"><h2>As Stated technical note</h2>'
                               f'{"".join(technical_notes)}</section>' if technical_notes else "")
@@ -4472,7 +4484,7 @@ def scan_output(out_dir, denylist):
                 continue
         elif text is not None:
             pass
-        elif f.suffix in {".html", ".json", ".xml", ".css", ".js", ".txt", ".svg"}:
+        elif f.suffix in {".html", ".json", ".xml", ".css", ".js", ".txt", ".svg", ".py"}:
             text = f.read_text(encoding="utf-8", errors="replace")
         else:
             continue
@@ -4555,18 +4567,24 @@ def build(channel=None, out=None, pretty=False, denylist_file=None, root=ROOT, c
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, dst)
             for note in v.get("technical_notes", []):
-                note_src = content.croot / "files" / note["path"]
-                _require(note_src.is_file(), f"record {rid} v{v['version']}: technical note PDF is missing")
-                note_bytes = note_src.read_bytes()
-                _require(note_bytes.startswith(b"%PDF-"), f"record {rid} v{v['version']}: technical note is not a PDF")
-                _require(sha256_bytes(note_bytes) == note["sha256"],
-                         f"record {rid} v{v['version']}: technical note SHA-256 does not match its immutable file")
-                note_dst = out / note["path"]
-                note_dst.parent.mkdir(parents=True, exist_ok=True)
-                if note_dst.exists():
-                    _require(note_dst.read_bytes() == note_bytes, f"technical note path reused with different bytes: {note['path']}")
-                else:
-                    note_dst.write_bytes(note_bytes)
+                assets = [note]
+                if "code" in note.get("addendum", {}):
+                    assets.append(note["addendum"]["code"])
+                for asset in assets:
+                    relative_path = asset["path"]
+                    src = content.croot / "files" / relative_path
+                    _require(src.is_file(), f"record {rid} v{v['version']}: technical note asset is missing: {relative_path}")
+                    raw = src.read_bytes()
+                    if relative_path.endswith(".pdf"):
+                        _require(raw.startswith(b"%PDF-"), f"record {rid} v{v['version']}: technical note is not a PDF")
+                    _require(sha256_bytes(raw) == asset["sha256"],
+                             f"record {rid} v{v['version']}: technical note SHA-256 does not match its immutable file")
+                    dst = out / relative_path
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    if dst.exists():
+                        _require(dst.read_bytes() == raw, f"technical note path reused with different bytes: {relative_path}")
+                    else:
+                        dst.write_bytes(raw)
     for s in content.snapshots:
         dst = out / "data" / "snapshots" / f"{s['snapshot']}.json"
         dst.parent.mkdir(parents=True, exist_ok=True)
