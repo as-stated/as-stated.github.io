@@ -1,0 +1,118 @@
+{
+  "public_id": "TA-2026-202",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-19",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Concentration in unbounded metric spaces and algorithmic stability",
+  "headline": "A one-sample counterexample to a quadratic stability bias",
+  "work": {
+    "authors": [
+      "Aryeh Kontorovich"
+    ],
+    "title": "Concentration in unbounded metric spaces and algorithmic stability",
+    "venue": "Proceedings of Machine Learning Research",
+    "year": 2014,
+    "volume": "32",
+    "pages": "28–36",
+    "source_url": "https://proceedings.mlr.press/v32/kontorovicha14.pdf"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 1 quadratic bias and Theorem 2 tail center",
+      "kind": "theorem",
+      "role": "main",
+      "page": "32; supplement C, 1",
+      "gist": "For every symmetric beta-totally-Lipschitz stable learner, the expected generalization gap is at most beta-squared times the squared subgaussian diameter divided by two, and Theorem 2 concentrates above that center.",
+      "statement": "For every symmetric beta-totally-Lipschitz stable learner, the expected generalization gap is at most beta-squared times the squared subgaussian diameter divided by two, and Theorem 2 concentrates above that center.",
+      "conditions": [
+        "n=1 fair-bit labels on a one-point instance space; absolute loss and predictor equal to the observed label; globally beta=1; signed-distance subgaussian diameter squared 1/2."
+      ],
+      "quantifiers": "For every symmetric beta-totally-Lipschitz stable learner, the expected generalization gap is at most beta-squared times the squared subgaussian diameter divided by two, and Theorem 2 concentrates above that center.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The same quadratic-bias issue appears in Lemma 1, Theorem 2 and supplement C and counts once. The concentration Theorem 1, non-iid extension and regression results under stronger premises are not refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "For every symmetric beta-totally-Lipschitz stable learner, the expected generalization gap is at most beta-squared times the squared subgaussian diameter divided by two, and Theorem 2 concentrates above that center.",
+        "witness": "The generalization gap is 1/2 surely, while Lemma 1 gives at most 1/4. At epsilon=1/8, Theorem 2 bounds a probability-one event by exp(-1/576)<1. The supplement symmetrizes a nonnegative replacement-loss difference.",
+        "argument": "The generalization gap is 1/2 surely, while Lemma 1 gives at most 1/4. At epsilon=1/8, Theorem 2 bounds a probability-one event by exp(-1/576)<1. The supplement symmetrizes a nonnegative replacement-loss difference.",
+        "repair_note": "The same quadratic-bias issue appears in Lemma 1, Theorem 2 and supplement C and counts once. The concentration Theorem 1, non-iid extension and regression results under stronger premises are not refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "32; supplement C, 1",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-13",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable.",
+      "author_response": {
+        "position": "agrees"
+      }
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-13",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "e82031f6e9f1cdadd03580f88499f245c776f4bdbff66b387fd178b39f420a6f",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/quadratic-stability-bias/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-13",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    },
+    {
+      "date": "2026-12-19",
+      "type": "release",
+      "label": "Aryeh Kontorovich agreed with the reported issue and shared a proposed corrigendum addressing it and a separate issue."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-13",
+      "change": "Initial Open findings with technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-19",
+      "change": "Recorded Aryeh Kontorovich’s response on the reported issue."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  }
+}

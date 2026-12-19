@@ -1,0 +1,119 @@
+{
+  "public_id": "TA-2026-239",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-19",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Subset expansions of monoids",
+  "headline": "A three-element finite monoid fails the uniform skeleton condition",
+  "work": {
+    "authors": [
+      "Victoria Gould",
+      "Marianne Johnson"
+    ],
+    "title": "Subset expansions of monoids",
+    "venue": "Glasgow Mathematical Journal",
+    "year": 2026,
+    "doi": "10.1017/S0017089526101128",
+    "pages": "1-22",
+    "source_url": "https://doi.org/10.1017/S0017089526101128"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "After Definition 4.20",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "PDF 17",
+      "gist": "The sentence following Definition 4.20 asserts that every finite monoid is strongly finitely right equated.",
+      "statement": "The sentence following Definition 4.20 asserts that every finite monoid is strongly finitely right equated.",
+      "conditions": [
+        "Use \\(M=\\{1,x,0\\}\\) with \\(x^2=0\\), and the right annihilator congruence of \\(x\\)."
+      ],
+      "quantifiers": "The sentence following Definition 4.20 asserts that every finite monoid is strongly finitely right equated.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Conditional Theorem 4.22 survives."
+        ],
+        "status": "open",
+        "summary": "A three-element finite monoid fails the uniform skeleton condition",
+        "witness": "A common skeleton realizing the singleton class of one cannot also realize the unequal congruent pair consisting of x and zero.",
+        "argument": "Every coefficient pair in a realization of the pair of identities is forced to be the identity pair; the bridges then enforce equal endpoints.",
+        "repair_note": "Distinguish the ordinary finite condition from the strong uniform-skeleton property. The conditional theorem survives."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 17",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim.",
+      "author_response": {
+        "position": "agrees"
+      }
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "62c20072b3566122e2809e0675155ca1e287926e0e64a025ca072c74d496d83a",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/finite-monoids-strong-right-equations/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    },
+    {
+      "date": "2026-12-19",
+      "type": "release",
+      "label": "Victoria Gould, writing for herself and Marianne Johnson, agreed that a finite monoid need not be strongly finitely right equated. They said the remark was unused and planned to revise the arXiv version."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-19",
+      "change": "Recorded Victoria Gould and Marianne Johnson’s response on the finite-monoid remark."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "public_id": "TA-2026-198",
+  "version": "1.2",
+  "schema": 3,
+  "released": "2026-12-19",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "A two-group epidemic model with heterogeneity in cognitive effects",
+  "headline": "Two limits of a two-group epidemic threshold analysis",
+  "work": {
+    "authors": [
+      "Zehan Liu",
+      "Daoxin Qiu",
+      "Shengqiang Liu"
+    ],
+    "title": "A two-group epidemic model with heterogeneity in cognitive effects",
+    "venue": "Mathematical Biosciences and Engineering",
+    "year": 2025,
+    "doi": "10.3934/mbe.2025040",
+    "volume": "22",
+    "pages": "1109–1139"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3.1 positive invariance of the displayed region",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "1112–1114",
+      "gist": "The region with only a combined human-population cap and the stated media cap is positively invariant for every initial condition in it.",
+      "statement": "The region with only a combined human-population cap and the stated media cap is positively invariant for every initial condition in it.",
+      "conditions": [
+        "Nonnegative model rates; initial state in the displayed combined-cap region."
+      ],
+      "quantifiers": "The region with only a combined human-population cap and the stated media cap is positively invariant for every initial condition in it.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Separate groupwise initial caps or a larger media cap repair this invariant-region step. Nonnegativity and eventual boundedness are not refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "open",
+        "summary": "An allowed boundary state has outward media derivative one eighth, so the displayed region is not invariant.",
+        "witness": "At a positive state with human sum 15/8<2 and media at its cap 3, the exact media derivative is 1/8>0, so the flow exits immediately.",
+        "argument": "At a positive state with human sum 15/8<2 and media at its cap 3, the exact media derivative is 1/8>0, so the flow exits immediately.",
+        "repair_note": "Separate groupwise initial caps or a larger media cap repair this invariant-region step. Nonnegativity and eventual boundedness are not refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1112–1114",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable.",
+      "author_response": {
+        "position": "agrees"
+      }
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 3.4 supercritical all-group persistence",
+      "kind": "theorem",
+      "role": "main",
+      "page": "1118–1120",
+      "gist": "Above the paper's reproduction threshold, the special two-group model has a positive uniform lower limit for both infection coordinates for all interior starts.",
+      "statement": "Above the paper's reproduction threshold, the special two-group model has a positive uniform lower limit for both infection coordinates for all interior starts.",
+      "conditions": [
+        "Published nonnegative rate domain, including one-way transmission; both infections initially positive and both group totals below their individual caps."
+      ],
+      "quantifiers": "Above the paper's reproduction threshold, the special two-group model has a positive uniform lower limit for both infection coordinates for all interior starts.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The isolated iff wording may be definitional; the preceding threshold inference and final componentwise liminf conclusion fail. Positive incoming transmission excludes this witness; a broader repaired theorem is not proved."
+        ],
+        "repair": "none_proposed",
+        "status": "open",
+        "summary": "An allowed one-way transmission model is supercritical, yet group-two infection decays to zero.",
+        "witness": "With beta21=0, corrected spectral radius 2>1 and a strictly positive initial state, I2(t) is at most e^(−t)/4 and tends to zero; the proof's strict boundary derivative vanishes.",
+        "argument": "With beta21=0, corrected spectral radius 2>1 and a strictly positive initial state, I2(t) is at most e^(−t)/4 and tends to zero; the proof's strict boundary derivative vanishes.",
+        "repair_note": "The isolated iff wording may be definitional; the preceding threshold inference and final componentwise liminf conclusion fail. Positive incoming transmission excludes this witness; a broader repaired theorem is not proved."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1118–1120",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-12",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable.",
+      "author_response": {
+        "position": "agrees"
+      }
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-12",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "da79a3d64e0a260abd4051bcaa0e739367953978da9f5c2f3b1b477eb7ad2d33",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/two-group-epidemic-invariance-persistence/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    },
+    {
+      "date": "2026-12-19",
+      "type": "release",
+      "label": "Shengqiang Liu reported independently checking both counterexamples and agreed with the findings on positive invariance and uniform persistence. He said the authors intended to prepare a corrigendum."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "change": "Initial Open findings with technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-13",
+      "change": "Added a pinned Lean core certificate for the finite media-boundary witness, with separately reviewed source fidelity."
+    },
+    {
+      "version": "1.2",
+      "date": "2026-12-19",
+      "change": "Recorded Shengqiang Liu’s response on the two counterexamples."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review. The findings remain Open."
+  },
+  "formal_checks": [
+    {
+      "claim_id": "c1",
+      "role": "counterexample",
+      "label": "Exact arithmetic at the media cap",
+      "statement": "Lean checks that the encoded positive state lies below the combined human cap, reaches the media cap, and has strictly positive media derivative there.",
+      "fidelity": "A separate source-to-Lean review checked the parameters and scaling against Theorem 3.1. Lean proves the finite rational arithmetic; local ODE existence and boundary exit are external analytic steps. The persistence claim and full epidemic model are outside this certificate.",
+      "source": {
+        "path": "lean-verification/2026-12-13/Run07Media/Campaign.lean",
+        "sha256": "6ac3e9f72d097dedfe82c626121c178550df0ba7279a04ffe893bf7ebdab35b0"
+      },
+      "reproduction": [
+        {
+          "path": "lean-verification/2026-12-13/Run07Media/lake-manifest.json",
+          "sha256": "9629a582aa649495fbc28d118f772c549740ee13b3375e5bc881df2292c84e8c"
+        },
+        {
+          "path": "lean-verification/2026-12-13/Run07Media/lakefile.lean",
+          "sha256": "da54579b8d5e8124584f93f4315d2bcfe5aec500c05b1332fb7df5ee02acfba3"
+        },
+        {
+          "path": "lean-verification/2026-12-13/Run07Media/lean-toolchain",
+          "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+        },
+        {
+          "path": "lean-verification/2026-12-13/Run07Media/README.md",
+          "sha256": "210a6a36e1e5d06bb31da2362a032c57ee759abb0f6be69d5d2fa86c162ad8a9"
+        },
+        {
+          "path": "lean-verification/2026-12-13/Run07Media/reproduce.ps1",
+          "sha256": "9e109728f8fd0558143429d900de18db71c5dbeb3bb396889c44a87fae05f51c"
+        },
+        {
+          "path": "lean-verification/2026-12-13/Run07Media/Run07Media-public-2026-12-13.zip",
+          "sha256": "cf83ac112be994c2d25fb8efc59275d8ee5e388ec072d0ef7e226efcf6a1f46c"
+        },
+        {
+          "path": "lean-verification/2026-12-13/Run07Media/SOURCE_FIDELITY.md",
+          "sha256": "f124b4130dba8a76c36ba0bee653241349f9e6cfb42a652d6de844f9efa22f44"
+        },
+        {
+          "path": "lean-verification/2026-12-13/Run07Media/VerificationResults.json",
+          "sha256": "8823adfb508208e32a857d2e0c245664e51309107e3b18bd82bff57f5a008b31"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "none",
+      "result": "passed",
+      "checked_on": "2026-12-13"
+    }
+  ]
+}

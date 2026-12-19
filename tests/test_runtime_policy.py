@@ -129,6 +129,20 @@ class SyntheticProject(unittest.TestCase):
         with self.assertRaisesRegex(build.BuildError, "not identity or correspondence details"):
             build.Content("published", self.root).load()
 
+    def test_history_links_a_public_pull_request(self):
+        record = make_v3(self.read_record("TEST-2000-019"))
+        url = "https://github.com/example/example/pull/3"
+        record["history"][0]["pull_request"] = url
+        self.save_record(record)
+        out = self.build_out()
+        page = (out / "cases/TEST-2000-019/index.html").read_text(encoding="utf-8")
+        self.assertIn(f'<a href="{url}">GitHub pull request #3</a>', page)
+
+        record["history"][0]["pull_request"] = "https://github.com.example.org/example/example/pull/3"
+        self.save_record(record)
+        with self.assertRaisesRegex(build.BuildError, "must be a GitHub pull request URL"):
+            build.Content("published", self.root).load()
+
     def test_schema3_private_human_confirmation_uses_public_safe_text(self):
         record = make_v3(self.read_record("TEST-2000-019"))
         record["claims"][0]["evidence"] = [{"type": "private_human_confirmation", "date": "2000-01",

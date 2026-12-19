@@ -1155,6 +1155,12 @@ def validate_record_v3(rec, rid, version, static_root=None):
     legacy.pop("primary_claim_id", None)
     legacy.pop("outreach", None)
     legacy.pop("formal_checks", None)
+    for item in legacy["history"]:
+        if "pull_request" in item:
+            url = item.pop("pull_request")
+            _require(isinstance(url, str) and re.fullmatch(
+                r"https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+/pull/[1-9][0-9]*", url
+            ) is not None, f"{where}: history pull_request must be a GitHub pull request URL")
     for c in legacy["claims"]:
         c.pop("unresolved_context", None)
         c.pop("publication_revision", None)
@@ -2982,8 +2988,16 @@ def render_record(site, rec, frozen=False):
         resp.append(f"<dt>Related work</dt><dd>{E(item['citation'])} {link}.{note}</dd>")
     for ch in rec.get("challenges", []):
         resp.append(f"<dt>{E(ch['type'].capitalize())}</dt><dd>{E(fmt_date(ch['date']))}, by {E(ch['by'])}. {E(ch['outcome'])}.</dd>")
-    hist = "".join(f'<li><span class="h-d">{E(fmt_date(x["date"]))}</span><span class="h-t">{E(x["label"])}</span></li>'
-                   for x in sorted(rec["history"], key=lambda x: x["date"]))
+    history_items = []
+    for item in sorted(rec["history"], key=lambda x: x["date"]):
+        label = E(item["label"])
+        if item.get("pull_request"):
+            url = item["pull_request"]
+            number = url.rsplit("/", 1)[-1]
+            label += f' <a href="{E(url)}">GitHub pull request #{E(number)}</a>'
+        history_items.append(f'<li><span class="h-d">{E(fmt_date(item["date"]))}</span>'
+                             f'<span class="h-t">{label}</span></li>')
+    hist = "".join(history_items)
     vers = "".join(
         f'<li id="version-{E(ch["version"])}"><a href="{site.href(page, "cases/" + rid + "/v" + ch["version"] + "/")}">Version {E(ch["version"])}</a>'
         f'<span class="h-d">{E(fmt_date(ch["date"]))}</span><span class="h-t">{E(ch["change"])}'
