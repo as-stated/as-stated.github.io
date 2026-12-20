@@ -2038,8 +2038,8 @@ VOR_SHORT = {"full": "full source check", "partial": "partial source check", "no
 METHOD_STEPS = [
     ("Select", "Papers are chosen deliberately. Many are screened from their metadata; fewer are investigated claim by claim."),
     ("State the claim exactly", "Every definition, assumption and quantifier is taken from the published version."),
-    ("Try to break it", "A separate-session hostile AI recheck tries to refute the candidate finding."),
-    ("Try to rescue it", "Look for the intended reading and for a repair before reporting a problem."),
+    ("Test our finding", "In a separate session, an AI model tries to show where our reasoning could be wrong."),
+    ("Check the interpretation", "We consider the meaning the authors intended and look for a repair."),
     ("Check the source", "The decisive statement, definitions and proof step are checked against the published version."),
     ("Ask the authors", "A technical note may be sent. Their reply is recorded whatever it says; no reply does not block publication."),
     ("Publish and maintain", "Each finding is published as Open, or as Confirmed when that optional standard is met. Releases are immutable; corrections are new versions."),
@@ -3724,7 +3724,8 @@ a defect. In a new record it may appear only as clearly labelled context beside 
 <section id="ai"><h2>How AI is used</h2><p>AI models search for counterexamples, check candidate findings in separate sessions
 and help write test code. They do not decide what is published. Each finding is checked against the published version, and the
 researcher makes every editorial decision. Human checks are recorded when they happen; they are optional, not a condition of
-publication. Each record states how AI was used in that case.</p></section>
+publication. Each record states how AI was used in that case.</p>
+<p>AI can misread a proof or overstate the importance of an error. We check which later results rely on the disputed step. A gap in an extension may leave the main conclusions intact. Where the consequences are unclear, we say so.</p></section>
 <section id="responses"><h2>Author responses: policy</h2><p>Our outreach concerning audit findings is directed only to the authors of the paper. We never contact journals or editors directly about those findings or ask them to take action.</p><ul>
 <li>Author contact is optional and is not required before or after publication. Open is not an outreach state.</li>
 <li>If a substantive written response already exists, it is considered in the record and may motivate further checking.</li>

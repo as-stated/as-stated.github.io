@@ -14,7 +14,7 @@
   "metrics_version": "1.2",
   "home": {
     "intro": [
-      "As Stated checks published mathematical claims in game theory, computer science, optimization, statistics and econometrics. We examine proofs, construct counterexamples and publish the evidence, including Lean formalizations for selected results."
+      "We use AI to check whether claims in game theory, computer science, optimization, statistics and econometrics follow from their stated assumptions. AI can misread an argument or overstate the significance of an error. We welcome corrections and collaboration. We contact only the authors about our findings, never journals or editors."
     ]
   },
   "pages": {
