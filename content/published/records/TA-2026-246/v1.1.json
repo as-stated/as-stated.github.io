@@ -1,0 +1,133 @@
+{
+  "public_id": "TA-2026-246",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-23",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Moments for Restricted Sum of Reciprocal Parts of Partitions",
+  "headline": "The CDF limit at the atom cannot equal one",
+  "work": {
+    "authors": [
+      "Byungchan Kim",
+      "Eunmi Kim"
+    ],
+    "title": "Moments for Restricted Sum of Reciprocal Parts of Partitions",
+    "venue": "The Electronic Journal of Combinatorics",
+    "year": 2026,
+    "doi": "10.37236/15132",
+    "pages": "P3.11",
+    "volume": "33",
+    "source_url": "https://doi.org/10.37236/15132"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Corollary 4",
+      "kind": "corollary",
+      "role": "main",
+      "page": "PDF 4,10",
+      "gist": "Corollary 4 includes the point x equals one in its asserted limiting CDF.",
+      "statement": "Corollary 4 includes the point x equals one in its asserted limiting CDF.",
+      "conditions": [
+        "Uniform partitions and the normalization \\(L_n=\\log(\\sqrt{6n}/\\pi)\\)."
+      ],
+      "quantifiers": "Corollary 4 includes the point x equals one in its asserted limiting CDF.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "No claim fixed-size limit exists; weak convergence survives."
+        ],
+        "status": "confirmed",
+        "summary": "The CDF limit at the atom cannot equal one",
+        "witness": "The Boltzmann size mixture satisfies \\(\\mathbb E_t[\\Pr_N(X_N\\leq L_N)]\\to1/2\\), contradicting a fixed-size limit of one.",
+        "argument": "The high-index independent occupancies satisfy a central limit theorem; the random size shifts the normalization by a smaller order.",
+        "repair_note": "State CDF convergence away from the atom. The mixture does not establish a fixed-size endpoint limit."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 4,10",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        },
+        {
+          "type": "private_human_confirmation",
+          "date": "2026-12-18",
+          "detail": "The confirmation was recorded privately; correspondence and identifying details are not published."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim.",
+      "publication_revision": {
+        "from_version": "1.0",
+        "from_status": "open",
+        "to_status": "confirmed",
+        "prior_sha256": "bdfc9e01668202d9e61de53ef621981e62d361b17b40906d7fcbe151050a218e",
+        "reason": "Written author agreement and a separate AI check support confirmation of this finding."
+      },
+      "author_response": {
+        "position": "agrees"
+      }
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "d9f97b4691fec5f34580c63a6392d726326fe90fa89cdcc95d549f3ff130fb88",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/partition-reciprocal-sum-cdf-endpoint/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    },
+    {
+      "date": "2026-12-23",
+      "type": "release",
+      "label": "Written author agreement and a separate AI check support confirmation of this finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-23",
+      "revision_type": "superseding_evidence",
+      "change": "Updated the finding from Open to Confirmed."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report."
+  }
+}

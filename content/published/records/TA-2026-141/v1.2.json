@@ -1,0 +1,144 @@
+{
+  "public_id": "TA-2026-141",
+  "version": "1.2",
+  "schema": 3,
+  "released": "2026-12-23",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Attraction to equilibria in discrete population models with delayed feedbacks: stage-structure versus age-structure",
+  "headline": "A neutral two-cycle satisfies the non-strict Schwarzian criterion",
+  "work": {
+    "authors": [
+      "Hassan A. El-Morshedy",
+      "Alfonso Ruiz-Herrera"
+    ],
+    "title": "Attraction to equilibria in discrete population models with delayed feedbacks: stage-structure versus age-structure",
+    "venue": "Journal of Mathematical Biology",
+    "year": 2025,
+    "doi": "10.1007/s00285-025-02200-5",
+    "volume": "90",
+    "pages": "40"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 3.3, non-strict neutral boundary",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "14",
+      "gist": "The reciprocal map has a two-cycle despite meeting both non-strict inequalities in Proposition 3.3.",
+      "statement": "The proposition's simultaneous non-strict Schwarzian and fixed-point slope conditions suffice for global attraction.",
+      "conditions": [
+        "Smooth strictly decreasing self-map on the stated interval",
+        "Unique fixed point with derivative −1 and Schwarzian zero are permitted boundary cases"
+      ],
+      "quantifiers": "Universal over the stated class, including simultaneous equality cases.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "Strict application in Theorem 3.5(ii)",
+          "The unimodal branch of the proposed repair"
+        ],
+        "repair": "repair_proved",
+        "status": "confirmed",
+        "summary": "The reciprocal map has a two-cycle despite meeting both non-strict inequalities in Proposition 3.3.",
+        "witness": "On the positive half-line the map sends 2 to 1/2 and 1/2 to 2.",
+        "argument": "Its fixed point is one, the derivative there is −1, and the Schwarzian derivative is zero everywhere.",
+        "repair_note": "A strictly larger fixed-point derivative suffices on the smooth decreasing branch when the derivative is nonzero."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "14",
+        "detail": "The claim, assumptions and decisive reasoning were checked against the published PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-10",
+          "session": "informed",
+          "detail": "A separate AI session checked the exact source, witness and scope."
+        },
+        {
+          "type": "private_human_confirmation",
+          "date": "2026-12-21",
+          "detail": "The confirmation was recorded privately; correspondence and identifying details are not published."
+        }
+      ],
+      "novelty": "A bounded publisher and literature search found no earlier correction of the scoped claim.",
+      "author_response": {
+        "position": "agrees"
+      },
+      "publication_revision": {
+        "from_version": "1.1",
+        "from_status": "open",
+        "to_status": "confirmed",
+        "prior_sha256": "2a0292db73a50492fbaba1667933f2c7cb136b02de72da550bb52d13ca333e8f",
+        "reason": "Written author agreement and a separate AI check support confirmation of this finding."
+      }
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-10",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "5e6074341920478130a4172ef6695e97c92de366834161ce8e37fce1dec2074c",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/schwarzian-neutral-boundary/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "type": "audit",
+      "label": "Source-checked audit with an exact witness."
+    },
+    {
+      "date": "2026-12-22",
+      "type": "release",
+      "label": "Alfonso Ruiz-Herrera acknowledged the endpoint issue in Proposition 3.3 and pointed to earlier work under a strict inequality."
+    },
+    {
+      "date": "2026-12-23",
+      "type": "release",
+      "label": "Written author agreement and a separate AI check support confirmation of this finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-10",
+      "change": "Initial Open finding with technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-22",
+      "change": "Recorded the scope of the author response."
+    },
+    {
+      "version": "1.2",
+      "date": "2026-12-23",
+      "revision_type": "superseding_evidence",
+      "change": "Updated the finding from Open to Confirmed."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and a separate-session hostile review."
+  }
+}

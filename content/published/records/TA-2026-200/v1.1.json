@@ -1,0 +1,134 @@
+{
+  "public_id": "TA-2026-200",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-23",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Uniform Generalization Bounds on Data-Dependent Hypothesis Sets via PAC-Bayesian Theory on Random Sets",
+  "headline": "A missing variance scale in a general PAC-Bayesian bound",
+  "work": {
+    "authors": [
+      "Benjamin Dupuis",
+      "Paul Viallard",
+      "George Deligiannidis",
+      "Umut Şimşekli"
+    ],
+    "title": "Uniform Generalization Bounds on Data-Dependent Hypothesis Sets via PAC-Bayesian Theory on Random Sets",
+    "venue": "Journal of Machine Learning Research",
+    "year": 2024,
+    "volume": "25",
+    "pages": "1–55",
+    "source_url": "https://www.jmlr.org/papers/volume25/24-0605/24-0605.pdf"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 13 general subgaussian set-functional bounds",
+      "kind": "theorem",
+      "role": "main",
+      "page": "19, 36",
+      "gist": "An arbitrary measurable set functional with nonpositive mean and sigma-squared-subgaussian centered MGF obeys both printed high-probability PAC-Bayesian bounds with penalty lambda C sigma/n for an absolute C.",
+      "statement": "An arbitrary measurable set functional with nonpositive mean and sigma-squared-subgaussian centered MGF obeys both printed high-probability PAC-Bayesian bounds with penalty lambda C sigma/n for an absolute C.",
+      "conditions": [
+        "Independent sample of n uniform signs; fixed singleton prior and posterior; arbitrary measurable functional or bounded empirical gap; printed centered MGF premise."
+      ],
+      "quantifiers": "An arbitrary measurable set functional with nonpositive mean and sigma-squared-subgaussian centered MGF obeys both printed high-probability PAC-Bayesian bounds with penalty lambda C sigma/n for an absolute C.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The standard change-of-measure penalty is lambda sigma-squared/2; an O(lambda/n) rate needs a separate variance-scale hypothesis. Theorems 11 and 15 and their specific structured applications are not refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "confirmed",
+        "summary": "An arbitrary measurable set functional with nonpositive mean and sigma-squared-subgaussian centered MGF obeys both printed high-probability PAC-Bayesian bounds with penalty lambda C sigma/n for an absolute C.",
+        "witness": "With Phi=Z1, sigma=1, zeta=1/4, lambda=4 and n at least 16C, the printed threshold is below 3/4 but Phi=1 with probability 1/2. A bounded empirical-gap variant also violates the bound.",
+        "argument": "With Phi=Z1, sigma=1, zeta=1/4, lambda=4 and n at least 16C, the printed threshold is below 3/4 but Phi=1 with probability 1/2. A bounded empirical-gap variant also violates the bound.",
+        "repair_note": "The standard change-of-measure penalty is lambda sigma-squared/2; an O(lambda/n) rate needs a separate variance-scale hypothesis. Theorems 11 and 15 and their specific structured applications are not refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "19, 36",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-13",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        },
+        {
+          "type": "private_human_confirmation",
+          "date": "2026-12-18",
+          "detail": "The confirmation was recorded privately; correspondence and identifying details are not published."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable.",
+      "publication_revision": {
+        "from_version": "1.0",
+        "from_status": "open",
+        "to_status": "confirmed",
+        "prior_sha256": "327a4abe5c67e99957a4ea2804f02b9f4be7424b70a17d4ac48c489af9ab78ed",
+        "reason": "Written author agreement and a separate AI check support confirmation of this finding."
+      },
+      "author_response": {
+        "position": "agrees"
+      }
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-13",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "74c2b44c9e225c199a27e0d415a45eafbc09f92ac9d873d998759f23c4c7e31f",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/pac-bayes-set-functional-sample-size/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-13",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    },
+    {
+      "date": "2026-12-23",
+      "type": "release",
+      "label": "Written author agreement and a separate AI check support confirmation of this finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-13",
+      "change": "Initial Open findings with technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-23",
+      "revision_type": "superseding_evidence",
+      "change": "Updated the finding from Open to Confirmed."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review."
+  }
+}

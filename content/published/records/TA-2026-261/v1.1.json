@@ -1,0 +1,141 @@
+{
+  "public_id": "TA-2026-261",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-23",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Finite groups whose subgroup graph contains a vertex of large degree",
+  "headline": "An order-16 group omitted by the stated subgroup-graph classification",
+  "work": {
+    "title": "Finite groups whose subgroup graph contains a vertex of large degree",
+    "authors": [
+      "Marius Tărnăuceanu"
+    ],
+    "venue": "Archiv der Mathematik",
+    "year": 2025,
+    "volume": "124",
+    "doi": "10.1007/s00013-025-02121-1",
+    "pages": "475–484",
+    "source_url": "https://doi.org/10.1007/s00013-025-02121-1"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 1.1",
+      "kind": "theorem",
+      "role": "main",
+      "page": "476–478, 481",
+      "gist": "A finite solvable group whose subgroup graph has a vertex degree greater than half its order minus one is asserted to belong to the stated list. The related equality corollary supplies its own list.",
+      "statement": "A finite solvable group whose subgroup graph has a vertex degree greater than half its order minus one is asserted to belong to the stated list. The related equality corollary supplies its own list.",
+      "conditions": [
+        "Finite solvable group.",
+        "The graph is the undirected Hasse diagram of the full subgroup lattice.",
+        "The counterexample uses a vertex at degree exactly half the group order."
+      ],
+      "quantifiers": "All finite solvable groups satisfying the degree premise are asserted to belong to one of the printed families.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "none_proposed",
+        "not_claimed": [
+          "The inherited type (IV) relation is discussed separately; changing it to the intended swap action does not resolve the index-two case.",
+          "No full replacement classification or refutation of all other proof branches is asserted."
+        ],
+        "status": "confirmed",
+        "summary": "An order-16 group omitted by the stated subgroup-graph classification",
+        "witness": "Let \\(G=\\mathbb F_2^2\\rtimes C_4\\) with the generator of \\(C_4\\) swapping the two basis vectors.",
+        "argument": "The elementary abelian normal subgroup of order eight has seven lower covers and one upper cover, hence degree eight. Every element outside it has odd cyclic coordinate and squares to a nonidentity element. Thus \\(G\\) has seven involutions. Two independent squares lie in its Frattini subgroup. The order, nonabelian action, involution count and Frattini subgroup exclude all of the stated families, even with the inherited presentation fixed."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "476–478, 481",
+        "detail": "Exact publisher version. The claim and applicable assumptions were checked against the rendered PDF."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-17",
+          "session": "informed",
+          "detail": "A separate source-first or hostile AI session verified the exact mathematical witness and its scope."
+        },
+        {
+          "type": "private_human_confirmation",
+          "date": "2026-12-18",
+          "detail": "The confirmation was recorded privately; correspondence and identifying details are not published."
+        }
+      ],
+      "novelty": "The exact earlier Burness–Scott article already has the unrelated type (IV) presentation issue. The present order-16 counterexample to Case 3 survives fixing that issue. No public correction or matching current-article counterexample appeared in the bounded search.",
+      "publication_revision": {
+        "from_version": "1.0",
+        "from_status": "open",
+        "to_status": "confirmed",
+        "prior_sha256": "d9eb1703a3305d959abf3c57584c9bfbbdda3983be9b5f2ca566a6d813fc66cb",
+        "reason": "Written author agreement and a separate AI check support confirmation of this finding."
+      },
+      "author_response": {
+        "position": "agrees"
+      }
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [
+    {
+      "type": "related_work",
+      "citation": "Author preprint, arXiv:2412.18087",
+      "doi": "10.48550/arXiv.2412.18087",
+      "note": "This earlier preprint is distinct from the version of record cited above."
+    }
+  ],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-16",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "2127774d5891a33f6a15933973fc2e3f8a149711c35a6921aa5223334ae92074",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/subgroup-graph-degree-sixteen/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-16",
+      "type": "audit",
+      "label": "Exact publisher-source audit and separate hostile mathematical verification."
+    },
+    {
+      "date": "2026-12-23",
+      "type": "release",
+      "label": "Written author agreement and a separate AI check support confirmation of this finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-17",
+      "change": "Initial Open finding and technical report."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-23",
+      "revision_type": "superseding_evidence",
+      "change": "Updated the finding from Open to Confirmed."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to discovery, preparation of the technical report and separate hostile mathematical review."
+  }
+}

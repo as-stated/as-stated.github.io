@@ -1,0 +1,191 @@
+{
+  "public_id": "TA-2026-244",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-23",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Hyperbolic actions of Thompson's group F and generalizations",
+  "headline": "The claimed unsplit right-heavy confining subgroup need not exist",
+  "work": {
+    "authors": [
+      "Sahana Balasubramanya",
+      "Francesco Fournier-Facio",
+      "Matthew C. B. Zaremsky"
+    ],
+    "title": "Hyperbolic actions of Thompson's group F and generalizations",
+    "venue": "Algebraic Combinatorics",
+    "year": 2026,
+    "doi": "10.5802/alco.506",
+    "pages": "901-952",
+    "volume": "9",
+    "source_url": "https://doi.org/10.5802/alco.506"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Example 6.11",
+      "kind": "example",
+      "role": "secondary",
+      "page": "930",
+      "gist": "Example 6.11 asserts an unsplit example for every group containing an infinite direct sum.",
+      "statement": "Example 6.11 asserts an unsplit example for every group containing an infinite direct sum.",
+      "conditions": [
+        "Take the direct sum of cyclic groups of pairwise distinct prime orders, with the stated wreath-product shift."
+      ],
+      "quantifiers": "Example 6.11 asserts an unsplit example for every group containing an infinite direct sum.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Other group families and main theorems not refuted."
+        ],
+        "status": "confirmed",
+        "summary": "The claimed unsplit right-heavy confining subgroup need not exist",
+        "witness": "The displayed subgroup is not shift invariant; moreover every right-heavy confining subgroup in this witness splits coordinatewise.",
+        "argument": "Prime-component isolation and truncated-shift invariance force each prime subspace to be an initial coordinate span.",
+        "repair_note": "Restrict the unsplit construction to appropriate lamp groups. The principal hyperbolic-action classification is not refuted."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "930",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        },
+        {
+          "type": "private_human_confirmation",
+          "date": "2026-12-18",
+          "detail": "The confirmation was recorded privately; correspondence and identifying details are not published."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim.",
+      "publication_revision": {
+        "from_version": "1.0",
+        "from_status": "open",
+        "to_status": "confirmed",
+        "prior_sha256": "8d1d7b91383afc12579ee8d70f3c23bcee86a5197b9c53300c9c2f38b9d941c1",
+        "reason": "Written author agreement and a separate AI check support confirmation of both findings."
+      },
+      "author_response": {
+        "position": "agrees"
+      }
+    },
+    {
+      "id": "c2",
+      "label": "Remark 3.18",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "923",
+      "gist": "Remark 3.18 computes the positive generator of the fixed-point log-slope group.",
+      "statement": "Remark 3.18 computes the positive generator of the fixed-point log-slope group.",
+      "conditions": [
+        "Use \\(n=3,t=1/2\\)."
+      ],
+      "quantifiers": "Remark 3.18 computes the positive generator of the fixed-point log-slope group.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Qualitative result survives; corrected order ord_((n-1)q')(n)."
+        ],
+        "status": "confirmed",
+        "summary": "The rational fixed-point slope generator can be two rather than one",
+        "witness": "The image is \\(2\\mathbb Z\\), not \\(\\mathbb Z\\).",
+        "argument": "Affine intercepts lie in twice the ternary localization; even exponent two is attained by an explicit ternary PL map.",
+        "repair_note": "Include the factor n minus one in the congruence modulus. The qualitative lemma survives."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "923",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        },
+        {
+          "type": "private_human_confirmation",
+          "date": "2026-12-18",
+          "detail": "The confirmation was recorded privately; correspondence and identifying details are not published."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim.",
+      "publication_revision": {
+        "from_version": "1.0",
+        "from_status": "open",
+        "to_status": "confirmed",
+        "prior_sha256": "8d1d7b91383afc12579ee8d70f3c23bcee86a5197b9c53300c9c2f38b9d941c1",
+        "reason": "Written author agreement and a separate AI check support confirmation of both findings."
+      },
+      "author_response": {
+        "position": "agrees"
+      }
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "010b8993b1cb82eb125d5a5085595d06d6c6c2583aca06cde3f90c41fd8832ba",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/thompson-group-confinement-and-slopes/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    },
+    {
+      "date": "2026-12-23",
+      "type": "release",
+      "label": "Written author agreement and a separate AI check support confirmation of both findings."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-23",
+      "revision_type": "superseding_evidence",
+      "change": "Updated both findings from Open to Confirmed."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report."
+  }
+}

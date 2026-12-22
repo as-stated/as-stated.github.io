@@ -1,0 +1,140 @@
+{
+  "public_id": "TA-2026-203",
+  "version": "1.2",
+  "schema": 3,
+  "released": "2026-12-23",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Generalization of Hamiltonian algorithms",
+  "headline": "A pooled-moment inequality in a Hamiltonian bound",
+  "work": {
+    "authors": [
+      "Andreas Maurer"
+    ],
+    "title": "Generalization of Hamiltonian algorithms",
+    "venue": "Advances in Neural Information Processing Systems",
+    "year": 2024,
+    "doi": "10.52202/079017-0834",
+    "volume": "37"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3.8(i) first pooled-moment inequality",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "3, 7, 16",
+      "gist": "The exponential moment pooled over hypotheses is bounded by the moment function psi for every individually selected hypothesis h.",
+      "statement": "The exponential moment pooled over hypotheses is bounded by the moment function psi for every individually selected hypothesis h.",
+      "conditions": [
+        "n=1 fair-bit observation; h0=0 and h1(x)=x; fixed uniform prior and posterior; zero Hamiltonian; strictly positive admissible subgaussian parameters."
+      ],
+      "quantifiers": "The exponential moment pooled over hypotheses is bounded by the moment function psi for every individually selected hypothesis h.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "A supremum over h repairs this displayed step and is already given by Proposition 3.1. The high-probability conclusions of Theorem 3.8, Gibbs application and other main results are not refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "confirmed",
+        "summary": "The exponential moment pooled over hypotheses is bounded by the moment function psi for every individually selected hypothesis h.",
+        "witness": "At lambda=2 log 3, the two individual exponentiated moments are 1 and 5/3, so the pooled moment is 4/3; selecting h0 makes the printed inequality log(4/3)<=0.",
+        "argument": "At lambda=2 log 3, the two individual exponentiated moments are 1 and 5/3, so the pooled moment is 4/3; selecting h0 makes the printed inequality log(4/3)<=0.",
+        "repair_note": "A supremum over h repairs this displayed step and is already given by Proposition 3.1. The high-probability conclusions of Theorem 3.8, Gibbs application and other main results are not refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "3, 7, 16",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-13",
+          "session": "informed",
+          "detail": "A separate GPT-6.2-Sol Extra High session checked the source, witness, rescue attempts and scope."
+        },
+        {
+          "type": "private_human_confirmation",
+          "date": "2026-12-19",
+          "detail": "The confirmation was recorded privately; correspondence and identifying details are not published."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable.",
+      "author_response": {
+        "position": "agrees"
+      },
+      "publication_revision": {
+        "from_version": "1.1",
+        "from_status": "open",
+        "to_status": "confirmed",
+        "prior_sha256": "1dae8ab498ea4d91efecde242b14a3cf0067aad5613a695118c8887c6a8ec280",
+        "reason": "Written author agreement and a separate AI check support confirmation of this finding."
+      }
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-13",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "46594735e321e0db64f3dc15391ef6115439fd1fed6ff4adaf39efbf35f98d86",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/hamiltonian-pooled-mgf/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-13",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    },
+    {
+      "date": "2026-12-19",
+      "type": "release",
+      "label": "Andreas Maurer acknowledged the pooled-moment inequality issue, suggested that a supremum may have been omitted, and said he planned a correction."
+    },
+    {
+      "date": "2026-12-23",
+      "type": "release",
+      "label": "Written author agreement and a separate AI check support confirmation of this finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-13",
+      "change": "Initial Open findings with technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-19",
+      "change": "Recorded Andreas Maurer’s response on the pooled-moment bound."
+    },
+    {
+      "version": "1.2",
+      "date": "2026-12-23",
+      "revision_type": "superseding_evidence",
+      "change": "Updated the finding from Open to Confirmed."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review."
+  }
+}

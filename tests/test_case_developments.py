@@ -103,7 +103,15 @@ class CaseDevelopmentTests(unittest.TestCase):
         wrong["correction"]["claims"] = ["c2"]
         self.assertEqual(history.correction_pdf_link(wrong, digest), "")
         chained = self.content.latest("TA-2026-134")
-        self.assertEqual(chained["claims"][0]["result"]["status"], "open")
+        earlier = next(r for r in self.content.records["TA-2026-134"] if r["version"] == "1.2")
+        self.assertEqual(earlier["claims"][0]["result"]["status"], "open")
+        self.assertEqual(chained["version"], "1.3")
+        claim = chained["claims"][0]
+        self.assertEqual(claim["result"]["status"], "confirmed")
+        self.assertEqual(claim["publication_revision"]["from_version"], "1.2")
+        self.assertEqual(claim["publication_revision"]["from_status"], "open")
+        self.assertEqual(claim["result"]["summary"], earlier["claims"][0]["result"]["summary"])
+        self.assertEqual(claim["evidence"][-1]["type"], "private_human_confirmation")
         self.assertIsNone(chained["correction"])
         changes = self.changes("TA-2026-134", "c1")["1.2"]
         self.assertEqual(changes["author_position"]["position"], "agrees")

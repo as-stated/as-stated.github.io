@@ -1,0 +1,199 @@
+{
+  "public_id": "TA-2026-220",
+  "version": "1.2",
+  "schema": 3,
+  "released": "2026-12-23",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Tropical Fermat–Weber Polytropes",
+  "headline": "Saturation alone does not characterize tropical Fermat–Weber optimality",
+  "work": {
+    "authors": [
+      "John Sabol",
+      "David Barnhill",
+      "Ruriko Yoshida",
+      "Keiji Miura"
+    ],
+    "title": "Tropical Fermat–Weber Polytropes",
+    "venue": "Discrete & Computational Geometry",
+    "year": 2026,
+    "doi": "10.1007/s00454-026-00864-4",
+    "pages": "2220–2242",
+    "volume": "76",
+    "source_url": "https://doi.org/10.1007/s00454-026-00864-4"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 5; Algorithm 2",
+      "kind": "proposition",
+      "role": "main",
+      "page": "2238-2239",
+      "gist": "Proposition 5 uses max-flow saturation as an optimality criterion.",
+      "statement": "Proposition 5 uses max-flow saturation as an optimality criterion.",
+      "conditions": [
+        "Take \\(n=m=3\\), observations \\(p_i=-3e_i\\), candidate zero, weights \\((4,1,1)\\) and common \\(\\gamma=1/4\\). Also consider equal weights and \\(\\gamma=3/4\\)."
+      ],
+      "quantifiers": "Proposition 5 uses max-flow saturation as an optimality criterion.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Coordinate-balance correction and other tropical results survive."
+        ],
+        "status": "confirmed",
+        "summary": "Saturation alone does not characterize tropical Fermat–Weber optimality",
+        "witness": "In the first instance the required flow \\(3/2\\) is attainable, but the objective at zero is \\(15/2\\), above \\(7\\) at \\((-1,0,0)\\). In the second, zero minimizes by symmetry but maximum flow \\(3/4\\) falls short of \\(9/4\\).",
+        "argument": "Add the coordinate balance constraints to the flow test, as derived in the note.",
+        "repair_note": "Add the coordinate balance constraints to the flow test, as derived in the note."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "2238-2239",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        },
+        {
+          "type": "private_human_confirmation",
+          "date": "2026-12-21",
+          "detail": "The confirmation was recorded privately; correspondence and identifying details are not published."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search on 12 December 2026 identified no matching correction or prior report of the scoped witness. This is not a priority claim.",
+      "author_response": {
+        "position": "agrees"
+      },
+      "publication_revision": {
+        "from_version": "1.1",
+        "from_status": "open",
+        "to_status": "confirmed",
+        "prior_sha256": "7556328b19f1d89186570e1c1003c6785c3e84a548307e5b279191bdc29cba88",
+        "reason": "The author agreed that the test in Proposition 5 needs correction. The finding on Theorem 4 remains Open."
+      }
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 4",
+      "kind": "theorem",
+      "role": "main",
+      "page": "2236",
+      "gist": "Theorem 4 asserts that the complete minimizer polytrope is a single cell.",
+      "statement": "Theorem 4 asserts that the complete minimizer polytrope is a single cell.",
+      "conditions": [
+        "Use \\(n=m=3\\), observations \\(p_i=-3e_i\\), equal unit weights, and the admitted endpoint \\(\\gamma_i=1\\)."
+      ],
+      "quantifiers": "Theorem 4 asserts that the complete minimizer polytrope is a single cell.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Polytrope conclusion survives."
+        ],
+        "status": "open",
+        "summary": "The minimizer polytrope can span multiple decomposition cells",
+        "witness": "Minimizers have coordinate diameter at most \\(3\\). The minimizers \\((0,2,1)\\) and \\((0,1,2)\\) lie in different strict min-sectors, so the minimizer set is not one cell of the full decomposition.",
+        "argument": "Restrict the decomposition to the positive-coefficient hyperplanes. The polytrope conclusion survives.",
+        "repair_note": "Restrict the decomposition to the positive-coefficient hyperplanes. The polytrope conclusion survives."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "2236",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search on 12 December 2026 identified no matching correction or prior report of the scoped witness. This is not a priority claim.",
+      "author_response": {
+        "position": "partly_agrees"
+      }
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "c35d022678c4fe24028981bf38868f636080c3b54245f67946fc11ee872308f3",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/tropical-fermat-weber-flow-optimality/v1.0.pdf"
+    },
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "5aa1f94cef0c0e206cae37534d2a214bf4a642fb0d2afa3846abc8652627e7e3",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/tropical-fermat-weber-minimizer-cells/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    },
+    {
+      "date": "2026-12-22",
+      "type": "release",
+      "label": "John Sabol agreed that Proposition 5 needs a different flow test. For Theorem 4 he identified an ambiguity in the definition of the decomposition and proposed incorporating the direction factors. His dissertation treats both points in Chapter 3."
+    },
+    {
+      "date": "2026-12-23",
+      "type": "release",
+      "label": "The author agreed that the test in Proposition 5 needs correction. The finding on Theorem 4 remains Open."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical reports."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-22",
+      "change": "Recorded the scope of the author response."
+    },
+    {
+      "version": "1.2",
+      "date": "2026-12-23",
+      "revision_type": "superseding_evidence",
+      "change": "The author agreed that the test in Proposition 5 needs correction. The finding on Theorem 4 remains Open."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review."
+  }
+}

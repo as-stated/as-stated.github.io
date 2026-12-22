@@ -1,0 +1,142 @@
+{
+  "public_id": "TA-2026-212",
+  "version": "1.2",
+  "schema": 3,
+  "released": "2026-12-23",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "econometrics",
+  "title": "The Local Projection Residual Bootstrap for AR(1) Models",
+  "headline": "The powered one-step interval has finite limiting log-width",
+  "work": {
+    "authors": [
+      "Amilcar Velez"
+    ],
+    "title": "The Local Projection Residual Bootstrap for AR(1) Models",
+    "venue": "Econometric Theory",
+    "year": 2026,
+    "pages": "1502–1540",
+    "volume": "42",
+    "doi": "10.1017/S0266466625100248",
+    "source_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/7B25C87FE36A77E24DD0068E5F2A8657/S0266466625100248a.pdf/the-local-projection-residual-bootstrap-for-ar1-models.pdf"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition B.2 fixed-band containment of powered one-step interval",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "1535–1536; final supplement C.6 p. 19",
+      "gist": "For every fixed L>1, the powered one-step bootstrap interval contains [1/L,L] with limiting lower probability at least 1−alpha under Assumption B.1.",
+      "statement": "For every fixed L>1, the powered one-step bootstrap interval contains [1/L,L] with limiting lower probability at least 1−alpha under Assumption B.1.",
+      "conditions": [
+        "Gaussian local-to-unity AR(1), rho_n=1−1/n, zero initial state, horizon floor(sqrt(n)), alpha=.05, L=e^3; all printed moments and horizon conditions hold."
+      ],
+      "quantifiers": "For every fixed L>1, the powered one-step bootstrap interval contains [1/L,L] with limiting lower probability at least 1−alpha under Assumption B.1.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The direct LP-bootstrap validity theorem and asymptotic coverage of the single true response are not refuted; the defect is in the comparison band containment and its proof."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "confirmed",
+        "summary": "The powered one-step interval has finite limiting log-width",
+        "witness": "For the admissible Gaussian local-to-unity array with horizon floor(sqrt(n)), the log-width converges to 2z_0.975, about 3.91993, less than the width 6 needed to contain [exp(-3), exp(3)]. The containment probability tends to zero.",
+        "argument": "The one-step standard error is of order n^(-1/2), not n^(-1/4) as used in the supplementary proof. This leaves a finite limiting log-width after powering.",
+        "repair_note": "Use the correct one-step standard-error order and a suitably justified comparison interval; the direct LP-bootstrap coverage result is outside the refutation."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1535–1536; final supplement C.6 p. 19",
+        "detail": "The exact statement, hypotheses and decisive rendered passages were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-13",
+          "session": "informed",
+          "detail": "A separate Sol Extra High requested session checked the locked source, witness, rescue attempts and scope; effective model settings were unavailable."
+        },
+        {
+          "type": "private_human_confirmation",
+          "date": "2026-12-17",
+          "detail": "The confirmation was recorded privately; correspondence and identifying details are not published."
+        }
+      ],
+      "novelty": "Bounded exact-title and DOI searches found no correction of this comparison-band statement.",
+      "author_response": {
+        "position": "agrees"
+      },
+      "publication_revision": {
+        "from_version": "1.1",
+        "from_status": "open",
+        "to_status": "confirmed",
+        "prior_sha256": "503b90910dcd752bcb7932e732c515bdfd1c2540186846bb5fb661a31362b9ae",
+        "reason": "Written author agreement and a separate AI check support confirmation of this finding."
+      }
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-13",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "f886aba66f2e496581d88e88f3470e7e2cac365c612029a740c64b316bcf8224",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/ar1-powered-interval-containment/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-13",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    },
+    {
+      "date": "2026-12-17",
+      "type": "release",
+      "label": "The author agrees with the scoped interval-containment finding in Proposition B.2. No public source correction has been verified."
+    },
+    {
+      "date": "2026-12-23",
+      "type": "release",
+      "label": "Written author agreement and a separate AI check support confirmation of this finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open finding with technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-17",
+      "change": "Recorded scoped author agreement; the finding remains Open."
+    },
+    {
+      "version": "1.2",
+      "date": "2026-12-23",
+      "revision_type": "superseding_evidence",
+      "change": "Updated the finding from Open to Confirmed."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review."
+  }
+}

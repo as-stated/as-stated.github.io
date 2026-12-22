@@ -303,7 +303,7 @@ li { margin: .25em 0; }
 .claim-development { padding-inline: .9rem; background: var(--paper-2); border-left: 2px solid var(--rule); }
 .claim-development:target { border-left-color: var(--accent); }
 .claim-development[id] { scroll-margin-top: 1rem; }
-@media (max-width: 640px) { .blk { grid-template-columns: 1fr; } .stmt-meta { grid-template-columns: 1fr; } .stmt-meta dd { margin-bottom: 4px; } }
+@media (max-width: 640px) { .blk { grid-template-columns: 1fr; } .stmt-meta { grid-template-columns: minmax(0, 1fr); } .stmt-meta dd { margin-bottom: 4px; overflow-x: auto; } }
 .after { margin-top: 3rem; }
 .after h2 { font-size: 1.15rem; border-bottom: 1px solid var(--rule); padding-bottom: .45rem; }
 .rd { margin: 0; display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 8px 20px; font-size: .96rem; }
