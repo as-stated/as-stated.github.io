@@ -1,0 +1,122 @@
+{
+  "public_id": "TA-2026-247",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-22",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Perturbation theory and error analysis for the Cauchy formula",
+  "headline": "The stated finite perturbation bounds can underestimate the actual error",
+  "work": {
+    "authors": [
+      "Pablo Díaz",
+      "Yasmina Khiar",
+      "Esmeralda Mainar",
+      "Eduardo Royo-Amondarain"
+    ],
+    "title": "Perturbation theory and error analysis for the Cauchy formula",
+    "venue": "Calcolo",
+    "year": 2026,
+    "doi": "10.1007/s10092-026-00683-2",
+    "pages": "8",
+    "volume": "63",
+    "source_url": "https://doi.org/10.1007/s10092-026-00683-2"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 2 finite perturbation bounds",
+      "kind": "theorem",
+      "role": "main",
+      "page": "PDF 6-9,11",
+      "gist": "Section 2 gives finite relative-error bounds under the printed conditions.",
+      "statement": "Section 2 gives finite relative-error bounds under the printed conditions.",
+      "conditions": [
+        "One factor \\(S=1/(1-ax)\\), with \\(a=7/10,x=5/7,\\delta=2/5\\) and unit relative gap."
+      ],
+      "quantifiers": "Section 2 gives finite relative-error bounds under the printed conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "First-order condition numbers survive."
+        ],
+        "status": "open",
+        "summary": "The stated finite perturbation bounds can underestimate the actual error",
+        "witness": "Perturbing x alone gives relative error 2/3 versus 2/5; perturbing both gives 24 versus 4/5 in the later bound.",
+        "argument": "The actual reciprocal denominators are 3/10 and 1/50. A separate admitted two-factor example gives a negative printed bound.",
+        "repair_note": "Use \\(t=2\\delta+\\delta^2\\) with the necessary smallness condition, distinguishing finite errors from first-order condition numbers."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 6-9,11",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "d60a3fd0975201d48dfe59f80b486e125a26126d299bc4cfc5b09f12088cfeca",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/cauchy-formula-finite-perturbation-bounds/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    },
+    {
+      "date": "2026-12-22",
+      "type": "release",
+      "label": "The authors are reviewing the finite perturbation bounds. They have not yet taken a position on the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-22",
+      "change": "Recorded that the authors are reviewing the finding."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  },
+  "outreach": {
+    "status": "substantive_response_received"
+  }
+}

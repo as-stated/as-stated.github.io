@@ -1,0 +1,200 @@
+{
+  "public_id": "TA-2026-256",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-22",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "The overlapping time distribution in the M/M/1 queue",
+  "headline": "The mixed-moment and covariance coefficients are too large",
+  "work": {
+    "authors": [
+      "Onno J. Boxma",
+      "Jamol Pender"
+    ],
+    "title": "The overlapping time distribution in the M/M/1 queue",
+    "venue": "Journal of Applied Probability",
+    "year": 2026,
+    "doi": "10.1017/jpr.2026.10107",
+    "pages": "1-26",
+    "source_url": "https://doi.org/10.1017/jpr.2026.10107"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Equations 21-22,47",
+      "kind": "proposition",
+      "role": "main",
+      "page": "PDF 12,22",
+      "gist": "Equations (21)–(22) and (47) give the stated mixed overlap quantities.",
+      "statement": "Equations (21)–(22) and (47) give the stated mixed overlap quantities.",
+      "conditions": [
+        "Stationary FCFS M/M/1 with \\(\\mu=1,\\lambda=1/2\\), also admitted as M/G/1."
+      ],
+      "quantifiers": "Equations (21)–(22) and (47) give the stated mixed overlap quantities.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Grouped locations one finding; Eq23-26 consistent with corrected values."
+        ],
+        "status": "open",
+        "summary": "The mixed-moment and covariance coefficients are too large",
+        "witness": "The mixed moment and covariance are 24 and 20, rather than 28 and 24; the general-service mixed expression gives six.",
+        "argument": "Conditional Poisson means multiply given the tagged sojourn time, yielding the coefficient six in the mixed moment.",
+        "repair_note": "Correct both mixed-moment locations; the compatible later M/M/1 expressions survive."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 12,22",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c2",
+      "label": "Equation 35",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "PDF 18",
+      "gist": "Equation (35) purports to give a marked marginal probability transform.",
+      "statement": "Equation (35) purports to give a marked marginal probability transform.",
+      "conditions": [
+        "Use \\(\\mu=1,\\lambda=q=1/2\\) and let the transform argument decrease to zero."
+      ],
+      "quantifiers": "Equation (35) purports to give a marked marginal probability transform.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Theorem 4 and Eq34 survive."
+        ],
+        "status": "open",
+        "summary": "The marked marginal Laplace transform is not normalized",
+        "witness": "The right limit is \\(2/3\\), not one.",
+        "argument": "Conditioning on the tagged sojourn and thinning the Poisson process gives the normalized integral.",
+        "repair_note": "Include the missing factor \\(e^{\\lambda(1-q)v}\\); the total-transform theorem is not challenged."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 18",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    },
+    {
+      "id": "c3",
+      "label": "Equation 46",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "PDF 22",
+      "gist": "Equation (46) gives the general-service arrival overlap second moment.",
+      "statement": "Equation (46) gives the general-service arrival overlap second moment.",
+      "conditions": [
+        "Use \\(\\mu=1,\\lambda=1/2\\) with exponential service."
+      ],
+      "quantifiers": "Equation (46) gives the general-service arrival overlap second moment.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Main unmarked transforms and heavy-traffic limit survive; previous evaluation48 superseded."
+        ],
+        "status": "open",
+        "summary": "The arrival-side second-moment expansion overcounts the exponential-service instance",
+        "witness": "The displayed four terms sum to 58, whereas the correct second moment is 32.",
+        "argument": "Conditional residual-service calculation supplies the corrected cross and diagonal service terms.",
+        "repair_note": "Use the conditional square and variance sum in the report. The main unmarked transforms and heavy-traffic limit are not refuted."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 22",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "a91c6eed85c2b0b1643ae3481bed7605505250031c66742a48ee661d097baffb",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/queue-overlap-moments-and-marked-transform/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    },
+    {
+      "date": "2026-12-22",
+      "type": "release",
+      "label": "Onno Boxma agreed that Equations (21) and (22) need corrected coefficients and that Equation (35) omits a factor. This agreement does not extend to Equations (46) and (47)."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-22",
+      "change": "Recorded the scope of the author response."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report. Findings remain Open."
+  }
+}

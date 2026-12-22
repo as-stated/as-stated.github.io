@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: record
+id: TA-2026-114
+version: 1.2
+sha256: 04cf685224acb751f53f74ec42aa327a4e978b928a6ca5499ab0b35695b0e506

@@ -1,0 +1,118 @@
+{
+  "public_id": "TA-2026-221",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-22",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "theoretical_computer_science",
+  "title": "Maximum linear arrangement: exact algorithms for specific classes of graphs and approximation algorithms for wide classes of graphs",
+  "headline": "A maximum arrangement need not restrict to a maximum component arrangement",
+  "work": {
+    "authors": [
+      "Lluís Alemany-Puig",
+      "Juan Luis Esteban",
+      "Ramon Ferrer-i-Cancho"
+    ],
+    "title": "Maximum linear arrangement: exact algorithms for specific classes of graphs and approximation algorithms for wide classes of graphs",
+    "venue": "Journal of Combinatorial Optimization",
+    "year": 2026,
+    "doi": "10.1007/s10878-026-01454-z",
+    "pages": "16",
+    "volume": "52",
+    "source_url": "https://doi.org/10.1007/s10878-026-01454-z"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 3.1",
+      "kind": "proposition",
+      "role": "main",
+      "page": "PDF 11; Appendix A",
+      "gist": "Proposition 3.1 asserts that every maximum linear arrangement restricts to a maximum arrangement on each connected component.",
+      "statement": "Proposition 3.1 asserts that every maximum linear arrangement restricts to a maximum arrangement on each connected component.",
+      "conditions": [
+        "Let \\(H\\) have vertices \\(0,\\ldots,5\\) and edges \\(01,12,14,15,23,24,25\\). Add three isolated vertices."
+      ],
+      "quantifiers": "Proposition 3.1 asserts that every maximum linear arrangement restricts to a maximum arrangement on each connected component.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Restricted graph classes not refuted; prior isolate method acknowledged."
+        ],
+        "status": "open",
+        "summary": "A maximum arrangement need not restrict to a maximum component arrangement",
+        "witness": "The maximum component cost is \\(23\\), and every maximizing arrangement has peak cut size \\(5\\), giving at most \\(38\\) after adding the isolates. The order \\((1,2,0,3,4,5)\\) costs \\(21\\) and has a cut of size \\(6\\), giving \\(39\\), the global optimum.",
+        "argument": "Optimize the component arrangement with the weights induced by its assigned slots. The degree-at-most-two applications discussed in the note survive.",
+        "repair_note": "Optimize the component arrangement with the weights induced by its assigned slots. The degree-at-most-two applications discussed in the note survive."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 11; Appendix A",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search on 12 December 2026 identified no matching correction or prior report of the scoped witness. This is not a priority claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "43b4068873f7d555448ae5d919e0d974cd2a3cc2c06ff9c3b5d1511247b9f5ba",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/maximum-linear-arrangement-components/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    },
+    {
+      "date": "2026-12-22",
+      "type": "release",
+      "label": "Lluís Alemany-Puig reproduced the counterexample by exhaustive enumeration and agreed that Proposition 3.1 is false as stated. His check covered the counterexample."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical reports."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-22",
+      "change": "Recorded the scope of the author response."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI generated the counterexample and argument, checked them in separate sessions and drafted the technical note."
+  }
+}
