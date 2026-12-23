@@ -1,0 +1,187 @@
+{
+  "public_id": "TA-2026-268",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-23",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "game_theory",
+  "title": "Truthful interval covering",
+  "headline": "With three agents the printed median uses the first report",
+  "work": {
+    "title": "Truthful interval covering",
+    "authors": [
+      "Argyrios Deligkas",
+      "Aris Filos-Ratsikas",
+      "Alexandros A. Voudouris"
+    ],
+    "year": 2024,
+    "venue": "Autonomous Agents and Multi-Agent Systems 38, article 41",
+    "doi": "10.1007/s10458-024-09673-6",
+    "source_url": "https://doi.org/10.1007/s10458-024-09673-6"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3.1",
+      "kind": "theorem",
+      "role": "main",
+      "page": "5-7",
+      "gist": "Theorem 3.1 gives the printed median a ratio of two minus two divided by the number of agents.",
+      "statement": "Theorem 3.1 gives the printed median a ratio of two minus two divided by the number of agents.",
+      "conditions": [
+        "Unit intervals indexed by their left endpoint. Cost equals \\(\\min(1,|x-y|)\\)."
+      ],
+      "quantifiers": "All admitted real profiles and n; deterministic truthful mechanisms",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The first rank can cost twice the optimum.",
+        "witness": "The first rank can cost twice the optimum. On \\((0,1,1)\\) the printed rank \\(\\lfloor 3/2\\rfloor=1\\) selects zero.",
+        "argument": "The social cost is two. Selecting one costs one, so the ratio exceeds \\(4/3\\).",
+        "not_claimed": [
+          "This example uses an odd population."
+        ],
+        "repair": "none_proposed"
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5-7",
+        "detail": "The rendered journal pages were checked against the statement, assumptions and proof."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-23",
+          "session": "informed",
+          "detail": "An independent AI review tested the statement against the example and alternative readings."
+        }
+      ],
+      "novelty": "Later work by Voudouris also treats optimal ranks for three agents. No priority is claimed for that observation."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 3.3",
+      "kind": "theorem",
+      "role": "main",
+      "page": "5-7, 9",
+      "gist": "Theorem 3.3 asserts the matching lower bound for every deterministic truthful mechanism.",
+      "statement": "Theorem 3.3 asserts the matching lower bound for every deterministic truthful mechanism.",
+      "conditions": [
+        "Three unit intervals with arbitrary real left endpoints."
+      ],
+      "quantifiers": "All admitted real profiles and n; deterministic truthful mechanisms",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The middle rank is optimal for every triple.",
+        "witness": "The middle rank is optimal for every triple. It projects the report onto the interval between the other two reports, so truthful reporting minimizes truncated distance.",
+        "argument": "For sorted endpoints \\(a,b,c\\), a location left of \\(b\\) incurs at least the truncated distance from \\(a\\) to \\(b\\) on the first two agents by the triangle inequality, and at least that from \\(b\\) to \\(c\\) on the third. Reflect for the other side. Thus the ratio is one.",
+        "not_claimed": [
+          "No even-population lower bound is refuted."
+        ],
+        "repair": "none_proposed"
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5-7, 9",
+        "detail": "The rendered journal pages were checked against the statement, assumptions and proof."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-23",
+          "session": "informed",
+          "detail": "An independent AI review tested the statement against the example and alternative readings."
+        }
+      ],
+      "novelty": "Later work by Voudouris also treats optimal ranks for three agents. No priority is claimed for that observation."
+    },
+    {
+      "id": "c3",
+      "label": "Lemma 3.2",
+      "kind": "lemma",
+      "role": "auxiliary",
+      "page": "5-6, 9",
+      "gist": "Lemma 3.2 infers continued intersection when the old interval, its replacement and the old outcome have a common point.",
+      "statement": "Lemma 3.2 infers continued intersection when the old interval, its replacement and the old outcome have a common point.",
+      "conditions": [
+        "Deterministic truthful mechanisms on closed unit intervals."
+      ],
+      "quantifiers": "All admitted real profiles and n; deterministic truthful mechanisms",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "A single shared endpoint gives no reduction in cost.",
+        "witness": "A single shared endpoint gives no reduction in cost. Select left endpoint zero when the first report is below one and three otherwise. Ignore the other reports.",
+        "argument": "This chooses a weakly closest option from the fixed menu. Changing the first report from zero to one preserves the common point \\(1\\) but moves the outcome to \\([3,4]\\), disjoint from \\([1,2]\\).",
+        "not_claimed": [
+          "The example concerns the contact lemma alone."
+        ],
+        "repair": "none_proposed"
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5-6, 9",
+        "detail": "The rendered journal pages were checked against the statement, assumptions and proof."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-23",
+          "session": "informed",
+          "detail": "An independent AI review tested the statement against the example and alternative readings."
+        }
+      ],
+      "novelty": "Later work by Voudouris also treats optimal ranks for three agents. No priority is claimed for that observation."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-23",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "bc0d31f56405f98480643c15c94e2ff1ff2ed929a4fc2562b160e5ae07525dc7",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/interval-covering-odd-populations/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-23",
+      "type": "audit",
+      "label": "Checked the published statement and the scope of the example."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-23",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

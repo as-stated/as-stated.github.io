@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: strict-persuasion
+version: 1.0
+sha256: 2a9531f38bd20197220816a9499b262642e7f4fe248e8487c4ae3fa0db2505d6

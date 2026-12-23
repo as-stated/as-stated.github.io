@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: swapef1-return
+version: 1.0
+sha256: 6ce6089010c6eab155c804b6719fdca8b7ee4132f530333195e83323b1b31363

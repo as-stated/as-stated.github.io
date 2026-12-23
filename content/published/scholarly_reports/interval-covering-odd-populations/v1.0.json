@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-268",
+  "case_id": "TA-2026-268",
+  "case_version": "1.0",
+  "note_path": "technical-notes/interval-covering-odd-populations/v1.0.pdf",
+  "title": "Three agents and a closed endpoint",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "release_author_attribution",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-23",
+  "public_release_date": "2026-12-23",
+  "access": "full_text_pdf",
+  "pdf_sha256": "bc0d31f56405f98480643c15c94e2ff1ff2ed929a4fc2562b160e5ae07525dc7"
+}

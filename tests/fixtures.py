@@ -310,6 +310,7 @@ def make_project(build, dst):
     dst = Path(dst)
     dst.mkdir(parents=True)
     shutil.copy2(ROOT / "build.py", dst / "build.py")
+    shutil.copy2(ROOT / "source_revision.py", dst / "source_revision.py")
     shutil.copytree(ROOT / "static", dst / "static")
     config = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
     config["id_prefix"] = "TEST"

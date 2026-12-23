@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-270",
+  "case_id": "TA-2026-270",
+  "case_version": "1.0",
+  "note_path": "technical-notes/menu-history-index/v1.0.pdf",
+  "title": "The terminal history in the Play Lemma",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "release_author_attribution",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-23",
+  "public_release_date": "2026-12-23",
+  "access": "full_text_pdf",
+  "pdf_sha256": "1b2acd975ccd669e4cdae5e328bc0be574ba285ce5eac14af3dbfd6871da69ce"
+}

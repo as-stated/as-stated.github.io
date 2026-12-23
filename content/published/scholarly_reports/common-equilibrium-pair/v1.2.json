@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-266",
+  "case_id": "TA-2026-266",
+  "case_version": "1.0",
+  "note_path": "technical-notes/common-equilibrium-pair/v1.2.pdf",
+  "title": "The common-pair step in Lemma 6",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "release_author_attribution",
+  "printed_edition": "1.2",
+  "issued_on": "2026-12-23",
+  "public_release_date": "2026-12-23",
+  "access": "full_text_pdf",
+  "pdf_sha256": "8f8e7a52dc9420385ee427f5afcebf625cb20219d8db575609f99eb411c8a844"
+}

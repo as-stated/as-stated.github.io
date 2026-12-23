@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: menu-history-index
+version: 1.0
+sha256: 16a0178deae7754c7016ff6745d962530a7854e79b51071acd143a5334a70873

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: maskin-selection-transfers
+version: 2.2
+sha256: 3ec25bd658c91a691210872812f44e9a354123348cb663de3b784de45aa9c35a

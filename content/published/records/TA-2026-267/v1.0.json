@@ -1,0 +1,165 @@
+{
+  "public_id": "TA-2026-267",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-23",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "game_theory",
+  "title": "Maskin Meets Abreu and Matsushima",
+  "headline": "Strict selection can fail and the transfer bound can be exceeded",
+  "work": {
+    "title": "Maskin Meets Abreu and Matsushima",
+    "authors": [
+      "Yi-Chun Chen",
+      "Takashi Kunimoto",
+      "Yifei Sun",
+      "Siyang Xiong"
+    ],
+    "year": 2022,
+    "venue": "Theoretical Economics",
+    "doi": "10.3982/TE4255",
+    "source_url": "https://doi.org/10.3982/TE4255"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 2",
+      "kind": "lemma",
+      "role": "auxiliary",
+      "page": "1687, 1689, 1691",
+      "gist": "Lemma 2 requires each distinct type to strictly prefer its designated allocation.",
+      "statement": "Lemma 2 requires each distinct type to strictly prefer its designated allocation.",
+      "conditions": [
+        "Types are expected utility functions. Allocations include transfers."
+      ],
+      "quantifiers": "For every agent and every pair of distinct formal types in that agent's type set.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "confirmed",
+        "summary": "Two types can rank every allocation identically.",
+        "witness": "Two types can rank every allocation identically. Give them values \\((0,1)\\) and \\((1,2)\\) on two alternatives and use a constant social choice function.",
+        "argument": "The second payoff exceeds the first by one at every lottery and transfer. The two opposite strict rankings required by (5) are impossible. Identifying types up to additive constants removes this example.",
+        "not_claimed": [
+          "The separation inequality (6) survives. Neither implementation theorem is refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Identify functions differing by constants and use a report-dependent transfer to separate the remaining classes."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1687, 1689, 1691",
+        "detail": "The rendered journal pages were checked against the statement, assumptions and proof."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-23",
+          "session": "informed",
+          "detail": "An independent AI review tested the statement against the example and alternative readings."
+        },
+        {
+          "type": "private_human_confirmation",
+          "date": "2026-10-20",
+          "detail": "The confirmation was recorded privately; correspondence and identifying details are not published."
+        }
+      ],
+      "novelty": "The published article and searches by title and erratum terms were checked for changes to Lemma 2 and Appendix A.6.",
+      "author_response": {
+        "position": "agrees"
+      }
+    },
+    {
+      "id": "c2",
+      "label": "Appendix A.6 construction",
+      "kind": "construction",
+      "role": "auxiliary",
+      "page": "1703, 1713-1715",
+      "gist": "Appendix A.6 defines an outcome on the declared messages and bounds the explicit transfer in Definition 6.",
+      "statement": "Appendix A.6 defines an outcome on the declared messages and bounds the explicit transfer in Definition 6.",
+      "conditions": [
+        "Three agents, two states with respective values \\((0,1)\\) and \\((1,0)\\) for every agent. Select the preferred alternative in each state."
+      ],
+      "quantifiers": "All valid message profiles under the printed parameter inequalities.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "confirmed",
+        "summary": "The rule reads a missing coordinate.",
+        "witness": "The rule reads a missing coordinate. The message ends at \\(H+1\\), but both the allocation and its weight use \\(H+2\\). Separately, let one agent report the first state throughout and both others report the second, including the corresponding initial types.",
+        "argument": "Two charges per opponent and one per later copy give \\(4\\gamma+(H-1)\\kappa\\) in absolute value. With cap one take \\(\\gamma=3/10,\\xi=1/10,H>\\max(2,20\\eta),\\kappa=1/(100H),\\varepsilon=\\kappa/(2(\\eta+1))\\). The printed sum is below \\(0.41\\), yet the charge exceeds \\(1.2\\). Including all pair charges in the bound allows smaller parameters.",
+        "not_claimed": [
+          "This concerns the displayed construction. Theorem 3 is not refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Use a declared report and bound the transfer by \\(2(I-1)\\gamma+(H-1)\\kappa+\\xi\\)."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1703, 1713-1715",
+        "detail": "The rendered journal pages were checked against the statement, assumptions and proof."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-23",
+          "session": "informed",
+          "detail": "An independent AI review tested the statement against the example and alternative readings."
+        },
+        {
+          "type": "private_human_confirmation",
+          "date": "2026-10-20",
+          "detail": "The confirmation was recorded privately; correspondence and identifying details are not published."
+        }
+      ],
+      "novelty": "The published article and searches by title and erratum terms were checked for changes to Lemma 2 and Appendix A.6.",
+      "author_response": {
+        "position": "agrees"
+      }
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-23",
+      "version": "2.2",
+      "pages": 4,
+      "sha256": "fc0a229d734356c88f7f179ebfe3bbf40eed77288a81e68e4afa8dc40410dcc5",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/maskin-selection-transfers/v2.2.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-23",
+      "type": "audit",
+      "label": "Checked the published statement and the scope of the example."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-23",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

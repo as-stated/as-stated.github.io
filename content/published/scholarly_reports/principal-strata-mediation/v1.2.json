@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-013",
+  "case_id": "TA-2026-013",
+  "case_version": "1.2",
+  "note_path": "technical-notes/principal-strata-mediation/v1.2.pdf",
+  "title": "Technical note on the first consistency claim in Theorem 5",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "release_author_attribution",
+  "printed_edition": "1.2",
+  "issued_on": "2026-12-23",
+  "public_release_date": "2026-12-23",
+  "access": "full_text_pdf",
+  "pdf_sha256": "03c69c5e3423f25523c31b12abe0d896e9a5d857139af5e54650e81b8a667636",
+  "supersedes_report_edition": "1.1"
+}

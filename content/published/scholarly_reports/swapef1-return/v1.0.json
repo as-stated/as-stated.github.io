@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-269",
+  "case_id": "TA-2026-269",
+  "case_version": "1.0",
+  "note_path": "technical-notes/swapef1-return/v1.0.pdf",
+  "title": "Which chain does Algorithm 2 return?",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "release_author_attribution",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-23",
+  "public_release_date": "2026-12-23",
+  "access": "full_text_pdf",
+  "pdf_sha256": "875808751ace95d76d31e9822259745ab95676ba667e0472b95ffbfb87eee6a2"
+}

@@ -1595,17 +1595,17 @@ class ProductionLayoutTests(LayoutTests):
         self.assertTrue(f["formVisible"])
         self.assertFalse(f["moreOpen"], "secondary filters should start collapsed on a phone")
         self.assertEqual(f["filter"], "construction")
-        self.assertEqual(f["shown"], 35)
+        self.assertEqual(f["shown"], 38)
 
     def test_new_track_filters_return_their_claim_counts(self):
         self.assertIsNotNone(self.results, self.raw)
         by_track = {x["trackFilter"]: x for x in self.results if "trackFilter" in x}
         self.assertEqual(by_track["operations_research"]["shown"], 50)
-        self.assertEqual(by_track["operations_research"]["count"], "50 of 368 claims, in 36 papers")
+        self.assertEqual(by_track["operations_research"]["count"], "50 of 379 claims, in 36 papers")
         self.assertEqual(by_track["theoretical_computer_science"]["shown"], 45)
-        self.assertEqual(by_track["theoretical_computer_science"]["count"], "45 of 368 claims, in 35 papers")
+        self.assertEqual(by_track["theoretical_computer_science"]["count"], "45 of 379 claims, in 35 papers")
         self.assertEqual(by_track["mathematical_analysis"]["shown"], 163)
-        self.assertEqual(by_track["mathematical_analysis"]["count"], "163 of 368 claims, in 107 papers")
+        self.assertEqual(by_track["mathematical_analysis"]["count"], "163 of 379 claims, in 107 papers")
 
     def test_scholarly_abstract_and_full_text_precede_citation_panel_on_phone(self):
         self.assertIsNotNone(self.results, self.raw)
@@ -1648,7 +1648,7 @@ class ProductionTests(unittest.TestCase):
     def test_builds_from_the_published_channel_only(self):
         self.assertEqual(self.content.channel, "published")
         self.assertEqual(set(self.content.records),
-                         {f"TA-2026-{i:03}" for i in range(1, 265) if i not in {135, 152}})
+                         {f"TA-2026-{i:03}" for i in range(1, 272) if i not in {135, 152}})
         for rid in self.content.records:
             self.assertTrue((self.out / f"data/records/{rid}/v1.0.json").exists())
 
@@ -2383,7 +2383,7 @@ class ProductionTests(unittest.TestCase):
     def test_cases_index_current_pages_and_group_verified_duplicate_sources(self):
         index = (self.out / "cases/index.html").read_text(encoding="utf-8")
         groups = re.findall(r'<tbody class="ix-group"[^>]*>.*?</tbody>', index, re.S)
-        self.assertEqual(len(groups), 260)
+        self.assertEqual(len(groups), 267)
         for one, two in ((121, 141), (128, 142)):
             selected = [group for group in groups if
                         f"cases/TA-2026-{one}/#c1" in group or f"cases/TA-2026-{two}/#c1" in group]
@@ -2720,12 +2720,12 @@ class ProductionTests(unittest.TestCase):
             "TA-2026-005": ("v1.4", "technical-notes/symbiotic-pnt/v2.0.pdf"),
             "TA-2026-006": ("v1.2", "technical-notes/proportional-division-value/v1.1.pdf"),
             "TA-2026-007": ("v1.2", "technical-notes/nonbossy-mechanisms/v2.1.pdf"),
-            "TA-2026-008": ("v1.2", "technical-notes/peer-prediction-learning-agents/v1.1.pdf"),
+            "TA-2026-008": ("v1.3", "technical-notes/peer-prediction-learning-agents/v1.1.pdf"),
             "TA-2026-009": ("v1.1", "technical-notes/utility-heterogeneity-bne/v1.1.pdf"),
             "TA-2026-010": ("v1.2", "technical-notes/agentmixer/v1.1.pdf"),
             "TA-2026-011": ("v1.1", "technical-notes/imperfect-synthetic-controls/v1.1.pdf"),
             "TA-2026-012": ("v1.3", "technical-notes/randomization-confidence-intervals/v1.1.pdf"),
-            "TA-2026-013": ("v1.1", "technical-notes/principal-strata-mediation/v1.1.pdf"),
+            "TA-2026-013": ("v1.2", "technical-notes/principal-strata-mediation/v1.2.pdf"),
             "TA-2026-014": ("v1.1", "technical-notes/paths-to-equilibrium/v1.1.pdf"),
             "TA-2026-015": ("v1.1", "technical-notes/ancova-randomization-interval/v1.1.pdf"),
             "TA-2026-016": ("v1.0", "technical-notes/scop-lower-fcr-bound/v1.0.pdf"),
@@ -2741,6 +2741,11 @@ class ProductionTests(unittest.TestCase):
             self.assertNotIn("Rights", technical_note_section, rid)
             self.assertTrue((self.out / path).read_bytes().startswith(b"%PDF-"), path)
             rec = json.loads((self.out / "data" / "records" / rid / f"{version}.json").read_text(encoding="utf-8"))
+            if rid == "TA-2026-013":
+                extra = rec["technical_notes"][1]
+                self.assertEqual(page.count("Read rare-cell counterexample (PDF)"), 1)
+                self.assertIn(extra["path"], page)
+                self.assertEqual(build.sha256_bytes((self.out / extra["path"]).read_bytes()), extra["sha256"])
             note = rec["technical_notes"][0]
             self.assertEqual(note["path"], path)
             self.assertEqual(build.sha256_bytes((self.out / path).read_bytes()), note["sha256"])
@@ -2819,13 +2824,19 @@ class ProductionTests(unittest.TestCase):
         self.assertIn("Author-supplied correction.", page6)
         self.assertIn("not presented as a public journal or arXiv correction", page6)
 
-        announced = self.content.latest("TA-2026-008")
+        announced = next(r for r in self.content.records["TA-2026-008"] if r["version"] == "1.2")
         self.assertEqual(announced["version"], "1.2")
         self.assertEqual(announced["claims"][0]["result"]["status"], "confirmed")
         self.assertEqual(announced["correction"]["state"], "announced")
-        page8 = (self.out / "cases/TA-2026-008/index.html").read_text(encoding="utf-8")
+        page8 = (self.out / "cases/TA-2026-008/v1.2/index.html").read_text(encoding="utf-8")
         self.assertIn("Announced.", page8)
         self.assertIn("No public correction is represented here as completed or independently verified.", page8)
+
+        verified = self.content.latest("TA-2026-008")
+        self.assertEqual(verified["claims"][0]["result"]["status"], "confirmed")
+        self.assertEqual(verified["correction"]["state"], "public_revision_verified")
+        current = (self.out / "cases/TA-2026-008/index.html").read_text(encoding="utf-8")
+        self.assertIn("Public revision verified.", current)
 
         # Pending/private correction states do not count as published corrections.
         stats = build.released_stats(self.content, "2026-11-18")

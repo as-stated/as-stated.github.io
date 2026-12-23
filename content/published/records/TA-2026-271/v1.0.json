@@ -1,0 +1,104 @@
+{
+  "public_id": "TA-2026-271",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-23",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "game_theory",
+  "title": "Persuasion of Interacting Receivers",
+  "headline": "A two-message policy improves the sender payoff in Example 1",
+  "work": {
+    "title": "Persuasion of Interacting Receivers",
+    "authors": [
+      "Yishu Zeng"
+    ],
+    "year": 2026,
+    "venue": "Games and Economic Behavior",
+    "doi": "10.1016/j.geb.2026.04.009",
+    "source_url": "https://doi.org/10.1016/j.geb.2026.04.009"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Example 1 and Section 3.2 optimality claim",
+      "kind": "example",
+      "role": "secondary",
+      "page": "Example 1, equation (1), and section 3.2",
+      "gist": "The displayed information structure is claimed to maximize the expected number of generous actions.",
+      "statement": "The displayed information structure is claimed to maximize the expected number of generous actions.",
+      "conditions": [
+        "The two states are equally likely. Use the two response regions of Example 1."
+      ],
+      "quantifiers": "Optimality over all feasible information structures under the stated Example 1 primitives.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "A two-message policy improves the sender payoff in Example 1",
+        "witness": "Both receivers act strictly on each message. In state one assign masses \\(45,25,930\\) per thousand to \\((n,L),(g,H),(g,L)\\). In state two assign \\(897,103\\) per thousand to \\((n,L),(g,H)\\).",
+        "argument": "After \\(g\\), the first receiver assigns probability \\(955/1058>0.9\\) to state one, versus \\(45/942\\) after \\(n\\). For the second receiver, the probability pair for generosity and state two is \\((1,103/128)\\) after \\(H\\), and \\((930/1872,897/1872)\\) after \\(L\\). Both induce generosity. The payoff is \\(1+1058/2000=1.529>109/72\\).",
+        "not_claimed": [
+          "The example disproves optimality of the displayed policy. It does not challenge the general theorem."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "The alternative policy strictly increases the payoff. No optimality claim for that alternative is needed."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "Example 1, equation (1), and section 3.2",
+        "detail": "The rendered journal pages were checked against the statement, assumptions and proof."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-23",
+          "session": "informed",
+          "detail": "A separate review verified the improvement and the receiver responses."
+        }
+      ],
+      "novelty": "The publisher HTML retains the value and optimality assertion in Example 1. Searches by title and reported value found no correction of that example."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-23",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "d3f78d25b3cec7424e1085f5183e6245e95bf4ce7006fe8db34dd58ed37949a0",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/strict-persuasion/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-23",
+      "type": "audit",
+      "label": "Checked the published statement and the scope of the example."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-23",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-271",
+  "case_id": "TA-2026-271",
+  "case_version": "1.0",
+  "note_path": "technical-notes/strict-persuasion/v1.0.pdf",
+  "title": "Strict incentives in Example 1",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "release_author_attribution",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-23",
+  "public_release_date": "2026-12-23",
+  "access": "full_text_pdf",
+  "pdf_sha256": "d3f78d25b3cec7424e1085f5183e6245e95bf4ce7006fe8db34dd58ed37949a0"
+}

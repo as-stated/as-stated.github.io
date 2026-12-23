@@ -1,0 +1,105 @@
+{
+  "public_id": "TA-2026-270",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-23",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "game_theory",
+  "title": "Menu mechanisms",
+  "headline": "Closing the history cycle in the Play Lemma",
+  "work": {
+    "title": "Menu mechanisms",
+    "authors": [
+      "Andrew Mackenzie",
+      "Yu Zhou"
+    ],
+    "year": 2022,
+    "venue": "Journal of Economic Theory",
+    "doi": "10.1016/j.jet.2022.105511",
+    "source_url": "https://doi.org/10.1016/j.jet.2022.105511"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Play Lemma, non-repeating-rejections proof",
+      "kind": "lemma",
+      "role": "auxiliary",
+      "page": "31-32",
+      "gist": "The argument for non-repeating rejections uses the history immediately after the earliest selected history.",
+      "statement": "The argument for non-repeating rejections uses the history immediately after the earliest selected history.",
+      "conditions": [
+        "A revealed cycle in the proof with the first assignment repeated at the end."
+      ],
+      "quantifiers": "The terminal index in Case 2 of the proof.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "proof_gap_repairable",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "Closing the history cycle in the Play Lemma",
+        "witness": "The terminal edge can be the earliest history. The assignments satisfy \\(a_k=a_1\\), but the proof has named histories only from \\(h_1\\) through \\(h_{k-1}\\).",
+        "argument": "At \\(t^*=k-1\\) the next index refers to \\(h_k\\). Setting \\(h_k=h_1\\) supplies the history selecting the repeated assignment. The first assignment equality by itself does not define that symbol.",
+        "not_claimed": [
+          "This is an indexing omission with a local repair. The lemma and both theorems are not refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Set \\(h_k=h_1\\) when indexing the histories cyclically."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "31-32",
+        "detail": "The rendered journal pages were checked against the statement, assumptions and proof."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-23",
+          "session": "informed",
+          "detail": "An independent AI review tested the statement against the example and alternative readings."
+        }
+      ],
+      "novelty": "The published proof differs from the working paper. A title and lemma search found no separate correction of this index."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-23",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "1b2acd975ccd669e4cdae5e328bc0be574ba285ce5eac14af3dbfd6871da69ce",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/menu-history-index/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-23",
+      "type": "audit",
+      "label": "Checked the published statement and the scope of the example."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-23",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

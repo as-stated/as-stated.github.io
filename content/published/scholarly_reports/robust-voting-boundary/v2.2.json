@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-265",
+  "case_id": "TA-2026-265",
+  "case_version": "1.0",
+  "note_path": "technical-notes/robust-voting-boundary/v2.2.pdf",
+  "title": "Uniqueness at three voters",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "release_author_attribution",
+  "printed_edition": "2.2",
+  "issued_on": "2026-12-23",
+  "public_release_date": "2026-12-23",
+  "access": "full_text_pdf",
+  "pdf_sha256": "d41f8fa510203648838bf4428014b28f7e424aab27de18d10e36274a67c473a5"
+}

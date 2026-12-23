@@ -1,0 +1,105 @@
+{
+  "public_id": "TA-2026-269",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-23",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "game_theory",
+  "title": "Dividing Conflicting Items Fairly",
+  "headline": "Algorithm 2 returns the result of an earlier failed call",
+  "work": {
+    "title": "Dividing Conflicting Items Fairly",
+    "authors": [
+      "Ayumi Igarashi",
+      "Pasin Manurangsi",
+      "Hirotaka Yoneda"
+    ],
+    "year": 2025,
+    "venue": "IJCAI-25",
+    "doi": "10.24963/ijcai.2025/435",
+    "source_url": "https://doi.org/10.24963/ijcai.2025/435"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Algorithm 2 SWAPEF1, lines 2/5/6",
+      "kind": "algorithm",
+      "role": "secondary",
+      "page": "3909, 3911-3912",
+      "gist": "Algorithm 2 tests the current set on line 5 but returns the initial call on line 6.",
+      "statement": "Algorithm 2 tests the current set on line 5 but returns the initial call on line 6.",
+      "conditions": [
+        "Two agents with identical additive valuations on a conflict graph. Interpret the initialization as the initial set."
+      ],
+      "quantifiers": "Every admitted instance",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "Algorithm 2 returns the result of an earlier failed call",
+        "witness": "The initial call returns no allocation. A star has centre value three and three leaves worth two each. The unique largest good forces the centre as the initial maximal independent set.",
+        "argument": "The chain compares the centre with all leaves, in either order. Deleting one leaf leaves four against three. Both auxiliary sets are the leaves, which force the next maximal set. The next chain splits one leaf against two and succeeds in every order. Line 6 repeats the failed initial call.",
+        "not_claimed": [
+          "The example does not refute the existence or running time theorems."
+        ],
+        "repair": "none_proposed"
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "3909, 3911-3912",
+        "detail": "Published IJCAI proceedings, Algorithms 1 and 2."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-23",
+          "session": "informed",
+          "detail": "An independent AI review tested the statement against the example and alternative readings."
+        }
+      ],
+      "novelty": "The proceedings text was compared with searches by title and algorithm for a correction of the return line."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-23",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "875808751ace95d76d31e9822259745ab95676ba667e0472b95ffbfb87eee6a2",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/swapef1-return/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-23",
+      "type": "audit",
+      "label": "Checked the published statement and the scope of the example."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-23",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

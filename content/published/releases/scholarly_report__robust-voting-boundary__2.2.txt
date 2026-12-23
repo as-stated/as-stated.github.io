@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: robust-voting-boundary
+version: 2.2
+sha256: 45079d5c95ee2c2c2aea34473273a7395789fb0091708e829fc89b8c53c945fe

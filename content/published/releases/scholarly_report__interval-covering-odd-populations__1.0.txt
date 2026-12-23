@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: interval-covering-odd-populations
+version: 1.0
+sha256: 5a440800c1e74db2ef9bb3f6c0c100c9a24813cfca3a0fefaf547d5d63c52179

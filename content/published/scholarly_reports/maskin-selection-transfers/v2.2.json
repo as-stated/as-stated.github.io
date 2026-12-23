@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-267",
+  "case_id": "TA-2026-267",
+  "case_version": "1.0",
+  "note_path": "technical-notes/maskin-selection-transfers/v2.2.pdf",
+  "title": "The dictator-lottery lemma and Appendix A.6",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "release_author_attribution",
+  "printed_edition": "2.2",
+  "issued_on": "2026-12-23",
+  "public_release_date": "2026-12-23",
+  "access": "full_text_pdf",
+  "pdf_sha256": "fc0a229d734356c88f7f179ebfe3bbf40eed77288a81e68e4afa8dc40410dcc5"
+}

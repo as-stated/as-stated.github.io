@@ -2425,6 +2425,8 @@ def validate_correction_bases(repo: Path, base: str, deployed: dict, record: dic
         if exact_ta018_v13_bridge:
             continue
 
+        from source_revision import confirmed_source_update
+        successor = record
         cursor = prior
         seen = set()
         while True:
@@ -2472,7 +2474,8 @@ def validate_correction_bases(repo: Path, base: str, deployed: dict, record: dic
                 virtual_open_anchor = (public_id == "TA-2026-018" and claim.get("id") == "c2" and
                                        cursor.get("version") == "1.2" and
                                        legacy_cursor_node == LEGACY_LINEAGE_NODES[(public_id, claim.get("id"))]["1.2"])
-                _require(virtual_open_anchor or (cursor.get("schema") in {2, 3} and status_of(cursor_claim) == "open"),
+                verified_update = confirmed_source_update(cursor, successor, claim["id"], sha256(git_bytes(repo, deployed_sha, f"{directory}/v{cursor_version}.json")))
+                _require(verified_update or virtual_open_anchor or (cursor.get("schema") in {2, 3} and status_of(cursor_claim) == "open"),
                          "corrective versions must trace to an originally public Open finding")
                 if virtual_open_anchor:
                     anchor_raw = git_bytes(repo, deployed_sha, f"{directory}/v1.0.json")
@@ -2498,6 +2501,7 @@ def validate_correction_bases(repo: Path, base: str, deployed: dict, record: dic
             _require(cursor_revision.get("prior_sha256") == sha256(git_bytes(
                 repo, deployed_sha, f"{directory}/v{from_version}.json") or b""),
                      "correction lineage does not identify the exact archived prior bytes")
+            successor = cursor
             cursor = ancestor
     return prior_claim_ids
 

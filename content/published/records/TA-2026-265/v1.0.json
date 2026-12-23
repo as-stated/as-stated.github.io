@@ -1,0 +1,113 @@
+{
+  "public_id": "TA-2026-265",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-23",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "game_theory",
+  "title": "Robustly optimal voting rule",
+  "headline": "The median can be uniquely optimal when condition (4) fails",
+  "work": {
+    "title": "Robustly optimal voting rule",
+    "authors": [
+      "Noriaki Kiguchi",
+      "Shinpei Noguchi",
+      "Yuta Takahashi"
+    ],
+    "year": 2026,
+    "venue": "Journal of Economic Theory",
+    "doi": "10.1016/j.jet.2026.106219",
+    "source_url": "https://doi.org/10.1016/j.jet.2026.106219"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 1, necessity of condition (4), Section 3.1",
+      "kind": "theorem",
+      "role": "main",
+      "page": "Sections 2 and 3.1, Theorem 1 and Appendix A",
+      "gist": "Theorem 1 makes condition (4) necessary for the median to be uniquely robustly optimal under the utility sum criterion.",
+      "statement": "Theorem 1 makes condition (4) necessary for the median to be uniquely robustly optimal under the utility sum criterion.",
+      "conditions": [
+        "Assumptions 1 through 5, deterministic strategy-proof rules, three voters and three ordered alternatives."
+      ],
+      "quantifiers": "All admitted N,K and domains; deterministic direct strategy-proof mechanisms",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "status": "confirmed",
+        "summary": "The median can be uniquely optimal when condition (4) fails",
+        "witness": "Use the full admissible top-monotone domain with unique peak of value one, second value at least \\(1/10\\) and minimum rank vector \\((1,1/10,0)\\). Both sides of (4) equal \\(2/5\\). The median guarantees \\(6/5\\), attained when the peaks are distinct and both endpoint voters assign \\(1/10\\) to the centre.",
+        "argument": "On the four types \\((10,1,0),(1,10,0),(0,10,1),(0,1,10)\\), scaled by \\(1/10\\), retain only outcomes yielding at least \\(6/5\\). Of 64 profiles, 46 force the outcome and 18 allow two choices. Checking every unilateral misreport on the \\(2^{18}\\) rules leaves only the median. Two reports with the same strict ranking cannot induce different outcomes by strategy-proofness. For a centre type tying the endpoints, replace its report with a strict centre type. If the median is central, truth must secure that peak. Otherwise choose a strict centre type ranking the median endpoint last. Any other outcome under the tied report would offer that strict type a profitable deviation. Induction removes all ties.",
+        "not_claimed": [
+          "Median optimality and the separate regret result are unaffected by this example."
+        ],
+        "repair": "none_proposed"
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "Sections 2 and 3.1, Theorem 1 and Appendix A",
+        "detail": "Publisher HTML, using section and equation numbers. No PDF pagination asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-10-25",
+          "session": "informed",
+          "detail": "An independent AI review tested the statement against the example and alternative readings."
+        },
+        {
+          "type": "private_human_confirmation",
+          "date": "2026-10-30",
+          "detail": "The confirmation was recorded privately; correspondence and identifying details are not published."
+        }
+      ],
+      "novelty": "The publisher statement and the earlier source comparison were checked for changes to the three-voter boundary. No priority claim is made.",
+      "author_response": {
+        "position": "agrees"
+      }
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-23",
+      "version": "2.2",
+      "pages": 5,
+      "sha256": "d41f8fa510203648838bf4428014b28f7e424aab27de18d10e36274a67c473a5",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/robust-voting-boundary/v2.2.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-23",
+      "type": "audit",
+      "label": "Checked the published statement and the scope of the example."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-23",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

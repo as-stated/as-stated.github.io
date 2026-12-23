@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: principal-strata-mediation
+version: 1.2
+sha256: 355ced0b5f2b84eacf5a7e8e1b25ef677ca59749bff097e0ed91e66c329f6b69

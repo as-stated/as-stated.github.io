@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: common-equilibrium-pair
+version: 1.2
+sha256: 9dab6a644cc0d43e8197e032c38851cd191cfd1f88862de33062a246c5b12c0f

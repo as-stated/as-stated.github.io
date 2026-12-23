@@ -1,0 +1,112 @@
+{
+  "public_id": "TA-2026-266",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-23",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "game_theory",
+  "title": "A complete folk theorem for finitely repeated games",
+  "headline": "Separate payoff differences need not occur in one equilibrium pair",
+  "work": {
+    "title": "A complete folk theorem for finitely repeated games",
+    "authors": [
+      "Ghislain-Herman Demeze-Jouatsa"
+    ],
+    "year": 2020,
+    "venue": "International Journal of Game Theory",
+    "doi": "10.1007/s00182-020-00735-z",
+    "source_url": "https://doi.org/10.1007/s00182-020-00735-z"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 6 Appendix D common-pair construction step",
+      "kind": "lemma",
+      "role": "auxiliary",
+      "page": "1132, 1140-1141",
+      "gist": "Appendix D selects two equilibria whose payoffs differ for every player entering the same block.",
+      "statement": "Appendix D selects two equilibria whose payoffs differ for every player entering the same block.",
+      "conditions": [
+        "Three players with binary actions. The first block uses pure Nash equilibria of the stage game."
+      ],
+      "quantifiers": "For every newly added canonical block in the Lemma 6 construction.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "proof_gap_repairable",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "confirmed",
+        "summary": "Separate payoff differences need not occur in one equilibrium pair",
+        "witness": "Give \\(000,011,101,110\\) payoffs \\((0,0,0),(1,0,0),(0,1,0),(0,0,1)\\) respectively. Every other profile pays \\((-1,-1,-1)\\).",
+        "argument": "Each unilateral switch reverses parity. The four even profiles are therefore exactly the pure Nash equilibria. Each player receives two distinct equilibrium payoffs and enters the first block. Yet any two of these vectors agree in at least one coordinate. Separate pairs would distinguish individual players, but the recursive construction asks for a single pair.",
+        "not_claimed": [
+          "This is a gap in the proof. It does not contradict Lemma 6 or Theorem 1."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Player-specific pairs can distinguish individual players. A full repair of the recursive proof would require a separate argument."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1132, 1140-1141",
+        "detail": "The rendered journal pages were checked against the statement, assumptions and proof."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-11-09",
+          "session": "informed",
+          "detail": "An independent AI review tested the statement against the example and alternative readings."
+        },
+        {
+          "type": "private_human_confirmation",
+          "date": "2026-11-16",
+          "detail": "The confirmation was recorded privately; correspondence and identifying details are not published."
+        }
+      ],
+      "novelty": "The published Appendix D retains the common-pair step. A search by title and correction terms found no correction of that step.",
+      "author_response": {
+        "position": "agrees"
+      }
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-23",
+      "version": "1.2",
+      "pages": 2,
+      "sha256": "8f8e7a52dc9420385ee427f5afcebf625cb20219d8db575609f99eb411c8a844",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/common-equilibrium-pair/v1.2.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-23",
+      "type": "audit",
+      "label": "Checked the published statement and the scope of the example."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-23",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

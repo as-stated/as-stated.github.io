@@ -1220,6 +1220,9 @@ def context_claims_retired_by_correction(prior, current):
             if (claim.get("unresolved_context") or {}).get("anchor_claim_id") in corrected_nonpositive}
 
 
+from source_revision import confirmed_source_update
+
+
 def validate_record_history(records, verified, croot=None):
     """New versions preserve every prior claim and corrections retain an Open-origin lineage."""
     hashes = {(kind, rid, version): digest for kind, rid, version, digest in verified}
@@ -1323,6 +1326,7 @@ def validate_record_history(records, verified, croot=None):
             correction_entry = next((ch for ch in rec["changelog"] if ch["version"] == version), None)
             _require(correction_entry and correction_entry.get("revision_type") in REVISION_TYPES,
                      f"record {rid} v{version}: correction needs a dated revision_type changelog entry")
+            successor = rec
             lineage = prior
             seen = set()
             while True:
@@ -1373,11 +1377,13 @@ def validate_record_history(records, verified, croot=None):
                                                  public_claim_status(lineage_claim) == "confirmed" and
                                                  hashes.get(("record", rid, "1.0")) == HISTORICAL_SCHEMA2_BRIDGE[rid]["1.0"][0] and
                                                  public_claim_status(lineage_claim) == "confirmed")
-                    _require(virtual_historical_anchor or (lineage.get("schema") in {2, 3} and
+                    verified_update = confirmed_source_update(lineage, successor, claim["id"], hashes.get(("record", rid, lineage["version"])))
+                    _require(verified_update or virtual_historical_anchor or (lineage.get("schema") in {2, 3} and
                                                            lineage_claim["result"]["outcome"] == "defect_found" and
                                                            lineage_claim["result"].get("status") == "open"),
                              f"record {rid} v{version}: correction lineage must lead to an originally public Open finding")
                     break
+                successor = lineage
                 lineage = by_version.get(prior_revision["from_version"])
                 _require(lineage is not None,
                          f"record {rid} v{version}: correction lineage prior version is missing")
@@ -3046,6 +3052,9 @@ def render_record(site, rec, frozen=False):
         elif has_addendum and report:
             title_html = f'<h3>{E(report["title"])}</h3>'
             note_meta = f"Original report · Version {note['version']} · {note_meta}"
+        elif note["path"] == "technical-notes/principal-strata-mediation-all-four/v3.1.pdf":
+            pdf_label = "Read rare-cell counterexample (PDF)"
+            note_meta += f" &middot; Version {note['version']}"
         elif len(note_entries) > 1:
             note_meta += f" · Version {note['version']}"
         if note.get("pages"):
