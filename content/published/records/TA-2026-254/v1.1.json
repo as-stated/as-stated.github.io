@@ -1,0 +1,180 @@
+{
+  "public_id": "TA-2026-254",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-26",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Computing the exponential of tridiagonal Toeplitz matrices with applications to the numerical solution of the heat equation",
+  "headline": "A single matrix entry exceeds the printed whole-matrix error bound",
+  "work": {
+    "authors": [
+      "Mehdi Tatari",
+      "Majed Hamadi"
+    ],
+    "title": "Computing the exponential of tridiagonal Toeplitz matrices with applications to the numerical solution of the heat equation",
+    "venue": "ETNA - Electronic Transactions on Numerical Analysis",
+    "year": 2026,
+    "doi": "10.1553/etna_vol65s479",
+    "pages": "479-499",
+    "volume": "65",
+    "source_url": "https://doi.org/10.1553/etna_vol65s479"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3.2",
+      "kind": "theorem",
+      "role": "main",
+      "page": "485",
+      "gist": "Theorem 3.2 gives an unrestricted finite-size infinity-norm bound.",
+      "statement": "Theorem 3.2 gives an unrestricted finite-size infinity-norm bound.",
+      "conditions": [
+        "Set \\(n=19,b=0,a=19r,c=19/r,r=11/10\\)."
+      ],
+      "quantifiers": "Theorem 3.2 gives an unrestricted finite-size infinity-norm bound.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The exact finite bound is tested. The intended large-n approximation is outside scope."
+        ],
+        "status": "open",
+        "summary": "A single matrix entry exceeds the printed whole-matrix error bound",
+        "witness": "The central error entry is at least 416,280,904,346, while the printed bound is about 1,934,016,043.",
+        "argument": "Positive walks visiting the omitted upper-boundary vertex contribute without cancellation. At the central entry the reflected order is \\(20\\), giving \\(I_0(38)-I_{20}(38)\\) for the approximation.",
+        "repair_note": "Use a proper finite-size strip or Bessel-tail estimate; the fixed-parameter asymptotic is not refuted."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "485",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim.",
+      "publication_revision": {
+        "from_version": "1.0",
+        "from_status": "open",
+        "to_status": "open",
+        "prior_sha256": "e7f03a5ab3372586325bbcaf26cec945028e18654d8e4f0799abbf26780bdf90",
+        "reason": "Report 1.1 separates the printed finite bound from the intended approximation and limits the heat example to refinement with fixed bandwidth."
+      },
+      "author_response": {
+        "position": "partly_agrees"
+      }
+    },
+    {
+      "id": "c2",
+      "label": "Equation (5.5)",
+      "kind": "application",
+      "role": "secondary",
+      "page": "495",
+      "gist": "Does the spatial accuracy discussed in Section 6.5 extend to grid refinement with \\(d=8\\) held fixed?",
+      "statement": "Does the spatial accuracy discussed in Section 6.5 extend to grid refinement with \\(d=8\\) held fixed?",
+      "conditions": [
+        "Use \\(u_0(x)=\\sin(\\pi x), h=1/(2m),\\Delta t=h^2,d=8\\), and refine to time one."
+      ],
+      "quantifiers": "Does the spatial accuracy discussed in Section 6.5 extend to grid refinement with \\(d=8\\) held fixed?",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "This tests extrapolation to fixed bandwidth under refinement. No general fixed-bandwidth theorem is attributed to the paper. The stencil, varying bandwidth, stability and finite plots are outside scope."
+        ],
+        "status": "open",
+        "summary": "A fixed-bandwidth heat update can converge to zero instead of the heat solution",
+        "witness": "The numerical infinity norm is bounded by \\(q_8^{4m^2}\\to0\\), while the exact midpoint is \\(e^{-\\pi^2}>0\\).",
+        "argument": "The truncated positive row sum is uniformly strictly below one, and the number of steps diverges. Section 6.5 compares a single grid. Section 6.6 uses \\(d=n-1\\), so this fixed-bandwidth sequence tests a different regime.",
+        "repair_note": "Couple bandwidth to refinement. The centered spatial stencil and stability are not refuted."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "495",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim.",
+      "publication_revision": {
+        "from_version": "1.0",
+        "from_status": "open",
+        "to_status": "open",
+        "prior_sha256": "e7f03a5ab3372586325bbcaf26cec945028e18654d8e4f0799abbf26780bdf90",
+        "reason": "Report 1.1 separates the printed finite bound from the intended approximation and limits the heat example to refinement with fixed bandwidth."
+      },
+      "author_response": {
+        "position": "partly_agrees"
+      }
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-26",
+      "version": "1.1",
+      "pages": 2,
+      "sha256": "fb96f64e47ffc1b943279db6500f21ac22249bfcd2e38f1b0a839979c96d5be8",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/toeplitz-exponential-finite-bound-and-bandwidth/v1.1.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    },
+    {
+      "date": "2026-12-26",
+      "type": "release",
+      "label": "Report 1.1 separates the printed finite bound from the intended approximation and limits the heat example to refinement with fixed bandwidth."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-26",
+      "revision_type": "superseding_evidence",
+      "change": "Report 1.1 separates the printed finite bound from the intended approximation and limits the heat example to refinement with fixed bandwidth."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report."
+  }
+}

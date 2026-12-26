@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: discounted-return-capping
+version: 1.1
+sha256: f39b211f286840715da3bef8f195b243bff0b04ad0b529512106d69965cec954

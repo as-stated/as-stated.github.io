@@ -1,0 +1,190 @@
+{
+  "public_id": "TA-2026-210",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-26",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Data-Driven Distributionally Robust Multiproduct Pricing Problems under Pure Characteristics Demand Models",
+  "headline": "A sparse pricing rule selects a loss-making sale",
+  "work": {
+    "authors": [
+      "Jie Jiang",
+      "Hailin Sun",
+      "Xiaojun Chen"
+    ],
+    "title": "Data-Driven Distributionally Robust Multiproduct Pricing Problems under Pure Characteristics Demand Models",
+    "venue": "SIAM Journal on Optimization",
+    "year": 2024,
+    "doi": "10.1137/23M1585131",
+    "volume": "34",
+    "pages": "2917–2942"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 2.5 sparse consumer-optimal profit representation",
+      "kind": "proposition",
+      "role": "main",
+      "page": "2922–2923",
+      "gist": "The prescribed target-first sparse consumer purchase realizes the optimistic target profit over all consumer-optimal purchases.",
+      "statement": "The prescribed target-first sparse consumer purchase realizes the optimistic target profit over all consumer-optimal purchases.",
+      "conditions": [
+        "Two products and firms; positive utility tie at price 1; target cost 2; compact positive target price interval [1/2,1]; continuous strictly increasing g(z)=z."
+      ],
+      "quantifiers": "The prescribed target-first sparse consumer purchase realizes the optimistic target profit over all consumer-optimal purchases.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "The true H is upper semicontinuous and the original problem attains its optimum; Proposition 2.7 and the existence part of Proposition 2.8 are not refuted."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "confirmed",
+        "summary": "The prescribed target-first sparse consumer purchase realizes the optimistic target profit over all consumer-optimal purchases.",
+        "witness": "At p=1, the target and rival products both maximize positive consumer utility. The prescribed target purchase earns −1, while the rival purchase earns zero; hence H(1,ξ)=0 but the sparse value is −1.",
+        "argument": "At p=1, the target and rival products both maximize positive consumer utility. The prescribed target purchase earns −1, while the rival purchase earns zero; hence H(1,ξ)=0 but the sparse value is −1.",
+        "repair_note": "The true H is upper semicontinuous and the original problem attains its optimum; Proposition 2.7 and the existence part of Proposition 2.8 are not refuted."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "2922–2923",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-13",
+          "session": "informed",
+          "detail": "A separate Sol Extra High requested session checked the locked source, witness, rescue attempts and scope; effective model settings were unavailable."
+        },
+        {
+          "type": "private_human_confirmation",
+          "date": "2026-12-23",
+          "detail": "The confirmation was recorded privately; correspondence and identifying details are not published."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable.",
+      "publication_revision": {
+        "from_version": "1.0",
+        "from_status": "open",
+        "to_status": "confirmed",
+        "prior_sha256": "1c10144f6fa9608b119c0644795079d1bfa45a822ab9e2e3d0dbbb45c3ed902d",
+        "reason": "An author agreed with both negative-margin examples. A supplied revision excludes them by imposing nonnegative margins on every feasible price vector."
+      },
+      "author_response": {
+        "position": "agrees"
+      }
+    },
+    {
+      "id": "c2",
+      "label": "Proposition 5.1 sparse S1–S3 and S2-prime global optimum",
+      "kind": "proposition",
+      "role": "main",
+      "page": "2933–2935",
+      "gist": "The prescribed sparse block procedures return globally optimal solutions for the stated finite-support and moment-robust pricing objectives.",
+      "statement": "The prescribed sparse block procedures return globally optimal solutions for the stated finite-support and moment-robust pricing objectives.",
+      "conditions": [
+        "The same two-product instance; nonnegative convex penalty h(p,ξ)=max(2p−1,0); finite tastes {0,1}; nontrivial moment ambiguity q in [1/4,3/4] satisfying the displayed Slater condition."
+      ],
+      "quantifiers": "The prescribed sparse block procedures return globally optimal solutions for the stated finite-support and moment-robust pricing objectives.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "not_claimed": [
+          "This is a downstream consequence of the Proposition 2.5 tie selector, not an independent mechanism; original moment duality, published numerical examples and implementation are not assessed."
+        ],
+        "repair": "local_repair_proposed",
+        "status": "confirmed",
+        "summary": "The prescribed sparse block procedures return globally optimal solutions for the stated finite-support and moment-robust pricing objectives.",
+        "witness": "Both exact sparse procedures choose p=1/2 and yield original objective −3/2. The true unique optimum is p=1 with objective −1, a loss of 1/2. All invoked sparse subproblem optima are attained.",
+        "argument": "Both exact sparse procedures choose p=1/2 and yield original objective −3/2. The true unique optimum is p=1 with objective −1, a loss of 1/2. All invoked sparse subproblem optima are attained.",
+        "repair_note": "This is a downstream consequence of the Proposition 2.5 tie selector, not an independent mechanism; original moment duality, published numerical examples and implementation are not assessed."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "2933–2935",
+        "detail": "The exact statement, hypotheses and decisive passage were checked in the final source."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-13",
+          "session": "informed",
+          "detail": "A separate Sol Extra High requested session checked the locked source, witness, rescue attempts and scope; effective model settings were unavailable."
+        },
+        {
+          "type": "private_human_confirmation",
+          "date": "2026-12-23",
+          "detail": "The confirmation was recorded privately; correspondence and identifying details are not published."
+        }
+      ],
+      "novelty": "Bounded source, correction, registry and literature searches found no prior correction of this exact passage; related earlier mathematics is identified in the technical note where applicable.",
+      "publication_revision": {
+        "from_version": "1.0",
+        "from_status": "open",
+        "to_status": "confirmed",
+        "prior_sha256": "1c10144f6fa9608b119c0644795079d1bfa45a822ab9e2e3d0dbbb45c3ed902d",
+        "reason": "An author agreed with both negative-margin examples. A supplied revision excludes them by imposing nonnegative margins on every feasible price vector."
+      },
+      "author_response": {
+        "position": "agrees"
+      }
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-13",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "5f77c8d0dba1ee6f4ff7e8c1644652ad7f3a7bf3fa286eb610268a44d695138d",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/sparse-pricing-negative-margin/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-13",
+      "type": "audit",
+      "label": "Final-source audit with exact witnesses and separate hostile review."
+    },
+    {
+      "date": "2026-12-26",
+      "type": "release",
+      "label": "An author agreed with both negative-margin examples. A privately supplied revision excludes them by imposing nonnegative margins on every feasible price vector. No public correction has been verified."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-13",
+      "change": "Initial Open findings with technical note."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-26",
+      "revision_type": "superseding_evidence",
+      "change": "An author agreed with both negative-margin examples. A privately supplied revision excludes them by imposing nonnegative margins on every feasible price vector. No public correction has been verified."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit and separate-session hostile review."
+  }
+}

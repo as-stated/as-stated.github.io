@@ -1,0 +1,133 @@
+{
+  "public_id": "TA-2026-255",
+  "version": "1.1",
+  "schema": 3,
+  "released": "2026-12-26",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "State transfer in discrete-time quantum walks via projected transition matrices",
+  "headline": "A rational characteristic polynomial does not ensure conjugacy-closed mutual support",
+  "work": {
+    "authors": [
+      "Krystal Guo",
+      "Vincent Schmeits"
+    ],
+    "title": "State transfer in discrete-time quantum walks via projected transition matrices",
+    "venue": "The Electronic Journal of Combinatorics",
+    "year": 2026,
+    "doi": "10.37236/13764",
+    "pages": "P4.4",
+    "volume": "33",
+    "source_url": "https://doi.org/10.37236/13764"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 3 peak-transfer detection",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "PDF 21",
+      "gist": "The Section 3 exact-detection guidance infers conjugacy closure for the pair-specific eigenvalue support.",
+      "statement": "The Section 3 exact-detection guidance infers conjugacy closure for the pair-specific eigenvalue support.",
+      "conditions": [
+        "The real three-by-three contraction and its two-reflection realization in the report."
+      ],
+      "quantifiers": "The Section 3 exact-detection guidance infers conjugacy closure for the pair-specific eigenvalue support.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Rational scalar resolvent or entrywise rationality repairs; main transfer results survive."
+        ],
+        "status": "confirmed",
+        "summary": "A rational characteristic polynomial does not ensure conjugacy-closed mutual support",
+        "witness": "The characteristic polynomial is \\((x-1)(x^2-1/2)\\), but the mutual support contains \\(1,\\sqrt2/2\\) and omits \\(-\\sqrt2/2\\).",
+        "argument": "The two relevant spectral projector entries are nonzero while the conjugate's projector entry vanishes; the pair transfers perfectly at time four.",
+        "repair_note": "Use rational pair-specific resolvent entries or directly compute projectors. The principal transfer results are not refuted."
+      },
+      "vor_check": {
+        "level": "partial",
+        "pages": "PDF 21",
+        "detail": "The final published PDF and decisive passages were checked for this claim. Full visual and supplementary-source coverage is not asserted."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-14",
+          "session": "informed",
+          "detail": "Separate-session AI review of the locked source, witness, attempted rescues and scope; this is not independent human confirmation."
+        },
+        {
+          "type": "private_human_confirmation",
+          "date": "2026-12-24",
+          "detail": "The confirmation was recorded privately; correspondence and identifying details are not published."
+        }
+      ],
+      "novelty": "A bounded correction and prior-report search in the 12 December 2026 campaign identified no matching correction or prior report of the scoped witness in the sources searched. Earlier related work and access limits remain relevant. This is not a priority claim.",
+      "publication_revision": {
+        "from_version": "1.0",
+        "from_status": "open",
+        "to_status": "confirmed",
+        "prior_sha256": "c423b0615663a0329a35961a92ff1c7f31f8ab3933298f3c26f19e6dad48ea01",
+        "reason": "An author reported prior awareness of the issue and plans a corrigendum. The general observation needs an additional condition. The two walks studied and the main results stand outside this finding."
+      },
+      "author_response": {
+        "position": "agrees"
+      }
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-14",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "0728b22d6329bcd694f63fcda5977b3bfc743cf8c7b17c59e468b9c901674f21",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/quantum-walk-mutual-support-rationality/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "type": "audit",
+      "label": "Locked-source audit and separate hostile review."
+    },
+    {
+      "date": "2026-12-26",
+      "type": "release",
+      "label": "An author reported prior awareness of the issue and plans a corrigendum. The general observation needs an additional condition. The two walks studied and the main results stand outside this finding. No public correction has been verified."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "change": "Initial Open findings with technical report."
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-26",
+      "revision_type": "superseding_evidence",
+      "change": "An author reported prior awareness of the issue and plans a corrigendum. The general observation needs an additional condition. The two walks studied and the main results stand outside this finding. No public correction has been verified."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems contributed to the audit, separate-session hostile review and preparation of the technical report."
+  }
+}

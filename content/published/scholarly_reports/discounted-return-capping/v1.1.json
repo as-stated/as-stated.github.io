@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-072",
+  "case_id": "TA-2026-072",
+  "case_version": "1.1",
+  "note_path": "technical-notes/discounted-return-capping/v1.1.pdf",
+  "title": "Return capping with discounted rewards",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.1",
+  "issued_on": "2026-12-26",
+  "public_release_date": "2026-12-26",
+  "access": "full_text_pdf",
+  "pdf_sha256": "953506e56494dfb4662a154555bbb0ddd9e74adc5e8c5b53b7c8a1d538a43ede",
+  "supersedes_note_version": "1.0",
+  "supersedes_report_edition": "1.0"
+}

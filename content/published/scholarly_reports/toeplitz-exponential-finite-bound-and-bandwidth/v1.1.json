@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-254",
+  "case_id": "TA-2026-254",
+  "case_version": "1.1",
+  "note_path": "technical-notes/toeplitz-exponential-finite-bound-and-bandwidth/v1.1.pdf",
+  "title": "A finite-size matrix-exponential bound and fixed-bandwidth heat refinement",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.1",
+  "issued_on": "2026-12-26",
+  "public_release_date": "2026-12-26",
+  "access": "full_text_pdf",
+  "pdf_sha256": "fb96f64e47ffc1b943279db6500f21ac22249bfcd2e38f1b0a839979c96d5be8",
+  "supersedes_note_version": "1.0",
+  "supersedes_report_edition": "1.0"
+}
