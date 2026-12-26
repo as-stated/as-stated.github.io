@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: minimal-richness-and-coincident-separators
+version: 1.0
+sha256: 459b0baeab08c966fcacecd16c729573d5e10a514ea535aede7465cae44b29da

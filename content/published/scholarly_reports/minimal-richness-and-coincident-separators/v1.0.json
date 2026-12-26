@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-272",
+  "case_id": "TA-2026-272",
+  "case_version": "1.0",
+  "note_path": "technical-notes/minimal-richness-and-coincident-separators/v1.0.pdf",
+  "title": "Minimal richness on a tree and with coincident separators",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-27",
+  "public_release_date": "2026-12-27",
+  "access": "full_text_pdf",
+  "pdf_sha256": "5f62c663d5ec4e232eb6083e8411fa0e8d81e2619859d408db4c8f225b2e8ba5"
+}

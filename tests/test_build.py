@@ -1089,7 +1089,7 @@ function load(src, w, h, scripted = true) { return new Promise(res => { const f 
       const track = d.getElementById("f-track");
       if ([...track.options].some(o => o.value === "operations_research")) {
         sel.value = ""; sel.dispatchEvent(new Event("change"));
-        for (const value of ["operations_research", "theoretical_computer_science", "mathematical_analysis"]) {
+        for (const value of ["matching_social_choice", "operations_research", "theoretical_computer_science", "mathematical_analysis"]) {
           track.value = value; track.dispatchEvent(new Event("change"));
           const n = [...d.querySelectorAll("#case-index tr.ix-row")].filter(r => !r.hidden && !r.parentElement.hidden).length;
           out.push({trackFilter: value, shown: n, count: d.getElementById("f-count").textContent});
@@ -1600,12 +1600,14 @@ class ProductionLayoutTests(LayoutTests):
     def test_new_track_filters_return_their_claim_counts(self):
         self.assertIsNotNone(self.results, self.raw)
         by_track = {x["trackFilter"]: x for x in self.results if "trackFilter" in x}
+        self.assertEqual(by_track["matching_social_choice"]["shown"], 7)
+        self.assertEqual(by_track["matching_social_choice"]["count"], "7 of 383 claims, in 3 papers")
         self.assertEqual(by_track["operations_research"]["shown"], 50)
-        self.assertEqual(by_track["operations_research"]["count"], "50 of 379 claims, in 36 papers")
+        self.assertEqual(by_track["operations_research"]["count"], "50 of 383 claims, in 36 papers")
         self.assertEqual(by_track["theoretical_computer_science"]["shown"], 45)
-        self.assertEqual(by_track["theoretical_computer_science"]["count"], "45 of 379 claims, in 35 papers")
+        self.assertEqual(by_track["theoretical_computer_science"]["count"], "45 of 383 claims, in 35 papers")
         self.assertEqual(by_track["mathematical_analysis"]["shown"], 163)
-        self.assertEqual(by_track["mathematical_analysis"]["count"], "163 of 379 claims, in 107 papers")
+        self.assertEqual(by_track["mathematical_analysis"]["count"], "163 of 383 claims, in 107 papers")
 
     def test_scholarly_abstract_and_full_text_precede_citation_panel_on_phone(self):
         self.assertIsNotNone(self.results, self.raw)
@@ -1648,7 +1650,7 @@ class ProductionTests(unittest.TestCase):
     def test_builds_from_the_published_channel_only(self):
         self.assertEqual(self.content.channel, "published")
         self.assertEqual(set(self.content.records),
-                         {f"TA-2026-{i:03}" for i in range(1, 272) if i not in {135, 152}})
+                         {f"TA-2026-{i:03}" for i in range(1, 273) if i not in {135, 152}})
         for rid in self.content.records:
             self.assertTrue((self.out / f"data/records/{rid}/v1.0.json").exists())
 
@@ -2383,7 +2385,7 @@ class ProductionTests(unittest.TestCase):
     def test_cases_index_current_pages_and_group_verified_duplicate_sources(self):
         index = (self.out / "cases/index.html").read_text(encoding="utf-8")
         groups = re.findall(r'<tbody class="ix-group"[^>]*>.*?</tbody>', index, re.S)
-        self.assertEqual(len(groups), 267)
+        self.assertEqual(len(groups), 268)
         for one, two in ((121, 141), (128, 142)):
             selected = [group for group in groups if
                         f"cases/TA-2026-{one}/#c1" in group or f"cases/TA-2026-{two}/#c1" in group]

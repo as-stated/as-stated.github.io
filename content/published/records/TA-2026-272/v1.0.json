@@ -1,0 +1,233 @@
+{
+  "public_id": "TA-2026-272",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-27",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "matching_social_choice",
+  "title": "A unified characterization of the randomized strategy-proof rules",
+  "headline": "Three rankings show why two applications need a minimal richness assumption",
+  "work": {
+    "title": "A unified characterization of the randomized strategy-proof rules",
+    "authors": [
+      "Souvik Roy",
+      "Soumyarup Sadhukhan"
+    ],
+    "year": 2021,
+    "venue": "Journal of Economic Theory",
+    "volume": "197",
+    "pages": "105131",
+    "doi": "10.1016/j.jet.2020.105131",
+    "source_url": "https://doi.org/10.1016/j.jet.2020.105131"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 3",
+      "kind": "lemma",
+      "role": "auxiliary",
+      "page": "4-5, 12-13",
+      "gist": "A tree single-peaked domain whose possible tops form a path is minimally rich and generalized intermediate.",
+      "statement": "A tree single-peaked domain whose possible tops form a path is minimally rich and generalized intermediate.",
+      "conditions": [
+        "Each ranking is single-peaked on the tree. The definition permits a subset of the admissible rankings."
+      ],
+      "quantifiers": "Every domain with this path property.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "A path of possible tops need not supply the required swaps.",
+        "witness": "On the path \\(0,1,2\\) take \\(D=\\{012,102,210\\}\\), writing each ranking from best to worst.",
+        "argument": "All three rankings are single-peaked. The edge between \\(1\\) and \\(2\\) requires both \\(120\\) and \\(210\\). The first ranking is missing.",
+        "not_claimed": [
+          "The domain still satisfies generalized intermediacy."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Require a pair of rankings that swap each consecutive pair of tops and agree below them."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "4-5, 12-13",
+        "detail": "The rendered journal pages were checked against the statement, assumptions and proof."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-27",
+          "session": "informed",
+          "detail": "A separate AI reviewer checked the journal pages, the example and alternative readings."
+        }
+      ],
+      "novelty": "A search of the journal record, Crossref and literature on minimal richness and separating lines found no correction or prior report of this example."
+    },
+    {
+      "id": "c2",
+      "label": "Section 4.4, tree application",
+      "kind": "application",
+      "role": "secondary",
+      "page": "4-5, 7-8, 12-13",
+      "gist": "The application of Theorem 1 would represent every unanimous, strategy-proof rule on these domains as a mixture of tops-restricted min-max rules.",
+      "statement": "The application of Theorem 1 would represent every unanimous, strategy-proof rule on these domains as a mixture of tops-restricted min-max rules.",
+      "conditions": [
+        "Two voters on the three-ranking domain in the counterexample to Lemma 3."
+      ],
+      "quantifiers": "Both prior orders compatible with generalized intermediacy.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "A unanimous, strategy-proof rule violates a threshold property of every such mixture.",
+        "witness": "Return \\(2\\) if either voter reports it first, \\(1\\) if both rank it first, and \\(0\\) otherwise.",
+        "argument": "Against \\(0,1,2\\), the available outcomes are respectively \\(\\{0,2\\},\\{0,1,2\\},\\{2\\}\\). Truthful reporting selects the best available outcome. Profiles \\((0,1)\\) and \\((0,2)\\) have the same voters at or below \\(0\\) in the forward order, yet only the first returns \\(0\\). The reverse order gives the complementary cut.",
+        "not_claimed": [
+          "Theorem 1 assumes minimal richness. An incompatible order can represent the rule."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Verify minimal richness before applying Theorem 1."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "4-5, 7-8, 12-13",
+        "detail": "The rendered journal pages were checked against the statement, assumptions and proof."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-27",
+          "session": "informed",
+          "detail": "A separate AI reviewer checked the journal pages, the example and alternative readings."
+        }
+      ],
+      "novelty": "A search of the journal record, Crossref and literature on minimal richness and separating lines found no correction or prior report of this example."
+    },
+    {
+      "id": "c3",
+      "label": "Lemma 17",
+      "kind": "lemma",
+      "role": "auxiliary",
+      "page": "16-18, 29-30",
+      "gist": "Separating lines for two pairs sharing an alternative have no common point.",
+      "statement": "Separating lines for two pairs sharing an alternative have no common point.",
+      "conditions": [
+        "Definition 4.1 distinguishes unordered pairs. Read intersection as sharing a point."
+      ],
+      "quantifiers": "Every strict intermediate domain under this reading.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "Two different pairs can have the same separating line.",
+        "witness": "On the plane with first coordinate \\(u\\), assign \\(012\\) for \\(u<0\\), \\(102\\) for \\(0\\le u<1\\) and \\(210\\) for \\(u\\ge1\\).",
+        "argument": "The comparison regions are convex. The separator for \\(0,1\\) is \\(u=0\\). Both other separators are \\(u=1\\). A horizontal line meets all three labels, and no point belongs to all three.",
+        "not_claimed": [
+          "Coincidence does not produce a transverse crossing. The example leaves the narrower crossing claim intact."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Distinguish crossings from coincidence and explicitly exclude coincident separators for pairs sharing an alternative."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "16-18, 29-30",
+        "detail": "The rendered journal pages were checked against the statement, assumptions and proof."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-27",
+          "session": "informed",
+          "detail": "A separate AI reviewer checked the journal pages, the example and alternative readings."
+        }
+      ],
+      "novelty": "A search of the journal record, Crossref and literature on minimal richness and separating lines found no correction or prior report of this example."
+    },
+    {
+      "id": "c4",
+      "label": "Section 4.7 and Appendix B, Claim 1",
+      "kind": "application",
+      "role": "secondary",
+      "page": "4-5, 7-8, 16-18, 29-30",
+      "gist": "The argument for the strict intermediate application asserts the minimal richness needed for Theorem 1.",
+      "statement": "The argument for the strict intermediate application asserts the minimal richness needed for Theorem 1.",
+      "conditions": [
+        "The transversal must meet every separator. Distinct labels may share a line."
+      ],
+      "quantifiers": "Strict intermediate domains under the literal pair condition.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "A transversal can encounter two changes at once and miss the required swap.",
+        "witness": "The three strips in the preceding example give exactly \\(D=\\{012,102,210\\}\\).",
+        "argument": "Every transversal meets both coincident separators at the same point. The top changes from \\(1\\) to \\(2\\) without a ranking \\(120\\). The two-voter rule therefore supplies the same obstruction for both compatible orders.",
+        "not_claimed": [
+          "Lemma 7 states generalized intermediacy alone. That conclusion holds in this example."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Require the adjacent swaps directly or verify them separately before invoking the characterization."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "4-5, 7-8, 16-18, 29-30",
+        "detail": "The rendered journal pages were checked against the statement, assumptions and proof."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-27",
+          "session": "informed",
+          "detail": "A separate AI reviewer checked the journal pages, the example and alternative readings."
+        }
+      ],
+      "novelty": "A search of the journal record, Crossref and literature on minimal richness and separating lines found no correction or prior report of this example."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-27",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "5f62c663d5ec4e232eb6083e8411fa0e8d81e2619859d408db4c8f225b2e8ba5",
+      "rights": "CC BY 4.0 for this note; third-party material remains under its own rights.",
+      "path": "technical-notes/minimal-richness-and-coincident-separators/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "type": "audit",
+      "label": "Checked both applications against the journal PDF. All four findings remain Open."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-27",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}
