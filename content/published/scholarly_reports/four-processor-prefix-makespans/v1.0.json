@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-273",
+  "case_id": "TA-2026-273",
+  "case_version": "1.0",
+  "note_path": "technical-notes/four-processor-prefix-makespans/v1.0.pdf",
+  "title": "Prefix makespans in a four-processor scheduling construction",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-29",
+  "public_release_date": "2026-12-29",
+  "access": "full_text_pdf",
+  "pdf_sha256": "73b20a6427130e8d675569efde8d1f56de61c873319213dd8f173768df1fd217"
+}

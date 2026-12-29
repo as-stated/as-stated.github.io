@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: bounded-degree-tree-equivalence
+version: 1.0
+sha256: cc718ed54b89b7fff63d69051a818443c7767073ee7ce842e33228a1d7978183

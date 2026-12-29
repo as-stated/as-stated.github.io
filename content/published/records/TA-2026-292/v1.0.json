@@ -1,0 +1,148 @@
+{
+  "public_id": "TA-2026-292",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "A new Iyengar-type inequality via a refined integral identity",
+  "headline": "Non-affine equality in a midpoint inequality",
+  "work": {
+    "title": "A new Iyengar-type inequality via a refined integral identity",
+    "authors": [
+      "Mehmet Zeki Sarıkaya"
+    ],
+    "year": 2026,
+    "venue": "Open Journal of Mathematical Sciences",
+    "volume": "10",
+    "doi": "10.30538/oms2026.0302",
+    "pages": "518–525",
+    "source_url": "https://doi.org/10.30538/oms2026.0302"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2 twice-differentiable equality case",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "520–524",
+      "gist": "Only affine functions attain the stated twice-differentiable midpoint inequality.",
+      "statement": "Only affine functions attain the stated twice-differentiable midpoint inequality.",
+      "conditions": [
+        "The printed twice-differentiable class and finite interval."
+      ],
+      "quantifiers": "All functions attaining equality in the given bound.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "A non-affine C² function attains the stated midpoint inequality.",
+        "witness": "Use the reflected quartic on the unit interval with second derivative proportional to the midpoint kernel.",
+        "argument": "It realizes average-minus-midpoint 3/40 and squared-second-derivative integral 9/5.",
+        "not_claimed": [
+          "A reflected quartic attains the bound. The known constant and absolute bound are valid."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Include the kernel multiples, integrated twice with arbitrary affine additions. The constant remains sharp."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "520–524",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Signed kernel identities accompanying Theorem 2",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "520–524",
+      "gist": "The signed identities use the stated sign for the midpoint-average difference.",
+      "statement": "The signed identities use the stated sign for the midpoint-average difference.",
+      "conditions": [
+        "The differentiability hypotheses of the two kernel identities."
+      ],
+      "quantifiers": "All functions in the signed identities.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "proof_gap_repairable",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The signed kernel derivations have their orientation reversed.",
+        "witness": "Calculate average minus midpoint by direct integration by parts.",
+        "argument": "The signed expressions require the reversed orientation. Taking absolute values leaves the bound unchanged.",
+        "not_claimed": [
+          "Reversing the signed kernel orientation restores the identity. Absolute inequalities survive."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Write the signed kernel identities consistently with the direction of the difference."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "520–524",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "27bddeb24fb18d626df19211179ce1c752e121037bf6cbafaaed7767b608d7c1",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/non-affine-midpoint-equality/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Checked the printed claim against the journal source and independently verified the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

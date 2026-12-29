@@ -1,0 +1,189 @@
+{
+  "public_id": "TA-2026-280",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Strong discrete Morse theory",
+  "headline": "A strong internal collapse can force a nonregular attachment",
+  "work": {
+    "title": "Strong discrete Morse theory",
+    "authors": [
+      "Ximena Fernández"
+    ],
+    "year": 2026,
+    "venue": "Proceedings of the Royal Society of Edinburgh Section A: Mathematics",
+    "doi": "10.1017/prm.2025.10105",
+    "pages": "1–26",
+    "source_url": "https://doi.org/10.1017/prm.2025.10105"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3.3 prescribed regular target",
+      "kind": "theorem",
+      "role": "main",
+      "page": "10–11",
+      "gist": "An internal strong collapse of the simplicial part gives a homotopy-equivalent regular complex with the induced cells and attachments stated in the theorem.",
+      "statement": "An internal strong collapse of the simplicial part gives a homotopy-equivalent regular complex with the induced cells and attachments stated in the theorem.",
+      "conditions": [
+        "Finite regular combinatorial CW input, simplicial part with a strong collapse and higher-dimensional attachments."
+      ],
+      "quantifiers": "All regular inputs and allowed internal strong collapses under the stated hypotheses.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The prescribed regular target cannot always exist after the internal collapse.",
+        "witness": "Use two triangles on vertices a,v,x and a,v,y, together with the edge xy. Add a vertex w, edges wa and wv, and regular disks attached along w–v–x–y–a–w and w–v–y–x–a–w.",
+        "argument": "The vertex v is dominated by a in the simplicial part. The disks give first homology of order two. After the collapse the prescribed cell counts are four vertices, five edges and two disks, for which any pair of embedded attaching cycles has determinant at most one in magnitude.",
+        "not_claimed": [
+          "A five-vertex complex has H1 of order two. No regular target with four vertices, five edges and two two-cells has that homology. The ordinary CW pushout and homotopy conclusion without regularity survive."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "The induced attachment construction is available as an ordinary CW pushout. Regularity requires additional hypotheses."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "10–11",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 3.9 critical-set matching proof",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "13–14",
+      "gist": "The printed matching and ordering justify the claimed critical set.",
+      "statement": "The printed matching and ordering justify the claimed critical set.",
+      "conditions": [
+        "The height or vertex ordering and critical set in the paper’s matching construction."
+      ],
+      "quantifiers": "The construction as printed, including ties.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "proof_gap_repairable",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The proof of the matching result needs a different selection rule for the prescribed critical faces.",
+        "witness": "The unfilled triangle supplies a control on the printed matching.",
+        "argument": "A greatest-vertex involution on the permitted faces implements the local repair. A perturbation that changes the critical set does not do so.",
+        "not_claimed": [
+          "The greatest-vertex involution outside the designated critical union repairs this part. The separate core and downstream scope do not follow merely from this repair."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Use the specified critical union in selecting matched faces. The separate regular-core issue remains governed by the first claim’s scope."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "13–14",
+        "detail": "Checked the precise printed claim and decisive evidence."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer independently verified the scoped issue."
+        }
+      ],
+      "novelty": "The bounded search found no earlier correction of this precise display or proof step."
+    },
+    {
+      "id": "c3",
+      "label": "Example 4.3 printed face-matching list",
+      "kind": "example",
+      "role": "secondary",
+      "page": "15–16",
+      "gist": "The list gives the six pairs of the illustrated discrete Morse matching.",
+      "statement": "The list gives the six pairs of the illustrated discrete Morse matching.",
+      "conditions": [
+        "The face labels and matching in Figure 4."
+      ],
+      "quantifiers": "Every listed pair in the example.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The Example 4.3 list does not give the illustrated pairing.",
+        "witness": "Read the triangle labels in Figure 4 and compare them with the printed six pairs.",
+        "argument": "The text repeats 023 and omits the pair 13 with 123.",
+        "not_claimed": [
+          "The text repeats a face and omits a correct pair. Figure 4 supplies the correct list and critical faces, with the stated contractibility conclusion intact."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "The figure supplies the corrected list and leaves 3 and 012. The contractibility conclusion survives."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "15–16",
+        "detail": "Checked the precise printed claim and decisive evidence."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer independently verified the scoped issue."
+        }
+      ],
+      "novelty": "The bounded search found no earlier correction of this precise display or proof step."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "136a01491bd63f79f4ddcbe77f8c782e42e8db8e722b303ec1681d096a85280d",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/torsion-and-regular-strong-collapse/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Checked the printed claim against the journal source and independently verified the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

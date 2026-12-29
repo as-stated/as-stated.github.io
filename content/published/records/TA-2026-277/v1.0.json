@@ -1,0 +1,106 @@
+{
+  "public_id": "TA-2026-277",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Accurate and efficient P-values for rank-based independence tests with clustered data using a saddlepoint approximation",
+  "headline": "The variance of a weighted clustered rank sum uses centered scores",
+  "work": {
+    "title": "Accurate and efficient P-values for rank-based independence tests with clustered data using a saddlepoint approximation",
+    "authors": [
+      "Haidy A. Newer"
+    ],
+    "year": 2025,
+    "venue": "Scientific Reports",
+    "volume": "15",
+    "doi": "10.1038/s41598-025-26728-0",
+    "pages": "41816",
+    "source_url": "https://doi.org/10.1038/s41598-025-26728-0"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Equations (2.1)–(2.2)",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "3",
+      "gist": "The displayed conditional moments apply to the weighted clustered rank sum under the permutation law.",
+      "statement": "The displayed conditional moments apply to the weighted clustered rank sum under the permutation law.",
+      "conditions": [
+        "Independent within-cluster assignment with observed treatment counts fixed and the allowed fixed scores and weights."
+      ],
+      "quantifiers": "Every admissible cluster configuration under the written formula.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The claimed variance differs from the exact conditional variance.",
+        "witness": "Take two size-two clusters with one treated observation each, weights 1/3, and respective score pairs (1,3/2) and (3/2,2).",
+        "argument": "The four equally likely values are 5/6, 1, 1 and 7/6. Their variance is 1/72, while the printed expression gives 19/4.",
+        "not_claimed": [
+          "Exact named-score example has mean one and variance 1/72, versus printed variance 19/4. The conditional Bernoulli representation is compatible with the corrected moments."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Center scores within each cluster and square each cluster weight in the variance."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "3",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "0106095e8c6bd14865d5457473fa61cf792abd2e5217ef06bf813815909aaa18",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/conditional-moments-of-clustered-rank-sums/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Checked the printed claim against the journal source and independently verified the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

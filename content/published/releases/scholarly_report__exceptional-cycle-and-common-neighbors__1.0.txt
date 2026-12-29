@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: exceptional-cycle-and-common-neighbors
+version: 1.0
+sha256: e92c34db4cdef3a3b2a8e00be08e7c3e333c0e65e82ed523c0f3fd035265e65a

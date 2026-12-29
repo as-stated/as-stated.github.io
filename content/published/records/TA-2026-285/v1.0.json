@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-285",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "A short proof of the Hilton–Milner Theorem",
+  "headline": "Equality at the endpoint of a strict Hilton–Milner auxiliary bound",
+  "work": {
+    "title": "A short proof of the Hilton–Milner Theorem",
+    "authors": [
+      "Denys Bulavka",
+      "Russ Woodroofe"
+    ],
+    "year": 2026,
+    "venue": "Canadian Mathematical Bulletin",
+    "volume": "69",
+    "doi": "10.4153/s000843952510132x",
+    "pages": "603–608",
+    "source_url": "https://doi.org/10.4153/s000843952510132x"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 6 strict strengthening of Theorem 2",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "606–607",
+      "gist": "The strict refinement holds under the preceding theorem's domain after adding k≥4 and at least two members of the second family.",
+      "statement": "The strict refinement holds under the preceding theorem's domain after adding k≥4 and at least two members of the second family.",
+      "conditions": [
+        "Shifted cross-intersecting families, including the original boundary n=2k−1."
+      ],
+      "quantifiers": "All pairs in the printed strengthening if it inherits the full Theorem 2 range.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "Two shifted families attain equality in the stated strict refinement’s full inherited domain.",
+        "witness": "At k=4 use four-sets 1234 and 1235 on seven points. Use all triples other than 567 and 467.",
+        "argument": "The total is 35, equal to the proposed strict threshold. The families are shifted and satisfy the shadow condition.",
+        "not_claimed": [
+          "An equality family meets the stated conditions. The proof of Theorem 5 uses only the narrower n≥2k range after removing a point."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Specify n≥2k for the strict form. The application to the Hilton–Milner theorem uses precisely that range."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "606–607",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "954c892955937af2154cd3f2533255e446683a580157896be8f8bec4ec342e20",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/strict-hilton-milner-auxiliary-bound/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Checked the printed claim against the journal source and independently verified the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

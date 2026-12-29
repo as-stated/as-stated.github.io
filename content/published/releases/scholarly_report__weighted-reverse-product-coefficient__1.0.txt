@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: weighted-reverse-product-coefficient
+version: 1.0
+sha256: c07cbe83f4bdc1f547df746b1d8fcf03046bd6e855663c1a0c00e6d7235d0aa7

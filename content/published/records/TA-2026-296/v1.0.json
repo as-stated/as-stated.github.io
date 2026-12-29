@@ -1,0 +1,149 @@
+{
+  "public_id": "TA-2026-296",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "An algorithm for uniform generation of unlabeled (Pólya) trees",
+  "headline": "The proper-divisor range in a fixed-tree count",
+  "work": {
+    "title": "An algorithm for uniform generation of unlabeled (Pólya) trees",
+    "authors": [
+      "Laurent Bartholdi",
+      "Persi Diaconis"
+    ],
+    "year": 2026,
+    "venue": "Forum of Mathematics, Sigma",
+    "volume": "14",
+    "doi": "10.1017/fms.2026.10218",
+    "pages": "e76",
+    "source_url": "https://doi.org/10.1017/fms.2026.10218"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem C all-divisor sum",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "3, 11",
+      "gist": "The displayed all-divisor recurrence gives the fixed rooted-tree count.",
+      "statement": "The displayed all-divisor recurrence gives the fixed rooted-tree count.",
+      "conditions": [
+        "Cycle type input to the uniform unlabeled-tree method."
+      ],
+      "quantifiers": "All admitted permutations and sizes.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "Allowing the current divisor to enter the recurrence overcounts fixed rooted trees.",
+        "witness": "Take three vertices with root one and the transposition of vertices two and three.",
+        "argument": "The only fixed rooted tree has edges 12 and 13. The all-divisor recurrence gives three.",
+        "not_claimed": [
+          "A transposition at order three yields one fixed rooted tree under the stated root convention, while the literal sum gives three. The detailed proper-divisor theorem and algorithm survive."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Use the proper-divisor range in the detailed Theorem 3.3. The result concerns the printed introductory formula."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "3, 11",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 3.3 final forest-factor argument",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "11",
+      "gist": "The displayed last recurrence uses the stated forest size.",
+      "statement": "The displayed last recurrence uses the stated forest size.",
+      "conditions": [
+        "The fixed-tree decomposition into permutation cycles and the recurrence at length d."
+      ],
+      "quantifiers": "Each forest factor under the detailed theorem.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "proof_gap_repairable",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The final proof recurrence uses a vertex count where it needs a cycle count.",
+        "witness": "The forest factor counts arrangements of the λ_d cycles of length d.",
+        "argument": "The recurrence removes dλ_d original vertices. Its forest still has λ_d vertices.",
+        "not_claimed": [
+          "The forest is on λ_d cycles. The product removes dλ_d vertices but the first forest-factor argument is λ_d. Theorem 3.3 remains valid."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Use λ_d as the forest factor’s first argument. Preserve dλ_d in the number of removed original vertices."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "11",
+        "detail": "Checked the precise printed claim and decisive evidence."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer independently verified the scoped issue."
+        }
+      ],
+      "novelty": "The bounded search found no earlier correction of this precise display or proof step."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "8dbac5aeeac527217b981f56112759d3c17ff2f6897314acf492c29861977f88",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/proper-divisors-in-polya-tree-counts/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Checked the printed claim against the journal source and independently verified the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

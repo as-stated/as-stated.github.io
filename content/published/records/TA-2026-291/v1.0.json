@@ -1,0 +1,106 @@
+{
+  "public_id": "TA-2026-291",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Kantorovich-type Integral Inequalities and Their Fractional Extensions",
+  "headline": "The coefficient for a weighted reverse-product inequality",
+  "work": {
+    "title": "Kantorovich-type Integral Inequalities and Their Fractional Extensions",
+    "authors": [
+      "Mehmet Zeki Sarıkaya"
+    ],
+    "year": 2025,
+    "venue": "Journal of Inequalities and Mathematical Analysis",
+    "volume": "1",
+    "doi": "10.63286/jima.029",
+    "pages": "139–145",
+    "source_url": "https://doi.org/10.63286/jima.029"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorems 2.2 and 3.1 and Corollaries 3.2–3.3",
+      "kind": "theorem",
+      "role": "main",
+      "page": "140–144",
+      "gist": "The stated weighted reverse-product bounds hold with the printed constant.",
+      "statement": "The stated weighted reverse-product bounds hold with the printed constant.",
+      "conditions": [
+        "Positive bounded functions and the admitted weighted integration, including equal-weight instances."
+      ],
+      "quantifiers": "Every function and weight in the stated domains.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The printed coefficient is too small for the stated reverse product.",
+        "witness": "An admissible smooth integer-order example gives 7/6 against 9/8; there is also a separate equal-weight fractional witness.",
+        "argument": "The product is governed by the range of f squared, as seen by integrating the pointwise chord bound for its reciprocal.",
+        "not_claimed": [
+          "Exact integer-order and fractional controls refute the printed coefficient. The classical substitute follows from the range of the squared function. Theorem 2.1 survives."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Use the classical squared-range factor. Theorem 2.1’s separate quotient inequality survives."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "140–144",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "172a4c97f0ef809956922300980875c90f5fd53c8edfbe19380d0d201c77862d",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/weighted-reverse-product-coefficient/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Checked the printed claim against the journal source and independently verified the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

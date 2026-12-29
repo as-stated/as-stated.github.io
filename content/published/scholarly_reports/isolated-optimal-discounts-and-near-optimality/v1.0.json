@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-278",
+  "case_id": "TA-2026-278",
+  "case_version": "1.0",
+  "note_path": "technical-notes/isolated-optimal-discounts-and-near-optimality/v1.0.pdf",
+  "title": "Isolated optimal discounts and near-optimality tests",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-29",
+  "public_release_date": "2026-12-29",
+  "access": "full_text_pdf",
+  "pdf_sha256": "e1f3cf2640ee8ec62549a9cc487219f8ecfedd3901dfb058e8ad5fbac6f54935"
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: bounded-fixed-word-count
+version: 1.0
+sha256: cc7b336e37b8076eb6051c548187f7d65880fb3ef9c4b7124c333dae1e7e4023

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-297",
+  "case_id": "TA-2026-297",
+  "case_version": "1.0",
+  "note_path": "technical-notes/cylinder-remainder-and-caption/v1.0.pdf",
+  "title": "Two local corrections in cylinder domination",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-29",
+  "public_release_date": "2026-12-29",
+  "access": "full_text_pdf",
+  "pdf_sha256": "07c31289f9aa00e20e6a111f9dd92fc6df4e75f352a03306c8e0bc055bfed095"
+}

@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-288",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "The automorphism groups of some token graphs",
+  "headline": "Common-neighbor counts for the exceptional four-cycle",
+  "work": {
+    "title": "The automorphism groups of some token graphs",
+    "authors": [
+      "Sofía Ibarra",
+      "Luis Manuel Rivera"
+    ],
+    "year": 2023,
+    "venue": "Proyecciones",
+    "volume": "42",
+    "doi": "10.22199/issn.0717-6279-5954",
+    "pages": "1627–1651",
+    "source_url": "https://doi.org/10.22199/issn.0717-6279-5954"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Observation 3.1(2) common neighbors",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "1631–1632",
+      "gist": "The common-neighbor count for nonadjacent token vertices holds in the printed scope.",
+      "statement": "The common-neighbor count for nonadjacent token vertices holds in the printed scope.",
+      "conditions": [
+        "The two-token graph of a cycle and distinct token vertices."
+      ],
+      "quantifiers": "Instances admitted by the printed observation, including the exceptional four-cycle.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "Four-cycle diagonals have more common neighbors than the observation permits.",
+        "witness": "Take the two distance-two pairs in the two-token graph of the four-cycle.",
+        "argument": "The token graph is complete bipartite with part sizes two and four. The two diagonals have the four edges as common neighbors.",
+        "not_claimed": [
+          "The four-cycle diagonals have four common neighbors. The exceptional graph and group are known; the main automorphism theorem excludes four."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Separate the exceptional cycle and require distinct vertices. The main theorem already excludes n=4."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1631–1632",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "5356a8633cbea25e9b20826ce32e8da15ae853427553847d069d1b8f9df1660b",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/exceptional-cycle-and-common-neighbors/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Checked the printed claim against the journal source and independently verified the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

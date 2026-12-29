@@ -1,0 +1,106 @@
+{
+  "public_id": "TA-2026-289",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Some New f-Divergence Measures and Their Basic Properties",
+  "headline": "The reference density in explicit divergence bounds",
+  "work": {
+    "title": "Some New f-Divergence Measures and Their Basic Properties",
+    "authors": [
+      "Silvestru Sever Dragomir"
+    ],
+    "year": 2024,
+    "venue": "Mathematical Sciences and Applications E-Notes",
+    "volume": "12",
+    "doi": "10.36753/mathenot.1362706",
+    "pages": "43–59",
+    "source_url": "https://doi.org/10.36753/mathenot.1362706"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Middle reference-density branch in (4.3)–(4.4)",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "46–48, 54–56",
+      "gist": "The explicit middle branch gives the same divergence bound as its reference-independent form.",
+      "statement": "The explicit middle branch gives the same divergence bound as its reference-independent form.",
+      "conditions": [
+        "A finite dominating measure and strictly positive densities in the admitted power-divergence range."
+      ],
+      "quantifiers": "Every law and reference measure under the stated hypotheses.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The explicit formulas depend incorrectly on the reference density.",
+        "witness": "Use two atoms of mass 1/8, laws (1/4,3/4) and (3/4,1/4), reference law (1/2,1/2), and power two.",
+        "argument": "The bounds print 1/32, below the gaps 1/24 and 1/12. The correct density factor follows from differentiating the source’s symbolic formula.",
+        "not_claimed": [
+          "An exact two-atom nonuniform reference calculation violates both printed bounds. The symbolic derivative form remains valid."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Use the reference-invariant expression. The symbolic estimates remain valid."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "46–48, 54–56",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "ef87649adbfd08627d99c304e2d18f03e3d0362541e2c2ef8b22057fdcba89a1",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/reference-density-in-divergence-bounds/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Checked the printed claim against the journal source and independently verified the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

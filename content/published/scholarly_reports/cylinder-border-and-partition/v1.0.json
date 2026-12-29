@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-298",
+  "case_id": "TA-2026-298",
+  "case_version": "1.0",
+  "note_path": "technical-notes/cylinder-border-and-partition/v1.0.pdf",
+  "title": "Border strips and the path-length-35 partition",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-29",
+  "public_release_date": "2026-12-29",
+  "access": "full_text_pdf",
+  "pdf_sha256": "59e97be55bbb091c7538f186c457fcbc41326ece36d6e913d2e2e7d3aa1f5e43"
+}

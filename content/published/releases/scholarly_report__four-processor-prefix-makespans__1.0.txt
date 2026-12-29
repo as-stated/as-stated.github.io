@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: four-processor-prefix-makespans
+version: 1.0
+sha256: 6c14afe2ffff9f3bd57376001319254395b5f3daf75dee6c85620551349f8d82

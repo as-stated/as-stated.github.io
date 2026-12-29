@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: cylinder-border-and-partition
+version: 1.0
+sha256: 6ca68bf79620cb86180c7515da127ee1bef69c3198b9523910386fabf3d36443

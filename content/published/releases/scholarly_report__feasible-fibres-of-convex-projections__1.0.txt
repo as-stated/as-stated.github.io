@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: feasible-fibres-of-convex-projections
+version: 1.0
+sha256: 5ba7304089219591e9bd8f69743df23e6a19f55640f47daf88f29542267d7ae1

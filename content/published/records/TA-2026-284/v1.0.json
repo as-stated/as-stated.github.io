@@ -1,0 +1,149 @@
+{
+  "public_id": "TA-2026-284",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Pattern Avoidance and the Fundamental Bijection",
+  "headline": "A repaired endpoint recurrence for simultaneous 321 avoidance",
+  "work": {
+    "title": "Pattern Avoidance and the Fundamental Bijection",
+    "authors": [
+      "Kassie Archer",
+      "Robert P. Laudone"
+    ],
+    "year": 2025,
+    "venue": "Electronic Journal of Combinatorics",
+    "volume": "32",
+    "doi": "10.37236/13748",
+    "pages": "P4.19",
+    "source_url": "https://doi.org/10.37236/13748"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemmas 15–16 induction and inverse construction",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "10–11",
+      "gist": "The displayed induction and insertion establish the full claimed count ranges.",
+      "statement": "The displayed induction and insertion establish the full claimed count ranges.",
+      "conditions": [
+        "Irreducible simultaneous 321 avoidance and the printed ceiling bounds."
+      ],
+      "quantifiers": "Every allowed size and refined last-value index.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "proof_gap_repairable",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The endpoint terms are required by the induction and inverse construction.",
+        "witness": "At n=8 the reduced row includes the extra terms a(6,4)=2 and a(6,5)=3.",
+        "argument": "The ceilings exclude the alleged counterexamples. The inverse for arbitrary reduced members must restrict to irreducible permutations.",
+        "not_claimed": [
+          "The ceilings exclude the alleged counterexample. The missing induction terms and irreducibility condition have exact repairs; the counts survive."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Induct through the penultimate position with both endpoint terms and use the irreducible inverse."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "10–11",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 17 Catalan identification in the proof",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "11–12",
+      "gist": "The final Catalan identification justifies the stated generating functions.",
+      "statement": "The final Catalan identification justifies the stated generating functions.",
+      "conditions": [
+        "The paper's reduced counts and parity split for simultaneous pattern avoidance."
+      ],
+      "quantifiers": "All sizes in the generating-function derivation.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "proof_gap_repairable",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The Catalan identification in the generating-function proof fails at n=4.",
+        "witness": "Compare the printed Catalan term with the counts from the repaired recurrence at n=4.",
+        "argument": "The recurrence admits a parity split whose central-binomial series yields the claimed generating functions.",
+        "not_claimed": [
+          "The identification fails at n=4. A corrected parity derivation yields the same generating functions."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Use the parity split. The final generating functions survive."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "11–12",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "2b26426a2a11ba9e780e68023e4e9611ea31ca6322722360234ac610a8474a9b",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/simultaneous-avoidance-endpoint-recurrence/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Checked the printed claim against the journal source and independently verified the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

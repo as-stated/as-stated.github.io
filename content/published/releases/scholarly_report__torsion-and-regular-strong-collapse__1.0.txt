@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: torsion-and-regular-strong-collapse
+version: 1.0
+sha256: 18b1d07faa7f1f5a920b73627624da1957dc8a52a73197caf7f8e86816c15a18

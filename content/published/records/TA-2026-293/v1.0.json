@@ -1,0 +1,149 @@
+{
+  "public_id": "TA-2026-293",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Tropical medians by transportation",
+  "headline": "Tight pairs and supports in tropical median recovery",
+  "work": {
+    "title": "Tropical medians by transportation",
+    "authors": [
+      "Andrei Comăneci",
+      "Michael Joswig"
+    ],
+    "year": 2024,
+    "venue": "Mathematical Programming",
+    "volume": "205",
+    "doi": "10.1007/s10107-023-01996-8",
+    "pages": "813–839",
+    "source_url": "https://doi.org/10.1007/s10107-023-01996-8"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 15 optimal support versus covector",
+      "kind": "theorem",
+      "role": "main",
+      "page": "825–826",
+      "gist": "The support of each optimal transportation plan equals the covector of the corresponding tropical median.",
+      "statement": "The support of each optimal transportation plan equals the covector of the corresponding tropical median.",
+      "conditions": [
+        "The transportation and tropical median instances of the theorem and arbitrary optima."
+      ],
+      "quantifiers": "Every stated optimal pair, including chosen optimal vertices.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "An arbitrary optimal transportation support may omit tight pairs.",
+        "witness": "For the note’s unique tropical median the optimal transportation face is a segment.",
+        "argument": "Both vertices of the segment omit half of the tight pairs. Positive weights in a relative-interior plan recover the equality of the sets.",
+        "not_claimed": [
+          "Support is always contained in the tight set. Relative-interior choices yield equality. The even-splitting equivalence and complexity bound survive."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Use a relative-interior pair of primal and dual optima when claiming equality of support and tight pairs."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "825–826",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 15 recovery argument and Eq. (8)",
+      "kind": "algorithm",
+      "role": "secondary",
+      "page": "825–826",
+      "gist": "The stated depth-first reconstruction and centering recover the median from an optimal support.",
+      "statement": "The stated depth-first reconstruction and centering recover the median from an optimal support.",
+      "conditions": [
+        "An optimal plan and the printed propagation and normalization instructions."
+      ],
+      "quantifiers": "Every optimal support allowed by the reconstruction.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The written depth-first reconstruction needs component shifts and a centering correction.",
+        "witness": "The connected 3-by-2 witness gives the uncentred vector (0,−2). A disconnected example needs distinct shifts on component roots.",
+        "argument": "The published sign sends the first vector to (−1,−3), while subtracting its mean gives (1,−1). Root relations between different components must be solved separately.",
+        "not_claimed": [
+          "Disconnected components need compatible shifts and the centering sign is reversed in a connected witness. No implementation claim."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Set the shifts by the missing cross-component feasibility relations and subtract the mean."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "825–826",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "6e6cb9217580ff03e0fd11fd0e1c66a938f8a01ba9923af8fcb4a6b77cf0f8e4",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/tight-pairs-and-tropical-medians/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Checked the printed claim against the journal source and independently verified the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

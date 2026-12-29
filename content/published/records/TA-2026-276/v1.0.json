@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-276",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Quantitative convergence rates for stochastically monotone Markov chains",
+  "headline": "The drift conversion needs a sublevel set",
+  "work": {
+    "title": "Quantitative convergence rates for stochastically monotone Markov chains",
+    "authors": [
+      "Takashi Kamihigashi",
+      "John Stachurski"
+    ],
+    "year": 2026,
+    "venue": "Journal of Applied Probability",
+    "volume": "63",
+    "doi": "10.1017/jpr.2025.10055",
+    "pages": "798–810",
+    "source_url": "https://doi.org/10.1017/jpr.2025.10055"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "§3.3 superlevel recipes",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "802",
+      "gist": "The one-coordinate drift condition implies the joint drift hypothesis with either displayed outside-superlevel recipe.",
+      "statement": "The one-coordinate drift condition implies the joint drift hypothesis with either displayed outside-superlevel recipe.",
+      "conditions": [
+        "Ordered monotone chain, single-state drift, threshold set specified in §3.3."
+      ],
+      "quantifiers": "All qualifying chains under each of the two recipes with the stated constants.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "A three-state example violates both drift recipes when the printed superlevel sets are used.",
+        "witness": "Use the ordered deterministic chain with transitions 0→0, 1→1 and 2→1, test function values (1,1,10), and threshold 10 with both drift constants 1/2.",
+        "argument": "Initial states 0 and 1 stay distinct, and their ordered variation is one. The two printed recipes would give strictly smaller bounds.",
+        "not_claimed": [
+          "The three-state example yields distances one exceeding the bounds computed from each incorrect recipe. Theorem 1 with its actual joint drift hypothesis is outside scope."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Replace the printed superlevel set by the sublevel set and retain the original direction of the drift condition."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "802",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 3,
+      "sha256": "e6f638ba292ead34936e078b2d4308db5d0263d064fdcf5634f999262b2a0c08",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/markov-drift-sublevel-set/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Checked the printed claim against the journal source and independently verified the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

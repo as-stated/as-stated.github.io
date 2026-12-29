@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: finite-law-strong-jensen-refinements
+version: 1.0
+sha256: 75bd51d4e0c17582e313ff23affc920b2781123d51bab669978ba4ff4f552e23

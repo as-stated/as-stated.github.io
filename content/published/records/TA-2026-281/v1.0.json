@@ -1,0 +1,151 @@
+{
+  "public_id": "TA-2026-281",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "A Novel Quadrature Rule for Integration of Analytic Functions",
+  "headline": "The midpoint formula and signed quadrature bound fail",
+  "work": {
+    "title": "A Novel Quadrature Rule for Integration of Analytic Functions",
+    "authors": [
+      "Tusar Singh",
+      "Dwiti Krushna Behera",
+      "Rostam Kareem Saeed",
+      "Seyyed Ahmad Edalatpanah"
+    ],
+    "year": 2025,
+    "venue": "Journal of Mechanics of Continua and Mathematical Sciences",
+    "volume": "20",
+    "doi": "10.26782/jmcms.2025.02.00003",
+    "pages": "28–38",
+    "source_url": "https://doi.org/10.26782/jmcms.2025.02.00003"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 1 midpoint error equality",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "32–33",
+      "gist": "The five-node quadrature error equals its sixth-derivative midpoint term.",
+      "statement": "The five-node quadrature error equals its sixth-derivative midpoint term.",
+      "conditions": [
+        "Analytic integrand on a neighborhood of the complex segment and the printed five nodes and weights."
+      ],
+      "quantifiers": "Every admissible analytic integrand.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The exact midpoint error equality omits higher-order terms.",
+        "witness": "Use the oriented segment from −1 to 1 and the integrand f(z)=z⁸.",
+        "argument": "The sixth derivative vanishes at the midpoint. The true value and the quadrature value differ by −8/135.",
+        "not_claimed": [
+          "The eighth monomial leaves nonzero error and zero sixth derivative at the midpoint. The leading term with higher-order remainder is correct."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Retain the midpoint derivative as an asymptotic leading term with an explicit remainder."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "32–33",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 2 absolute error bound",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "33–34",
+      "gist": "The signed sixth-derivative coefficient and printed maximum give an upper bound for the absolute quadrature error.",
+      "statement": "The signed sixth-derivative coefficient and printed maximum give an upper bound for the absolute quadrature error.",
+      "conditions": [
+        "Same analytic segment quadrature."
+      ],
+      "quantifiers": "Every admissible analytic integrand.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The printed absolute bound has an inadmissible signed coefficient and midpoint maximum.",
+        "witness": "On the same segment, use f(z)=z⁶ to test the sign and f(z)=z⁸ to test the midpoint maximum.",
+        "argument": "The sixth monomial has positive maximum absolute derivative and nonzero error. The eighth monomial still has nonzero error with zero midpoint derivative.",
+        "not_claimed": [
+          "The sixth monomial rules out the sign; the eighth monomial rules out a midpoint-only control. A true segment maximum gives sharp absolute constant 1/28350."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "The supremum of the modulus of the sixth derivative on the segment yields the sharp bound with constant 1/28350 and seventh power of the half-step length."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "33–34",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "0793d10f524d62222bdd3c77476038200f11b591e1cf0c9f997f20af21e626b3",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/five-node-segment-quadrature-error/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Checked the printed claim against the journal source and independently verified the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-279",
+  "case_id": "TA-2026-279",
+  "case_version": "1.0",
+  "note_path": "technical-notes/polynomial-kannan-without-a-fixed-point/v1.0.pdf",
+  "title": "A polynomial Kannan map without a fixed point",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-29",
+  "public_release_date": "2026-12-29",
+  "access": "full_text_pdf",
+  "pdf_sha256": "477f7722fcc093eda06198f98ad15936ba9ee737c35f13742e7dee7a94d4d2ba"
+}

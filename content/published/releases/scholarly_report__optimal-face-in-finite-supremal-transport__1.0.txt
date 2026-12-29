@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: optimal-face-in-finite-supremal-transport
+version: 1.0
+sha256: 49cb53234f4e2714a48fa5d6a4f238ec7f094be4a1fab77ff657bdfb4d032ae1

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-286",
+  "case_id": "TA-2026-286",
+  "case_version": "1.0",
+  "note_path": "technical-notes/cycle-token-orbits-and-representatives/v1.0.pdf",
+  "title": "Rotation orbits and representatives in cycle token graphs",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-29",
+  "public_release_date": "2026-12-29",
+  "access": "full_text_pdf",
+  "pdf_sha256": "929b906baaa5e15cd7b57b6f6835fea3a52c30a9d1b7e356a6818f368140ebca"
+}

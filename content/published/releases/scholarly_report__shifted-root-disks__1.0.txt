@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: shifted-root-disks
+version: 1.0
+sha256: a5e973b4772185618637edbeeb5c4ab90c080234dceff32436c0d74905462840

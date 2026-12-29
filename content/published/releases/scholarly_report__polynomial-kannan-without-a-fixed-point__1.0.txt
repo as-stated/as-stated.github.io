@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: polynomial-kannan-without-a-fixed-point
+version: 1.0
+sha256: 7fbb6156574676038fbb60d9b59532772a6da8493fa119166381669c7cf01424

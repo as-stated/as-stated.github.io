@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-280",
+  "case_id": "TA-2026-280",
+  "case_version": "1.0",
+  "note_path": "technical-notes/torsion-and-regular-strong-collapse/v1.0.pdf",
+  "title": "A torsion obstruction to regular strong internal collapse",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-29",
+  "public_release_date": "2026-12-29",
+  "access": "full_text_pdf",
+  "pdf_sha256": "136a01491bd63f79f4ddcbe77f8c782e42e8db8e722b303ec1681d096a85280d"
+}

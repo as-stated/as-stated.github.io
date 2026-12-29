@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: tight-pairs-and-tropical-medians
+version: 1.0
+sha256: 7b67c50e90c175b804123a263a3378162b1db984604cd7c81d5ee6cf3fff3502

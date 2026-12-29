@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-274",
+  "case_id": "TA-2026-274",
+  "case_version": "1.0",
+  "note_path": "technical-notes/bounded-degree-tree-equivalence/v1.0.pdf",
+  "title": "Forgetting roots in trees with a bounded degree",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-29",
+  "public_release_date": "2026-12-29",
+  "access": "full_text_pdf",
+  "pdf_sha256": "04e3bc3fd2bf8f0dc15fe91b389e62365cfad739aff2d96044c51f5f532add90"
+}

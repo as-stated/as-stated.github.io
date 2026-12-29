@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: five-node-segment-quadrature-error
+version: 1.0
+sha256: 7f93d13dace5ffd529ca39014af0a9205c561aec4764806143030c4048b0c38d

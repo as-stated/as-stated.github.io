@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: isolated-optimal-discounts-and-near-optimality
+version: 1.0
+sha256: 6dc6543fd78d869c3548d1049340e01a4fd3c93ce4f95e37aba411bcf3d9bba0

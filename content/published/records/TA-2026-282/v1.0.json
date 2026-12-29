@@ -1,0 +1,149 @@
+{
+  "public_id": "TA-2026-282",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Projective integration methods in the Runge–Kutta framework and the extension to adaptivity in time",
+  "headline": "The fixed-outer-step tableau limit differs from Forward Euler",
+  "work": {
+    "title": "Projective integration methods in the Runge–Kutta framework and the extension to adaptivity in time",
+    "authors": [
+      "Julian Koellermeier",
+      "Giovanni Samaey"
+    ],
+    "year": 2025,
+    "venue": "Journal of Computational and Applied Mathematics",
+    "volume": "454",
+    "doi": "10.1016/j.cam.2024.116147",
+    "pages": "116147",
+    "source_url": "https://doi.org/10.1016/j.cam.2024.116147"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Tableaux (119)–(120) at fixed outer step",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "17–18",
+      "gist": "At vanishing inner step the corrected projective Euler tableau reduces to Forward Euler.",
+      "statement": "At vanishing inner step the corrected projective Euler tableau reduces to Forward Euler.",
+      "conditions": [
+        "Fixed outer step, fixed preliminary step count and the printed singular pair of stage weights."
+      ],
+      "quantifiers": "The stated inner-step limit for the corrected tableau.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "Fixed-outer-step coalescence does not yield the stated Euler limit.",
+        "witness": "Use y'=ay with a times the outer step equal to −3/2.",
+        "argument": "The surviving product of each singular weight with the stage differences gives limiting amplification −17/16. Forward Euler gives −1/2.",
+        "not_claimed": [
+          "For the linear scalar test problem the limit is (1+z)(1+z²/2). No program implementation or simultaneous-refinement claim."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Keep the contribution of the final two stages in the fixed-outer-step limit."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "17–18",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Equation (117) reciprocal factor",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "17",
+      "gist": "Equation (117) expresses the same corrected advance as tableau (119).",
+      "statement": "Equation (117) expresses the same corrected advance as tableau (119).",
+      "conditions": [
+        "Projective Euler setting of Section 5.2, with a positive inner-to-outer step ratio."
+      ],
+      "quantifiers": "The written update for the corrected method.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The displayed corrected update lacks a reciprocal ratio present in its tableau.",
+        "witness": "Compare the sum of the last two stage contributions with the extra term in Eq. (117).",
+        "argument": "The two weights have opposite signs and magnitudes proportional to the reciprocal of the inner-to-outer ratio. The literal update loses the generic second-order coefficient.",
+        "not_claimed": [
+          "The literal factor loses the generic second-order coefficient. The tableau supplies the reciprocal ratio; plots and software are outside scope."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Restore the reciprocal ratio in Eq. (117). This concerns the printed update."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "17",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "af500d8c625cf51dcbcecf3b3ed9a09887cfcbee7b60b60c96ef432742f72146",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/projective-euler-fixed-step-limit/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Checked the printed claim against the journal source and independently verified the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

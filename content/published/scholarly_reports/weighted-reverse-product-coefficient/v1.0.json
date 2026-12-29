@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-291",
+  "case_id": "TA-2026-291",
+  "case_version": "1.0",
+  "note_path": "technical-notes/weighted-reverse-product-coefficient/v1.0.pdf",
+  "title": "The coefficient for a weighted reverse-product inequality",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-29",
+  "public_release_date": "2026-12-29",
+  "access": "full_text_pdf",
+  "pdf_sha256": "172a4c97f0ef809956922300980875c90f5fd53c8edfbe19380d0d201c77862d"
+}

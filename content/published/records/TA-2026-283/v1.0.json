@@ -1,0 +1,234 @@
+{
+  "public_id": "TA-2026-283",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Some Bounds for Zeros of a Polynomial with Restricted Coefficients",
+  "headline": "Weighted root-disk assertions fail on strictly admissible coefficients",
+  "work": {
+    "title": "Some Bounds for Zeros of a Polynomial with Restricted Coefficients",
+    "authors": [
+      "Mahnaz Shafi Chishti",
+      "Vipin Kumar Tyagi",
+      "Mohammad Ibrahim Mir"
+    ],
+    "year": 2024,
+    "venue": "J. Korean Soc. Math. Educ. Ser. B: Pure Appl. Math.",
+    "volume": "31",
+    "doi": "10.7468/jksmeb.2024.31.1.49",
+    "pages": "49–56",
+    "source_url": "https://doi.org/10.7468/jksmeb.2024.31.1.49"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2.1 shifted disk",
+      "kind": "theorem",
+      "role": "main",
+      "page": "50–52",
+      "gist": "Every polynomial satisfying the weighted chain has all its zeros in the asserted disk.",
+      "statement": "Every polynomial satisfying the weighted chain has all its zeros in the asserted disk.",
+      "conditions": [
+        "Real coefficients, nonzero leading term, permitted positive weights and chain inequalities."
+      ],
+      "quantifiers": "All zeros of every eligible polynomial.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The first shifted disk can exclude roots even under strict weighted inequalities.",
+        "witness": "Take the product (4z+1)(8z+1)(16z+1) with weights 2 and 9/2.",
+        "argument": "The weighted chain is 1024>1008>28>1. The leftmost point in the proposed disk is 1/16. All three roots are negative.",
+        "not_claimed": [
+          "Strict witnesses disprove the unit-disk and exterior estimates independently. Theorem 1.3 specialization is a valid control."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Estimate the remainder of (1−z)P directly and check the unit disk separately."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "50–52",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 2.2 shifted disk",
+      "kind": "theorem",
+      "role": "main",
+      "page": "50, 52–53",
+      "gist": "Every polynomial satisfying the allowed peaked weighted chain has all its zeros in the asserted disk.",
+      "statement": "Every polynomial satisfying the allowed peaked weighted chain has all its zeros in the asserted disk.",
+      "conditions": [
+        "Real coefficients, nonzero leading term and an interior peak under the stated weighted inequalities."
+      ],
+      "quantifiers": "All zeros of every eligible polynomial.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The second shifted disk can exclude a real negative root under a strict peaked chain.",
+        "witness": "Take P(z)=−10z⁴−z³+z²+2z+1 and weights 2 and 19.",
+        "argument": "The strict weighted chain is −20<−19<1<2>1, yet every negative real lies outside the proposed disk. The signs at −1 and 0 establish an excluded root.",
+        "not_claimed": [
+          "The strict mixed-sign and negative-leading examples are admitted. Both worked-example disks survive separate checks."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "A piecewise radius using the absolute differences controls the cases on both sides of the unit circle."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "50, 52–53",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    },
+    {
+      "id": "c3",
+      "label": "Theorem 2.3 fixed-index proof line",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "51, 54–55",
+      "gist": "The fixed-index radius expression in the proof is a valid bound.",
+      "statement": "The fixed-index radius expression in the proof is a valid bound.",
+      "conditions": [
+        "Same admissible weights and real coefficient chain as the variable-index theorem."
+      ],
+      "quantifiers": "Every zero of each eligible polynomial.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "proof_gap_repairable",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The fixed-index radius in the proof fails on a cubic.",
+        "witness": "Take P(z)=9z³+2z²+z/100+1/1000 with weights 2, 8, 2 and weighted run length 3.",
+        "argument": "The weighted chain is 18>16>1/50>1/1000. A negative root exists, but the disk with center 5/9 and radius 104/225 excludes it.",
+        "not_claimed": [
+          "The variable-index radius in the theorem is valid; the fixed-index proof expression can fail. The short-chain unused-weight convention is needed."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Keep the varying index in the theorem. At a run length of one set the unused second weight to one."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "51, 54–55",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    },
+    {
+      "id": "c4",
+      "label": "Example 2.2 substituted radius",
+      "kind": "example",
+      "role": "secondary",
+      "page": "53",
+      "gist": "Theorem 2.2 with the example’s parameters gives the displayed radius 9/2.",
+      "statement": "Theorem 2.2 with the example’s parameters gives the displayed radius 9/2.",
+      "conditions": [
+        "The published polynomial, k₁=3 and k₂=2."
+      ],
+      "quantifiers": "The specific direct substitution.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "Theorem 2.2 does not simplify to the radius shown in Example 2.2.",
+        "witness": "Substitute the printed coefficients with k₁=3 and k₂=2.",
+        "argument": "Direct calculation gives 15/2. The ratio bound gives modulus at most 7/3 about the origin and distance at most 17/6 from the proposed centre.",
+        "not_claimed": [
+          "The expression gives 15/2. The claimed smaller disk still contains all roots by the older coefficient-ratio inequality."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Correct the substitution. The stated smaller disk is valid from the separate ratio estimate."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "53",
+        "detail": "Checked the precise printed claim and decisive evidence."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer independently verified the scoped issue."
+        }
+      ],
+      "novelty": "The bounded search found no earlier correction of this precise display or proof step."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 3,
+      "sha256": "a262234dd057c9e88d453372916094382ce965ac0914fa167fc7ca55124d952e",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/shifted-root-disks/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Checked the printed claim against the journal source and independently verified the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

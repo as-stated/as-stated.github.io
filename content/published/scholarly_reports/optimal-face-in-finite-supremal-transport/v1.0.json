@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-275",
+  "case_id": "TA-2026-275",
+  "case_version": "1.0",
+  "note_path": "technical-notes/optimal-face-in-finite-supremal-transport/v1.0.pdf",
+  "title": "The optimal face in finite supremal transport",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-29",
+  "public_release_date": "2026-12-29",
+  "access": "full_text_pdf",
+  "pdf_sha256": "ef56630d9d799264593de39aa336122c63b7e93f3b388c05e8e702264904eb1e"
+}

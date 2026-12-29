@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: reference-density-in-divergence-bounds
+version: 1.0
+sha256: 1eaab8f722d459469d5d0764af6abec57a1401774f17943d82984d6ecd93e5d6

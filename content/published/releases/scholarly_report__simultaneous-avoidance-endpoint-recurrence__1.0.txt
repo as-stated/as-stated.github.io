@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: simultaneous-avoidance-endpoint-recurrence
+version: 1.0
+sha256: f71c804c995f53afd184ca35694dd67b160379dac7d5f3bab083b696f3faeb8b

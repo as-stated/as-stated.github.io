@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-294",
+  "case_id": "TA-2026-294",
+  "case_version": "1.0",
+  "note_path": "technical-notes/feasible-fibres-of-convex-projections/v1.0.pdf",
+  "title": "The negative-infinity branch of integral-convex projection",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-29",
+  "public_release_date": "2026-12-29",
+  "access": "full_text_pdf",
+  "pdf_sha256": "4bcbb2b3f5a3afd1c69bb85af01d97171dcf867af4b4996e8f6c9f931a55ba8f"
+}

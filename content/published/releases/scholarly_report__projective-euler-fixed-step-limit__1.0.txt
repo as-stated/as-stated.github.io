@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: projective-euler-fixed-step-limit
+version: 1.0
+sha256: 42292221aeb7decdfbd87264ed869b2d5927bd93d7643890d804f7fc7b0d999a

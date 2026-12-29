@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-277",
+  "case_id": "TA-2026-277",
+  "case_version": "1.0",
+  "note_path": "technical-notes/conditional-moments-of-clustered-rank-sums/v1.0.pdf",
+  "title": "Conditional moments of a weighted clustered rank sum",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-29",
+  "public_release_date": "2026-12-29",
+  "access": "full_text_pdf",
+  "pdf_sha256": "0106095e8c6bd14865d5457473fa61cf792abd2e5217ef06bf813815909aaa18"
+}

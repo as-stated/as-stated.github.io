@@ -1,0 +1,150 @@
+{
+  "public_id": "TA-2026-278",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Active discount factor elicitation via reward modification",
+  "headline": "An interval test misses a discount that is optimal at only one point",
+  "work": {
+    "title": "Active discount factor elicitation via reward modification",
+    "authors": [
+      "Shadi Tasdighi Kalat",
+      "Sriram Sankaranarayanan",
+      "Ashutosh Trivedi"
+    ],
+    "year": 2026,
+    "venue": "International Journal on Software Tools and Technology Transfer",
+    "volume": "28",
+    "doi": "10.1007/s10009-026-00851-3",
+    "pages": "55–70",
+    "source_url": "https://doi.org/10.1007/s10009-026-00851-3"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Problem 1, Theorem 2 and Algorithm 1",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "59, 62–63",
+      "gist": "Algorithm 1 returns the complete set of discounts rationalizing the policy.",
+      "statement": "Algorithm 1 returns the complete set of discounts rationalizing the policy.",
+      "conditions": [
+        "Finite discounted Markov decision process and comparison with all one-state deviations."
+      ],
+      "quantifiers": "Every admissible discount, including singleton optimality points.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "A policy optimal at exactly one discount is omitted by the printed procedure.",
+        "witness": "The note gives a four-state process in which the one potentially beneficial deviation has advantage (gamma minus 1/2) squared divided by four. All other deviations have negative advantage.",
+        "argument": "The observed policy is optimal at precisely 1/2. The printed midpoint and tail tests examine points where the potentially beneficial deviation has strictly positive advantage.",
+        "not_claimed": [
+          "The tested policy is optimal at precisely 1/2, which the printed midpoint design omits. Isolated optimal discounts are known antecedents."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Test the roots themselves as singleton sets and test the open cells between them separately."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "59, 62–63",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Problem 2 and Eq. (5)",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "61",
+      "gist": "The printed componentwise condition is equivalent to the stated value-based near-optimality criterion.",
+      "statement": "The printed componentwise condition is equivalent to the stated value-based near-optimality criterion.",
+      "conditions": [
+        "Componentwise relative tolerance in a finite discounted Markov decision process."
+      ],
+      "quantifiers": "For each policy, discount and admissible tolerance in the statement.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The printed value-tolerance test can accept or reject a policy incorrectly.",
+        "witness": "Use two states in which the better action earns one and the other earns one quarter. Each action moves to its own fixed successor state.",
+        "argument": "The all-low-reward policy earns one quarter of optimal value at each discount. The printed test can accept at tolerance one half, contrary to the definition. A second example in the report tests the other direction.",
+        "not_claimed": [
+          "Exact counterexamples separate both directions. Preserve the resolvent in the value test. No empirical implementation claim."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Compute the value inequality with the full inverse of the policy-evaluation matrix."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "61",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 3,
+      "sha256": "e1f3cf2640ee8ec62549a9cc487219f8ecfedd3901dfb058e8ad5fbac6f54935",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/isolated-optimal-discounts-and-near-optimality/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Checked the printed claim against the journal source and independently verified the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

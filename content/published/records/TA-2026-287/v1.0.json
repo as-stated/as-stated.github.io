@@ -1,0 +1,148 @@
+{
+  "public_id": "TA-2026-287",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Cyclic Sieving of Multisets with Bounded Multiplicity and the Frobenius Coin Problem",
+  "headline": "A missing cutoff in the fixed-word proof and two root-order examples",
+  "work": {
+    "title": "Cyclic Sieving of Multisets with Bounded Multiplicity and the Frobenius Coin Problem",
+    "authors": [
+      "Drew Armstrong"
+    ],
+    "year": 2026,
+    "venue": "Electronic Journal of Combinatorics",
+    "volume": "33",
+    "doi": "10.37236/15255",
+    "pages": "P3.40",
+    "source_url": "https://doi.org/10.37236/15255"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 2(b) coefficient sum range",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "6–7",
+      "gist": "The unbounded coefficient sum counts the permitted configurations.",
+      "statement": "The unbounded coefficient sum counts the permitted configurations.",
+      "conditions": [
+        "Finite multiplicity and the root order in the b part of the result."
+      ],
+      "quantifiers": "Every permitted set of parameters in the proof.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "proof_gap_repairable",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "An unbounded sum includes an inadmissible last coordinate.",
+        "witness": "Take n=3, b=3, d=2 and k=3.",
+        "argument": "The printed sum gives two while only one word respects the multiplicity cap.",
+        "not_claimed": [
+          "Restore the cutoff on the last multiplicity. The stated cyclic sieving equality survives."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Limit the last coordinate to the half-open range from zero to b. The next generating-function step and the theorem survive."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "6–7",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Observation 3(d)–(e) root values and order",
+      "kind": "remark",
+      "role": "secondary",
+      "page": "9–10",
+      "gist": "The displayed examples have the stated values and give the order-specific separation.",
+      "statement": "The displayed examples have the stated values and give the order-specific separation.",
+      "conditions": [
+        "A primitive root at the stated order and the displayed evaluation examples."
+      ],
+      "quantifiers": "The examples read at a fixed order.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The numerical example needs both a corrected exponent and a root-order scope.",
+        "witness": "Evaluate Observation 3(e) at a primitive root of order greater than one.",
+        "argument": "The expression is −1/ω. At orders one and two the required nonintegrality cannot hold.",
+        "not_claimed": [
+          "Part (e) gives −1/ω. At orders one and two the evaluations are integral, while the existential examples survive at larger orders."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Use the actual root value and state the order restriction for the examples. The existential claims survive."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "9–10",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "79619d4c812a415e772c6186d6349430fa9f1b85fc4e5c05f29c66435ca9f8ee",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/bounded-fixed-word-count/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Checked the printed claim against the journal source and independently verified the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

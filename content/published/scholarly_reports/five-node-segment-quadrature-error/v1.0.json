@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-281",
+  "case_id": "TA-2026-281",
+  "case_version": "1.0",
+  "note_path": "technical-notes/five-node-segment-quadrature-error/v1.0.pdf",
+  "title": "A sharp error bound for five-node segment quadrature",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-29",
+  "public_release_date": "2026-12-29",
+  "access": "full_text_pdf",
+  "pdf_sha256": "0793d10f524d62222bdd3c77476038200f11b591e1cf0c9f997f20af21e626b3"
+}

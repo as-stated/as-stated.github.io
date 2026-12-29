@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-282",
+  "case_id": "TA-2026-282",
+  "case_version": "1.0",
+  "note_path": "technical-notes/projective-euler-fixed-step-limit/v1.0.pdf",
+  "title": "The fixed-step limit of a projective Euler tableau",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-29",
+  "public_release_date": "2026-12-29",
+  "access": "full_text_pdf",
+  "pdf_sha256": "af500d8c625cf51dcbcecf3b3ed9a09887cfcbee7b60b60c96ef432742f72146"
+}

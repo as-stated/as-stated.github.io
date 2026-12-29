@@ -1,0 +1,149 @@
+{
+  "public_id": "TA-2026-290",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Generalized Jensen and Jensen–Mercer inequalities for strongly convex functions with applications",
+  "headline": "Corrections to finite-law strong Jensen refinements",
+  "work": {
+    "title": "Generalized Jensen and Jensen–Mercer inequalities for strongly convex functions with applications",
+    "authors": [
+      "Slavica Ivelić Bradanović",
+      "Neda Lovričević"
+    ],
+    "year": 2024,
+    "venue": "Journal of Inequalities and Applications",
+    "volume": "2024",
+    "doi": "10.1186/s13660-024-03189-z",
+    "pages": "112",
+    "source_url": "https://doi.org/10.1186/s13660-024-03189-z"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Equations (4.6), (4.8) and lower sides of (4.12)–(4.14)",
+      "kind": "corollary",
+      "role": "secondary",
+      "page": "10–12",
+      "gist": "The printed affine and lower-side bounds hold across the stated probability and convexity domains.",
+      "statement": "The printed affine and lower-side bounds hold across the stated probability and convexity domains.",
+      "conditions": [
+        "The admissible weights and strongly convex functions in the stated corollaries."
+      ],
+      "quantifiers": "All admissible inputs and the indicated sides.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The printed affine and lower-side bounds fail on admissible probability laws.",
+        "witness": "Use the affine-tilt witness with discrepancy 1/2 versus zero, or the doubled quadratic and Corollary 6’s prescribed barycentric weights.",
+        "argument": "The exact lower contradictions persist after applying the forced barycentric state. The weighted upper bound passes.",
+        "not_claimed": [
+          "Exact affine and quadratic witnesses isolate the wrong signs and weights. The printed weighted upper-side inequality withstands the withdrawn objection."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Restore signed displacement and weights, and use the source’s intermediate upper estimate with a valid proof."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "10–12",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Example 5 omitted logarithm",
+      "kind": "example",
+      "role": "secondary",
+      "page": "14",
+      "gist": "The stated expression gives the intended divergence lower bound.",
+      "statement": "The stated expression gives the intended divergence lower bound.",
+      "conditions": [
+        "Equal or unequal categorical laws in the printed logarithmic specialization."
+      ],
+      "quantifiers": "All admissible probability vectors.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The logarithmic specialization is nonzero on equal laws.",
+        "witness": "Set p=q in Example 5.",
+        "argument": "The displayed expression gives 1/2 although the divergence vanishes.",
+        "not_claimed": [
+          "At equal laws the displayed expression is positive while the divergence vanishes."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Restore the omitted logarithm."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "14",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "316bdaa248665db9bdef67a6ddb4cabd792edcbf27e835af5fbfc1bb61fa7478",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/finite-law-strong-jensen-refinements/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Checked the printed claim against the journal source and independently verified the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

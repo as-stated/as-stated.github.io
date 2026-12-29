@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-293",
+  "case_id": "TA-2026-293",
+  "case_version": "1.0",
+  "note_path": "technical-notes/tight-pairs-and-tropical-medians/v1.0.pdf",
+  "title": "Optimal transport support and tropical median recovery",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-29",
+  "public_release_date": "2026-12-29",
+  "access": "full_text_pdf",
+  "pdf_sha256": "6e6cb9217580ff03e0fd11fd0e1c66a938f8a01ba9923af8fcb4a6b77cf0f8e4"
+}

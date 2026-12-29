@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: proper-divisors-in-polya-tree-counts
+version: 1.0
+sha256: 4bdb0296d4d7930edc4a2fca2cbb2894cac5016b433389abd105fded67083f5d

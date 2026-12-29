@@ -1,0 +1,112 @@
+{
+  "public_id": "TA-2026-279",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Generalizing Kannan Fixed Point Theorem Using Higher-Order Metric Polynomials with Applications to Fractional Differential Equations",
+  "headline": "A polynomial Kannan map can have no fixed point",
+  "work": {
+    "title": "Generalizing Kannan Fixed Point Theorem Using Higher-Order Metric Polynomials with Applications to Fractional Differential Equations",
+    "authors": [
+      "F. Gassem",
+      "Alnadhief H. A. Alfedeel",
+      "Hayel N. Saleh",
+      "Khaled Aldwoah",
+      "Mesfer H. Alqahtani",
+      "Ali H. Tedjani",
+      "Blgys Muflh"
+    ],
+    "year": 2025,
+    "venue": "Fractal and Fractional",
+    "volume": "9",
+    "doi": "10.3390/fractalfract9090609",
+    "pages": "609",
+    "source_url": "https://doi.org/10.3390/fractalfract9090609"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Corollary 2 with Definition 4 and Theorem 4",
+      "kind": "corollary",
+      "role": "secondary",
+      "page": "4, 8–10",
+      "gist": "On a complete metric space a polynomial Kannan self-map with bounded coefficients and positive sum of their infima has a unique fixed point to which all orbits converge.",
+      "statement": "On a complete metric space a polynomial Kannan self-map with bounded coefficients and positive sum of their infima has a unique fixed point to which all orbits converge.",
+      "conditions": [
+        "One global parameter below one half, nonnegative coefficient functions, completeness and bounded coefficient functions."
+      ],
+      "quantifiers": "For every map and every starting point under the stated conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "Every orbit can converge to the same point without that point being fixed.",
+        "witness": "On the usual unit interval map zero to one and every positive point to one quarter of itself. Multiply distance by three for the unordered pair {0,1} and by one elsewhere.",
+        "argument": "The defining inequality holds with parameter one third for all input pairs. Each orbit tends to zero, which the map sends to one.",
+        "not_claimed": [
+          "The weighted degree-one jump has no fixed point despite common convergence. Theorem 4 survives under lower semicontinuity."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Restore first-variable lower semicontinuity of every coefficient at each fixed second argument, as used in Theorem 4."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "4, 8–10",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "477f7722fcc093eda06198f98ad15936ba9ee737c35f13742e7dee7a94d4d2ba",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/polynomial-kannan-without-a-fixed-point/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Checked the printed claim against the journal source and independently verified the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

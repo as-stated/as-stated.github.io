@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: domains-in-split-matroid-enumeration
+version: 1.0
+sha256: 4ad4f0246af32d0fb4f324957ad2eb8ff91b01f5d909d1de52ac0b44accacace

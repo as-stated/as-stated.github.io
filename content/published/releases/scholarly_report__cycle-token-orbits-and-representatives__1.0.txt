@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: cycle-token-orbits-and-representatives
+version: 1.0
+sha256: 97db0d401f56316707f6da3540936d9bd10acc4a769e347a2b155d2a9e69d238

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: endpoint-in-grid-efficiency
+version: 1.0
+sha256: a0679463116d4c7eb43619e94edeb71e4634cd23101455ee22890913e51d2426

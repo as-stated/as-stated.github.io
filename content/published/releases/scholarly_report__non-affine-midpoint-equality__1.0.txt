@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: non-affine-midpoint-equality
+version: 1.0
+sha256: e6467bd2af5c1cd7d157ae6054de5839d1ae8bd8516273f71998175d81b2e7bf

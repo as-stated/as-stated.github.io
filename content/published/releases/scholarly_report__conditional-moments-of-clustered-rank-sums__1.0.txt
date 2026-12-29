@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: conditional-moments-of-clustered-rank-sums
+version: 1.0
+sha256: 34db0db999f79c6e9b414c56f33b0595ee9cd3947da73669b4e3028d683383f5

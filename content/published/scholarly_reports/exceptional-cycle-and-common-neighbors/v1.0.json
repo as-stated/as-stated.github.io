@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-288",
+  "case_id": "TA-2026-288",
+  "case_version": "1.0",
+  "note_path": "technical-notes/exceptional-cycle-and-common-neighbors/v1.0.pdf",
+  "title": "The exceptional four-cycle and common neighbors",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-29",
+  "public_release_date": "2026-12-29",
+  "access": "full_text_pdf",
+  "pdf_sha256": "5356a8633cbea25e9b20826ce32e8da15ae853427553847d069d1b8f9df1660b"
+}

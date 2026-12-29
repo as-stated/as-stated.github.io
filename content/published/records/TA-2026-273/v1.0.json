@@ -1,0 +1,248 @@
+{
+  "public_id": "TA-2026-273",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Lower bounds for online scheduling on four processors",
+  "headline": "A plus job raises the makespan ratio above the preceding layer's ratio",
+  "work": {
+    "title": "Lower bounds for online scheduling on four processors",
+    "authors": [
+      "O. Braun",
+      "F. Chung",
+      "R. L. Graham"
+    ],
+    "year": 2025,
+    "venue": "Journal of Scheduling",
+    "volume": "28",
+    "pages": "529–544",
+    "doi": "10.1007/s10951-025-00843-2",
+    "source_url": "https://doi.org/10.1007/s10951-025-00843-2"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 1(2)",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "532",
+      "gist": "The ratio after a plus job is at most the ratio after any job in the preceding layer on the schedule in Table 3.",
+      "statement": "On the schedule in Table 3, the online-to-offline makespan ratio after a plus job is at most the ratio after any job in the preceding \\(L\\)-layer.",
+      "conditions": [
+        "The input is scheduled on four identical processors.",
+        "The deterministic online schedule follows the assignments in Table 3."
+      ],
+      "quantifiers": "Every plus job and every job in its preceding \\(L\\)-layer.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The ratio rises from one at the end of the first preceding layer to strictly above one at the first plus job.",
+        "witness": "Use \\(\\alpha=1+\\sqrt{3}\\), \\(L=2\\alpha^2\\), \\(S=\\alpha L\\), and \\(D=L+S+2\\alpha\\). The four layers are \\((1,1,1,1)\\), \\((\\alpha,\\alpha,\\alpha,\\alpha)\\), \\((L,L,L,L)\\) and \\((S,S,S,S+2\\alpha)\\). List scheduling with ties broken by processor index realizes Table 3.",
+        "argument": "At job 12 the four loads equal \\(1+\\alpha+L\\), which is optimal by averaging. At job 16 the online makespan is \\(D+1+\\alpha\\). The offline optimum is \\(D\\). The technical note gives a packing at \\(D\\) and shows why every makespan below \\(D\\) lacks room for one \\(L\\) job.",
+        "not_claimed": [
+          "The example concerns two prefixes on the Table 3 assignment. The limiting lower bound is outside its scope."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "A first-collision argument compares a processor load that includes both jobs of the same layer with a direct offline packing."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "532",
+        "detail": "The rendered typeset page contains the lemma, the proof and Table 3."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "In the 28 December discovery review, a separate reviewer constructed a witness before seeing this one and then compared both against the same typeset source."
+        }
+      ],
+      "novelty": "A bounded search of the journal record and related scheduling literature found no published correction or matching report."
+    },
+    {
+      "id": "c2",
+      "label": "Section 4 extension of Lemma 1(1)",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "536–538",
+      "gist": "The raw ratio comparison of ordinary and plus prefixes applies in the absolute-size construction.",
+      "statement": "The raw ratio comparison of ordinary and plus prefixes applies in the absolute-size construction.",
+      "conditions": [
+        "The §4 absolute-size construction with r=k=2 and its exact recurrence root."
+      ],
+      "quantifiers": "The printed extension of the comparison to the Table 12 path.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The absolute-size extension reverses the stated comparison on an admitted prefix.",
+        "witness": "Use the r=k=2 construction with the exact Table 12 root.",
+        "argument": "The third ordinary prefix has ratio about 1.07169249. The plus prefix has the strictly larger ratio 1.07218594.",
+        "not_claimed": [
+          "The two exact raw ratios are approximately 1.07169249 and 1.07218594. The separate first-collision bounds are distinct; the main lower bounds survive."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Treat the first-collision construction separately from the raw prefix comparison."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "536–538",
+        "detail": "Checked the precise printed claim and decisive evidence."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer independently verified the scoped issue."
+        }
+      ],
+      "novelty": "The bounded search found no earlier correction of this precise display or proof step."
+    },
+    {
+      "id": "c3",
+      "label": "Intermediate geometric inequality in the proof of Lemma 1(1)",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "532",
+      "gist": "The written middle ratio bounds the plus prefix in the geometric comparison.",
+      "statement": "The written middle ratio bounds the plus prefix in the geometric comparison.",
+      "conditions": [
+        "The Table 3 geometric quantities at k=2."
+      ],
+      "quantifiers": "The printed chain of inequalities.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "proof_gap_repairable",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The intermediate geometric bound fails although the intended comparison still holds in the tested example.",
+        "witness": "Use the printed geometric quantities at k=2.",
+        "argument": "The middle fraction is about 1.06509, below the plus ratio 1.07107. The true ordinary ratio is about 1.07147.",
+        "not_claimed": [
+          "The approximate middle and plus ratios are 1.06509 and 1.07107. The ordinary ratio still exceeds the plus ratio in that tested geometric case."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Restore the earlier extra load in the expression. The test distinguishes the intermediate step from the inequality it was meant to prove."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "532",
+        "detail": "Checked the precise printed claim and decisive evidence."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer independently verified the scoped issue."
+        }
+      ],
+      "novelty": "The bounded search found no earlier correction of this precise display or proof step."
+    },
+    {
+      "id": "c4",
+      "label": "Tables 21–22 strict decimal bounds in rows 7 and 23",
+      "kind": "example",
+      "role": "secondary",
+      "page": "542–543",
+      "gist": "The listed decimals are strictly below the exact recurrence roots.",
+      "statement": "The listed decimals are strictly below the exact recurrence roots.",
+      "conditions": [
+        "The printed recurrence and exact decimal interpretations for the two rows."
+      ],
+      "quantifiers": "The two specified thresholds, with the strict direction in the headings.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "Two stated strict decimal targets are slightly larger than their exact roots.",
+        "witness": "Use the original recurrence and the exact decimal strings for rows 7 and 23.",
+        "argument": "Interval arithmetic separates each target from its root with the wrong sign for the printed strict inequality.",
+        "not_claimed": [
+          "Both decimals lie slightly above their respective exact roots. Reducing the last digit by one restores the strict inequalities. This does not assess alternative adversaries."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Reduce the last digits from 9 to 8 and from 2 to 1 respectively. No limiting bound changes."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "542–543",
+        "detail": "Checked the precise printed claim and decisive evidence."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer independently verified the scoped issue."
+        }
+      ],
+      "novelty": "The bounded search found no earlier correction of this precise display or proof step."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "73b20a6427130e8d675569efde8d1f56de61c873319213dd8f173768df1fd217",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/four-processor-prefix-makespans/v1.0.pdf"
+    },
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "3e9aba0a0bdc65291231120e40f19b1a2dd8ac4976e70ba7156127abb7acdd7b",
+      "rights": "CC BY 4.0 for this note.",
+      "path": "technical-notes/four-processor-scheduling-addendum/v1.0.pdf",
+      "addendum": {
+        "title": "The ordinary-job comparison and finite targets in four-processor scheduling",
+        "summary": "Three scoped issues in the extension, geometric proof chain and exact decimal bounds."
+      }
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Verified the geometric construction against the version of record and reproduced the two prefix optima."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

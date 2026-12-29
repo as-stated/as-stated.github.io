@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-287",
+  "case_id": "TA-2026-287",
+  "case_version": "1.0",
+  "note_path": "technical-notes/bounded-fixed-word-count/v1.0.pdf",
+  "title": "A bounded fixed-word count and two root-order cases",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-29",
+  "public_release_date": "2026-12-29",
+  "access": "full_text_pdf",
+  "pdf_sha256": "79619d4c812a415e772c6186d6349430fa9f1b85fc4e5c05f29c66435ca9f8ee"
+}

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: cylinder-remainder-and-caption
+version: 1.0
+sha256: 01f7365dac6efd97aea91f50f2f31a266759f75ee8e5b557fc48f406924bfb96

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: strict-hilton-milner-auxiliary-bound
+version: 1.0
+sha256: ccad7125cd1e29db56778544c36be403ef361764345045220861a311380cefaf

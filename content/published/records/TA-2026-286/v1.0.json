@@ -1,0 +1,193 @@
+{
+  "public_id": "TA-2026-286",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "A general method to find the spectrum and eigenspaces of the k-token graph of a cycle, and 2-token through continuous fractions",
+  "headline": "Rotation orbits and representatives in cycle token graphs",
+  "work": {
+    "title": "A general method to find the spectrum and eigenspaces of the k-token graph of a cycle, and 2-token through continuous fractions",
+    "authors": [
+      "M. A. Reyes",
+      "C. Dalfó",
+      "M. A. Fiol",
+      "A. Messegué"
+    ],
+    "year": 2025,
+    "venue": "Discrete Applied Mathematics",
+    "volume": "360",
+    "doi": "10.1016/j.dam.2024.09.031",
+    "pages": "353–365",
+    "source_url": "https://doi.org/10.1016/j.dam.2024.09.031"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 3.1 rotation transitivity",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "355",
+      "gist": "The rotations act transitively on the token vertices.",
+      "statement": "The rotations act transitively on the token vertices.",
+      "conditions": [
+        "Token graphs of a cycle under the scope of Lemma 3.1."
+      ],
+      "quantifiers": "All token vertices at each stated cycle length and token count.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "Rotations need not act transitively.",
+        "witness": "For two tokens on five cycle vertices compare an adjacent pair with a pair at distance two.",
+        "argument": "Rotation preserves cycle distance. Hence there are at least two orbits, and both are realized.",
+        "not_claimed": [
+          "Two pair-distance orbits at five cycle vertices already contradict transitivity. Burnside's orbit count survives."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Use the stated Burnside count, which is consistent with these orbits."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "355",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Lemma 3.1 automorphism exception",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "355",
+      "gist": "The automorphism group of the two-token graph agrees with that of the cycle across the printed range.",
+      "statement": "The automorphism group of the two-token graph agrees with that of the cycle across the printed range.",
+      "conditions": [
+        "Two tokens and permitted cycle lengths."
+      ],
+      "quantifiers": "The assertion includes the four-cycle.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The automorphism equality needs the published antecedent’s four-cycle exception.",
+        "witness": "The two-token graph of the four-cycle is the complete bipartite graph with part sizes two and four.",
+        "argument": "Its automorphism group has order 48, while the four-cycle has order eight.",
+        "not_claimed": [
+          "The four-cycle exception and exceptional group are known from the cited theory. This finding concerns the omitted qualification."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Retain the exception from the cited theorem. The exceptional graph and group are earlier results."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "355",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    },
+    {
+      "id": "c3",
+      "label": "Examples 3.3 and 3.5 orbit representatives",
+      "kind": "example",
+      "role": "secondary",
+      "page": "357, 359",
+      "gist": "The listed representatives yield the displayed Laurent rows.",
+      "statement": "The listed representatives yield the displayed Laurent rows.",
+      "conditions": [
+        "The printed three-token and four-token examples."
+      ],
+      "quantifiers": "Both representative lists and their associated rows.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "application_or_example",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "Two printed representatives yield different Laurent rows.",
+        "witness": "Set A=012 in Example 3.3 and B=0124 in Example 3.5.",
+        "argument": "The corrected choices reproduce all of the displayed rows via translated neighbors.",
+        "not_claimed": [
+          "Replace A by 012 and B by 0124 respectively. Reproduction verifies all 15 rows after substitution; the spectral computations survive."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Correct the labels of the representatives. The computations remain valid."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "357, 359",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "929b906baaa5e15cd7b57b6f6835fea3a52c30a9d1b7e356a6818f368140ebca",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/cycle-token-orbits-and-representatives/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Checked the printed claim against the journal source and independently verified the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "public_id": "TA-2026-298",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-29",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mathematical_analysis",
+  "title": "Domination in cylindrical graphs",
+  "headline": "Border costs and the path-length-35 cylinder partition",
+  "work": {
+    "title": "Domination in cylindrical graphs",
+    "authors": [
+      "José Antonio Martínez",
+      "Mercè Mora",
+      "María Luz Puertas",
+      "Javier Tejel"
+    ],
+    "year": 2026,
+    "venue": "Ars Mathematica Contemporanea",
+    "volume": "26",
+    "doi": "10.26493/1855-3974.3608.fc9",
+    "pages": "P3.10",
+    "source_url": "https://doi.org/10.26493/1855-3974.3608.fc9"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Interior and border minimum in the proof of Theorem 4.17",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "17–18",
+      "gist": "One unrestricted internal-almost minimum applies uniformly to all strips.",
+      "statement": "One unrestricted internal-almost minimum applies uniformly to all strips.",
+      "conditions": [
+        "The strip decomposition and domination proof in Section 4."
+      ],
+      "quantifiers": "All strips, including exposed borders.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "proof_gap_repairable",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The unrestricted internal-almost minimum does not apply uniformly to border strips.",
+        "witness": "At cycle order 31 and height 11, the interior and border tabulated costs are 6 and 34.",
+        "argument": "Only an interface row may take domination from outside its strip. The true outside row has no such neighbors.",
+        "not_claimed": [
+          "The outermost external row must be dominated. The corresponding border cost is separate in the original tables."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Apply the border condition in the lower bound, as the original later table instruction does."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "17–18",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    },
+    {
+      "id": "c2",
+      "label": "Path-length-35 partition in Theorem 4.17",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "16–20",
+      "gist": "The listed partition supplies the stated rounded lower bound at length 35.",
+      "statement": "The listed partition supplies the stated rounded lower bound at length 35.",
+      "conditions": [
+        "Cycle order m=5k+1 at least 30 and path order 35."
+      ],
+      "quantifiers": "All such cycle orders.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "proof_gap_repairable",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The listed partition gives one less than the required lower bound at path length 35.",
+        "witness": "With cycle order 5k+1, the printed 12+11+12 partition yields 37k+10.",
+        "argument": "The table costs for the alternative 11+13+11 sum to 2m+14, so the rounded bound is 37k+11.",
+        "not_claimed": [
+          "The printed partition gives one less. The 11+13+11 partition reaches the target, so Theorems 4.17 and 4.18 survive."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Use the alternate partition. Both theorem statements survive."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "16–20",
+        "detail": "Checked the statement and rationale on rendered version-of-record pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-29",
+          "session": "blind",
+          "detail": "A separate blind reviewer checked the printed claim and then compared the exact witness."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching correction of this printed claim."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-29",
+      "version": "1.0",
+      "pages": 2,
+      "sha256": "59e97be55bbb091c7538f186c457fcbc41326ece36d6e913d2e2e7d3aa1f5e43",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/cylinder-border-and-partition/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-29",
+      "type": "audit",
+      "label": "Checked the printed claim against the journal source and independently verified the finding."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-29",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}
