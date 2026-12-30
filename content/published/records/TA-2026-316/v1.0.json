@@ -1,0 +1,148 @@
+{
+  "public_id": "TA-2026-316",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "econometrics",
+  "title": "Sharp test for equilibrium uniqueness in discrete games with private information and common knowledge unobserved heterogeneity",
+  "headline": "A two-class equilibrium solution set need not be a singleton",
+  "work": {
+    "title": "Sharp test for equilibrium uniqueness in discrete games with private information and common knowledge unobserved heterogeneity",
+    "authors": [
+      "Mathieu Marcoux"
+    ],
+    "year": 2024,
+    "venue": "Econometric Theory",
+    "volume": "40",
+    "pages": "1253–1310",
+    "doi": "10.1017/S0266466623000063",
+    "source_url": "https://doi.org/10.1017/S0266466623000063"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Corollary 1",
+      "kind": "corollary",
+      "role": "main",
+      "page": "1286",
+      "gist": "With two latent classes, a nonempty single-equilibrium identified set is a singleton.",
+      "statement": "With two latent classes, a nonempty single-equilibrium identified set is a singleton.",
+      "conditions": [
+        "Binary choices by two players, proxy redundancy and relevance, two latent classes with strictly positive common-support weights and the published distinctness and scalar rank conditions."
+      ],
+      "quantifiers": "The corollary asserts uniqueness for the nonempty two-class set.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The finding concerns the unconditional singleton claim. It does not establish a change in any empirical result or generic statistical claim."
+        ],
+        "status": "open",
+        "summary": "Two different strict-support latent-class models yield identical observed proxy tables and distinct structural parameters.",
+        "witness": "Keep the second player's action probability one half in both classes. Vary the first player's class thresholds and weight pair while preserving observed first-player probabilities three eighths and five eighths.",
+        "argument": "The observed tables have identical columns and their entire affine line has determinant zero, so the claimed finite root bound cannot force a unique decomposition.",
+        "repair_note": "Exclude the degenerate determinant polynomial and separately establish the singleton claim under the strengthened assumptions."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1262, 1270–1271, 1282–1286",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    },
+    {
+      "id": "c2",
+      "label": "Proposition 2(i), general weight condition",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "1282",
+      "gist": "The displayed general mixture-weight inequalities are equivalent to the maintained restrictions on the candidate class weights.",
+      "statement": "The displayed general mixture-weight inequalities are equivalent to the maintained restrictions on the candidate class weights.",
+      "conditions": [
+        "The displayed inequality is read as the self-contained candidate condition. The maintained model requires common conditional support across proxy values."
+      ],
+      "quantifiers": "The claim concerns the conditions stated for all extreme proxy-index points.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "A parameter space that already enforces strictly positive weights excludes the boundary candidate. The two-class specialization explicitly uses strict weights."
+        ],
+        "status": "open",
+        "summary": "The printed weak inequality admits a candidate with zero mass for one class at one proxy value only.",
+        "witness": "Use the first observed table as one product component and the candidate higher-class weights zero and two thirds at the two proxies.",
+        "argument": "Both observed tables can be obtained from this candidate and both class tables are product tables. The zero mass at only one proxy value conflicts with common support.",
+        "repair_note": "Use a strict componentwise lower bound or explicitly impose common conditional support in the candidate domain."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1270–1271, 1282–1285, 1302",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "31cfb928b65552f9aa009c8b0359cdec9477ba863b2092cb56eab0d199eb5977",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/a-non-singleton-latent-class-solution-set/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the counterexamples."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

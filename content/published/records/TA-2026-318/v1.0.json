@@ -1,0 +1,150 @@
+{
+  "public_id": "TA-2026-318",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Informative simultaneous confidence intervals for graphical test procedures",
+  "headline": "Componentwise testing and joint projection give different graphical bounds",
+  "work": {
+    "title": "Informative simultaneous confidence intervals for graphical test procedures",
+    "authors": [
+      "Werner Brannath",
+      "Liane Kluge",
+      "Martin Scharpenberg"
+    ],
+    "year": 2026,
+    "venue": "Statistical Methods in Medical Research",
+    "volume": "35",
+    "pages": "101–117",
+    "doi": "10.1177/09622802251393666",
+    "source_url": "https://doi.org/10.1177/09622802251393666"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Definition 3 and equation (4)",
+      "kind": "definition",
+      "role": "main",
+      "page": "106",
+      "gist": "The literal componentwise bound in equation (4) equals the projection of the joint nonrejection region.",
+      "statement": "The literal componentwise bound in equation (4) equals the projection of the joint nonrejection region.",
+      "conditions": [
+        "A reciprocal two-node graph, positive initial levels one twentieth each, and valid shifted p-values from a continuous logistic location model."
+      ],
+      "quantifiers": "The stated equivalence is asserted for the graphical construction under the stated conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Both the literal bounds and the intended projection retain simultaneous coverage in this check."
+        ],
+        "status": "open",
+        "summary": "Equation (4) gives approximately 0.489 in both coordinates, while the joint projection gives one.",
+        "witness": "Use two reciprocal graph nodes and observed logistic location statistics equal to the base-two logarithm of 38.",
+        "argument": "A fixed component can be nonrejected at a nuisance shift where a different component rejects, so that shift is not in the joint nonrejection set.",
+        "repair_note": "Define each lower bound as the infimum of the corresponding coordinate over the joint nonrejection set."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "105–108",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 5(a), Algorithm 1 equivalence",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "107",
+      "gist": "Algorithm 1 converges to the lower bounds defined by equation (4).",
+      "statement": "Algorithm 1 converges to the lower bounds defined by equation (4).",
+      "conditions": [
+        "Use the stated zero starting point and the same symmetric two-node example."
+      ],
+      "quantifiers": "The literal comparison is to the lower bounds in Definition 3.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Algorithm 1 does converge to the intended joint projection in the example."
+        ],
+        "status": "open",
+        "summary": "The sequence increases to one and passes the literal equation (4) bound at its second update.",
+        "witness": "The initial zero vector and the reciprocal graph with identical observed p-value functions.",
+        "argument": "The symmetric update is strictly increasing below its fixed point at one. Its first update equals the literal lower bound and the next update exceeds it.",
+        "repair_note": "State the convergence comparison with the projected joint nonrejection region."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "105–108",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "5844ed88cf39e35e73cbcfddf1c3cc365ec0fbeae000a7e0d6804a9e5b5ca0a6",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/projecting-graphical-confidence-bounds/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the counterexamples."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

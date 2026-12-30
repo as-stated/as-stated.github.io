@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-306",
+  "case_id": "TA-2026-306",
+  "case_version": "1.0",
+  "note_path": "technical-notes/irregular-support-and-limiting-sharpness/v1.0.pdf",
+  "title": "A bias-aware interval can remain wider than the sharp set",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-30",
+  "public_release_date": "2026-12-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "f17a3c9f7ebbb13e5ed7b2d23e66d0a957eb4f194b65a423eaf69bddceb25eee"
+}

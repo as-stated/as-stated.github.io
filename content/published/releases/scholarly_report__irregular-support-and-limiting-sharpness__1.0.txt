@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: irregular-support-and-limiting-sharpness
+version: 1.0
+sha256: 8a287b837ffc11d0be3eae96504c8af9a8a283e5aa48b0ac85e03c5665e7c73a

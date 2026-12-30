@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: finite-endpoint-confidence-sequences
+version: 1.0
+sha256: 6216f6151b94c7963baeaea4c0ffe2d049df45678b5d9631907e06013d554e20

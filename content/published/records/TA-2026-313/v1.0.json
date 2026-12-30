@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-313",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "econometrics",
+  "title": "Real Analytic Discrete Choice Models of Demand: Theory and Implications",
+  "headline": "Marginally open mean-utility support does not identify the coefficient law",
+  "work": {
+    "title": "Real Analytic Discrete Choice Models of Demand: Theory and Implications",
+    "authors": [
+      "Alessandro Iaria",
+      "Ao Wang"
+    ],
+    "year": 2025,
+    "venue": "Econometric Theory",
+    "volume": "41",
+    "pages": "1080–1128",
+    "doi": "10.1017/S0266466624000148",
+    "source_url": "https://doi.org/10.1017/S0266466624000148"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Corollary 3, marginal-support reading",
+      "kind": "corollary",
+      "role": "main",
+      "page": "1095",
+      "gist": "A marginally open range of mean utilities, with identified shares and full-rank designs, suffices for the stated coefficient-law identification.",
+      "statement": "A marginally open range of mean utilities, with identified shares and full-rank designs, suffices for the stated coefficient-law identification.",
+      "conditions": [
+        "Binary logit with known independent Gumbel shocks, mean-zero random coefficients, rank-one scalar designs and granted identification of structural shares on the observed graph."
+      ],
+      "quantifiers": "The counterexample applies to the marginal-projection interpretation of the open-support condition.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "An open fiber at a fixed full-rank design permits the proof's identified variation and excludes this example. The result does not refute that stronger reading."
+        ],
+        "status": "open",
+        "summary": "Two centered coefficient laws yield the same structural shares on all observed pairs and differ by 1/120 at a counterfactual pair.",
+        "witness": "Take the mean utility to be minus the design. Compare equal masses at minus one and one with a law that splits the positive mass symmetrically by log two.",
+        "argument": "The positive contributions coincide on the graph by logistic symmetry. The fixed full-rank design has only a single observed mean utility, so the shares provide no open fiber for the analytic continuation used by the proof.",
+        "repair_note": "State an identified open mean-utility fiber at a fixed full-rank design, or an adequate joint support condition."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1084–1086, 1091–1092, 1095, 1120–1121",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "b521ae8f705eaa86370cbfbb0b975f25e662d8b5078c843f6a7f27dea216ae1d",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/open-support-at-a-fixed-demand-design/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the counterexamples."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

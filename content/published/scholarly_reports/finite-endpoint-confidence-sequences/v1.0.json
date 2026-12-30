@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-300",
+  "case_id": "TA-2026-300",
+  "case_version": "1.0",
+  "note_path": "technical-notes/finite-endpoint-confidence-sequences/v1.0.pdf",
+  "title": "A missed endpoint in confidence sequence calibration",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-30",
+  "public_release_date": "2026-12-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "9f70ad7091b458855e2da63c28e9d661776687037771ae058da9cc5fcf1013d2"
+}

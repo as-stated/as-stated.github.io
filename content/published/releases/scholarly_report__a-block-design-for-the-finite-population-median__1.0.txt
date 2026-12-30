@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: a-block-design-for-the-finite-population-median
+version: 1.0
+sha256: 8d9c0aa050bc50c8de43797e6d7ac182b124257f9671dde291f3bbcba3a07c77

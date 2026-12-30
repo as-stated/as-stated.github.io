@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: exact-order-coverage-at-storage-capacity
+version: 1.0
+sha256: 62f22830c421a17a2aa7e688c4bfd8eb80f5f4344b5fb29043943ab01fa6d458

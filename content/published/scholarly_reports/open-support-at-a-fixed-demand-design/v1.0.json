@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-313",
+  "case_id": "TA-2026-313",
+  "case_version": "1.0",
+  "note_path": "technical-notes/open-support-at-a-fixed-demand-design/v1.0.pdf",
+  "title": "Open support at a fixed design in random-coefficient demand",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-30",
+  "public_release_date": "2026-12-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "b521ae8f705eaa86370cbfbb0b975f25e662d8b5078c843f6a7f27dea216ae1d"
+}

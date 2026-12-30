@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: restricting-a-discontinuous-convex-envelope
+version: 1.0
+sha256: a7ac7a97ee634fe89196430c92feca1490fc3f88c3bce120085479283ec92cac

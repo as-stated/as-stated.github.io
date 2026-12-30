@@ -1,0 +1,149 @@
+{
+  "public_id": "TA-2026-303",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "econometrics",
+  "title": "Doubly robust estimation of multivariate fractional outcome means with multivalued treatments",
+  "headline": "Random arm counts change the conditional-mean variance",
+  "work": {
+    "title": "Doubly robust estimation of multivariate fractional outcome means with multivalued treatments",
+    "authors": [
+      "Akanksha Negi",
+      "Jeffrey M. Wooldridge"
+    ],
+    "year": 2024,
+    "venue": "Econometric Reviews",
+    "volume": "43",
+    "pages": "175–196",
+    "doi": "10.1080/07474938.2024.2310987",
+    "source_url": "https://doi.org/10.1080/07474938.2024.2310987"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 4.1 conditional mean influence expansion",
+      "kind": "proposition",
+      "role": "main",
+      "page": "181",
+      "gist": "The displayed influence summand after equation (16) gives the asymptotic variance of the conditional potential outcome mean estimator.",
+      "statement": "The displayed influence summand after equation (16) gives the asymptotic variance of the conditional potential outcome mean estimator.",
+      "conditions": [
+        "Independent observations, three positive treatment probabilities and the sample averaging over the target-arm observations specified in equation (9)."
+      ],
+      "quantifiers": "The expansion is for the stated iid sampling and conditional outcome mean with an estimated sample arm share.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The example concerns the published variance expansion under random arm counts. The implementation and a fixed-count design lie outside this check."
+        ],
+        "status": "open",
+        "summary": "The printed summands assign variance 11/16 to the checked first-share estimator, whose variance is 3/16.",
+        "witness": "Use three equally likely arms, intercept-only models and first potential share in the source arm equal to one quarter or three quarters equiprobably.",
+        "argument": "The sample denominator adds a first-order term. Without it the influence summand includes an extra centered target-arm count term of variance one half.",
+        "repair_note": "Differentiate the ratio with respect to both the numerator and the sample target-arm share."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "178–181",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    },
+    {
+      "id": "c2",
+      "label": "Appendix B after (B.10) and (B.13)",
+      "kind": "lemma",
+      "role": "secondary",
+      "page": "196",
+      "gist": "Under the displayed weighted quasi-score equations, a zero weighted residual mean implies pointwise correct conditional mean specification.",
+      "statement": "Under the displayed weighted quasi-score equations, a zero weighted residual mean implies pointwise correct conditional mean specification.",
+      "conditions": [
+        "The property is asserted in the proof for positive weights and the displayed score conditions."
+      ],
+      "quantifiers": "The inference is made for the stated range of conditional means and covariates.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "proof_gap_repairable",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The sufficiency statements of Proposition 1 survive. This claim concerns the converse reasoning in the proof."
+        ],
+        "status": "open",
+        "summary": "Positive weights and zero intercept and slope scores do not imply that each conditional residual is zero.",
+        "witness": "At covariate values minus one, zero and one, the residuals are one eighth, minus one quarter and one eighth with equal masses and constant positive weights.",
+        "argument": "The residuals cancel in both score equations even though all three residuals are nonzero.",
+        "repair_note": "For the correct propensity branch use the weighted intercept equation for the target mean. In the other branch pointwise outcome correctness is a premise."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "178–181, 193–196",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "bd709ccc6bd5846e5db3ff8415655ff2f4c5d10e64b14b96f5d1b232880e65a4",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/random-counts-conditional-outcome-means/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the counterexamples."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

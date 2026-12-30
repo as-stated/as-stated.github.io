@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-304",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Selective randomization inference for adaptive experiments",
+  "headline": "The plus-one adjustment can fail for a forward chain",
+  "work": {
+    "title": "Selective randomization inference for adaptive experiments",
+    "authors": [
+      "Tobias Freidling",
+      "Qingyuan Zhao",
+      "Zijun Gao"
+    ],
+    "year": 2026,
+    "venue": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+    "volume": null,
+    "pages": "qkag081",
+    "doi": "10.1093/jrsssb/qkag081",
+    "source_url": "https://doi.org/10.1093/jrsssb/qkag081"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Supplement S3.1 and Algorithm 2",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "Supplement PDF pp. 6, 9",
+      "gist": "The plus-one adjustment ensures finite-sample p-value validity when applied to the forward-chain samples of Algorithm 2.",
+      "statement": "The plus-one adjustment ensures finite-sample p-value validity when applied to the forward-chain samples of Algorithm 2.",
+      "conditions": [
+        "A sharp no-effect null, three blocks of five independent fair assignment bits, constant conditioning summaries and uniform block refreshments."
+      ],
+      "quantifiers": "The unqualified finite-sample validity statement covers the proposed simulation schemes.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The result concerns consecutive forward-chain draws. It does not challenge independent rejection sampling, exact selective inference or the sampler's limiting target."
+        ],
+        "status": "open",
+        "summary": "With two forward steps, the nominal one-third test rejects with probability 4309/12288.",
+        "witness": "View each five-bit block as a digit and use the base-32 assignment as the lower-tail statistic.",
+        "argument": "Rejection requires both simulated scores to exceed the original. Conditioning on whether the second block is the same, lower priority or higher priority gives the exact mixture probability.",
+        "repair_note": "Restrict the guarantee to exchangeable observed and reference draws or state a separate finite-chain calibration requirement."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Supplement PDF pp. 6–9",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "927c3b49efe5eacd6e7c5893840e4efb04707e2e26a6f6aeb96e713e0ede32e7",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/forward-chain-plus-one-calibration/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the counterexamples."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-319",
+  "case_id": "TA-2026-319",
+  "case_version": "1.0",
+  "note_path": "technical-notes/released-jobs-in-a-flow-reconstruction/v1.0.pdf",
+  "title": "Previously released jobs are needed in a flow reconstruction",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-30",
+  "public_release_date": "2026-12-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "4da97ee737e8d055cd389fba0d317260eb56c6b99b190ada2fd9435da6b046c5"
+}

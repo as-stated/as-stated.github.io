@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-305",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "On lot sizing with capacity acquisition",
+  "headline": "The printed lot-sizing separator can return an invalid cut",
+  "work": {
+    "title": "On lot sizing with capacity acquisition",
+    "authors": [
+      "Jia Guo",
+      "Minjiao Zhang"
+    ],
+    "year": 2026,
+    "venue": "Journal of Industrial and Management Optimization",
+    "volume": "22",
+    "pages": "3456–3479",
+    "doi": "10.3934/jimo.2026126",
+    "source_url": "https://doi.org/10.3934/jimo.2026126"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "First-group separator in the proof of Proposition 2",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "3461",
+      "gist": "The independently minimizing partition in the proof of Proposition 2 supplies a most violated inequality of the admissible first group.",
+      "statement": "The independently minimizing partition in the proof of Proposition 2 supplies a most violated inequality of the admissible first group.",
+      "conditions": [
+        "The displayed separator uses first-group inequality (3.1) and the demand restriction of Theorem 1."
+      ],
+      "quantifiers": "For a proposed point and each horizon, the displayed choices are claimed to find the most violated eligible partition if one exists.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The validity of the eligible inequality family and the existence of a quadratic-time separator survive. The implementation and computational results were outside the check."
+        ],
+        "status": "open",
+        "summary": "The printed rule can output an inadmissible row excluding a feasible integer point.",
+        "witness": "Four-period demand (1,1,1,8), capacity 5, production (1,5,5,0) and setup indicators (1,1,1,0).",
+        "argument": "At the third horizon the greedy rule selects two shifted periods although the demand condition allows at most one. The resulting inequality evaluates to 11 at the left and 13 at the right.",
+        "repair_note": "If the demand condition fails, start with the cheapest of the two unrestricted choices and take at most one shift with the largest positive saving."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "3459–3461",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "ef3f34b7e3858d207a77a2ab681361a626bc14b360b015c8ad373a9a278a5111",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/lot-sizing-cut-separation/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the counterexamples."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

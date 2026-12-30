@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: shared-boundaries-in-simplex-interpolation
+version: 1.0
+sha256: 6fc4a28f4776da368e0578fe3d2476efcdbfb0cc73f5f264736466ccdc8a91f6

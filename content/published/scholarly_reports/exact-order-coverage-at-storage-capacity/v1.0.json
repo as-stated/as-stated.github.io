@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-317",
+  "case_id": "TA-2026-317",
+  "case_version": "1.0",
+  "note_path": "technical-notes/exact-order-coverage-at-storage-capacity/v1.0.pdf",
+  "title": "Exact demand coverage can occur at full storage capacity",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-30",
+  "public_release_date": "2026-12-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "c7bc7e3936fea3651e34ff6e7d547f64a5089802d2a84076b05afdc94e70f663"
+}

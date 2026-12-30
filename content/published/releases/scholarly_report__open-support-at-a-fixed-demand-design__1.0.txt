@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: open-support-at-a-fixed-demand-design
+version: 1.0
+sha256: ea18651b547c317178a5d728751d4d8e732414b5d915dbbc9068fda430b88600

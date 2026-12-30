@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: challenger-probabilities-and-stationary-choice
+version: 1.0
+sha256: 2d39b678cb11364eacd9f080fa1421f1f2ec15897fb695972a58f4ecee0a95d6

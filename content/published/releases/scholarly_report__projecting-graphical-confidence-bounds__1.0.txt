@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: projecting-graphical-confidence-bounds
+version: 1.0
+sha256: ed0db8edab1e702fa724cc2cad101e4c2b953f8742eea5ffd1bf99401f297674

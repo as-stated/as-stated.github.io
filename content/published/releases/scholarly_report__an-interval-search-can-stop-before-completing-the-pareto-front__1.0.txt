@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: an-interval-search-can-stop-before-completing-the-pareto-front
+version: 1.0
+sha256: bc19f49ba218e6627bd79532d2273310a8a1bd6de18bbd301bbe0f956673720f

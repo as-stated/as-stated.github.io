@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: lot-sizing-cut-separation
+version: 1.0
+sha256: 319849473222764464a3083dcd6248c8205f0120cc8ea158ffb7e1a436caaaa1

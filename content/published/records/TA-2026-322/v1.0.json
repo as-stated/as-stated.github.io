@@ -1,0 +1,109 @@
+{
+  "public_id": "TA-2026-322",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Anytime Lexicographic Enumeration of the Pareto Front in Multi-Objective Combinatorial Optimisation",
+  "headline": "The printed FWI algorithm can stop before completing the Pareto front",
+  "work": {
+    "title": "Anytime Lexicographic Enumeration of the Pareto Front in Multi-Objective Combinatorial Optimisation",
+    "authors": [
+      "Marco Foschini",
+      "Dimos Tsouros",
+      "Bistra Dilkina",
+      "Tias Guns"
+    ],
+    "year": 2026,
+    "venue": "Journal of Multi-Criteria Decision Analysis",
+    "volume": "33",
+    "pages": "e70029",
+    "doi": "10.1002/mcda.70029",
+    "source_url": "https://doi.org/10.1002/mcda.70029"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Algorithm 3, Proposition 6 and the completeness part of Theorem 2",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "10–11",
+      "gist": "The Fix-Worsen-Improve routine as printed returns every nondominated feasible image.",
+      "statement": "The Fix-Worsen-Improve routine as printed returns every nondominated feasible image.",
+      "conditions": [
+        "Two minimized objectives, a finite binary feasible set, and exact lexicographic solves."
+      ],
+      "quantifiers": "Completeness is asserted for the algorithm on its stated domain.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "This concerns the printed loop. It establishes no defect in the author software or experiments."
+        ],
+        "status": "open",
+        "summary": "The bound set is empty when a successful solve returns the second of three nondominated images, and the loop stops.",
+        "witness": "Three binary variables sum to one, with objective rows (0,1,2) and (2,1,0).",
+        "argument": "Starting from (0,2), the routine removes the sole bound, then appends (1,1) and exits with (2,0) still missing.",
+        "repair_note": "Reinitializing the interval search after a successful solve fixes the example. A general correction needs a completeness proof."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "10–11",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "475e93d21549d1a9801ce8c1ee5176ad24b608abc7ef05d01c19bc12372b2060",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/an-interval-search-can-stop-before-completing-the-pareto-front/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the counterexamples."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

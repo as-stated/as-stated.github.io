@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-321",
+  "case_id": "TA-2026-321",
+  "case_version": "1.0",
+  "note_path": "technical-notes/zero-duration-visits-in-a-pricing-bound/v1.0.pdf",
+  "title": "A pricing bound must count profit from zero-duration visits",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-30",
+  "public_release_date": "2026-12-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "627c4b95b8970506f048a0d8a9ca0a2fa3147439bc3040c5e22f391d36a1b811"
+}

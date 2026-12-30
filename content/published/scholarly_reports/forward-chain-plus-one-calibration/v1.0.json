@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-304",
+  "case_id": "TA-2026-304",
+  "case_version": "1.0",
+  "note_path": "technical-notes/forward-chain-plus-one-calibration/v1.0.pdf",
+  "title": "The plus-one adjustment can fail for a forward chain",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-30",
+  "public_release_date": "2026-12-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "927c3b49efe5eacd6e7c5893840e4efb04707e2e26a6f6aeb96e713e0ede32e7"
+}

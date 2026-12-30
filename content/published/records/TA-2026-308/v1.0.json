@@ -1,0 +1,192 @@
+{
+  "public_id": "TA-2026-308",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Post-reduction inference for confidence sets of models",
+  "headline": "Three null calibrations fail after Gaussian model reduction",
+  "work": {
+    "title": "Post-reduction inference for confidence sets of models",
+    "authors": [
+      "H. S. Battey",
+      "D. G. Rasines",
+      "Y. Tang"
+    ],
+    "year": 2026,
+    "venue": "Biometrika",
+    "volume": "113",
+    "pages": "asag045",
+    "doi": "10.1093/biomet/asag045",
+    "source_url": "https://doi.org/10.1093/biomet/asag045"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 3",
+      "kind": "proposition",
+      "role": "main",
+      "page": "14",
+      "gist": "An independent consistent variance estimate gives a uniformly vanishing CDF discrepancy with the oracle chi-square calibration.",
+      "statement": "An independent consistent variance estimate gives a uniformly vanishing CDF discrepancy with the oracle chi-square calibration.",
+      "conditions": [
+        "Independent Gaussian numerator and ancillary variance samples with equal, diverging degrees of freedom."
+      ],
+      "quantifiers": "The printed uniform comparison is asserted under consistency and independence.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "Exact independent F calibration survives. The witness concerns the uniform chi-square approximation."
+        ],
+        "status": "open",
+        "summary": "The plug-in and oracle standardized laws converge to normal laws with variances two and one, respectively.",
+        "witness": "Use the ratio of two independent chi-square variables with m degrees of freedom, with the denominator divided by m.",
+        "argument": "The denominator fluctuation enters the ratio at the same order as the numerator fluctuation. Their independent limiting variances add.",
+        "repair_note": "Use the exact independent F law when available or require relative variance error negligible on the inverse-square-root degrees-of-freedom scale."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "12–14 and supplement p. 8",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    },
+    {
+      "id": "c2",
+      "label": "Equation (8) at two pseudo-replicates",
+      "kind": "proposition",
+      "role": "secondary",
+      "page": "12",
+      "gist": "The ideal Rayleigh statistic is asymptotically standard normal in the stated use with two pseudo-replicates.",
+      "statement": "The ideal Rayleigh statistic is asymptotically standard normal in the stated use with two pseudo-replicates.",
+      "conditions": [
+        "Independent Gaussian pseudo-replicates with known scale under the null, with two replicates and diverging residual dimension."
+      ],
+      "quantifiers": "The fixed-two regime is included in the article's stated use of the calibration.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The witness concerns fixed two replicates and the printed normalization. It does not refute the cited increasing-replicate Rayleigh limit."
+        ],
+        "status": "open",
+        "summary": "The limiting variance is one half with the printed normalization at two replicates.",
+        "witness": "Use the inner product of two independent uniform directions in the residual space.",
+        "argument": "Rotation reduces the inner product to one Gaussian coordinate divided by the Gaussian norm. The printed scale gives a limiting variance of one half.",
+        "repair_note": "For the fixed-two oracle statistic, rescale by the square root of two."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "12–14",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    },
+    {
+      "id": "c3",
+      "label": "Theorem 1 at two pseudo-replicates",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "13–14",
+      "gist": "The fitted-scale Rayleigh statistic approaches the oracle law and has a standard normal null limit.",
+      "statement": "The fitted-scale Rayleigh statistic approaches the oracle law and has a standard normal null limit.",
+      "conditions": [
+        "The same true Gaussian intercept is retained deterministically in each half. The within-half residual scale is re-estimated and two replicates are used."
+      ],
+      "quantifiers": "The theorem's stated range for the replicate count includes fixed two.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The check concerns the stated null calibration and convergence comparison. It does not evaluate all implemented options or empirical results."
+        ],
+        "status": "open",
+        "summary": "The fitted statistic tends to a normal law with variance one quarter, against the oracle variance of one half.",
+        "witness": "An even sample from a unit-variance intercept model with deterministic intercept selection.",
+        "argument": "The within-half and full residual projections differ in rank by one. The fitted scale cancels the full-data radius fluctuation at leading order, leaving only the external Gaussian radius fluctuation.",
+        "repair_note": "Calibrate for the joint effect of the fitted scale and the projected data at the statistic's scale."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "12–14 and supplement pp. 6–7",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "21a536a65d6f07146080aabc2777d03eba3509ee614222edbb0a61c467805639",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/null-calibration-after-model-reduction/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the counterexamples."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

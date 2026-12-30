@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-316",
+  "case_id": "TA-2026-316",
+  "case_version": "1.0",
+  "note_path": "technical-notes/a-non-singleton-latent-class-solution-set/v1.0.pdf",
+  "title": "A two-class equilibrium solution set need not be a singleton",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-30",
+  "public_release_date": "2026-12-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "31cfb928b65552f9aa009c8b0359cdec9477ba863b2092cb56eab0d199eb5977"
+}

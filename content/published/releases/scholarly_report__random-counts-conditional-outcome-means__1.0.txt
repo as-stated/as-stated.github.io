@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: random-counts-conditional-outcome-means
+version: 1.0
+sha256: 2246612d7bab006f703fdd1a0428ab3ca5b32a014f685e467044a706fbe9ca68

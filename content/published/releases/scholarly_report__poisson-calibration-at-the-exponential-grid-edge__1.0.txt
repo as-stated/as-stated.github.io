@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: poisson-calibration-at-the-exponential-grid-edge
+version: 1.0
+sha256: f9a6000e1fcae0286e6d8320155a93a0d1c6c22978247691be6b8d76260db0b8

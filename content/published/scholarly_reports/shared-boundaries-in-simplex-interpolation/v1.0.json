@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-320",
+  "case_id": "TA-2026-320",
+  "case_version": "1.0",
+  "note_path": "technical-notes/shared-boundaries-in-simplex-interpolation/v1.0.pdf",
+  "title": "The membership sum double-counts a shared simplex edge",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-30",
+  "public_release_date": "2026-12-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "8666180067f52a9c6051e96f8a72bfd5a7fb5027313e3a3f79335e19019f3f77"
+}

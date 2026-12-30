@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-319",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Generalizing Horn’s conditions for preemptive scheduling on identical parallel machines via network flow techniques",
+  "headline": "A schedule reconstruction must admit previously released jobs",
+  "work": {
+    "title": "Generalizing Horn’s conditions for preemptive scheduling on identical parallel machines via network flow techniques",
+    "authors": [
+      "Akiyoshi Shioura",
+      "Vitaly A. Strusevich",
+      "Natalia V. Shakhlevich"
+    ],
+    "year": 2024,
+    "venue": "Networks",
+    "volume": "83",
+    "pages": "527–546",
+    "doi": "10.1002/net.22202",
+    "source_url": "https://doi.org/10.1002/net.22202"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Lemma 9 reconstruction in Theorem 8(d) to (a)",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "545",
+      "gist": "The printed schedule reconstruction can allocate each prescribed group load to jobs whose release time is at or after the slot start.",
+      "statement": "The printed schedule reconstruction can allocate each prescribed group load to jobs whose release time is at or after the slot start.",
+      "conditions": [
+        "Preemptive scheduling with a common deadline, individual job releases, identical machines and mutually exclusive jobs within each resource group."
+      ],
+      "quantifiers": "The printed reconstruction is used for full feasible flows in the stated resource model.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "lemma_or_proof_step",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The existence theorem survives using the released-work queue. This finding concerns the printed release restriction in the proof."
+        ],
+        "status": "open",
+        "summary": "Every full flow in a two-job instance requires one unit of an earlier released job in the second interval, but that job is excluded by the printed inequality.",
+        "witness": "Two machines, common deadline two and separate resource groups, with processing times two and one and releases zero and one.",
+        "argument": "The group slot capacity forces the first job to occupy both slots, even though it fails the printed eligibility rule in the second.",
+        "repair_note": "Visit slots in increasing order, disaggregating each group load from the unfinished jobs released by the slot start."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "543–545",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "4da97ee737e8d055cd389fba0d317260eb56c6b99b190ada2fd9435da6b046c5",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/released-jobs-in-a-flow-reconstruction/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the counterexamples."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

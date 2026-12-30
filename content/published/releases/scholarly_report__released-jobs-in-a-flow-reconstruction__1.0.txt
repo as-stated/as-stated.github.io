@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: released-jobs-in-a-flow-reconstruction
+version: 1.0
+sha256: e3436c6de8c4aae1cb77a2073fa0bef13fa9b1f6c743349d1316111cb5be5829

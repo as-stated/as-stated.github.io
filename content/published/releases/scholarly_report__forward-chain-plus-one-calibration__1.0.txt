@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: forward-chain-plus-one-calibration
+version: 1.0
+sha256: 98324031f044148122bc2a6823cd8c9a77446308c8d45041b800015c5a5d4043

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-314",
+  "case_id": "TA-2026-314",
+  "case_version": "1.0",
+  "note_path": "technical-notes/envy-and-proportionality-with-signed-utilities/v1.0.pdf",
+  "title": "Envy up to a flip does not imply a half share with signed utility",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-30",
+  "public_release_date": "2026-12-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "65956df91afbf836dfcfe6fe20086349767f2703fbd2a3b6ad34e6d132376b3c"
+}

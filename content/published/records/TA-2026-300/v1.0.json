@@ -1,0 +1,193 @@
+{
+  "public_id": "TA-2026-300",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "A new and flexible class of sharp asymptotic time-uniform confidence sequences",
+  "headline": "An unsampled endpoint changes the confidence sequence calibration",
+  "work": {
+    "title": "A new and flexible class of sharp asymptotic time-uniform confidence sequences",
+    "authors": [
+      "Felix Gnettner",
+      "Claudia Kirch"
+    ],
+    "year": 2025,
+    "venue": "Statistics & Probability Letters",
+    "volume": "226",
+    "doi": "10.1016/j.spl.2025.110462",
+    "pages": "110462",
+    "source_url": "https://doi.org/10.1016/j.spl.2025.110462"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 4.1",
+      "kind": "theorem",
+      "role": "main",
+      "page": "4",
+      "gist": "The weighted observation-grid statistic converges to the continuous weighted Brownian supremum.",
+      "statement": "The weighted observation-grid statistic converges to the continuous weighted Brownian supremum.",
+      "conditions": [
+        "Independent standard normal observations, known unit scale, a finite endpoint at the square root of two, and weight 1/10 in the monitored interior and 1 at the endpoint."
+      ],
+      "quantifiers": "The limit is asserted for every admissible model and weight, with starting index small relative to the monitoring scale.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "The grid limit is one tenth of the unweighted Brownian maximum. The printed limit also includes the absolute Brownian value at the endpoint.",
+        "witness": "Independent standard normal observations and a weight that jumps from 1/10 to 1 exactly at the square root of two.",
+        "argument": "No integer observation grid reaches the endpoint. The scaled Brownian grid maximum converges to the interior maximum. The printed calibration also counts the larger endpoint weight.",
+        "not_claimed": [
+          "The example gives conservative rejection and coverage probabilities. The recommended infinite-horizon weight family is outside its scope."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Left continuity at a finite endpoint removes the obstruction."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "2, 4",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer independently found the endpoint defect and checked the exact example. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "A bounded correction search found no matching report of this endpoint discrepancy."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 3.1",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "3",
+      "gist": "The probability of any null rejection converges to the nominal level.",
+      "statement": "The probability of any null rejection converges to the nominal level.",
+      "conditions": [
+        "Independent standard normal observations, known unit scale, a finite endpoint at the square root of two, and weight 1/10 in the monitored interior and 1 at the endpoint.",
+        "Monitoring stops at the stated finite horizon."
+      ],
+      "quantifiers": "The equality is asserted for each admissible model and weight at every nominal level strictly between zero and one.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "At nominal one half, the null rejection probability is less than 1/25 at every integer monitoring scale.",
+        "witness": "Independent standard normal observations and a weight that jumps from 1/10 to 1 exactly at the square root of two.",
+        "argument": "No integer observation grid reaches the endpoint. The scaled Brownian grid maximum converges to the interior maximum. The printed calibration also counts the larger endpoint weight.",
+        "not_claimed": [
+          "The example gives conservative rejection and coverage probabilities. The recommended infinite-horizon weight family is outside its scope."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Left continuity at a finite endpoint removes the obstruction."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "2–4",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer independently found the endpoint defect and checked the exact example. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "A bounded correction search found no matching report of this endpoint discrepancy."
+    },
+    {
+      "id": "c3",
+      "label": "Theorem 2.2",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "2",
+      "gist": "The simultaneous coverage probability converges to one minus the nominal level.",
+      "statement": "The simultaneous coverage probability converges to one minus the nominal level.",
+      "conditions": [
+        "Independent standard normal observations, known unit scale, a finite endpoint at the square root of two, and weight 1/10 in the monitored interior and 1 at the endpoint.",
+        "Monitoring stops at the stated finite horizon."
+      ],
+      "quantifiers": "The equality is asserted for each admissible model and weight at every nominal level strictly between zero and one.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "status": "open",
+        "summary": "At nominal one half, simultaneous coverage is greater than 24/25 at every integer monitoring scale.",
+        "witness": "Independent standard normal observations and a weight that jumps from 1/10 to 1 exactly at the square root of two.",
+        "argument": "No integer observation grid reaches the endpoint. The scaled Brownian grid maximum converges to the interior maximum. The printed calibration also counts the larger endpoint weight.",
+        "not_claimed": [
+          "The example gives conservative rejection and coverage probabilities. The recommended infinite-horizon weight family is outside its scope."
+        ],
+        "repair": "local_repair_proposed",
+        "repair_note": "Left continuity at a finite endpoint removes the obstruction."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "2, 4",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer independently found the endpoint defect and checked the exact example. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "A bounded correction search found no matching report of this endpoint discrepancy."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "9f70ad7091b458855e2da63c28e9d661776687037771ae058da9cc5fcf1013d2",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/finite-endpoint-confidence-sequences/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the finite-endpoint counterexample."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

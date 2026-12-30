@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: null-calibration-after-model-reduction
+version: 1.0
+sha256: 4f200f971fea4fb3b1a45f2ff610d51f76b53687219e27d1678ea6bb61c9ac2f

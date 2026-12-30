@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-306",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "econometrics",
+  "title": "When can we ignore measurement error in the running variable?",
+  "headline": "The bias-aware interval can remain wider than the sharp set",
+  "work": {
+    "title": "When can we ignore measurement error in the running variable?",
+    "authors": [
+      "Yingying Dong",
+      "Michal Kolesár"
+    ],
+    "year": 2023,
+    "venue": "Journal of Applied Econometrics",
+    "volume": "38",
+    "pages": "735–750",
+    "doi": "10.1002/jae.2974",
+    "source_url": "https://doi.org/10.1002/jae.2974"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Remark 4, second paragraph",
+      "kind": "remark",
+      "role": "main",
+      "page": "741",
+      "gist": "The stated bias-aware confidence interval converges to the identified set under irregular support.",
+      "statement": "The stated bias-aware confidence interval converges to the identified set under irregular support.",
+      "conditions": [
+        "Five equally likely scores, sharp treatment at zero, one-Lipschitz derivative on the left and a control-mean extension at zero consistent with the observed left means."
+      ],
+      "quantifiers": "The remark asserts convergence to the identified set in the irregular-support regime.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The example concerns equality with the sharp observed-law set. Honest coverage, continuous-support identification and identification on a latent score remain outside the counterexample."
+        ],
+        "status": "open",
+        "summary": "The sharp jump set is [0,1], while the example's uniform local-linear confidence intervals tend to [0,2] or [0,10/3].",
+        "witness": "Use the scores minus three through one, with observed means one half the squared score on the negative cells and zero on the treated cells.",
+        "argument": "The saturated second difference pins the left slope at minus one, giving the exact sharp set. The model-wide bias bound used by the interval does not impose the full observed mean vector.",
+        "repair_note": "Describe the interval limit as a potentially wider outer set unless equality with the set constrained by all observed means is established."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "738–739, 741 (online-first PDF pp. 4–5, 7)",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "f17a3c9f7ebbb13e5ed7b2d23e66d0a957eb4f194b65a423eaf69bddceb25eee",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/irregular-support-and-limiting-sharpness/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the counterexamples."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

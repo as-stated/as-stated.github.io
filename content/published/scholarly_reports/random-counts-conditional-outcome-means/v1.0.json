@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-303",
+  "case_id": "TA-2026-303",
+  "case_version": "1.0",
+  "note_path": "technical-notes/random-counts-conditional-outcome-means/v1.0.pdf",
+  "title": "Random arm counts change a conditional-mean variance",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-30",
+  "public_release_date": "2026-12-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "bd709ccc6bd5846e5db3ff8415655ff2f4c5d10e64b14b96f5d1b232880e65a4"
+}

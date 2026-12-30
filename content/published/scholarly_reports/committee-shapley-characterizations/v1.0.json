@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-302",
+  "case_id": "TA-2026-302",
+  "case_version": "1.0",
+  "note_path": "technical-notes/committee-shapley-characterizations/v1.0.pdf",
+  "title": "Three failed characterizations of committee Shapley values",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-30",
+  "public_release_date": "2026-12-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "2d38c0e7ec62508e7af666476c7d75bcb675d8476d96d5e1844c3b2e2224d0d9"
+}

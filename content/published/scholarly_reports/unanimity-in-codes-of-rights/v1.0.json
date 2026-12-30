@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-307",
+  "case_id": "TA-2026-307",
+  "case_version": "1.0",
+  "note_path": "technical-notes/unanimity-in-codes-of-rights/v1.0.pdf",
+  "title": "A unanimity quantifier in the characterization of codes of rights",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-30",
+  "public_release_date": "2026-12-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "ccd9357d18e38dd9a5a0ff9eeece082f7a348c7ca11ef58902010660c75564c5"
+}

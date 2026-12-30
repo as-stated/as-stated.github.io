@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: envy-and-proportionality-with-signed-utilities
+version: 1.0
+sha256: 2fae860c7a10a89b782d83b2d5adcdad319e077c6c6d01fc246dd528a53d6449

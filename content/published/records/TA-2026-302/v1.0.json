@@ -1,0 +1,192 @@
+{
+  "public_id": "TA-2026-302",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "game_theory",
+  "title": "Committee-Structured Games in a Cooperative Framework",
+  "headline": "Three committee Shapley characterizations fail",
+  "work": {
+    "title": "Committee-Structured Games in a Cooperative Framework",
+    "authors": [
+      "Parishmita Boruah",
+      "Surajit Borkotokey",
+      "Rajnish Kumar"
+    ],
+    "year": 2026,
+    "venue": "Group Decision and Negotiation",
+    "volume": "35",
+    "pages": "6",
+    "doi": "10.1007/s10726-025-09961-w",
+    "source_url": "https://doi.org/10.1007/s10726-025-09961-w"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 1",
+      "kind": "theorem",
+      "role": "main",
+      "page": "11",
+      "gist": "Efficiency, symmetry, linearity and the printed Non-Committee Member Contribution condition characterize the CV Shapley value.",
+      "statement": "Efficiency, symmetry, linearity and the printed Non-Committee Member Contribution condition characterize the CV Shapley value.",
+      "conditions": [
+        "The domain permits a two-player game with an empty committee system and unrestricted coalition worths apart from normalization."
+      ],
+      "quantifiers": "The characterization is over the published committee-game domain.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The finding concerns the characterization and the contribution condition. The CV formula remains a definition."
+        ],
+        "status": "open",
+        "summary": "The proposed value may pay a nonmember positively despite a negative marginal contribution. A forward-only condition still fails to characterize it.",
+        "witness": "Use singleton worths 2 and 4, grand worth 3 and no committees.",
+        "argument": "Player 1 has contributions 2 and minus 1 and is paid one half. If only the forward implication is meant, equal division when every player belongs to a committee preserves the four requirements and changes the allocation.",
+        "repair_note": "A forward-only formulation removes the sign contradiction but needs additional restrictions for uniqueness."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5–11",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 2",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "13",
+      "gist": "Efficiency and Fairness under committee deletion uniquely determine the CV Shapley value.",
+      "statement": "Efficiency and Fairness under committee deletion uniquely determine the CV Shapley value.",
+      "conditions": [
+        "The fairness axiom equalizes the payoff change of members of each removed committee."
+      ],
+      "quantifiers": "The claim is uniqueness over rules on the stated committee-game domain.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The CV rule itself satisfies the two axioms. The counterexample concerns uniqueness."
+        ],
+        "status": "open",
+        "summary": "A zero-sum correction preserves equal payoff changes on each deleted committee and changes the rule.",
+        "witness": "On three players add a multiple of the sum, over each two-member committee, of the membership indicator minus two thirds.",
+        "argument": "Each committee term sums to zero across the three players. Deleting that committee changes the correction equally for its two members. With one pair, the grand committee and additive unit worths the perturbed allocation is four thirds, four thirds and one third.",
+        "repair_note": "Additional restrictions would be needed to rule out such perturbations."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5–9, 13–14",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    },
+    {
+      "id": "c3",
+      "label": "Theorem 3",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "18",
+      "gist": "Aggregated efficiency, symmetry, linearity and the printed aggregated Non-Committee Member Contribution condition characterize the AV Shapley value.",
+      "statement": "Aggregated efficiency, symmetry, linearity and the printed aggregated Non-Committee Member Contribution condition characterize the AV Shapley value.",
+      "conditions": [
+        "The domain includes the empty committee system. Its only subset is itself."
+      ],
+      "quantifiers": "The characterization is over the published committee-game domain.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The finding concerns the characterization and the contribution condition. The AV formula remains a definition."
+        ],
+        "status": "open",
+        "summary": "The printed biconditional fails for the AV formula. Its forward-only reading still allows another rule.",
+        "witness": "Use singleton worths 2 and 4, grand worth 3 and no committees.",
+        "argument": "Aggregation has a single term, so player 1 receives one half despite the negative contribution to player 2's singleton. When all players belong to a committee, equal division of the aggregate total preserves the forward-only axioms and can change the allocation.",
+        "repair_note": "A forward-only formulation removes the sign contradiction but needs additional restrictions for uniqueness."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5–9, 16–18",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "2d38c0e7ec62508e7af666476c7d75bcb675d8476d96d5e1844c3b2e2224d0d9",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/committee-shapley-characterizations/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the counterexamples."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

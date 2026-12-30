@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-314",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "matching_social_choice",
+  "title": "Teams formation: Efficiency and approximate fairness",
+  "headline": "Envy-freeness up to a flip can fall short of half a share",
+  "work": {
+    "title": "Teams formation: Efficiency and approximate fairness",
+    "authors": [
+      "Anna Bogomolnaia",
+      "Artem Baklanov",
+      "Elizaveta Victorova"
+    ],
+    "year": 2025,
+    "venue": "Games and Economic Behavior",
+    "volume": "154",
+    "pages": "226–245",
+    "doi": "10.1016/j.geb.2025.09.002",
+    "source_url": "https://doi.org/10.1016/j.geb.2025.09.002"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Proposition 1(iv)",
+      "kind": "proposition",
+      "role": "main",
+      "page": "233",
+      "gist": "An agent who is envy-free up to one flip has the stated half-proportionality guarantee up to one flip.",
+      "statement": "An agent who is envy-free up to one flip has the stated half-proportionality guarantee up to one flip.",
+      "conditions": [
+        "Real additive utilities and an allocation of equal-size bundles. The signed example has positive total and can be normalized to total one."
+      ],
+      "quantifiers": "The implication is for each qualifying agent at the given allocation.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The counterexample concerns the allocation-specific implication on signed valuations. It does not challenge existence under the paper's special domains or the other proposition parts."
+        ],
+        "status": "open",
+        "summary": "The best flip gives utility minus one, while half of the proportional share is one third.",
+        "witness": "Three agents with identical bundle values arising from item pairs (minus three, minus three), (two, two), and (two, two).",
+        "argument": "A swap with either envied bundle equalizes the two bundles at minus one, which remains below either printed or proof-intended half benchmark.",
+        "repair_note": "Use a guarantee for the improvement relative to the current bundle, or qualify the uncentered half-share threshold by a nonnegative own-bundle value."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "229–230, 233–234",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "65956df91afbf836dfcfe6fe20086349767f2703fbd2a3b6ad34e6d132376b3c",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/envy-and-proportionality-with-signed-utilities/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the counterexamples."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

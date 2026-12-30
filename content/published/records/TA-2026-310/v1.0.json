@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-310",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Forecast Horizon of Dynamic Lot Sizing Problem with Perishable Inventory and Multiple Chain Stores: Shipping and Stockout Cost",
+  "headline": "The perishable lot-sizing recurrence misses loss-only periods",
+  "work": {
+    "title": "Forecast Horizon of Dynamic Lot Sizing Problem with Perishable Inventory and Multiple Chain Stores: Shipping and Stockout Cost",
+    "authors": [
+      "Feng Xue",
+      "Qiumin Li"
+    ],
+    "year": 2024,
+    "venue": "Mathematics",
+    "volume": "12",
+    "pages": "2063",
+    "doi": "10.3390/math12132063",
+    "source_url": "https://doi.org/10.3390/math12132063"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 4 minimum system procurement recurrence",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "8–9",
+      "gist": "The printed recurrence computes optimal cost in the base perishable lot-sizing model with shipping and lost sales.",
+      "statement": "The printed recurrence computes optimal cost in the base perishable lot-sizing model with shipping and lost sales.",
+      "conditions": [
+        "The base model permits lost sales and positive setups. The block costs are read according to the paper's marginal-cost description."
+      ],
+      "quantifiers": "The base recurrence is presented as computing the minimum for the stated model.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The result concerns the printed base recurrence. The extended model and subsequent forecast-horizon claims were outside the check."
+        ],
+        "status": "open",
+        "summary": "The recurrence charges a procurement setup even when standalone loss-only periods are optimal and returns 95 for a case with optimum 90.",
+        "witness": "Four periods and five stores with unit demand in each store-period, lifetime two, fixed setups (10,20,20,10), per-unit procurement and shipping each 1, holding 10 and lost sale 5.",
+        "argument": "Holding for later service is dominated. Serving the two endpoints and losing the middle periods costs 90 and is optimal among all period choices. The recurrence's only transitions carry a setup, yielding 95.",
+        "repair_note": "Allow a one-period loss-only transition without a setup alongside procurement blocks."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "5, 8–9",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "a92f0bf836d8850109ef8ceb95da848def9d0c3a80697e41920993fcdaa466c9",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/loss-only-periods-in-perishable-lot-sizing/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the counterexamples."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

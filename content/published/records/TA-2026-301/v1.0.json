@@ -1,0 +1,150 @@
+{
+  "public_id": "TA-2026-301",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Fixed Topology Minimum-Length Trees with Neighborhoods: A Steiner tree based approach",
+  "headline": "Convex-hull fixing can disconnect the grid",
+  "work": {
+    "title": "Fixed Topology Minimum-Length Trees with Neighborhoods: A Steiner tree based approach",
+    "authors": [
+      "Víctor Blanco",
+      "Gabriel González",
+      "Justo Puerto"
+    ],
+    "year": 2025,
+    "venue": "Computers & Industrial Engineering",
+    "volume": "207",
+    "pages": "111331",
+    "doi": "10.1016/j.cie.2025.111331",
+    "source_url": "https://doi.org/10.1016/j.cie.2025.111331"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 4.2 convex-hull fixing",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "8",
+      "gist": "The flow variables for routes from a parent to its children can be restricted to the convex hull of their neighborhoods under the stated norm-based edge lengths.",
+      "statement": "The flow variables for routes from a parent to its children can be restricted to the convex hull of their neighborhoods under the stated norm-based edge lengths.",
+      "conditions": [
+        "The host graph is a full four-neighbor grid with unit edges under the stated norm. The tree has a single arc and each endpoint box contains one grid vertex."
+      ],
+      "quantifiers": "The fixing rule applies to the discrete problem with edge weights from the stated norm family.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The continuous problem and the computational implementation are outside this check."
+        ],
+        "status": "open",
+        "summary": "Keeping every edge that touches the hull can still remove all feasible routes.",
+        "witness": "Place opposite endpoint boxes of half-width one eighth about (0,0) and (3,1) on a four-by-two unit grid.",
+        "argument": "The hull lies in the strip where the absolute value of three times the vertical coordinate minus the horizontal coordinate is at most one half. Both horizontal edges crossing the middle cut are disjoint from that strip.",
+        "repair_note": "An exact fixing rule needs a justification that retains an optimum in the host graph. Ambient norm weights alone do not give that guarantee."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "6–8",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    },
+    {
+      "id": "c2",
+      "label": "Section 4.1 balances D3 and D4",
+      "kind": "construction",
+      "role": "secondary",
+      "page": "8",
+      "gist": "The displayed balance formulation models the required path between the selected endpoints.",
+      "statement": "The displayed balance formulation models the required path between the selected endpoints.",
+      "conditions": [
+        "Placement indicators are nonnegative and the selection constraints require one placement per endpoint."
+      ],
+      "quantifiers": "The displayed two balance families apply at every host vertex for each tree arc.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "construction_or_algorithm_fails",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The check covers the printed balance contradiction. The remaining formulation and implementation are outside its scope."
+        ],
+        "status": "open",
+        "summary": "The two balance families require the two endpoint indicators to sum to zero at every vertex.",
+        "witness": "The host graph is a single edge with each endpoint fixed at a different vertex.",
+        "argument": "Each family equates one sign of the same flow divergence to a nonnegative indicator. Adding them gives zero on the left and the sum of the indicators on the right, in conflict with the placement constraints.",
+        "repair_note": "A joint divergence balance using the difference of the two indicators removes the local contradiction."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "6–8",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "b1209b7b98688070ab52138544a58b98a045d5e8268317580d9355a3de2369f5",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/convex-hull-fixing-on-a-grid/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the counterexamples."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

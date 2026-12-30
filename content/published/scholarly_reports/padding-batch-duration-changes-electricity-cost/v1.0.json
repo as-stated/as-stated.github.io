@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-323",
+  "case_id": "TA-2026-323",
+  "case_version": "1.0",
+  "note_path": "technical-notes/padding-batch-duration-changes-electricity-cost/v1.0.pdf",
+  "title": "Padding batch duration can change the modeled electricity cost",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-30",
+  "public_release_date": "2026-12-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "6ca2d87e771ef730fbac6b07b2418eaecd93959594e198510fe15534a187b82e"
+}

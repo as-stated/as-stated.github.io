@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-325",
+  "case_id": "TA-2026-325",
+  "case_version": "1.0",
+  "note_path": "technical-notes/restricting-a-discontinuous-convex-envelope/v1.0.pdf",
+  "title": "Restricting a discontinuous function can change the middle of its convex envelope",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-30",
+  "public_release_date": "2026-12-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "d17e43ce21af455219d798fa777bdc49121dbb3879ce1604840542dc0e9b6241"
+}

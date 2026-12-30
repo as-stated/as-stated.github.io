@@ -1,0 +1,148 @@
+{
+  "public_id": "TA-2026-315",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "The Bahadur representations of quantile estimators in general unequal probability sampling",
+  "headline": "A block design breaks the finite-population median limit",
+  "work": {
+    "title": "The Bahadur representations of quantile estimators in general unequal probability sampling",
+    "authors": [
+      "Hitoshi Motoyama"
+    ],
+    "year": 2025,
+    "venue": "Communications in Statistics – Theory and Methods",
+    "volume": "54",
+    "pages": "3820–3836",
+    "doi": "10.1080/03610926.2024.2406382",
+    "source_url": "https://doi.org/10.1080/03610926.2024.2406382"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 3.3 intended normal limit",
+      "kind": "theorem",
+      "role": "main",
+      "page": "3827",
+      "gist": "Under A1–A5, the appropriately standardized finite-population quantile estimator converges to a standard normal law.",
+      "statement": "Under A1–A5, the appropriately standardized finite-population quantile estimator converges to a standard normal law.",
+      "conditions": [
+        "Fixed-size sampling with first-order inclusion probability one half and pair inclusion probabilities bounded away from zero. The population grid has unit local density at its median."
+      ],
+      "quantifiers": "The intended normal claim is asserted for the finite-population design setup under A1–A5.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The claim concerns the intended normal limit after correcting the literal CDF notation. The narrower sampling designs of Section 4 remain outside the counterexample."
+        ],
+        "status": "open",
+        "summary": "At the standardized threshold one, the limiting median CDF is about 0.7643 instead of the standard normal value 0.8413.",
+        "witness": "Mix a block design selecting one of two disjoint positive blocks with a one-quarter probability of simple random sampling of the full population.",
+        "argument": "The count at the population median is asymptotically normal. At a local positive threshold, only one block moves the count by all newly included points, yielding a different mixture crossing probability.",
+        "repair_note": "A quantile normal limit requires local control of the sampled distribution function beyond the pointwise median count."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "3823–3828",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    },
+    {
+      "id": "c2",
+      "label": "Theorem 3.1, equation (12)",
+      "kind": "theorem",
+      "role": "secondary",
+      "page": "3825",
+      "gist": "Assumptions A1–A5 imply the displayed Bahadur representation for the Hájek quantile estimator.",
+      "statement": "Assumptions A1–A5 imply the displayed Bahadur representation for the Hájek quantile estimator.",
+      "conditions": [
+        "The same fixed-size mixed block design and exact local population slope are used."
+      ],
+      "quantifiers": "The claim derives the representation from the five printed design and population conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The example addresses the general A1–A5 claim. It does not assess the narrower designs in Section 4."
+        ],
+        "status": "open",
+        "summary": "The asserted local remainder cannot be negligible because the pointwise CDF estimate is asymptotically normal and the quantile has a different limit.",
+        "witness": "Use the normalized distribution-function error and the sample median under the fixed positive mixture design.",
+        "argument": "A negligible remainder would transfer the pointwise count limit to the sample median with reversed sign, contrary to the exact crossing calculation.",
+        "repair_note": "Impose a local empirical-distribution increment condition or restrict the sampling design to one for which that condition can be established."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "3823–3828",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "b0261966e9942ca976426afb17f447a7aa29943ea2794862f6dceb246cbed97e",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/a-block-design-for-the-finite-population-median/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the counterexamples."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

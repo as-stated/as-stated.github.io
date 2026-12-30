@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-318",
+  "case_id": "TA-2026-318",
+  "case_version": "1.0",
+  "note_path": "technical-notes/projecting-graphical-confidence-bounds/v1.0.pdf",
+  "title": "Projecting graphical confidence bounds requires joint nonrejection",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-30",
+  "public_release_date": "2026-12-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "5844ed88cf39e35e73cbcfddf1c3cc365ec0fbeae000a7e0d6804a9e5b5ca0a6"
+}

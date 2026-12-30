@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: flat-null-calibration-after-subgroup-selection
+version: 1.0
+sha256: bd51a8d6de8947510c1efcc62cc457d1259fd0195e704e4f54eadfa48bba8e95

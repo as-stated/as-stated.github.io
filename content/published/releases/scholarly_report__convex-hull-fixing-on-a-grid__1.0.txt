@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: convex-hull-fixing-on-a-grid
+version: 1.0
+sha256: 047c0fa6c028ab960c01854f7429ce03a699d20edf379e7d2a3ae8c37740edad

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: zero-duration-visits-in-a-pricing-bound
+version: 1.0
+sha256: 71616ede31271eab503a80c6d8e0de361ac2581d593728d6288734860d46402c

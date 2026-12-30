@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: unanimity-in-codes-of-rights
+version: 1.0
+sha256: 1a33b3e913dac78e5d52e141bc604e7230e4c8e54b033fba90c1fc41674b3269

@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: padding-batch-duration-changes-electricity-cost
+version: 1.0
+sha256: 21d97568e3aca81e82385377953d651978636ba68db73dbe7cf1a98917ecdf76

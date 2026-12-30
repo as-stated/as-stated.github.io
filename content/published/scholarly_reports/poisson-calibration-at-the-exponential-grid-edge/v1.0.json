@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-312",
+  "case_id": "TA-2026-312",
+  "case_version": "1.0",
+  "note_path": "technical-notes/poisson-calibration-at-the-exponential-grid-edge/v1.0.pdf",
+  "title": "The first fitted exponential diagnostic has a Poisson limit",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-30",
+  "public_release_date": "2026-12-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "eed31cad4f2e7461ac63c2f25573d933cafc22da771e5fa58d3c060489454b65"
+}

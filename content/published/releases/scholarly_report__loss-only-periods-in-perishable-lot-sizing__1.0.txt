@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: loss-only-periods-in-perishable-lot-sizing
+version: 1.0
+sha256: 2b0541761431a9c755d25e9a0d150f86a3d3915756e1fa3a46a612b98ef9493c

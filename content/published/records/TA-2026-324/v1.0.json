@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-324",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Bi-Objective Parallel Batch Scheduling with Two-Level Incompatibility and Asymmetric Sequence-Dependent Setup Times: A Sustainable Textile Dyeing Application",
+  "headline": "An admissible batch schedule can have a zero setup range",
+  "work": {
+    "title": "Bi-Objective Parallel Batch Scheduling with Two-Level Incompatibility and Asymmetric Sequence-Dependent Setup Times: A Sustainable Textile Dyeing Application",
+    "authors": [
+      "Muhammed Zahid Koç",
+      "Çağrı Sel",
+      "Abdullah Hulusi Kökçam"
+    ],
+    "year": 2026,
+    "venue": "Mathematics",
+    "volume": "14",
+    "pages": "4260",
+    "doi": "10.3390/math14224260",
+    "source_url": "https://doi.org/10.3390/math14224260"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 3.5, setup-range normalization in (25)",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "12",
+      "gist": "The stated stage-two objective uses the payoff-table range of setup time as a divisor across the described batch scheduling instances.",
+      "statement": "The stated stage-two objective uses the payoff-table range of setup time as a divisor across the described batch scheduling instances.",
+      "conditions": [
+        "Three nonchromatic families and two unit-capacity machines, with the setup matrix of (21)."
+      ],
+      "quantifiers": "The normalization is supplied for the described domain without a branch for zero setup range.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "missing_or_hidden_assumption",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The defect concerns the printed equation. The main note makes no claim about implementation behavior, empirical results or a positive-range reversal."
+        ],
+        "status": "open",
+        "summary": "Both payoff endpoints have the same positive setup total, leaving a zero divisor.",
+        "witness": "Singleton batches with durations (10,20,30), due dates (10,20,41), two machines and lambda zero.",
+        "argument": "A third family forces a transition. Zero tardiness requires the third job to follow the first, with the globally minimal setup time of one.",
+        "repair_note": "Check the payoff range before normalizing and handle the verified common payoff point directly when the setup range is zero."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "11–12",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "b4ff0f18116faaa8858154e4252d08e304184e81fa443a74235cc59639a3c2c1",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/a-zero-setup-range-in-batch-scheduling/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the counterexamples."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

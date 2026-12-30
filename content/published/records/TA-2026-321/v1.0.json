@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-321",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "operations_research",
+  "title": "Column Generation with Domain-Independent Dynamic Programming",
+  "headline": "A pricing bound must count profit from zero-duration visits",
+  "work": {
+    "title": "Column Generation with Domain-Independent Dynamic Programming",
+    "authors": [
+      "Ryo Kuroiwa",
+      "Edward Lam"
+    ],
+    "year": 2026,
+    "venue": "32nd International Conference on Principles and Practice of Constraint Programming (CP 2026), LIPIcs",
+    "volume": "379",
+    "pages": "37",
+    "doi": "10.4230/LIPIcs.CP.2026.37",
+    "source_url": "https://doi.org/10.4230/LIPIcs.CP.2026.37"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 4.3, first time-resource analogue of (5)",
+      "kind": "algorithm",
+      "role": "main",
+      "page": "37:7",
+      "gist": "The first time-resource analogue is a lower bound on the minimum reduced cost of a continuation.",
+      "statement": "The first time-resource analogue is a lower bound on the minimum reduced cost of a continuation.",
+      "conditions": [
+        "Nonnegative arc and service durations may equal zero, customer load is positive and reduced costs may be negative."
+      ],
+      "quantifiers": "The stated bound applies to pricing states in the published model domain.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The load-based bound survives this example. No failure of released software or benchmark results is inferred."
+        ],
+        "status": "open",
+        "summary": "The stated convention yields zero as a lower bound on a continuation optimum of minus one.",
+        "witness": "A source, one optional customer and a sink with zero durations, customer load one and a feasible route of reduced cost minus one.",
+        "argument": "The customer has zero resource weight and positive knapsack profit, which the stated rule discards. The sink term is zero.",
+        "repair_note": "Retain the positive profit of zero-weight items when evaluating the fractional relaxation."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "37:3, 37:7",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "627c4b95b8970506f048a0d8a9ca0a2fa3147439bc3040c5e22f391d36a1b811",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/zero-duration-visits-in-a-pricing-bound/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the counterexamples."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

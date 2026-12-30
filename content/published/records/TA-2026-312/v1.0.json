@@ -1,0 +1,148 @@
+{
+  "public_id": "TA-2026-312",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "statistics",
+  "title": "Verifying the Validity of Exponentiality",
+  "headline": "The first fitted exponential diagnostic has a Poisson limit",
+  "work": {
+    "title": "Verifying the Validity of Exponentiality",
+    "authors": [
+      "Grzegorz Wyłupek"
+    ],
+    "year": 2024,
+    "venue": "ALEA, Latin American Journal of Probability and Mathematical Statistics",
+    "volume": "21",
+    "pages": "1807–1822",
+    "doi": "10.30757/ALEA.v21-67",
+    "source_url": "https://doi.org/10.30757/ALEA.v21-67"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Section 2.2 pointwise grid diagnostic",
+      "kind": "proposition",
+      "role": "main",
+      "page": "1809",
+      "gist": "The standardized fitted components on the stated integer grid have asymptotically standard normal distributions for the marginal diagnostic.",
+      "statement": "The standardized fitted components on the stated integer grid have asymptotically standard normal distributions for the marginal diagnostic.",
+      "conditions": [
+        "Independent exponential observations and scale estimated from the same data. Use the first stated grid point, one divided by sample size."
+      ],
+      "quantifiers": "The displayed diagnostic applies to the grid indices from one to one less than the sample size.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The fixed-interior Gaussian limit and the separate integral statistic remain outside this counterexample."
+        ],
+        "status": "open",
+        "summary": "The first grid component tends to a standardized Poisson count, and the nominal 5% normal diagnostic flags about 8.03% in the limit.",
+        "witness": "Use the first grid point under the exact unit-mean exponential null with sample-mean normalization.",
+        "argument": "The fitted count agrees with a binomial rare-event count with probability tending to one. Its normalization tends to one.",
+        "repair_note": "Use the Gaussian diagnostic only under an interior-index regime with a justified limit, or derive the appropriate endpoint calibration."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1808–1809",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    },
+    {
+      "id": "c2",
+      "label": "Section 2.2 continuous and grid maxima",
+      "kind": "definition",
+      "role": "secondary",
+      "page": "1809",
+      "gist": "The continuous weighted supremum equals the maximum over the stated integer grid.",
+      "statement": "The continuous weighted supremum equals the maximum over the stated integer grid.",
+      "conditions": [
+        "The printed fitted exponential transformation and the two integer grid points at sample size three."
+      ],
+      "quantifiers": "The display asserts equality between the definitions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The comparison does not assess separately simulated critical values for the grid statistic or the separate integral statistic."
+        ],
+        "status": "open",
+        "summary": "The continuous supremum can exceed the grid maximum strictly.",
+        "witness": "Use observations three fifths, one and seven fifths, and compare the grid with the off-grid quantile two fifths.",
+        "argument": "The off-grid squared standardized value is above 3.28 while the squared grid maximum is below 2.24.",
+        "repair_note": "Distinguish the finite diagnostic grid from the continuous supremum, or state a real-index reparametrization explicitly."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "1808–1809",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "eed31cad4f2e7461ac63c2f25573d933cafc22da771e5fa58d3c060489454b65",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/poisson-calibration-at-the-exponential-grid-edge/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the counterexamples."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

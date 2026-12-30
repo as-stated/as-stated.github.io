@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-308",
+  "case_id": "TA-2026-308",
+  "case_version": "1.0",
+  "note_path": "technical-notes/null-calibration-after-model-reduction/v1.0.pdf",
+  "title": "Three null calibrations after Gaussian model reduction",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-30",
+  "public_release_date": "2026-12-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "21a536a65d6f07146080aabc2777d03eba3509ee614222edbb0a61c467805639"
+}

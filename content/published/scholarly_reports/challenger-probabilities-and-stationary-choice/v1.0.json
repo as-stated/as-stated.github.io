@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-311",
+  "case_id": "TA-2026-311",
+  "case_version": "1.0",
+  "note_path": "technical-notes/challenger-probabilities-and-stationary-choice/v1.0.pdf",
+  "title": "Challenger probabilities change the stationary law",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-30",
+  "public_release_date": "2026-12-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "2dde8b857c39c93000f5462acce7037360234ffcf6073ba76a926950471891ed"
+}

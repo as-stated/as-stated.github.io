@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "disposition": "report",
+  "report_number": "TA-2026-310",
+  "case_id": "TA-2026-310",
+  "case_version": "1.0",
+  "note_path": "technical-notes/loss-only-periods-in-perishable-lot-sizing/v1.0.pdf",
+  "title": "A missing loss-only transition in perishable lot sizing",
+  "authors": [
+    "As Stated"
+  ],
+  "author_basis": "printed_byline",
+  "printed_edition": "1.0",
+  "issued_on": "2026-12-30",
+  "public_release_date": "2026-12-30",
+  "access": "full_text_pdf",
+  "pdf_sha256": "a92f0bf836d8850109ef8ceb95da848def9d0c3a80697e41920993fcdaa466c9"
+}

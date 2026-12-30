@@ -1,0 +1,107 @@
+{
+  "public_id": "TA-2026-311",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "game_theory",
+  "title": "The evolution of collective choice under majority rules",
+  "headline": "Challenger probabilities change the stationary law under unanimity",
+  "work": {
+    "title": "The evolution of collective choice under majority rules",
+    "authors": [
+      "Akira Okada",
+      "Ryoji Sawa"
+    ],
+    "year": 2024,
+    "venue": "Journal of Economic Behavior & Organization",
+    "volume": "225",
+    "pages": "290–304",
+    "doi": "10.1016/j.jebo.2024.06.039",
+    "source_url": "https://doi.org/10.1016/j.jebo.2024.06.039"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Remark 1 finite-noise law",
+      "kind": "remark",
+      "role": "main",
+      "page": "298",
+      "gist": "Under unanimity the finite-noise process is reversible and its stationary weights are proportional to the exponential of aggregate utility divided by noise.",
+      "statement": "Under unanimity the finite-noise process is reversible and its stationary weights are proportional to the exponential of aggregate utility divided by noise.",
+      "conditions": [
+        "The stated fixed full-support challenger kernel may depend on the incumbent policy."
+      ],
+      "quantifiers": "The finite-noise assertion is unqualified with respect to the allowed challenger kernel.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "secondary_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The examples concern finite-noise behavior. Fixed positive challenger probabilities do not change the zero-noise resistance exponents used in Theorem 6.1."
+        ],
+        "status": "open",
+        "summary": "A two-policy example has stationary mass 8/11 instead of 8/9. A three-policy example is not reversible.",
+        "witness": "Three identical voters, two policies with utility 2 and 1, and proposal probabilities three quarters and one quarter in opposite directions.",
+        "argument": "The proposal ratio remains in the detailed-balance equation. Under a cyclic proposal kernel the exponential factors telescope and leave a cycle imbalance of 27.",
+        "repair_note": "Symmetric proposal probabilities recover the displayed law. A reversible proposal kernel instead introduces its own stationary weights."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "292–294, 298",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "2dde8b857c39c93000f5462acce7037360234ffcf6073ba76a926950471891ed",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/challenger-probabilities-and-stationary-choice/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the counterexamples."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

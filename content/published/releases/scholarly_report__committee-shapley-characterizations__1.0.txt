@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: committee-shapley-characterizations
+version: 1.0
+sha256: 1045223aa8ded91c5dad06770d0f76345f3518eee768443da88395a8744de49d

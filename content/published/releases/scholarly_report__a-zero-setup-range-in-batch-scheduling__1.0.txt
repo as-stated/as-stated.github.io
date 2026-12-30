@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: a-zero-setup-range-in-batch-scheduling
+version: 1.0
+sha256: 31bf5738082562050a8c39c9abfbf3b041994842802e5f8a190c1095ef7b969d

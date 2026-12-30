@@ -1,0 +1,108 @@
+{
+  "public_id": "TA-2026-307",
+  "version": "1.0",
+  "schema": 3,
+  "released": "2026-12-30",
+  "status": "published",
+  "sample": false,
+  "kind": "defect",
+  "track": "mechanism_design",
+  "title": "The difference between the weak core and the strong core from the design point of view",
+  "headline": "The printed unanimity quantifier does not support the core characterization",
+  "work": {
+    "title": "The difference between the weak core and the strong core from the design point of view",
+    "authors": [
+      "Ville Korpela",
+      "Michele Lombardi",
+      "Foivos Savva"
+    ],
+    "year": 2025,
+    "venue": "Economic Theory",
+    "volume": "79",
+    "pages": "1255–1281",
+    "doi": "10.1007/s00199-024-01624-2",
+    "source_url": "https://doi.org/10.1007/s00199-024-01624-2"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Theorem 4, sufficiency",
+      "kind": "theorem",
+      "role": "main",
+      "page": "Online PDF p. 16",
+      "gist": "The printed set of axioms suffices for double implementation in the weak and strong cores by a code of rights.",
+      "statement": "The printed set of axioms suffices for double implementation in the weak and strong cores by a code of rights.",
+      "conditions": [
+        "Two outcomes and a singleton preference domain. Both agents strictly prefer the same outcome. Interpret the D-monotonicity inverse-image index as in Appendix I."
+      ],
+      "quantifiers": "The sufficiency direction asserts existence of a code for each admissible rule satisfying the stated conditions.",
+      "result": {
+        "outcome": "defect_found",
+        "defect_class": "statement_false",
+        "affects": "main_result",
+        "depth": "deep_audit",
+        "repair": "local_repair_proposed",
+        "not_claimed": [
+          "The witness concerns the printed local condition and the 2025 sufficiency direction. The cited 2020 weak-core characterization uses full-outcome unanimity and survives."
+        ],
+        "status": "open",
+        "summary": "A rule can satisfy the printed axioms while omitting the unanimously top outcome, which belongs to both cores for every code.",
+        "witness": "Both agents rank a above b. On the single profile, the rule selects only b.",
+        "argument": "The printed unanimity condition only ranges over outcomes already selected. On the singleton domain monotonicity holds, but no coalition can improve on a under any code.",
+        "repair_note": "Quantify unanimity over all outcomes and use the profile-indexed inverse-image intersection from Appendix I."
+      },
+      "vor_check": {
+        "level": "full",
+        "pages": "Online PDF pp. 5–6, 15–16, 23–24",
+        "detail": "Checked on the rendered journal pages."
+      },
+      "evidence": [
+        {
+          "type": "hostile_ai_recheck",
+          "date": "2026-12-30",
+          "session": "blind",
+          "detail": "A separate reviewer checked the printed claim independently and then compared the exact witness. The review took place on 29 December and was recorded on 30 December 2026."
+        }
+      ],
+      "novelty": "The bounded correction search found no matching public report of this claim failure."
+    }
+  ],
+  "primary_claim_id": "c1",
+  "correction": null,
+  "related": [],
+  "evidence": {
+    "package_doi": null,
+    "package_sha256": null,
+    "licence": "No public evidence package released.",
+    "files": []
+  },
+  "technical_notes": [
+    {
+      "creator": "As Stated",
+      "date": "2026-12-30",
+      "version": "1.0",
+      "pages": 1,
+      "sha256": "ccd9357d18e38dd9a5a0ff9eeece082f7a348c7ca11ef58902010660c75564c5",
+      "rights": "As Stated-authored technical note. Third-party works are cited.",
+      "path": "technical-notes/unanimity-in-codes-of-rights/v1.0.pdf"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "type": "audit",
+      "label": "Checked the journal claims and reproduced the counterexamples."
+    }
+  ],
+  "challenges": [],
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Initial record."
+    }
+  ],
+  "statements": {
+    "ai_use": "AI systems assisted with the mathematical audit and the independent recheck."
+  }
+}

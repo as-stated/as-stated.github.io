@@ -1,0 +1,5 @@
+as-stated-release v1
+kind: scholarly_report
+id: a-non-singleton-latent-class-solution-set
+version: 1.0
+sha256: 1a1c9dff8200534051de88153de841d5d24c353e5850a2b1c4602c4593f12758
